@@ -11,3 +11,9 @@ artifacts/
 coverage/
 playwright-report/
 test-results/
+.vercel
+
+*.tsbuildinfo
+
+/corpus/cache/
+/corpus/embeddings/

@@ -123,7 +123,7 @@ create function public.ck_reserve_query() returns void
 language plpgsql security definer set search_path=public as $$
 declare n integer; lim integer;
 begin
- if auth.uid() is null then raise exception 'unauthorized'; end if;
+ if auth.uid() is null or not exists(select 1 from public.ck_members where user_id=auth.uid()) then raise exception 'unauthorized'; end if;
  select value into lim from ck_settings where key='daily_query_limit';
  insert into ck_usage(user_id,day,queries) values(auth.uid(),current_date,1)
  on conflict(user_id,day) do update set queries=ck_usage.queries+1 returning queries into n;
@@ -143,3 +143,28 @@ revoke execute on function public.ck_search_bm25(uuid,text,text,text,integer),pu
 grant execute on function public.ck_search_bm25(uuid,text,text,text,integer),public.ck_search_dense(uuid,extensions.vector,text,text,integer),public.ck_catalog(uuid) to authenticated,service_role;
 grant execute on function public.ck_reserve_query() to authenticated;
 grant execute on function public.ck_finalize_snapshot(uuid,jsonb) to service_role;
+
+create table public.ck_members (
+ user_id uuid primary key references auth.users on delete cascade,
+ created_at timestamptz not null default now()
+);
+alter table public.ck_members enable row level security;
+create policy ck_member_read on public.ck_members for select to authenticated using(user_id=(select auth.uid()));
+revoke all on public.ck_members from anon;
+grant select on public.ck_members to authenticated;
+grant all on public.ck_members to service_role;
+
+alter table public.ck_messages add constraint ck_messages_content_length check (
+ (role='user' and char_length(content)<=2000) or
+ (role='assistant' and char_length(content)<=32000)
+);
+-- Restrictive policies intersect existing ownership and publication policies.
+do $$
+declare table_name text;
+begin
+ foreach table_name in array array['ck_snapshots','ck_repositories','ck_documents','ck_chunks','ck_postings','ck_terms','ck_evaluations','ck_conversations','ck_messages','ck_usage'] loop
+  execute format('create policy ck_invited_only on public.%I as restrictive for all to authenticated using (exists(select 1 from public.ck_members where user_id=(select auth.uid()))) with check (exists(select 1 from public.ck_members where user_id=(select auth.uid())))',table_name);
+ end loop;
+end; $$;
+
+alter table public.ck_messages alter column created_at set not null;
