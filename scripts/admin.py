@@ -2,7 +2,9 @@ from __future__ import annotations
 import argparse
 import getpass
 import hashlib
+import re
 import sys
+from urllib.parse import urlsplit
 from .camara.common import ROOT, Supabase, load_env, request, required
 
 def connect():
@@ -32,7 +34,11 @@ def migrate():
         # All migration files and migration ledger commit atomically on context exit.
 
 def disable_signup():
-    project='yufyjegvaxbqaqojzpqs'
+    hostname=urlsplit(required('NEXT_PUBLIC_SUPABASE_URL')).hostname or ''
+    match=re.fullmatch(r'([a-z0-9]+)\.supabase\.co', hostname)
+    if not match:
+        raise ValueError('disable-signup requires the original Supabase project URL (*.supabase.co)')
+    project=match.group(1)
     response=request(f'https://api.supabase.com/v1/projects/{project}/config/auth',method='PATCH',headers={'Authorization':'Bearer '+required('SUPABASE_ACCESS_TOKEN')},data={'disable_signup':True})
     if response.get('disable_signup') is not True: raise ValueError('Signup configuration was not confirmed')
     print('Public signup disabled')

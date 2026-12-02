@@ -7,6 +7,7 @@ import re
 import posixpath
 from uuid import NAMESPACE_URL, uuid5
 import yaml
+from .structured_chunks import structured_chunks
 
 METHODS = {'get','put','post','delete','patch','options','head','trace'}
 
@@ -25,10 +26,16 @@ def parse_openapi(path,text):
     except yaml.YAMLError as exc: raise ValueError(f'Invalid OpenAPI file {path}') from exc
     return value if isinstance(value,dict) and ('openapi' in value or 'swagger' in value) and isinstance(value.get('info'),dict) else None
 
-def resolve_refs(value, root, *, documents=None, source_path='', seen=frozenset(), depth=0):
-    if depth>14: return {'$ref_note':'depth limit; consult cited source'}
+def fully_resolved(value):
+    if isinstance(value,dict):
+        return '$ref' not in value and '$ref_note' not in value and all(fully_resolved(item) for item in value.values())
+    if isinstance(value,list): return all(fully_resolved(item) for item in value)
+    return True
+
+def resolve_refs(value, root, *, documents=None, source_path='', seen=frozenset(), depth=0, covered_refs=None):
+    if depth>64: return {'$ref_note':'depth limit; consult cited source'}
     def visit(node, current_root=root, current_path=source_path, current_seen=seen):
-        return resolve_refs(node,current_root,documents=documents,source_path=current_path,seen=current_seen,depth=depth+1)
+        return resolve_refs(node,current_root,documents=documents,source_path=current_path,seen=current_seen,depth=depth+1,covered_refs=covered_refs)
     if isinstance(value,list): return [visit(x) for x in value]
     if not isinstance(value,dict): return value
     ref=value.get('$ref')
@@ -49,6 +56,7 @@ def resolve_refs(value, root, *, documents=None, source_path='', seen=frozenset(
             target_root=documents[target_path] if filename else root
             siblings={k:v for k,v in value.items() if k!='$ref'}
             resolved=visit(target,target_root,target_path,seen|{key})
+            if covered_refs is not None and fully_resolved(resolved): covered_refs.add(key)
             return {**resolved,**visit(siblings)} if isinstance(resolved,dict) else resolved
     return {k:visit(v) for k,v in value.items()}
 
@@ -69,18 +77,30 @@ def split_block(title,text,max_chars=6000):
     return output
 
 def openapi_chunks(spec, *, documents=None, source_path=''):
-    info=spec.get('info',{}); output=[]
+    info=spec.get('info',{}); output=[];covered_refs=set()
     for path,path_item in spec.get('paths',{}).items():
         if not isinstance(path_item,dict): continue
         for method,operation in path_item.items():
             if method not in METHODS or not isinstance(operation,dict): continue
             title=f'{method.upper()} {path} · {operation.get("operationId",operation.get("summary",""))}'
             data={'api':info.get('title'),'version':info.get('version'),'servers':spec.get('servers',[]),'security':operation.get('security',spec.get('security',[])), 'securitySchemes':spec.get('components',{}).get('securitySchemes',spec.get('securityDefinitions',{})), 'pathParameters':path_item.get('parameters',[]),'operation':operation}
-            output.extend(split_block(title,yaml.safe_dump(resolve_refs(data,spec,documents=documents,source_path=source_path),allow_unicode=True,sort_keys=False)))
+            resolved=resolve_refs(data,spec,documents=documents,source_path=source_path,covered_refs=covered_refs)
+            details=resolved.pop('operation')
+            context={'api':info.get('title'),'version':info.get('version'),'method':method.upper(),'path':path,'operationId':operation.get('operationId')}
+            if operation.get('summary') and len(operation['summary'])<=400: context['summary']=operation['summary']
+            overview={**resolved,'operation':{key:value for key,value in details.items() if key not in ('requestBody','responses')}}
+            output.extend(structured_chunks(title+' · overview',context,'overview','/overview',overview))
+            if 'requestBody' in details:
+                output.extend(structured_chunks(title+' · request',context,'request','/requestBody',details['requestBody']))
+            for status,response in details.get('responses',{}).items():
+                output.extend(structured_chunks(title+f' · response {status}',{**context,'response_code':str(status)},'response','/responses/'+str(status),response))
     schemas=spec.get('components',{}).get('schemas',spec.get('definitions',{}))
+    schema_prefix='/components/schemas/' if 'schemas' in spec.get('components',{}) else '/definitions/'
     for name,schema in schemas.items():
-        output.extend(split_block(f'Schema {name}',yaml.safe_dump(resolve_refs(schema,spec,documents=documents,source_path=source_path),allow_unicode=True,sort_keys=False)))
-    if not output: output.extend(split_block(info.get('title','API'),yaml.safe_dump(info,allow_unicode=True)))
+        pointer=schema_prefix+name.replace('~','~0').replace('/','~1')
+        if (source_path,pointer) in covered_refs: continue
+        output.extend(structured_chunks(f'Schema {name}',{'api':info.get('title'),'version':info.get('version'),'schema':name},'schema',pointer,resolve_refs(schema,spec,documents=documents,source_path=source_path)))
+    if not output: output.extend(structured_chunks(info.get('title','API'),{'api':info.get('title'),'version':info.get('version')},'overview','/info',info))
     return output
 
 def markdown_chunks(text,max_chars=6000):

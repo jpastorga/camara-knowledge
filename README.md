@@ -2,7 +2,7 @@
 
 An assistant for official [CAMARA](https://github.com/camaraproject) specifications, with citations to immutable commits, invitation-only access, and retrieval evaluation.
 
-The active corpus is limited to **SIM Swap, Device Swap, KYC Match, KYC Fill-in, KYC Tenure, Location Retrieval, Location Verification, and Number Verification**. It includes **41 stable API-version combinations**, excluding preliminary versions and experimental releases. The pinned manifest is stored in `corpus/selected-manifest.json`, and the catalog of releases, commits, and original paths is in `corpus/selected-versions.json`. Earlier snapshots that included preliminary versions were removed from Supabase; reloading the application selects the new stable corpus.
+The included corpus manifests cover **SIM Swap, Device Swap, KYC Match, KYC Fill-in, KYC Tenure, Location Retrieval, Location Verification, and Number Verification**. It includes **41 stable API-version combinations**, excluding preliminary versions and experimental releases. The pinned manifest is stored in `corpus/selected-manifest.json`, and the catalog of releases, commits, and original paths is in `corpus/selected-versions.json`. The application selects the newest completed snapshot unless another one is chosen.
 
 The `structural-openai-v4-semantic-sections` pipeline splits each operation into its description and configuration (`overview`), request body (`request`), and responses by HTTP status code (`response`). Each chunk includes the API, version, method, path, and location within its section. Large blocks are split by YAML fields, repeating schema constraints where appropriate; each chunk is valid YAML and contains at most 6000 characters. Descriptions exceeding this limit continue in numbered parts. Schemas already fully expanded within operations are not duplicated as standalone chunks; the remaining schemas retain their own evidence. All four methods continue to use the same retrieval algorithms.
 
@@ -43,7 +43,7 @@ To run the chat or laboratory, fill in `.env.local` with your Supabase project's
 
 To enable OpenAI, set `OPENAI_API_KEY` in `.env.local` and in Vercel → Settings → Environment Variables. Use `EMBEDDING_MODEL=text-embedding-3-small`; both the application and ingestion explicitly request 768 dimensions. Restart the local server and redeploy after configuring Vercel. For ingestion through GitHub Actions, add `OPENAI_API_KEY` as a repository secret. `GEMINI_API_KEY` and `COHERE_API_KEY` are no longer used.
 
-Ingestion must create a new snapshot with this model before querying. To load the pinned corpus, run `python -m scripts.ingest index --manifest corpus/manifest.json`. Snapshots created with other models are rejected even if their dimensions match.
+Ingestion must create a new snapshot with this model before querying. To load the selected corpus, follow the setup commands in the ingestion section below. Snapshots created with other models are rejected even if their dimensions match.
 
 The daily quota is stored in `ck_settings` (initially 100 per user), rather than in serverless function memory. Each search, including each laboratory method, consumes one query. Questions are limited to 2000 characters. The assistant consults operator API documentation; it does not execute those APIs.
 
@@ -78,7 +78,7 @@ You can also select **Evaluar con DeepEval** (Evaluate with DeepEval) or **Evalu
 
 DeepEval uses `DEEPEVAL_EVALUATOR_MODEL` (default: `gpt-4o-mini`) and `OPENAI_API_KEY`. It computes Faithfulness, Answer Relevancy, and Contextual Relevancy, retaining the judge's explanations and the library version. It uses LLM mode, without approval thresholds or reference answers. Its metrics do not require embeddings. Results are not published to Confident AI, and DeepEval telemetry is disabled in the adapter. `requirements-ragas.txt` installs both engines and pins compatible versions of `datasets` and `huggingface-hub`.
 
-Each table links to official documentation and includes expandable definitions and ranges. RAGAS and DeepEval scores are not averaged together or treated as interchangeable. Context Utilization and Contextual Relevancy measure different aspects. See [metric references and limitations](evaluation/README.md#evaluación-automática-con-ragas-y-deepeval).
+Each table links to official documentation and includes expandable definitions and ranges. RAGAS and DeepEval scores are not averaged together or treated as interchangeable. Context Utilization and Contextual Relevancy measure different aspects. The interface links to the official metric documentation and describes the limits of each score.
 
 The Next.js API validates the session, invitation membership, and quota, then retrieves chunk content by ID and snapshot before sending it to the models. The Python API requires the private token and does not receive Supabase credentials. The browser does not call the Python service directly. Without `OPENAI_API_KEY` or an available service, the laboratory displays a message before spending a generation request. Methods with no chunks and reranking fallback results are excluded. A metric failure preserves the other metrics; unavailable values appear as `—`, never zero. Each metric has a 60-second time limit.
 
@@ -86,7 +86,7 @@ You can select **Exportar evaluación JSON** (Export evaluation JSON) without an
 
 Exports also support DeepEval-only runs: `ragas` retains its historical name as the per-method container, while `evaluations.ragas` and `evaluations.deepeval` separate each engine's results. Exports include `retrieved_contexts` with the exact evaluated text and `metric_references` with both engines' definitions and URLs. Top-level RAGAS metric fields are retained for compatibility; use `evaluations` to distinguish engines and statuses in new exports.
 
-To verify the integration, run `npm test`, `npm run typecheck`, `npx playwright test`, `.venv/bin/python -m unittest discover -s tests_python -v`, and `npm run build`. Tests use simulated providers; real evaluation requires valid keys and sufficient balance. The Python CI suite installs `requirements-ragas.txt`; if only ingestion dependencies are installed, optional RAGAS tests are skipped.
+To check the application, run `npm run typecheck` and `npm run build`. Real searches and automatic evaluations require valid provider keys, an accessible corpus, and sufficient balance. Saved evaluations, research annotations, and test suites are not included in this application release.
 
 ## Inspecting RAG requests and responses
 
@@ -142,7 +142,7 @@ Inspect the available options with:
 ```sh
 python -m scripts.ingest --help
 python -m scripts.admin --help
-python -m scripts.evaluate --help
+python -m scripts.scope_corpus --help
 ```
 
 The audited manifest is retained in `corpus/manifest.json`: 98 repositories examined, 62 included, 84 APIs, and 735 documents when this version was pinned. To reconstruct that corpus exactly, run `python -m scripts.ingest index --manifest corpus/manifest.json`; missing files are downloaded from their pinned SHAs, and each hash is checked before indexing. Running `discover` creates a new inventory of the current state; it does not replace the corpus used in earlier experiments.
@@ -153,20 +153,34 @@ The **CAMARA corpus ingestion** workflow allows manual discovery and loading of 
 
 A partial load or one containing errors does not establish full coverage. Each snapshot retains the repository, license, version, commit, path, and source. The inventory includes retired repositories, non-documentation repositories, and exclusions with reasons. Experimental documents are marked accordingly.
 
-See [verification and known limitations](docs/verification.md) and [evaluation](evaluation/README.md) to annotate queries, produce relevance judgments, and run the four variants. The 100 historical candidate queries are not the measured set. The exploratory evaluation uses 20 selected queries, with initial annotations by the assistant and subsequent user confirmation of positive judgments and the four unanswerable cases; see `evaluation/selected-2026-11-29/`. Unanswerable questions are analyzed separately. Changing the embedding model requires another snapshot; never mix vectors from different models.
+The laboratory computes Precision@5, Recall@5, Hit Rate@5, MRR@10, MAP@10, and nDCG@10 from relevance labels entered during the current session. It does not load saved research judgments or experimental results. Labels and results can be exported by the user and are not bundled with this repository.
+
+## Setting up your own corpus
+
+Use your own Supabase project and provider credentials. Run these administrative commands only against the project you intend to configure:
+
+```sh
+python -m scripts.admin inspect
+python -m scripts.admin migrate
+python -m scripts.scope_corpus prepare
+python -m scripts.scope_corpus publish
+python -m scripts.admin disable-signup
+python -m scripts.admin create-user professor@example.com
+```
+
+For these commands, configure `DATABASE_URL`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, and `OPENAI_API_KEY`. Disabling signup through the management API also requires `SUPABASE_ACCESS_TOKEN`; alternatively, disable it in the Supabase dashboard. Use the original `https://<project-ref>.supabase.co` URL for that administrative command. The user-creation command prompts for a password without displaying it. Corpus preparation downloads missing public files from their pinned commits; publication computes embeddings and can incur provider charges.
+
+Once setup is complete, start the chat with `npm run dev` or the full local laboratory with `npm run dev:local`. These application processes do not require `DATABASE_URL`, `SUPABASE_SECRET_KEY`, or `SUPABASE_ACCESS_TOKEN`; leave administrative credentials out of their environment. Supabase remains a separate service, and model calls require an internet connection. This is not an offline demo.
 
 ## Verification
 
 ```sh
 npm run typecheck
-npm test
 npm run build
-npx playwright install chromium
-npx playwright test
-python -m unittest discover -s tests_python -v
+python -m compileall -q scripts
 ```
 
-The core test suite runs the actual migration in PostgreSQL with pgvector through PGlite. It verifies BM25, vector search, filters, RLS, write restrictions, and quotas. This does not replace a smoke test against the actual Supabase instance and providers once configured.
+These checks verify TypeScript types, the production build, and Python syntax. They do not validate live provider credentials, database permissions, or corpus availability. Research tests and saved evaluations are maintained separately and are not part of this release.
 
 ## Deployment
 
@@ -176,26 +190,10 @@ Do not configure production credentials in previews of external contributions. P
 
 Keep the previous deployment and snapshot for rollback. Publishing code does not mean ingestion has completed: verify login, corpus selection, a question in Spanish, reranking, generation, and opening citations before declaring the demo operational.
 
-## Chat queries and experimental queries
+## Query preparation
 
 Configuration credentials are not automatically included in prompts. Questions, the history used, and retrieved chunks are sent to providers according to the RAG stage. Do not enter passwords, keys, or confidential information in questions.
 
 The chat prepares an English search query with OpenCode, preserving API names, identifiers, versions, and relevant conversational context. It retrieves chunks using that query and answers in the original question's language. The sources event records `retrieval_query`; usage and latency include `query_preparation`. If preparation fails, the original query is used with a warning. This adds one model call per chat query.
 
-The laboratory also prepares an English search query: it calls `/api/prepare` once (one quota query) and sends that translation to `/api/search` for all four methods. `/api/search` does not translate on its own. Unlike the chat, the laboratory does not use conversation history. Python evaluation records two conditions: original Spanish queries and queries translated into English and frozen before retrieval.
-
-## Selected experiment and reproduction without APIs
-
-The set in `evaluation/selected-2026-11-29/queries.json` contains 20 queries: 16 answerable and four unanswerable. BM25, semantic, hybrid, and reranking retrieval ran on the same snapshot and relevance judgments, without filters or history, in two conditions: Spanish queries (`evaluation/selected-2026-11-29/`) and English translations (`evaluation/selected-2026-11-29-en/`). Translation mainly improved semantic retrieval; BM25 lost Recall@5 as generic English words matched other APIs. This is an exploratory sample, including a prior diagnostic and two paraphrase pairs. Original rankings and judgments are retained separately from the user's subsequent review.
-
-To recalculate Precision@5, Recall@5, Hit Rate@5, MRR@10, MAP@10, and nDCG@10 from the included files, without credentials or API calls:
-
-```sh
-python3 -m scripts.recompute_evaluation
-python3 -m scripts.recompute_evaluation --directory evaluation/selected-2026-11-29-en --output artifacts/evaluation/recomputed-en
-python3 -m unittest tests_python.test_recompute_evaluation -v
-```
-
-To rerun the translated condition (uses provider APIs), run `.venv/bin/python -m scripts.run_translated_evaluation`. If the terminal exports a different `OPENAI_API_KEY`, prefix the command with `env -u OPENAI_API_KEY` to use the value from `.env.local`.
-
-Output is written to `artifacts/evaluation/recomputed/`. Original data, sources, and reviews are in `evaluation/selected-2026-11-29/`; the translated condition is in `evaluation/selected-2026-11-29-en/`. The final report is in `docs/informe-final.txt`, and the presentation is in `presentation.html`; speaker notes expand on the results and their limitations. A new provider run may produce different results, especially with LLM reranking.
+The laboratory also prepares an English search query: it calls `/api/prepare` once (one quota query) and sends that translation to `/api/search` for all four methods. `/api/search` does not translate on its own. Unlike the chat, the laboratory does not use conversation history.

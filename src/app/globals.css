@@ -1304,19 +1304,6 @@ progress {
 .method-column .source-scores {
   font-size: 0.49rem;
 }
-.research-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 21px 3px;
-  margin-top: 10px;
-  color: #77866b;
-}
-.research-note p {
-  font-size: 0.68rem;
-  margin: 0;
-  max-width: 760px;
-}
 .workspace-footer {
   border-top: 1px solid var(--line);
   display: flex;

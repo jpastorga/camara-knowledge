@@ -6,14 +6,28 @@ import {
   reserveQuery,
 } from "@/lib/http";
 import { querySchema, retrieve, conversationQuery } from "@/lib/retrieval";
-import { generateAnswer } from "@/lib/providers";
+import { generateAnswer, prepareRetrievalQuery } from "@/lib/providers";
 import { CitationFilter } from "@/lib/stream";
+import { logRag, withRagTrace } from "@/lib/rag-logging";
 export const maxDuration = 120;
 export async function POST(request: Request) {
+  return withRagTrace(request, () => handleChat(request));
+}
+async function handleChat(request: Request) {
   try {
     checkOrigin(request);
     const { db, user } = await authenticated();
     const input = querySchema.parse(await request.json());
+    logRag(
+      "chat.input",
+      {
+        method: input.method,
+        snapshot: input.snapshot,
+        api: input.api,
+        version: input.version,
+      },
+      { input },
+    );
     let conversation = input.conversation_id;
     let history: { role: string; content: string }[] = [];
     if (conversation) {
@@ -34,12 +48,27 @@ export async function POST(request: Request) {
       history = (messages ?? []).reverse();
     }
     await reserveQuery(db);
-    const result = await retrieve(
-      db,
+    const preparationStart = performance.now();
+    const prepared = await prepareRetrievalQuery(
       conversationQuery(input.query, history),
-      input.method,
-      input,
     );
+    const preparationMs = performance.now() - preparationStart;
+    logRag(
+      "query.prepared",
+      {
+        duration_ms: preparationMs,
+        usage: prepared.usage,
+        warning: prepared.warning,
+      },
+      { original_query: input.query, retrieval_query: prepared.query, history },
+    );
+    const result = await retrieve(db, prepared.query, input.method, input);
+    result.retrieval_query = prepared.query;
+    result.usage.query_preparation = prepared.usage;
+    result.timings.query_preparation_ms = preparationMs;
+    result.timings.total_ms += preparationMs;
+    result.warning =
+      [prepared.warning, result.warning].filter(Boolean).join(" ") || undefined;
     if (!conversation) {
       const { data, error } = await db
         .from("ck_conversations")
@@ -103,7 +132,22 @@ export async function POST(request: Request) {
           });
           if (error) throw error;
           send({ type: "done", usage: { ...result.usage, generation: usage } });
-        } catch {
+          logRag(
+            "chat.complete",
+            {
+              conversation_id: conversation,
+              answer_chars: answer.length,
+              source_count: result.sources.length,
+              usage: { ...result.usage, generation: usage },
+            },
+            { answer },
+          );
+        } catch (error) {
+          logRag(
+            "chat.error",
+            { error, answer_chars: answer.length },
+            { partial_answer: answer },
+          );
           send({
             type: "error",
             message:
@@ -122,6 +166,7 @@ export async function POST(request: Request) {
       },
     });
   } catch (error) {
+    logRag("chat.error", { error });
     return failure(error);
   }
 }

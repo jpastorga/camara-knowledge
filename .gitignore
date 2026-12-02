@@ -17,3 +17,30 @@ test-results/
 
 /corpus/cache/
 /corpus/embeddings/
+
+# Local research materials and personal tooling are not part of the application release.
+/tests/
+/tests_python/
+/docs/
+/evaluation/
+/presentation.html
+/presentacion.html
+/AGENTS.md
+/.agents/
+/.codex/
+/playwright.config.ts
+/vitest.config.ts
+/scripts/README.md
+/scripts/evaluate.py
+/scripts/camara/evaluation.py
+/scripts/recompute_evaluation.py
+/scripts/run_translated_evaluation.py
+/scripts/run_stopword_evaluation.py
+/propuesta_investigacion_RAG_CAMARA.md
+
+/corpus/*
+!/corpus/manifest.json
+!/corpus/selected-manifest.json
+!/corpus/selected-versions.json
+
+/next-env.d.ts

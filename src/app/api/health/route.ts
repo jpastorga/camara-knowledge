@@ -3,8 +3,7 @@ export function GET() {
     "NEXT_PUBLIC_SUPABASE_URL",
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
     "OPENCODE_API_KEY",
-    "GEMINI_API_KEY",
-    "COHERE_API_KEY",
+    "OPENAI_API_KEY",
   ];
   const missing = names.filter((name) => !process.env[name]);
   return Response.json(

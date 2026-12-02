@@ -10,6 +10,8 @@ import { rrf } from "@/lib/ranking";
 import { embedQuery, rerank } from "@/lib/providers";
 import { HttpError } from "@/lib/http";
 import type { serverClient } from "@/lib/supabase/server";
+import { logRag } from "@/lib/rag-logging";
+import { prepareBm25Query } from "@/lib/bm25-query";
 export const querySchema = z.object({
   query: z.string().trim().min(1).max(2000),
   method: z.enum(methods).default("rerank"),
@@ -37,7 +39,7 @@ export async function resolveSnapshot(db: Db, id?: string) {
     );
   if (
     data.embedding_model !==
-      (process.env.EMBEDDING_MODEL ?? "gemini-embedding-001") ||
+      (process.env.EMBEDDING_MODEL ?? "text-embedding-3-small") ||
     data.embedding_dimensions !== 768
   )
     throw new HttpError(
@@ -54,6 +56,11 @@ export async function retrieve(
 ): Promise<SearchResult> {
   const started = performance.now();
   const snapshot = await resolveSnapshot(db, filters.snapshot);
+  logRag(
+    "retrieval.start",
+    { method, snapshot, api: filters.api, version: filters.version },
+    { query },
+  );
   const args = {
     p_snapshot: snapshot,
     p_api: filters.api ?? null,
@@ -64,12 +71,35 @@ export async function retrieve(
   const usage: Record<string, unknown> = {};
   async function lexical() {
     const start = performance.now();
+    const prepared = prepareBm25Query(query);
+    usage.bm25_preprocessing = {
+      enabled: prepared.enabled,
+      version: prepared.version,
+      removed_terms: prepared.removed_terms,
+    };
+    logRag(
+      "retrieval.bm25.request",
+      { ...args, enabled: prepared.enabled, version: prepared.version },
+      { p_query: prepared.query, removed_terms: prepared.removed_terms },
+    );
+    if (!prepared.query) {
+      timings.bm25_ms = performance.now() - start;
+      return [];
+    }
     const { data, error } = await db.rpc("ck_search_bm25", {
       ...args,
-      p_query: query,
+      p_query: prepared.query,
     });
-    if (error) throw error;
+    if (error) {
+      logRag("retrieval.bm25.error", { error });
+      throw error;
+    }
     timings.bm25_ms = performance.now() - start;
+    logRag(
+      "retrieval.bm25.response",
+      { count: data?.length ?? 0, duration_ms: timings.bm25_ms },
+      { sources: data },
+    );
     return data as Source[];
   }
   async function dense() {
@@ -78,12 +108,25 @@ export async function retrieve(
     timings.embedding_ms = performance.now() - start;
     usage.embeddings = embedding.usage;
     const searchStart = performance.now();
+    logRag(
+      "retrieval.dense.request",
+      { ...args, dimensions: embedding.vector.length },
+      { p_embedding: embedding.vector },
+    );
     const { data, error } = await db.rpc("ck_search_dense", {
       ...args,
       p_embedding: JSON.stringify(embedding.vector),
     });
-    if (error) throw error;
+    if (error) {
+      logRag("retrieval.dense.error", { error });
+      throw error;
+    }
     timings.vector_ms = performance.now() - searchStart;
+    logRag(
+      "retrieval.dense.response",
+      { count: data?.length ?? 0, duration_ms: timings.vector_ms },
+      { sources: data },
+    );
     return data as Source[];
   }
   let sources: Source[];
@@ -92,6 +135,16 @@ export async function retrieve(
   else {
     const [a, b] = await Promise.all([lexical(), dense()]);
     sources = rrf(a, b);
+    logRag(
+      "retrieval.rrf",
+      {
+        k: 60,
+        bm25_count: a.length,
+        semantic_count: b.length,
+        unique_count: sources.length,
+      },
+      { sources },
+    );
   }
   let rerankApplied = false;
   let warning: string | undefined;
@@ -102,13 +155,52 @@ export async function retrieve(
       sources = result.sources;
       usage.rerank = result.usage;
       rerankApplied = true;
-    } catch {
+    } catch (error) {
       warning =
         "Reranking no disponible: se muestran los resultados de búsqueda híbrida.";
+      logRag("retrieval.rerank_fallback", { error, warning });
     }
     timings.rerank_ms = performance.now() - start;
   }
   timings.total_ms = performance.now() - started;
+  logRag(
+    "retrieval.result",
+    {
+      method,
+      snapshot,
+      rerank_applied: rerankApplied,
+      warning,
+      timings,
+      usage,
+      count: Math.min(sources.length, 10),
+      ranking: sources
+        .slice(0, 10)
+        .map(
+          ({
+            id,
+            title,
+            api,
+            version,
+            score,
+            lexical_score,
+            semantic_score,
+            hybrid_rank,
+            rerank_score,
+          }) => ({
+            id,
+            title,
+            api,
+            version,
+            score,
+            lexical_score,
+            semantic_score,
+            hybrid_rank,
+            rerank_score,
+          }),
+        ),
+    },
+    { sources: sources.slice(0, 10) },
+  );
   return {
     method,
     snapshot,

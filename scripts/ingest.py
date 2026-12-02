@@ -12,10 +12,10 @@ from .camara.discovery import discover
 from .camara.retrieval import embedding
 
 # Bump whenever chunking, reference expansion, tokenizer or embedding input changes.
-PIPELINE_VERSION='structural-v1'
+PIPELINE_VERSION='structural-openai-v4-semantic-sections'
 
 def ingest(manifest_path,label=None):
-    path=Path(manifest_path);manifest=json.loads(path.read_text());model=os.getenv('EMBEDDING_MODEL','gemini-embedding-001')
+    path=Path(manifest_path);manifest=json.loads(path.read_text());model=os.getenv('EMBEDDING_MODEL','text-embedding-3-small')
     if manifest['scope']!='all' or not manifest['coverage']['complete']: raise ValueError('Corpus coverage is incomplete; resolve manifest errors and missing APIs before publishing')
     identity=digest(json.dumps({'documents':manifest['documents'],'selections':manifest['selections'],'model':model,'dimensions':768,'pipeline_version':PIPELINE_VERSION},sort_keys=True))
     snapshot=stable_id('camara-snapshot',identity);db=Supabase()
@@ -25,7 +25,7 @@ def ingest(manifest_path,label=None):
     if not current:
         db.upsert('ck_snapshots',[{'id':snapshot,'label':label or 'CAMARA '+datetime.now(timezone.utc).strftime('%Y-%m-%d'),'status':'building','embedding_model':model,'manifest':{**manifest,'identity':identity,'pipeline_version':PIPELINE_VERSION}}])
     run=db.call('ck_ingestion_runs','POST',{'snapshot_id':snapshot,'status':'running'},prefer='return=representation')[0]
-    errors=[];chunk_count=0;document_count=0;deduplicated=0;seen_content=set();github=None
+    errors=[];empty_documents=[];chunk_count=0;document_count=0;deduplicated=0;seen_content=set();github=None
     try:
         for repo in manifest['inventory']:
             db.upsert('ck_repositories',[{'snapshot_id':snapshot,'name':repo['name'],'sha':repo.get('sha'),'license':repo.get('license'),'status':repo['status'],'details':repo}],conflict='snapshot_id,name')
@@ -41,6 +41,11 @@ def ingest(manifest_path,label=None):
                 doc_id=stable_id(snapshot,item['repository'],item['sha'],item['path'])
                 document={key:item[key] for key in ('repository','api','version','experimental','path','sha','hash','source_url','license')}
                 db.upsert('ck_documents',[{'id':doc_id,'snapshot_id':snapshot,**document}])
+                if item['kind']=='markdown' and not text.strip():
+                    empty_documents.append({'repository':item['repository'],'path':item['path'],'sha':item['sha'],'version':item['version'],'reason':'Source document is empty'})
+                    document_count+=1
+                    print('Empty source recorded:',item['repository'],item['path'],flush=True)
+                    continue
                 content_key=(item['hash'],item['api'],item['version'])
                 if content_key in seen_content:
                     document_count+=1;deduplicated+=1;continue
@@ -63,7 +68,7 @@ def ingest(manifest_path,label=None):
                         if vector_cache.exists(): vector=json.loads(vector_cache.read_text())
                         else:
                             vector=embedding(chunk['content'],document=True,title=chunk['title']);write_json(vector_cache,vector)
-                        db.upsert('ck_chunks',[{'id':chunk_id,'snapshot_id':snapshot,'document_id':doc_id,'api':item['api'],'version':item['version'],'title':chunk['title'],'content':chunk['content'],'source_url':item['source_url'],'embedding':vector,'length':sum(counts.values()),'metadata':{'experimental':item['experimental'],'section':index,'compatibility':item.get('compatibility',[])}}])
+                        db.upsert('ck_chunks',[{'id':chunk_id,'snapshot_id':snapshot,'document_id':doc_id,'api':item['api'],'version':item['version'],'title':chunk['title'],'content':chunk['content'],'source_url':item['source_url'],'embedding':vector,'length':sum(counts.values()),'metadata':{'experimental':item['experimental'],'section':index,'kind':chunk.get('kind',item['kind']),'section_path':chunk.get('section_path'),'compatibility':item.get('compatibility',[])}}])
                     rows=[{'chunk_id':chunk_id,'term':term,'tf':tf} for term,tf in counts.items()]
                     for start in range(0,len(rows),250): db.upsert('ck_postings',rows[start:start+250],conflict='chunk_id,term')
                     chunk_count+=1
@@ -73,7 +78,7 @@ def ingest(manifest_path,label=None):
             except Exception as exc:
                 errors.append({'repository':item['repository'],'path':item['path'],'error':str(exc)})
                 print('Document failed:',item['repository'],item['path'],type(exc).__name__,flush=True)
-        report={**manifest['coverage'],'documents_indexed':document_count,'chunks_indexed':chunk_count,'duplicate_documents':deduplicated,'index_errors':errors,'complete':not errors and chunk_count>0}
+        report={**manifest['coverage'],'documents_indexed':document_count,'chunks_indexed':chunk_count,'duplicate_documents':deduplicated,'empty_documents':empty_documents,'index_errors':errors,'complete':not errors and chunk_count>0}
         write_json(path.parent/'ingestion-report.json',{'snapshot':snapshot,**report})
         if errors or chunk_count==0: raise ValueError('Indexing incomplete; snapshot remains unpublished and may be resumed')
         db.rpc('ck_finalize_snapshot',{'p_snapshot':snapshot,'p_coverage':report})

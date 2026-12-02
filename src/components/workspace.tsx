@@ -32,6 +32,7 @@ import {
   type Source,
 } from "@/lib/types";
 import { readChatStream } from "./stream";
+import LabEvaluation, { type LabComparison } from "./lab-evaluation";
 
 type View = "chat" | "catalog" | "lab";
 type Message = {
@@ -207,6 +208,7 @@ export default function Workspace({ email }: { email: string }) {
   const [error, setError] = useState("");
   const [announcement, setAnnouncement] = useState("");
   const [labQuery, setLabQuery] = useState("");
+  const [labComparison, setLabComparison] = useState<LabComparison>();
   const [labResults, setLabResults] = useState<
     Partial<Record<Method, SearchResult>>
   >({});
@@ -451,10 +453,37 @@ export default function Workspace({ email }: { email: string }) {
     event.preventDefault();
     if (busy || !labQuery.trim() || !hasCorpus || catalogLoading) return;
     setBusy(true);
+    setLabComparison(undefined);
     setError("");
     setLabResults({});
     setLabErrors({});
     setAnnouncement("");
+    // The four strategies share one English query, as the chat does.
+    let prepared: { query: string; warning?: string };
+    try {
+      prepared = await api("/api/prepare", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: labQuery.trim() }),
+      });
+    } catch (failure) {
+      setError(
+        failure instanceof Error
+          ? failure.message
+          : "No se pudo preparar la búsqueda.",
+      );
+      setBusy(false);
+      return;
+    }
+    setLabComparison({
+      id: crypto.randomUUID(),
+      query: labQuery.trim(),
+      retrieval_query: prepared.query,
+      warning: prepared.warning,
+      snapshot: selectedSnapshot,
+      api: apiFilter || undefined,
+      version: version || undefined,
+    });
     await Promise.all(
       methods.map(async (current) => {
         try {
@@ -462,7 +491,7 @@ export default function Workspace({ email }: { email: string }) {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              query: labQuery.trim(),
+              query: prepared.query,
               method: current,
               snapshot: selectedSnapshot,
               api: apiFilter || undefined,
@@ -1116,8 +1145,9 @@ export default function Workspace({ email }: { email: string }) {
                 />
                 <div className="lab-form-bottom">
                   <p id="lab-hint">
-                    Cada comparación realiza cuatro búsquedas y consume cuatro
-                    consultas de tu cuota diaria.
+                    Cada comparación prepara una búsqueda en inglés y realiza
+                    cuatro búsquedas: consume cinco consultas de tu cuota
+                    diaria.
                   </p>
                   <button
                     className="primary-button"
@@ -1129,6 +1159,19 @@ export default function Workspace({ email }: { email: string }) {
                   </button>
                 </div>
               </form>
+              {labComparison?.retrieval_query && (
+                <p className="notice" aria-live="polite">
+                  Búsqueda en inglés: {labComparison.retrieval_query}
+                  {labComparison.warning ? ` · ${labComparison.warning}` : ""}
+                </p>
+              )}
+              <LabEvaluation
+                key={labComparison?.id ?? "pending"}
+                results={labResults}
+                comparison={labComparison}
+                busy={busy}
+                annotator={email}
+              />
               <div className="lab-results">
                 {methods.map((item) => (
                   <section className="method-column" key={item}>
@@ -1160,21 +1203,10 @@ export default function Workspace({ email }: { email: string }) {
                   </section>
                 ))}
               </div>
-              <div className="research-note">
-                <BookOpen size={19} aria-hidden="true" />
-                <p>
-                  Esta vista permite explorar rankings. Las métricas Recall@5,
-                  MRR y nDCG@10 se calculan en los experimentos reproducibles
-                  con juicios humanos de relevancia.
-                </p>
-              </div>
             </section>
           )}
           <footer className="workspace-footer">
             <span>CAMARA Knowledge</span>
-            <span>
-              Fuentes abiertas · Versiones identificadas · Respuestas trazables
-            </span>
           </footer>
         </main>
       </div>

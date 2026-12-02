@@ -27,7 +27,11 @@ export async function authenticated() {
 }
 export function checkOrigin(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin)
+  const target = new URL(request.url);
+  const host = request.headers.get("host");
+  // Next.js can construct request.url with its internal listening hostname.
+  if (host) target.host = host;
+  if (origin && origin !== target.origin)
     throw new HttpError(403, "Origen no permitido.");
 }
 export function failure(error: unknown) {

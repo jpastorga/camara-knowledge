@@ -15,6 +15,7 @@ export type Source = {
 };
 export type Filters = { snapshot?: string; api?: string; version?: string };
 export type SearchResult = {
+  retrieval_query?: string;
   method: Method;
   snapshot: string;
   sources: Source[];
