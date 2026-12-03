@@ -19,8 +19,6 @@ test-results/
 /corpus/embeddings/
 
 # Local research materials and personal tooling are not part of the application release.
-/tests/
-/tests_python/
 /docs/
 /evaluation/
 /presentation.html
@@ -28,8 +26,6 @@ test-results/
 /AGENTS.md
 /.agents/
 /.codex/
-/playwright.config.ts
-/vitest.config.ts
 /scripts/README.md
 /scripts/evaluate.py
 /scripts/camara/evaluation.py
@@ -44,3 +40,12 @@ test-results/
 !/corpus/selected-versions.json
 
 /next-env.d.ts
+
+# Private experiment tests depend on unpublished research artifacts.
+/tests_python/test_ir_understanding.py
+/tests_python/test_methodology_statistics.py
+/tests_python/test_parameter_sweep.py
+/tests_python/test_rag_pipeline_study.py
+/tests_python/test_recompute_evaluation.py
+/tests_python/test_stopword_evaluation.py
+.ruff_cache/
