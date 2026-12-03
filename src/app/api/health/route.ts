@@ -2,6 +2,7 @@ export function GET() {
   const names = [
     "NEXT_PUBLIC_SUPABASE_URL",
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_SECRET_KEY",
     "OPENCODE_API_KEY",
     "OPENAI_API_KEY",
   ];

@@ -9,6 +9,7 @@ import { querySchema, retrieve, conversationQuery } from "@/lib/retrieval";
 import { generateAnswer, prepareRetrievalQuery } from "@/lib/providers";
 import { CitationFilter } from "@/lib/stream";
 import { logRag, withRagTrace } from "@/lib/rag-logging";
+import { storeAssistantMessage } from "@/lib/supabase/assistant-messages";
 export const maxDuration = 120;
 export async function POST(request: Request) {
   return withRagTrace(request, () => handleChat(request));
@@ -117,9 +118,8 @@ async function handleChat(request: Request) {
             answer += tail;
             if (tail) send({ type: "delta", text: tail });
           }
-          const { error } = await db.from("ck_messages").insert({
-            conversation_id: conversation,
-            role: "assistant",
+          await storeAssistantMessage(user.id, {
+            conversation_id: conversation!,
             content: answer,
             sources: result.sources,
             usage: {
@@ -130,7 +130,6 @@ async function handleChat(request: Request) {
               warning: result.warning,
             },
           });
-          if (error) throw error;
           send({ type: "done", usage: { ...result.usage, generation: usage } });
           logRag(
             "chat.complete",
