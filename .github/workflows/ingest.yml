@@ -3,14 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       index:
-        description: "Index and publish after discovery (requires private provider and Supabase secrets)"
+        description: "Publish the selected eight-API corpus (requires private provider and Supabase secrets)"
         required: true
         type: boolean
         default: false
-      label:
-        description: "Snapshot label"
-        required: false
-        default: "CAMARA current releases"
 permissions:
   contents: read
 concurrency:
@@ -28,17 +24,15 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m compileall -q scripts
-      - name: Discover organization and audit coverage
-        run: python -m scripts.ingest discover --output artifacts/corpus/manifest.json
+      - name: Prepare pinned selected corpus
+        run: python -m scripts.scope_corpus prepare --catalog corpus/selected-versions.json --manifest artifacts/corpus/selected-manifest.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Index immutable snapshot
         if: ${{ inputs.index }}
-        run: python -m scripts.ingest index --manifest artifacts/corpus/manifest.json --label "$SNAPSHOT_LABEL"
+        run: python -m scripts.scope_corpus publish --manifest artifacts/corpus/selected-manifest.json
         env:
-          SNAPSHOT_LABEL: ${{ inputs.label }}
-          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           EMBEDDING_MODEL: text-embedding-3-small
       - name: Preserve reproducible corpus and diagnostics

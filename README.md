@@ -25,23 +25,23 @@ pip install -r requirements.txt
 npm run dev
 ```
 
-To run the chat or laboratory, fill in `.env.local` with your Supabase project's URL and publishable key, `OPENCODE_API_KEY`, and `OPENAI_API_KEY`. `DATABASE_URL` and `SUPABASE_SECRET_KEY` are needed only for administrative tasks or ingestion; leave them unset in the environment serving the application. Never commit `.env.local` or share its values. Only public variables intended for the browser should use the `NEXT_PUBLIC_` prefix.
+To run the chat or laboratory, fill in `.env.local` with your Supabase project's URL and publishable key, `OPENCODE_API_KEY`, and `OPENAI_API_KEY`. `SUPABASE_SECRET_KEY` is required only on the Next.js server to persist assistant answers through an owner-checked RPC. Keep `DATABASE_URL` and `SUPABASE_ACCESS_TOKEN` out of the application environment; they are administrative credentials. Never commit `.env.local` or share its values. Only public variables intended for the browser should use the `NEXT_PUBLIC_` prefix.
 
-| Variable | Purpose |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Public project URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Client identification; RLS determines permissions |
-| `DATABASE_URL` | Administrative migrations; PostgreSQL connection with SSL |
-| `SUPABASE_SECRET_KEY` | Ingestion and administration; never expose it to the browser |
-| `OPENCODE_API_KEY` | Chat answers and reranking |
-| `OPENAI_API_KEY` | Document and query embeddings |
-| `OPENCODE_MODEL` | Defaults to `gpt-6-luna` |
-| `EMBEDDING_MODEL` | Defaults to `text-embedding-3-small`; must match the snapshot |
-| `RERANK_MODEL` | Defaults to the value of `OPENCODE_MODEL` (`gpt-6-luna`) |
-| `MAX_OUTPUT_TOKENS` | Defaults to 1500 |
-| `RAG_LOG_LEVEL` | `off` (default), `summary`, or `full`; server-side logs |
+| Variable                               | Purpose                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Public project URL                                                                               |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Client identification; RLS determines permissions                                                |
+| `DATABASE_URL`                         | Administrative migrations; PostgreSQL connection with SSL                                        |
+| `SUPABASE_SECRET_KEY`                  | Server-only assistant persistence, ingestion, and administration; never expose it to the browser |
+| `OPENCODE_API_KEY`                     | Chat answers and reranking                                                                       |
+| `OPENAI_API_KEY`                       | Document and query embeddings                                                                    |
+| `OPENCODE_MODEL`                       | Defaults to `gpt-6-luna`                                                                         |
+| `EMBEDDING_MODEL`                      | Defaults to `text-embedding-3-small`; must match the snapshot                                    |
+| `RERANK_MODEL`                         | Defaults to the value of `OPENCODE_MODEL` (`gpt-6-luna`)                                         |
+| `MAX_OUTPUT_TOKENS`                    | Defaults to 1500                                                                                 |
+| `RAG_LOG_LEVEL`                        | `off` (default), `summary`, or `full`; server-side logs                                          |
 
-To enable OpenAI, set `OPENAI_API_KEY` in `.env.local` and in Vercel → Settings → Environment Variables. Use `EMBEDDING_MODEL=text-embedding-3-small`; both the application and ingestion explicitly request 768 dimensions. Restart the local server and redeploy after configuring Vercel. For ingestion through GitHub Actions, add `OPENAI_API_KEY` as a repository secret. `GEMINI_API_KEY` and `COHERE_API_KEY` are no longer used.
+To enable OpenAI, set `OPENAI_API_KEY` in `.env.local` and in Vercel → Settings → Environment Variables. Use `EMBEDDING_MODEL=text-embedding-3-small`; both the application and ingestion explicitly request 768 dimensions. Restart the local server and redeploy after configuring Vercel. For ingestion through GitHub Actions, add `OPENAI_API_KEY` as a repository secret. No other embedding or reranking provider keys are required.
 
 Ingestion must create a new snapshot with this model before querying. To load the selected corpus, follow the setup commands in the ingestion section below. Snapshots created with other models are rejected even if their dimensions match.
 
@@ -58,7 +58,7 @@ python3 -m venv .venv
 npm run dev:local
 ```
 
-The command starts Next.js at `http://127.0.0.1:3000` and RAGAS at `http://127.0.0.1:8000`. Both listen only on the loopback interface and stop together with Ctrl+C; if one fails, the other stops. If `.env.local` is missing, copy `.env.example` and configure Supabase, `OPENCODE_API_KEY`, and `OPENAI_API_KEY`. Neither `DATABASE_URL` nor the Supabase administrative key is required to use the laboratory.
+The command starts Next.js at `http://127.0.0.1:3000` and RAGAS at `http://127.0.0.1:8000`. Both listen only on the loopback interface and stop together with Ctrl+C; if one fails, the other stops. If `.env.local` is missing, copy `.env.example` and configure Supabase, `OPENCODE_API_KEY`, and `OPENAI_API_KEY`. `DATABASE_URL` is not required by the laboratory. The shared Next.js server needs `SUPABASE_SECRET_KEY` for chat persistence; the Python evaluator never receives it.
 
 `npm run dev:local` generates a temporary private token shared by both processes and sets `RAGAS_SERVICE_URL`. You can set a fixed `RAGAS_SERVICE_TOKEN` in `.env.local`; never use the `NEXT_PUBLIC_` prefix for these variables. `PORT` and `RAGAS_PORT` let you change the ports. Select a virtual environment with `RAGAS_PYTHON`. The command does not install dependencies automatically or change Supabase data or configuration.
 
@@ -66,11 +66,11 @@ For `OPENAI_API_KEY`, this local launcher gives priority to a nonempty value fro
 
 In **Laboratorio** (Laboratory), select **Comparar métodos** (Compare methods), then **Evaluar con RAGAS** (Evaluate with RAGAS). The comparison first prepares a single English search query (`/api/prepare`, using the same prompt as the chat) and uses it for all four methods; the interface displays that query. Evaluation generates separate answers from each ranking's chunks, using the original question without conversation history. Each evaluated method reserves one additional query from the daily quota. Evaluation uses the three reference-free metrics from the `ragas.metrics.collections` API:
 
-| Automatic metric | What it measures |
-| --- | --- |
-| Faithfulness | Proportion of claims supported by the chunks |
-| Answer Relevancy | Answer relevance to the question, using generated questions and embeddings |
-| Context Utilization | Ranking of useful chunks relative to the generated answer |
+| Automatic metric    | What it measures                                                           |
+| ------------------- | -------------------------------------------------------------------------- |
+| Faithfulness        | Proportion of claims supported by the chunks                               |
+| Answer Relevancy    | Answer relevance to the question, using generated questions and embeddings |
+| Context Utilization | Ranking of useful chunks relative to the generated answer                  |
 
 The default evaluator is `gpt-4o-mini` (`RAGAS_EVALUATOR_MODEL`), and its embeddings use `text-embedding-3-small` (`RAGAS_EMBEDDING_MODEL`). These evaluation embeddings are independent of the corpus vectors. RAGAS receives the same document text used to generate the answer. No reference answers are used, and automatic evaluation does not replace the relevance judgments used for retrieval metrics. Automatic metrics are exploratory estimates, not independently validated academic results.
 
@@ -86,7 +86,7 @@ You can select **Exportar evaluación JSON** (Export evaluation JSON) without an
 
 Exports also support DeepEval-only runs: `ragas` retains its historical name as the per-method container, while `evaluations.ragas` and `evaluations.deepeval` separate each engine's results. Exports include `retrieved_contexts` with the exact evaluated text and `metric_references` with both engines' definitions and URLs. Top-level RAGAS metric fields are retained for compatibility; use `evaluations` to distinguish engines and statuses in new exports.
 
-To check the application, run `npm run typecheck` and `npm run build`. Real searches and automatic evaluations require valid provider keys, an accessible corpus, and sufficient balance. Saved evaluations, research annotations, and test suites are not included in this application release.
+To check the application, run `npm run typecheck` and `npm run build`. Real searches and automatic evaluations require valid provider keys, an accessible corpus, and sufficient balance. Product regression tests are included. Saved evaluations and research annotations remain separate.
 
 ## Inspecting RAG requests and responses
 
@@ -129,6 +129,8 @@ rm -- "$CAMARA_RAG_LOG"
 
 ## Database and access
 
+Apply the assistant-persistence migration and matching application release together during a maintenance window: older application code writes assistant messages directly and is incompatible with the stricter policy. No migration is applied automatically by a web deployment.
+
 Migrations create tables prefixed with `ck_`, RLS policies, and pgvector indexes. Inspect the database before migrating; `scripts.admin` tools apply migrations transactionally and record which ones have been applied. Use a real administrative connection rather than the `[YOUR-PASSWORD]` placeholder. If the direct host is not reachable over IPv6, obtain the session pooler connection from the dashboard.
 
 In Supabase → Authentication → Sign In / Providers, disable **Allow new users to sign up**. Configure Site URL with the production domain and the required redirect URLs. The code does not expose a registration page; it also requires membership in `ck_members` to access endpoints and chat, even if project signup remains enabled.
@@ -149,7 +151,7 @@ The audited manifest is retained in `corpus/manifest.json`: 98 repositories exam
 
 That global manifest is a local historical reference outside the active corpus. To reconstruct or publish the selected corpus, use `python -m scripts.scope_corpus prepare` and `python -m scripts.scope_corpus publish`. Preparation retains only stable versions and restores caches from pinned commits if missing. Publication rejects manifests containing preliminary versions or experimental documents; it requires `DATABASE_URL`, Supabase, and OpenAI configuration. It generates embeddings before opening the transaction, loads documents, chunks, and postings in batches, and publishes atomically. Repeating the same manifest/model combination returns the existing snapshot. The publisher does not delete other snapshots automatically. If a different OpenAI key is inherited from the terminal, run it with `env -u OPENAI_API_KEY`.
 
-The **CAMARA corpus ingestion** workflow allows manual discovery and loading of the corpus. Configure its Supabase and OpenAI secrets. The workflow's GitHub token can read public repositories; for local use, configure `GITHUB_TOKEN` with read permissions. Keep the manifest and hashes to reproduce the corpus. Embeddings and downloaded files are not committed with the code; they are stored as artifacts and in Supabase.
+The **CAMARA corpus ingestion** workflow prepares the pinned selected eight-API corpus and optionally publishes it. It does not run global discovery. Configure `DATABASE_URL` and `OPENAI_API_KEY` as repository secrets before publishing. The workflow's GitHub token can read public repositories; for local use, configure `GITHUB_TOKEN` with read permissions. Keep the manifest and hashes to reproduce the corpus. Embeddings and downloaded files are not committed with the code; they are stored as artifacts and in Supabase.
 
 A partial load or one containing errors does not establish full coverage. Each snapshot retains the repository, license, version, commit, path, and source. The inventory includes retired repositories, non-documentation repositories, and exclusions with reasons. Experimental documents are marked accordingly.
 
@@ -170,21 +172,34 @@ python -m scripts.admin create-user professor@example.com
 
 For these commands, configure `DATABASE_URL`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, and `OPENAI_API_KEY`. Disabling signup through the management API also requires `SUPABASE_ACCESS_TOKEN`; alternatively, disable it in the Supabase dashboard. Use the original `https://<project-ref>.supabase.co` URL for that administrative command. The user-creation command prompts for a password without displaying it. Corpus preparation downloads missing public files from their pinned commits; publication computes embeddings and can incur provider charges.
 
-Once setup is complete, start the chat with `npm run dev` or the full local laboratory with `npm run dev:local`. These application processes do not require `DATABASE_URL`, `SUPABASE_SECRET_KEY`, or `SUPABASE_ACCESS_TOKEN`; leave administrative credentials out of their environment. Supabase remains a separate service, and model calls require an internet connection. This is not an offline demo.
+Once setup is complete, start the chat with `npm run dev` or the full local laboratory with `npm run dev:local`. The Next.js process requires the server-only `SUPABASE_SECRET_KEY` for assistant persistence; it does not require `DATABASE_URL` or `SUPABASE_ACCESS_TOKEN`. The Python evaluator receives none of these Supabase credentials. Supabase remains a separate service, and model calls require an internet connection. This is not an offline demo.
 
 ## Verification
 
 ```sh
+pip install -r requirements-dev.txt
+npm run lint
+npm run format:check
+npm test
 npm run typecheck
 npm run build
-python -m compileall -q scripts
+ruff check scripts tests_python
+ruff format --check scripts tests_python
+pytest
+# Optional browser regressions (desktop and mobile, mocked services):
+npx playwright install chromium
+npm run test:browser
 ```
 
-These checks verify TypeScript types, the production build, and Python syntax. They do not validate live provider credentials, database permissions, or corpus availability. Research tests and saved evaluations are maintained separately and are not part of this release.
+CI runs the web, desktop/mobile browser, and Python regression suites, linters, format checks, TypeScript checking, and the production build. Tests use synthetic fixtures and mocked providers, without live credentials or provider charges. PostgreSQL tests apply all migrations to PGlite with pgvector and exercise RLS as authenticated, anonymous, and server roles; they do not audit a deployed Supabase project.
+
+Coverage includes valid bounded YAML chunks, inherited constraints, lossless long-text splitting, hand-calculated ranking metrics and edge cases, RRF/reranker validation, fragmented streaming citations, and cross-user message isolation. `tests/fixtures/retrieval-parity.json` supplies common examples for TypeScript, Python, and PostgreSQL tokenization; `config/retrieval-contract.json` centralizes lexical rules and reranker text. `retrieve_all` remains the offline research runner and is covered by product parity tests. Private experiments and judgments are excluded from default pytest collection and from Git.
+
+These checks do not validate live provider credentials or corpus availability. Run the browser suite separately after installing Chromium. Historical migration files remain unchanged; corrections use dated incremental migrations.
 
 ## Deployment
 
-Import the GitHub repository into Vercel using the Next.js framework and Node 22.x. Native integration requires a GitHub Login Connection in the Vercel account. If it is not configured, deploy manually with `npx vercel --prod --scope TU_EQUIPO_VERCEL` (replace `TU_EQUIPO_VERCEL` with your team); manual deployment does not enable automatic updates on push. Configure public variables and OpenCode and OpenAI keys in the production environment before deploying. The application uses each user's session to query Supabase; the secret key and `DATABASE_URL` are not needed to serve the chat, only for administration and ingestion.
+Import the GitHub repository into Vercel using the Next.js framework and Node 22.x. Native integration requires a GitHub Login Connection in the Vercel account. If it is not configured, deploy manually with `npx vercel --prod --scope TU_EQUIPO_VERCEL` (replace `TU_EQUIPO_VERCEL` with your team); manual deployment does not enable automatic updates on push. Configure public variables and OpenCode and OpenAI keys in the production environment before deploying. The application uses each user's session for reads and user-message writes. Assistant answers use a server-only client and an RPC that checks conversation ownership and current invitation membership; clients cannot insert assistant messages or update stored messages.
 
 Do not configure production credentials in previews of external contributions. Previews do not run migrations or ingestion. GitHub Actions runs type checking, web/Python tests, and the build. `/api/health` reports missing configuration without revealing values; it does not verify connectivity or corpus availability.
 
