@@ -39,7 +39,10 @@ if (!existsSync(python))
   );
 const dependencies = spawnSync(
   python,
-  ["-c", "import importlib.util, fastapi, uvicorn, ragas; assert importlib.util.find_spec('deepeval')"],
+  [
+    "-c",
+    "import importlib.util, fastapi, uvicorn, ragas; assert importlib.util.find_spec('deepeval')",
+  ],
   { cwd: root, env, encoding: "utf8" },
 );
 if (dependencies.status !== 0)

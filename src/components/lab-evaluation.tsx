@@ -154,8 +154,8 @@ export default function LabEvaluation({
         </p>
         <p className="evaluation-note">
           Evaluación exploratoria de una consulta. MRR@10 equivale aquí al rango
-          recíproco de esta pregunta y MAP@10 muestra su AP@10. MRR y MAP
-          son los promedios del conjunto de prueba.
+          recíproco de esta pregunta y MAP@10 muestra su AP@10. MRR y MAP son
+          los promedios del conjunto de prueba.
         </p>
         {comparison && (
           <p className="evaluation-query">
@@ -219,9 +219,9 @@ export default function LabEvaluation({
           anotado. AP@10 suma la precisión en cada posición relevante hasta diez
           y divide por ese total. Precision@5 divide siempre por cinco, aunque
           haya menos resultados. El pool puede omitir evidencia: estos valores
-          no son resultados finales. Sin relevantes identificados, las
-          métricas quedan sin calcular; esto no confirma que la pregunta no
-          tenga respuesta.
+          no son resultados finales. Sin relevantes identificados, las métricas
+          quedan sin calcular; esto no confirma que la pregunta no tenga
+          respuesta.
         </p>
         {!sources.length && (
           <p>

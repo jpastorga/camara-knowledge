@@ -1,0 +1,154 @@
+:root {
+  --paper: #f7f7f2;
+  --white: #fff;
+  --ink: #1b2927;
+  --muted: #65706a;
+  --line: #dce1d9;
+  --teal: #155c50;
+  --teal-dark: #0b443a;
+  --teal-soft: #e9f1e9;
+  --lime: #d8ee9d;
+  --sidebar: #182b27;
+  --sidebar-muted: #a6b6ad;
+  --radius: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select {
+  min-height: 48px;
+}
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+input,
+select,
+textarea {
+  font-size: 1rem;
+}
+button {
+  border: 0;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #78a42d;
+  outline-offset: 3px;
+}
+h1:focus-visible {
+  outline: 0;
+}
+a {
+  transition: color 0.15s;
+}
+p {
+  line-height: 1.65;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+h1 {
+  font-size: clamp(2rem, 3.1vw, 3rem);
+  letter-spacing: -1.8px;
+  line-height: 1.13;
+}
+h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.35px;
+}
+h3 {
+  font-size: 1rem;
+}
+svg {
+  flex-shrink: 0;
+}
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+.mono {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.78rem;
+}
+.small {
+  font-size: 0.8125rem;
+}
+.muted {
+  color: var(--muted);
+}
+.eyebrow {
+  display: block;
+  color: var(--teal);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 8px;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}

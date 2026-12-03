@@ -1,3 +1,4 @@
+import contract from "../../config/retrieval-contract.json";
 import type { Source } from "@/lib/types";
 export function rrf(lexical: Source[], dense: Source[]): Source[] {
   const hits = new Map<string, Source>();
@@ -7,7 +8,7 @@ export function rrf(lexical: Source[], dense: Source[]): Source[] {
   ] as const) {
     list.forEach((hit, index) => {
       const current = hits.get(hit.id) ?? { ...hit, score: 0 };
-      current.score += 1 / (60 + index + 1);
+      current.score += 1 / (contract.rrf_constant + index + 1);
       if (kind === "lexical") current.lexical_score = hit.score;
       else current.semantic_score = hit.score;
       hits.set(hit.id, current);
@@ -18,7 +19,13 @@ export function rrf(lexical: Source[], dense: Source[]): Source[] {
     .map((hit, index) => ({ ...hit, hybrid_rank: index + 1 }));
 }
 export function rerankDocument(hit: Source) {
-  return `API: ${hit.api}\nVersion: ${hit.version}\nTitle: ${hit.title}\n\n${hit.content}`;
+  return contract.rerank_document.replace(
+    /\{(api|version|title|content)\}/g,
+    (_, key: "api" | "version" | "title" | "content") => hit[key],
+  );
+}
+export function rerankInstructions(count: number): string {
+  return contract.rerank_instructions.replace("{count}", String(count));
 }
 export function applyReranking(
   hits: Source[],

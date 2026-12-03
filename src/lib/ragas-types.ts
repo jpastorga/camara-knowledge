@@ -3,7 +3,7 @@ export const ragasMetricNames = [
   "answer_relevancy",
   "context_utilization",
 ] as const;
-export type RagasMetric = (typeof ragasMetricNames)[number];
+type RagasMetric = (typeof ragasMetricNames)[number];
 export const evaluationEngines = ["ragas", "deepeval"] as const;
 export type EvaluationEngine = (typeof evaluationEngines)[number];
 export const deepevalMetricNames = [
