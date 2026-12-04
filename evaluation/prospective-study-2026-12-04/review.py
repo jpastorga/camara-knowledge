@@ -21,6 +21,16 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.camara.metrics import metrics  # noqa: E402
 
+PRIVACY_REDACTIONS = {
+    "artifacts/prospective-study-2026-12-04/annotation-authorship-correction.json": [
+        "user_confirmation"
+    ],
+    "artifacts/prospective-study-2026-12-04/annotation-independence-confirmation.json": [
+        "user_confirmation",
+        "question_confirmed",
+    ],
+}
+
 
 def raw(path):
     data = path.read_bytes()
@@ -53,6 +63,36 @@ def resolve_original(relative):
     return safe_path(relative)
 
 
+def verify_source_bytes(original, mapping, encoded, expected_original=None):
+    if digest(encoded) != mapping["published_sha256"]:
+        raise ValueError("Published byte mismatch: " + original)
+    if (
+        expected_original is not None
+        and mapping["original_sha256"] != expected_original
+    ):
+        raise ValueError("Frozen source identity mismatch: " + original)
+    encoding = mapping["encoding"]
+    if encoding == "redacted-json":
+        fields = mapping["redacted_fields"]
+        if original not in PRIVACY_REDACTIONS or fields != PRIVACY_REDACTIONS[original]:
+            raise ValueError("Unauthorized redaction scope: " + original)
+        record = json.loads(encoded)
+        retained = {key: value for key, value in record.items() if key not in fields}
+        canonical = json.dumps(
+            retained, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+        ).encode()
+        if digest(canonical) != mapping["retained_fields_sha256"]:
+            raise ValueError("Non-private source fields changed: " + original)
+        # The original byte hash remains a historical reference, not a claim that
+        # the removed private text can be independently verified from this copy.
+    elif encoding in ("plain", "gzip"):
+        decoded = gzip.decompress(encoded) if encoding == "gzip" else encoded
+        if digest(decoded) != mapping["original_sha256"]:
+            raise ValueError("Published/source byte mismatch: " + original)
+    else:
+        raise ValueError("Unknown source encoding: " + original)
+
+
 def load_recorded(name, relative):
     spec = importlib.util.spec_from_file_location(
         name, HERE / "recorded-code" / relative
@@ -76,11 +116,19 @@ def verify_frozen_test():
     for relative, expected in freeze["frozen_files"].items():
         if digest(raw(HERE / "test" / relative)) != expected:
             raise ValueError("Frozen test input changed: " + relative)
+    source_map = data(HERE / "source-map.json")["original_artifacts"]
     for relative, expected in {
         **config["code_sha256"],
         **config["calibration_inputs_sha256"],
     }.items():
-        if digest(raw(resolve_original(relative))) != expected:
+        if relative in source_map:
+            verify_source_bytes(
+                relative,
+                source_map[relative],
+                resolve_original(relative).read_bytes(),
+                expected,
+            )
+        elif digest(raw(resolve_original(relative))) != expected:
             raise ValueError("Frozen code/dev input changed: " + relative)
     corpus = resolve_original("artifacts/prospective-study-2026-12-04/corpus.json")
     if digest(raw(corpus)) != config["corpus_sha256"]:
@@ -227,11 +275,7 @@ def verify():
     source_map = data(HERE / "source-map.json")
     for original, mapping in source_map["original_artifacts"].items():
         path = safe_path(mapping["published_path"])
-        if (
-            digest(path.read_bytes()) != mapping["published_sha256"]
-            or digest(raw(path)) != mapping["original_sha256"]
-        ):
-            raise ValueError("Published/source byte mismatch: " + original)
+        verify_source_bytes(original, mapping, path.read_bytes())
     config, qs = verify_frozen_test()
     source_queries = data(HERE / "queries.json")["queries"]
     dev = {q["id"] for q in source_queries if q["split"] == "dev"}
@@ -246,11 +290,17 @@ def verify():
         "status": "passed",
         "published_files_checked": len(manifest["files"]),
         "source_artifacts_checked": len(source_map["original_artifacts"]),
+        "privacy_redacted_records": [
+            original
+            for original, mapping in source_map["original_artifacts"].items()
+            if mapping["encoding"] == "redacted-json"
+        ],
         **reproduced,
         "frozen_test_queries": len(qs),
         "test_metrics_available": False,
         "models_called": False,
         "claims_not_established": [
+            "Original private quotations in the two redacted declaration records",
             "Test relevance metrics or test annotation agreement",
             "Exhaustive relevance or judge calibration",
             "Deployment latency, deployment security, or full monetary cost",

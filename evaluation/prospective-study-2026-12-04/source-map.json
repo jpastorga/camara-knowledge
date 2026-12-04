@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "purpose": "Map original local paths embedded in frozen metadata to published evidence, without rewriting historical bytes.",
+  "version": 2,
+  "purpose": "Map frozen local paths to published evidence. Two declaration records redact private conversation quotations; original hashes are historical references, while all non-private fields remain verified separately.",
   "original_artifacts": {
     "artifacts/prospective-study-2026-12-04/queries.json": {
       "published_path": "evaluation/prospective-study-2026-12-04/queries.json",
@@ -40,15 +40,24 @@
     },
     "artifacts/prospective-study-2026-12-04/annotation-authorship-correction.json": {
       "published_path": "evaluation/prospective-study-2026-12-04/annotation-authorship-correction.json",
-      "encoding": "plain",
+      "encoding": "redacted-json",
       "original_sha256": "cc4f11d0922d102b99032aa19ae2aa1669f12728eea7ac1526529c96ebbafa67",
-      "published_sha256": "cc4f11d0922d102b99032aa19ae2aa1669f12728eea7ac1526529c96ebbafa67"
+      "published_sha256": "ae77f8e8160b545d8ec03c45d335191aa6f9b219ae9277986a173181f8a486eb",
+      "redacted_fields": [
+        "user_confirmation"
+      ],
+      "retained_fields_sha256": "5b82ca333aa53685fb62d10c7ce765479985167ddb16d6f9630d877d1f2c087e"
     },
     "artifacts/prospective-study-2026-12-04/annotation-independence-confirmation.json": {
       "published_path": "evaluation/prospective-study-2026-12-04/annotation-independence-confirmation.json",
-      "encoding": "plain",
+      "encoding": "redacted-json",
       "original_sha256": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c",
-      "published_sha256": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c"
+      "published_sha256": "398f718d5235ce9a408a540190116e2b5201582e3fe21722f32d275d04e078d8",
+      "redacted_fields": [
+        "user_confirmation",
+        "question_confirmed"
+      ],
+      "retained_fields_sha256": "5c29628490808bdedecb451b91563dce257f985a07ca9c064627bc7f4dae40a3"
     },
     "artifacts/prospective-study-2026-12-04/dev-collection-summary.json": {
       "published_path": "evaluation/prospective-study-2026-12-04/dev/collection-summary.json",

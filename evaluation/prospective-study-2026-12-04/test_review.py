@@ -9,6 +9,58 @@ import review
 
 
 class PublicationReviewTests(unittest.TestCase):
+    def test_privacy_redaction_preserves_scientific_metadata(self):
+        original = "artifacts/prospective-study-2026-12-04/annotation-authorship-correction.json"
+        record = {
+            "user_confirmation": "[Private quotation removed]",
+            "annotation_origin": "human_as_declared_by_user",
+        }
+        encoded = json.dumps(record).encode()
+        retained = {
+            key: value for key, value in record.items() if key != "user_confirmation"
+        }
+        mapping = {
+            "encoding": "redacted-json",
+            "original_sha256": "original-record-hash",
+            "published_sha256": review.digest(encoded),
+            "redacted_fields": ["user_confirmation"],
+            "retained_fields_sha256": review.digest(
+                json.dumps(
+                    retained, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+                ).encode()
+            ),
+        }
+        review.verify_source_bytes(original, mapping, encoded, "original-record-hash")
+        with self.assertRaises(ValueError):
+            review.verify_source_bytes(
+                original, mapping, encoded, "different-frozen-hash"
+            )
+        changed = json.dumps(
+            {**record, "annotation_origin": "independently_verified"}
+        ).encode()
+        with self.assertRaises(ValueError):
+            review.verify_source_bytes(
+                original,
+                {**mapping, "published_sha256": review.digest(changed)},
+                changed,
+            )
+
+    def test_privacy_redaction_cannot_exempt_grades_or_other_artifacts(self):
+        encoded = b"{}"
+        mapping = {
+            "encoding": "redacted-json",
+            "original_sha256": "old",
+            "published_sha256": review.digest(encoded),
+            "redacted_fields": ["grade"],
+        }
+        for original in [
+            "artifacts/prospective-study-2026-12-04/dev-runs.json",
+            "artifacts/prospective-study-2026-12-04/annotation-authorship-correction.json",
+        ]:
+            with self.subTest(original=original):
+                with self.assertRaises(ValueError):
+                    review.verify_source_bytes(original, mapping, encoded)
+
     def test_na_is_not_zero(self):
         with self.assertRaises(ValueError):
             review.check_close(None, 0, "metric")

@@ -4,11 +4,11 @@
   "status": "dev_results_and_frozen_test_runs_published_test_labels_pending",
   "files": {
     "ANNOTATION.md": "b64c78fd01cf1234619c2cc43d7255f00c8edf391a1778f12cb28c03fd7f564c",
-    "PUBLICATION.md": "f319771ff145af4a992e1223cca2e92dca6911f750ad45536cd5f2cc4036f540",
-    "README.md": "fcfdbccbed40ef41dea7074b756e6a48cf295be448c8d3feeac855d26548fa40",
-    "annotation-authorship-correction.json": "cc4f11d0922d102b99032aa19ae2aa1669f12728eea7ac1526529c96ebbafa67",
-    "annotation-independence-confirmation.json": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c",
-    "authorship-trace-verification.json": "03cd977c22dfb07f97713be942babe0f8a018abdee3a61c1f5afa6d68e57c2b7",
+    "PUBLICATION.md": "99b96d32bd8648d7deae4c8d6072a49e2d1b80ff4d55a85252955c72378be44e",
+    "README.md": "df99b0606a1ed83f3142b96e7aa8ad97d1ddb1c2fd6aa879fc8275e86b00b278",
+    "annotation-authorship-correction.json": "ae77f8e8160b545d8ec03c45d335191aa6f9b219ae9277986a173181f8a486eb",
+    "annotation-independence-confirmation.json": "398f718d5235ce9a408a540190116e2b5201582e3fe21722f32d275d04e078d8",
+    "authorship-trace-verification.json": "810a72d7161da43e7cc71dc05181c606d06165672a23d1d218ab07f8fe580dba",
     "baseline-config.json": "ca4c42af27a2cc9c789be3c45f2d7e25770826575059fae6a6039f74a7abb7f9",
     "dev/agreement.json": "0e9b42a663712f40ac8c47772f7afa8ab0912afd87f2e99d16c3bd05fe26aed1",
     "dev/collection-summary.json": "9dd39368a9ac38783676e71ce9499f6b8e9170ebf53cda3819f9d61796717cf4",
@@ -44,9 +44,9 @@
     "recorded-code/test-frozen-2026-12-04/test_collection.py": "ad2bd9756766a7ffea1c25f1429842bbe4c4ba14152bd2853c89bd68860cb5c4",
     "recorded-code/test-frozen-2026-12-04/verify_test.py": "cb9a46590e712248240ee5d74fade27d4db6dc39293085dddc5e141fc408ce2a",
     "recorded-code/verify.py": "5b1219fc003087c09d0d8f5099e5608dd9653d9f628f30c1ce16f070e8e0e73e",
-    "review.py": "6a2caa5fcf978bd5b192e8a64498f9d749f8a42bc7fa15f533e926b3180026b1",
+    "review.py": "2e5400b4626c788b4a203e9e7a3bff83d086c314af6f087c204d810c297e97fd",
     "source-candidates.json": "6a28528f01c9e1f5052fc17e792c47fc126fdca7eed6b776bbed025109c7c98a",
-    "source-map.json": "18c108ef92e2bc9f6090f12d763287852fa92c96c9fdb52cb5c28813c4070bac",
+    "source-map.json": "e3b44d8d06a990647cfa7f447fd97fa04fcaadfb278fbd29170809bac1fe1026",
     "test/analysis-readiness.json": "4d0e5e81a4056ad0a9d8ccee8f542ed85937d2f0d6c55b4b1b4b9c62c15d57f1",
     "test/collection-summary.json": "7a3261f65ba7d1cd09335333043d6eceed08673957d032ceed927ae8f490d779",
     "test/double-annotation-sample.json": "d63a6a4b85e682b818585dbc600abc01aa6a16bb1979a8d0b70b86c20d342640",
@@ -61,7 +61,7 @@
     "test/template-A.csv.gz": "1ab7890cb0427fe4a42ca1d2de3b5df979aa51bcbd37b6a5039dfd8eb2969318",
     "test/template-B.csv.gz": "da21f9b2d1775bf7cac958d5a9afacc22147579c577cf1c592dfe48b7f92452c",
     "test/test-queries.json": "46ceb600c449d6d4bc4191d9c73cdd9cad39fa916543f26b13cf7b9d945fb303",
-    "test_review.py": "5bc45f872cf8d9e80700f30f7b1a5d65caf151012c39c119354a043e982d7725"
+    "test_review.py": "e73db9809add1bb29bf9b9e0e7c0746fa63e40c2e3313b61a9a69c90004d245c"
   },
   "external_inputs": {
     "artifacts/evaluation/selected-2026-11-29/corpus.json": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
