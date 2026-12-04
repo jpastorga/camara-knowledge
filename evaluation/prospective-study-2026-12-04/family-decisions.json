@@ -1,0 +1,30 @@
+{
+  "decisions": [
+    {
+      "row": 93,
+      "query_id": "aligned-v2-number-verification-point_fact-03",
+      "decision": "Retain different atomic needs; no automatic merging merely for shared operation/chunk. Do not add exact scope to dev answer 100. Row 111 excluded separately for missing schema name."
+    },
+    {
+      "row": 100,
+      "query_id": "aligned-v2-number-verification-multi_step-01",
+      "decision": "Retain different atomic needs; no automatic merging merely for shared operation/chunk. Do not add exact scope to dev answer 100. Row 111 excluded separately for missing schema name."
+    },
+    {
+      "row": 109,
+      "query_id": "aligned-v2-sim-swap-schema_structure-01",
+      "decision": "Retain different atomic needs; no automatic merging merely for shared operation/chunk. Do not add exact scope to dev answer 100. Row 111 excluded separately for missing schema name."
+    },
+    {
+      "row": 111,
+      "query_id": "aligned-v2-sim-swap-schema_structure-03",
+      "decision": "Retain different atomic needs; no automatic merging merely for shared operation/chunk. Do not add exact scope to dev answer 100. Row 111 excluded separately for missing schema name."
+    },
+    {
+      "row": 116,
+      "query_id": "aligned-v2-sim-swap-multi_step-02",
+      "decision": "Retain different atomic needs; no automatic merging merely for shared operation/chunk. Do not add exact scope to dev answer 100. Row 111 excluded separately for missing schema name."
+    }
+  ],
+  "policy": "Question wording and families preserved; 50 nominal families are not claimed statistically independent. Human relevance judgments remain pending."
+}

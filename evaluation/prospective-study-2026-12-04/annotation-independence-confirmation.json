@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-12-04T20:41:15.517847+00:00",
+  "user_confirmation": "por separados, confirmo",
+  "question_confirmed": "A y B asignaron sus etiquetas por separado, sin ver las de la otra persona.",
+  "annotation_origin": "human_as_declared_by_user",
+  "independent_blind_annotation": "confirmed_by_user",
+  "annotator_ids": [
+    "humano-A",
+    "humano-B"
+  ],
+  "annotation_sha256": {
+    "A": "008c61be5375bc66a16cbb5e9736a6677578919de726f17ab1848b6b9d328fb1",
+    "B": "211d3fc0ad7aa855829e706a1c7adbe981a14d4c9bced058f4be93cd9f0553d0"
+  },
+  "prior_authorship_event": "annotation-authorship-correction.json",
+  "labels_changed": false
+}

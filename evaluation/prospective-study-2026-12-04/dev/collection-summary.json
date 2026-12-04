@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "queries_sha256": "804ee40f43364148de01ac40f81d6ef0833e1b1bf26e118a0d887bb149505b2d",
+    "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+    "baseline_config_sha256": "ca4c42af27a2cc9c789be3c45f2d7e25770826575059fae6a6039f74a7abb7f9",
+    "split": "dev",
+    "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+    "embedding_model": "text-embedding-3-small",
+    "dimensions": 768,
+    "rerank_model": "gpt-6-luna"
+  },
+  "queries": 40,
+  "test_queries_executed": 0,
+  "rerank_successes": 39,
+  "rerank_failures": 1,
+  "embedding_usage": {
+    "prompt_tokens": 952,
+    "total_tokens": 952
+  },
+  "embedding_batch_latency_ms": 1865.4908939497545,
+  "metrics": null,
+  "selected_parameters": null,
+  "status": "development_rankings_collected_awaiting_human_qrels"
+}

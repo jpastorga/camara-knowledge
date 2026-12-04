@@ -1,0 +1,22 @@
+{
+  "status": "awaiting_annotations",
+  "A": {
+    "rows": 3201,
+    "missing_grades": 3201,
+    "invalid_grades": 0,
+    "missing_authors": 3201,
+    "invalid_dates": 3201,
+    "ready": false
+  },
+  "B": {
+    "rows": 782,
+    "missing_grades": 782,
+    "invalid_grades": 0,
+    "missing_authors": 782,
+    "invalid_dates": 782,
+    "ready": false
+  },
+  "test_queries": 72,
+  "test_metrics": null,
+  "test_parameters_changed": false
+}

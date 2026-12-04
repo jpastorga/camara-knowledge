@@ -1,0 +1,20 @@
+{
+  "questions": 72,
+  "query_chunk_pairs": 3201,
+  "unique_chunks": 525,
+  "B_questions": 16,
+  "B_pairs": 782,
+  "B_fraction": 0.2222222222222222,
+  "grades_filled": 0,
+  "retrieval_pool_depths": {
+    "bm25": 20,
+    "semantic": 20,
+    "hybrid": 20,
+    "successful_rerank": 10,
+    "bm25_original_es": 20
+  },
+  "source_candidates_included": true,
+  "min_pairs_per_question": 22,
+  "max_pairs_per_question": 62,
+  "no_test_parameter_variants_collected": true
+}

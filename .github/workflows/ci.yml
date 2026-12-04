@@ -54,4 +54,6 @@ jobs:
           cache: pip
       - run: pip install -r requirements-research.txt
       - run: python -m scripts.verify_research
+      - run: python evaluation/prospective-study-2026-12-04/review.py verify
+      - run: python -m unittest discover -s evaluation/prospective-study-2026-12-04 -p test_review.py
       - run: python -m unittest tests_python.test_parameter_sweep tests_python.test_ir_understanding tests_python.test_rag_pipeline_study tests_python.test_methodology_statistics tests_python.test_recompute_evaluation tests_python.test_stopword_evaluation

@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "purpose": "Map original local paths embedded in frozen metadata to published evidence, without rewriting historical bytes.",
+  "original_artifacts": {
+    "artifacts/prospective-study-2026-12-04/queries.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/queries.json",
+      "encoding": "plain",
+      "original_sha256": "804ee40f43364148de01ac40f81d6ef0833e1b1bf26e118a0d887bb149505b2d",
+      "published_sha256": "804ee40f43364148de01ac40f81d6ef0833e1b1bf26e118a0d887bb149505b2d"
+    },
+    "artifacts/prospective-study-2026-12-04/source-candidates.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/source-candidates.json",
+      "encoding": "plain",
+      "original_sha256": "6a28528f01c9e1f5052fc17e792c47fc126fdca7eed6b776bbed025109c7c98a",
+      "published_sha256": "6a28528f01c9e1f5052fc17e792c47fc126fdca7eed6b776bbed025109c7c98a"
+    },
+    "artifacts/prospective-study-2026-12-04/evidence-gaps.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/evidence-gaps.json",
+      "encoding": "plain",
+      "original_sha256": "7129912af0ca3947f6ebe9b5789e50e79bc99590b6094524501a5e1269fdc72b",
+      "published_sha256": "7129912af0ca3947f6ebe9b5789e50e79bc99590b6094524501a5e1269fdc72b"
+    },
+    "artifacts/prospective-study-2026-12-04/family-decisions.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/family-decisions.json",
+      "encoding": "plain",
+      "original_sha256": "8575f1aeb09987f10b8725e7983fe0f8e5053548cfdb834b734960feb573bac8",
+      "published_sha256": "8575f1aeb09987f10b8725e7983fe0f8e5053548cfdb834b734960feb573bac8"
+    },
+    "artifacts/prospective-study-2026-12-04/baseline-config.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/baseline-config.json",
+      "encoding": "plain",
+      "original_sha256": "ca4c42af27a2cc9c789be3c45f2d7e25770826575059fae6a6039f74a7abb7f9",
+      "published_sha256": "ca4c42af27a2cc9c789be3c45f2d7e25770826575059fae6a6039f74a7abb7f9"
+    },
+    "artifacts/prospective-study-2026-12-04/double-annotation-dev-sample.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/double-annotation-dev-sample.json",
+      "encoding": "plain",
+      "original_sha256": "050472882b91f845de434d1264a045b932eed328890bb54d9201b63b0ce1e49e",
+      "published_sha256": "050472882b91f845de434d1264a045b932eed328890bb54d9201b63b0ce1e49e"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-authorship-correction.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/annotation-authorship-correction.json",
+      "encoding": "plain",
+      "original_sha256": "cc4f11d0922d102b99032aa19ae2aa1669f12728eea7ac1526529c96ebbafa67",
+      "published_sha256": "cc4f11d0922d102b99032aa19ae2aa1669f12728eea7ac1526529c96ebbafa67"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-independence-confirmation.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/annotation-independence-confirmation.json",
+      "encoding": "plain",
+      "original_sha256": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c",
+      "published_sha256": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c"
+    },
+    "artifacts/prospective-study-2026-12-04/dev-collection-summary.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/collection-summary.json",
+      "encoding": "plain",
+      "original_sha256": "9dd39368a9ac38783676e71ce9499f6b8e9170ebf53cda3819f9d61796717cf4",
+      "published_sha256": "9dd39368a9ac38783676e71ce9499f6b8e9170ebf53cda3819f9d61796717cf4"
+    },
+    "artifacts/prospective-study-2026-12-04/dev-pool-summary.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/pool-summary.json",
+      "encoding": "plain",
+      "original_sha256": "c7898a1bf9c4e2c38d53150672ecf39682089a022d5f91d9d505a20843633f36",
+      "published_sha256": "c7898a1bf9c4e2c38d53150672ecf39682089a022d5f91d9d505a20843633f36"
+    },
+    "artifacts/prospective-study-2026-12-04/dev-runs.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/runs.json.gz",
+      "encoding": "gzip",
+      "original_sha256": "91f5d9adb311efc3fae921ea3f506dc4d6ac24c2c0595955d5da03a84273185d",
+      "published_sha256": "984239edbee02e1b8aec9815947d7d9b35ffa293fe62a6a8ee1b2d91cd34aa84"
+    },
+    "artifacts/prospective-study-2026-12-04/anotador-A/anotaciones-A-completado.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/labels-A.csv.gz",
+      "encoding": "gzip",
+      "original_sha256": "008c61be5375bc66a16cbb5e9736a6677578919de726f17ab1848b6b9d328fb1",
+      "published_sha256": "389465ad02ca79ac90d08429d320ff4203039139a992b97a3a3b44bd2f92a92a"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-dev/annotator-A.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/template-A.csv.gz",
+      "encoding": "gzip",
+      "original_sha256": "9d3ebd8917c62015788b27884853f80fd881baf346a41a094801fbc24186595f",
+      "published_sha256": "9708c7456f804fc76a60f0f7a3f51548bffccbc125526965953cc94842ae9bf4"
+    },
+    "artifacts/prospective-study-2026-12-04/anotador-B/anotaciones-B-completado.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/labels-B.csv.gz",
+      "encoding": "gzip",
+      "original_sha256": "211d3fc0ad7aa855829e706a1c7adbe981a14d4c9bced058f4be93cd9f0553d0",
+      "published_sha256": "a79793006c89ea13b99259b3a69a9dbaafc67b5de4716e54912345d926aad7d5"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-dev/annotator-B.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/template-B.csv.gz",
+      "encoding": "gzip",
+      "original_sha256": "cfd149afd32b482233fdd33ab14b97c982235260c448a31e44e5fee1fcad7c23",
+      "published_sha256": "cc8a8138a298202f2f23449cc4a73be66d1c1731342a2e935990d6d4ff2219dc"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/agreement.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/agreement.json",
+      "encoding": "plain",
+      "original_sha256": "0e9b42a663712f40ac8c47772f7afa8ab0912afd87f2e99d16c3bd05fe26aed1",
+      "published_sha256": "0e9b42a663712f40ac8c47772f7afa8ab0912afd87f2e99d16c3bd05fe26aed1"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/results.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/results.json",
+      "encoding": "plain",
+      "original_sha256": "3cdffbc54a7a5dc41ca113c7393c06140e61657b91d700c4381ccb06bc0d8660",
+      "published_sha256": "3cdffbc54a7a5dc41ca113c7393c06140e61657b91d700c4381ccb06bc0d8660"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/per-query.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/per-query.csv",
+      "encoding": "plain",
+      "original_sha256": "40eefda8509da43ea6fb4626fed5df6b0a5585a06b5213eae22ba81363e2055d",
+      "published_sha256": "40eefda8509da43ea6fb4626fed5df6b0a5585a06b5213eae22ba81363e2055d"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/means-confidence-intervals.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/means-confidence-intervals.csv",
+      "encoding": "plain",
+      "original_sha256": "3ac718c77d4829e58bb43f3cd73e988a53903bb96f8d4693a637dd8394c37218",
+      "published_sha256": "3ac718c77d4829e58bb43f3cd73e988a53903bb96f8d4693a637dd8394c37218"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/paired-comparisons.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/paired-comparisons.csv",
+      "encoding": "plain",
+      "original_sha256": "837a59b4474ba903d6d10d47d4b52c8c1833056891b2fa5c2f6c3c232178c5e6",
+      "published_sha256": "837a59b4474ba903d6d10d47d4b52c8c1833056891b2fa5c2f6c3c232178c5e6"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/parameter-grid.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/parameter-grid.csv",
+      "encoding": "plain",
+      "original_sha256": "760a8040b7a76c4ca9c3d971a98ffbe7d58c55fd0952180902fe29c77c84b7f4",
+      "published_sha256": "760a8040b7a76c4ca9c3d971a98ffbe7d58c55fd0952180902fe29c77c84b7f4"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/parameter-grid-per-query.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/parameter-grid-per-query.csv",
+      "encoding": "plain",
+      "original_sha256": "8d033d9af1c69ebeb1342cacab359de75d8bdd7133710d7e506328b75c3eaf1d",
+      "published_sha256": "8d033d9af1c69ebeb1342cacab359de75d8bdd7133710d7e506328b75c3eaf1d"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/coverage.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/coverage.csv",
+      "encoding": "plain",
+      "original_sha256": "f12a24288f43aadba24846cc4f994716d2c0e79b1f6c5e38226ca353a443f87d",
+      "published_sha256": "f12a24288f43aadba24846cc4f994716d2c0e79b1f6c5e38226ca353a443f87d"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/excluded-runs.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/excluded-runs.csv",
+      "encoding": "plain",
+      "original_sha256": "6f0495b0f697011a075c3e158c8b765ff75c7c9be2a52170899dd2b1b15c5f42",
+      "published_sha256": "6f0495b0f697011a075c3e158c8b765ff75c7c9be2a52170899dd2b1b15c5f42"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/current-annotation-status.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/dev/current-annotation-status.json",
+      "encoding": "plain",
+      "original_sha256": "2f140eef7cdca0d9f130dc2a22bcac287c531d1abe7214ce8c96926fab48bb45",
+      "published_sha256": "2f140eef7cdca0d9f130dc2a22bcac287c531d1abe7214ce8c96926fab48bb45"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/selected-config.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/selected-config.json",
+      "encoding": "plain",
+      "original_sha256": "d6a0bca75d7d4e875e10daa3380f7328aa6c1480f28facb66d0b08c868cba72c",
+      "published_sha256": "d6a0bca75d7d4e875e10daa3380f7328aa6c1480f28facb66d0b08c868cba72c"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/freeze-manifest.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/freeze-manifest.json",
+      "encoding": "plain",
+      "original_sha256": "90aa6a4c4ea71507f2fbaa905906cdb17c4132b0dd05909eea97439019b0648f",
+      "published_sha256": "90aa6a4c4ea71507f2fbaa905906cdb17c4132b0dd05909eea97439019b0648f"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/test-queries.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/test-queries.json",
+      "encoding": "plain",
+      "original_sha256": "46ceb600c449d6d4bc4191d9c73cdd9cad39fa916543f26b13cf7b9d945fb303",
+      "published_sha256": "46ceb600c449d6d4bc4191d9c73cdd9cad39fa916543f26b13cf7b9d945fb303"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/selection-record.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/selection-record.json",
+      "encoding": "plain",
+      "original_sha256": "3d85d44b39e2c46b3bb433aad4bbcacf2171991fcda743a2cc683cdc6366699c",
+      "published_sha256": "3d85d44b39e2c46b3bb433aad4bbcacf2171991fcda743a2cc683cdc6366699c"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/embedding-cache-sha256.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/embedding-cache-sha256.json",
+      "encoding": "plain",
+      "original_sha256": "5e4c7680155b712b91f0d7d0ebe9289244994dfc800ea150c85de85e8e583103",
+      "published_sha256": "5e4c7680155b712b91f0d7d0ebe9289244994dfc800ea150c85de85e8e583103"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/collection-summary.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/collection-summary.json",
+      "encoding": "plain",
+      "original_sha256": "7a3261f65ba7d1cd09335333043d6eceed08673957d032ceed927ae8f490d779",
+      "published_sha256": "7a3261f65ba7d1cd09335333043d6eceed08673957d032ceed927ae8f490d779"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/pool-summary.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/pool-summary.json",
+      "encoding": "plain",
+      "original_sha256": "6eefa182ae1cda9c96049050b24c4783bd362cc3352356e1e05d1de93d06d447",
+      "published_sha256": "6eefa182ae1cda9c96049050b24c4783bd362cc3352356e1e05d1de93d06d447"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/double-annotation-sample.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/double-annotation-sample.json",
+      "encoding": "plain",
+      "original_sha256": "d63a6a4b85e682b818585dbc600abc01aa6a16bb1979a8d0b70b86c20d342640",
+      "published_sha256": "d63a6a4b85e682b818585dbc600abc01aa6a16bb1979a8d0b70b86c20d342640"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/latency-cost-per-query.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/latency-cost-per-query.csv",
+      "encoding": "plain",
+      "original_sha256": "b29183a3895108c38f0f2172b10c8c32ea8a689d864f16bc48716562f612df89",
+      "published_sha256": "b29183a3895108c38f0f2172b10c8c32ea8a689d864f16bc48716562f612df89"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/latency-cost-summary.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/latency-cost-summary.json",
+      "encoding": "plain",
+      "original_sha256": "c60b81256b4e88c912043325f49c3d4029781af2655d97abd9eb7b5dae7106ce",
+      "published_sha256": "c60b81256b4e88c912043325f49c3d4029781af2655d97abd9eb7b5dae7106ce"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/analysis-readiness.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/analysis-readiness.json",
+      "encoding": "plain",
+      "original_sha256": "4d0e5e81a4056ad0a9d8ccee8f542ed85937d2f0d6c55b4b1b4b9c62c15d57f1",
+      "published_sha256": "4d0e5e81a4056ad0a9d8ccee8f542ed85937d2f0d6c55b4b1b4b9c62c15d57f1"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/test-runs.json": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/runs.json.gz",
+      "encoding": "gzip",
+      "original_sha256": "a1e82176430c956af5542e8678206abc24b0b3d9fd7fe18a3a65102046d63975",
+      "published_sha256": "5572223bf6183953f9d8274a825a0d33ebcbe6dac8a9dab6dc686aada2090778"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/templates/anotaciones-A-test.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/template-A.csv.gz",
+      "encoding": "gzip",
+      "original_sha256": "cb4091ef1fb95d87cbd0c3e11cccae650b67f9c29ff7a820e8ebdc603bc5f79d",
+      "published_sha256": "1ab7890cb0427fe4a42ca1d2de3b5df979aa51bcbd37b6a5039dfd8eb2969318"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/templates/anotaciones-B-test.csv": {
+      "published_path": "evaluation/prospective-study-2026-12-04/test/template-B.csv.gz",
+      "encoding": "gzip",
+      "original_sha256": "5ec0f96a9ce2bcb1229e1af3a12d0ec6fd9eaa60bc2fb2450afb5fba04edfaf3",
+      "published_sha256": "da21f9b2d1775bf7cac958d5a9afacc22147579c577cf1c592dfe48b7f92452c"
+    },
+    "artifacts/prospective-study-2026-12-04/prepare.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/prepare.py",
+      "encoding": "plain",
+      "original_sha256": "e1ea3aa3b082b3de6d53f54b609f8ad09857bbde0d9a192b30e3cf30286a0ea3",
+      "published_sha256": "e1ea3aa3b082b3de6d53f54b609f8ad09857bbde0d9a192b30e3cf30286a0ea3"
+    },
+    "artifacts/prospective-study-2026-12-04/collect_dev.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/collect_dev.py",
+      "encoding": "plain",
+      "original_sha256": "8509fa4f7055825c3956d6bd57cf42f54422b8a27498c2aed223e26325ddc4d1",
+      "published_sha256": "8509fa4f7055825c3956d6bd57cf42f54422b8a27498c2aed223e26325ddc4d1"
+    },
+    "artifacts/prospective-study-2026-12-04/build_dev_pool.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/build_dev_pool.py",
+      "encoding": "plain",
+      "original_sha256": "ef5bbd121349471c337f67da284d196b3e0887e8590f8878967d59df3e6a0be1",
+      "published_sha256": "ef5bbd121349471c337f67da284d196b3e0887e8590f8878967d59df3e6a0be1"
+    },
+    "artifacts/prospective-study-2026-12-04/verify.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/verify.py",
+      "encoding": "plain",
+      "original_sha256": "5b1219fc003087c09d0d8f5099e5608dd9653d9f628f30c1ce16f070e8e0e73e",
+      "published_sha256": "5b1219fc003087c09d0d8f5099e5608dd9653d9f628f30c1ce16f070e8e0e73e"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/analyze.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/annotation-analysis/analyze.py",
+      "encoding": "plain",
+      "original_sha256": "63a5ab62c368ecf79f79da43c236be833eb34d466e97baa480eb66b587ece3ec",
+      "published_sha256": "63a5ab62c368ecf79f79da43c236be833eb34d466e97baa480eb66b587ece3ec"
+    },
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/test_analysis.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/annotation-analysis/test_analysis.py",
+      "encoding": "plain",
+      "original_sha256": "8504a297d518f3888d43c6f4f1e70da55d132ac7040a1523cda78b91bd8a00a8",
+      "published_sha256": "8504a297d518f3888d43c6f4f1e70da55d132ac7040a1523cda78b91bd8a00a8"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/collect_test.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/test-frozen-2026-12-04/collect_test.py",
+      "encoding": "plain",
+      "original_sha256": "e2982bd4326a79809373ddfbeb3da6ca7716b2abcad91c63891248f0bd1003bd",
+      "published_sha256": "e2982bd4326a79809373ddfbeb3da6ca7716b2abcad91c63891248f0bd1003bd"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/build_pool.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/test-frozen-2026-12-04/build_pool.py",
+      "encoding": "plain",
+      "original_sha256": "fd11aa348a36903c7f9a65b03b27536ee20567b651094607fdbcea02820b83ac",
+      "published_sha256": "fd11aa348a36903c7f9a65b03b27536ee20567b651094607fdbcea02820b83ac"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/verify_test.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/test-frozen-2026-12-04/verify_test.py",
+      "encoding": "plain",
+      "original_sha256": "cb9a46590e712248240ee5d74fade27d4db6dc39293085dddc5e141fc408ce2a",
+      "published_sha256": "cb9a46590e712248240ee5d74fade27d4db6dc39293085dddc5e141fc408ce2a"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/analyze_test.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/test-frozen-2026-12-04/analyze_test.py",
+      "encoding": "plain",
+      "original_sha256": "06d6965001071bfb4396251e8f6ac5beaa5c9be093a698325fcac86523f6efe9",
+      "published_sha256": "06d6965001071bfb4396251e8f6ac5beaa5c9be093a698325fcac86523f6efe9"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/test_collection.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/test-frozen-2026-12-04/test_collection.py",
+      "encoding": "plain",
+      "original_sha256": "ad2bd9756766a7ffea1c25f1429842bbe4c4ba14152bd2853c89bd68860cb5c4",
+      "published_sha256": "ad2bd9756766a7ffea1c25f1429842bbe4c4ba14152bd2853c89bd68860cb5c4"
+    },
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/test_analysis_gate.py": {
+      "published_path": "evaluation/prospective-study-2026-12-04/recorded-code/test-frozen-2026-12-04/test_analysis_gate.py",
+      "encoding": "plain",
+      "original_sha256": "308d86e3ce1f924369d6836a52879811b46c583a7c16bd6d6bf401df0706e344",
+      "published_sha256": "308d86e3ce1f924369d6836a52879811b46c583a7c16bd6d6bf401df0706e344"
+    },
+    "artifacts/prospective-study-2026-12-04/corpus.json": {
+      "published_path": "artifacts/evaluation/selected-2026-11-29/corpus.json",
+      "encoding": "plain",
+      "original_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+      "published_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075"
+    }
+  },
+  "transformed_exports": {
+    "queries.csv": {
+      "source_sha256": "05f5f3c75607c8f826e9b97412b4251c538fa2b882c7de85898b1679ed95215b",
+      "preserved_rows": 120,
+      "omitted": "assistant_* and personal working-note/history columns; Spanish text and scientific fields preserved"
+    }
+  },
+  "canonical_corpus": "artifacts/evaluation/selected-2026-11-29/corpus.json"
+}

@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-04T19:51:58.210997+00:00",
+  "dev_questions": 40,
+  "test_questions_executed": 0,
+  "unique_query_chunk_pairs": 1733,
+  "unique_chunks": 437,
+  "annotator_B_questions": 8,
+  "annotator_B_pairs": 377,
+  "grades_filled": 0,
+  "annotator_names_filled": 0,
+  "pool_depths": {
+    "bm25": 20,
+    "semantic": 20,
+    "hybrid": 20,
+    "successful_reranker": 10,
+    "bm25_original_es": 20,
+    "calibration_variants": 10
+  },
+  "warning": "Reranker output depth is 10, not 20; failures are excluded as reranker runs, not replaced by fabricated rankings. Expanded pooling is still incomplete judgments, not exhaustive relevance."
+}

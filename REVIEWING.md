@@ -10,6 +10,8 @@ Use Python 3.12+ and Node 22.14–24. From a clean checkout, on POSIX systems:
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-research.txt
 .venv/bin/python -m scripts.verify_research
+.venv/bin/python evaluation/prospective-study-2026-12-04/review.py verify
+.venv/bin/python -m unittest discover -s evaluation/prospective-study-2026-12-04 -p test_review.py
 .venv/bin/python -m unittest tests_python.test_parameter_sweep tests_python.test_ir_understanding tests_python.test_rag_pipeline_study tests_python.test_methodology_statistics tests_python.test_recompute_evaluation tests_python.test_stopword_evaluation
 npm ci
 npm test
@@ -28,6 +30,12 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest
 
 If pytest is absent in a review environment, install the declared dependencies or report that the Python check was not executed. Optional adapter dependencies may cause skips in a minimal environment; inspect the test runner's summary. The CI workflow installs the full dependencies. Browser regressions additionally require Chromium; see [README verification](README.md#verification).
 
+## Current prospective study
+
+The [prospective package](evaluation/prospective-study-2026-12-04/README.md) contains the 120-need bilingual bank, user-confirmed independent human dev annotations, the metadata authorship correction, six dev metrics with intervals, the 48-cell sweep, and the frozen test with 72 raw runs. Test annotation and final test scores remain pending. Its portable verifier uses the existing corpus and compressed data; no credentials, vectors or provider calls are required. Recorded collection sources are for provenance, not the review entry point.
+
+The historical verifier still covers the earlier 20-query study. Its labels retain their assistant origin; do not relabel those old results as human-annotated because a later study has human judgments. The later authorship/independence declarations are distinct records rather than backdated edits of old numeric evidence.
+
 ## Trace each question to evidence
 
 | Review question                       | Current implementation                                                                                                    | Experiment or limitation                                                                                                                   |
@@ -36,8 +44,8 @@ If pytest is absent in a review environment, install the declared dependencies o
 | Does the tokenizer split identifiers? | `src/lib/bm25-query.ts`, `scripts/camara/corpus.py`, SQL tokenizer                                                        | [Factorial lexical experiment](evaluation/ir-understanding-2026-12-03/tokenization-summary.csv); expansion/stemming are experimental       |
 | Is HNSW actually used?                | `ck_search_dense` lets PostgreSQL choose the plan                                                                         | [59 SQL cases and ANN probes](evaluation/ir-understanding-2026-12-03/README.md); not proof of every authenticated HTTP plan                |
 | Are ranking metrics correct?          | `src/lib/evaluation-metrics.ts`, `scripts/camara/metrics.py` and shared fixtures                                          | [Recomputed metrics](evaluation/six-metrics-2026-11-30/); relevance validity is a separate question                                        |
-| Were qrels independently annotated?   | Historical assistant labels and later positive confirmation are retained                                                  | [Annotation guide and pending work](evaluation/methodology-2026-12-03/README.md); two completed independent annotations are not claimed    |
-| Is there a sealed test?               | The 20 historical questions were reused for development                                                                   | [Expanded query-bank draft](evaluation/research-delivery-2026-12-03/README.md); not an executed human-validated benchmark                  |
+| Were qrels independently annotated?   | Historical assistant labels are retained; new dev labels have user-confirmed human provenance                             | [Prospective annotation record](evaluation/prospective-study-2026-12-04/README.md); dev double annotation covers 8/40 needs, not test      |
+| Is there a sealed test?               | The historical 20 remain dev; a later 72-query test was frozen before collection                                          | [Test freeze and pending labels](evaluation/prospective-study-2026-12-04/test/freeze-manifest.json); final test quality remains unmeasured |
 | Are citations semantically verified?  | `CitationFilter` checks numeric source indices                                                                            | [Eight citation pairs awaiting review](evaluation/rag-pipeline-2026-12-03/citation-review.md)                                              |
 | Is the reranker worth its cost?       | Four methods are selectable; reranking has a hybrid fallback                                                              | [Latency and recorded cost](evaluation/rag-pipeline-2026-12-03/latency-cost-summary.csv); total cost and user utility were not established |
 | Are access controls tested?           | Dated RLS migrations, server-only writer, `tests/database.test.ts`                                                        | Local PGlite roles are tested; this does not audit a deployed Supabase instance                                                            |
@@ -50,4 +58,12 @@ If pytest is absent in a review environment, install the declared dependencies o
 - Two evaluation frameworks using gpt-4o-mini are not two independent judge models. A high reranker score suggests the need for independent annotation, not proof that circularity caused the score.
 - Default pytest collection is the product suite. The six archived research modules above run separately; both paths are exercised in CI.
 
-The [publication scope](evaluation/PUBLICATION.md) lists excluded caches and the boundary between offline metric replay and collecting a new experiment. Do not use `--collect`, change database state, or run provider-backed experiments just to review the repository. Use a new output directory for any new study; preserve frozen results.
+## What remains to establish the final result
+
+The new study selected BM25 0.9/0.5 and hybrid 0.9/0.3/RRF 60 using dev only. Test reranking uses the selected hybrid's candidates. These are per-system settings, so the comparison is not a fusion-only ablation. Production defaults are unchanged.
+
+Test now needs its own blind labels, double annotation on at least 20% (the fixed B sample covers 16/72 needs), agreement before adjudication, and documented absence review for negative cases. Human bank review and dev annotation do not fill those test labels. Translate/evidence checks, complete pooling and human correctness are separate claims.
+
+The portable analyzer rejects missing grades, altered evidence pairs, unresolved disagreements and answerability conflicts. It produces six metrics, family-aware intervals, paired tests, Holm, effects and descriptive strata when valid labels exist. It has an explicitly exploratory assistant-proposed-label mode; that does not close the independent human validation requirement. Repeated generations, citation precision, calibrated RAGAS/DeepEval judges and multi-turn chat evaluation remain separate pending work.
+
+The [historical publication scope](evaluation/PUBLICATION.md) and [prospective publication scope](evaluation/prospective-study-2026-12-04/PUBLICATION.md) identify excluded material and replay boundaries. Do not run recorded collectors, use --collect, change database state or invoke paid providers merely to review. Verification and metric reconstruction are offline; use a new output directory for derived analyses.

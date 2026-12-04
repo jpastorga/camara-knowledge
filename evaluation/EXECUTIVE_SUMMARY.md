@@ -1,26 +1,32 @@
 # Research executive summary
 
-CAMARA Knowledge is a retrieval assistant over **8 APIs, 41 stable API/version combinations and 589 structural chunks**. The historical set contains 16 answerable questions and four without an answer. This table uses English-prepared queries and original parameters.
+CAMARA Knowledge retrieves evidence over **8 APIs, 41 stable API/version combinations and 589 structural chunks**. The new [prospective study](prospective-study-2026-12-04/README.md) publishes a 120-need bilingual bank, development judgments and parameter selection, followed by a **72-query frozen test**. **Test judgments and final test relevance metrics are still pending.**
 
-| Method                 |    P@5 |    R@5 |  Hit@5 | MRR@10 | MAP@10 | nDCG@10 | p50 (s) |
-| ---------------------- | -----: | -----: | -----: | -----: | -----: | ------: | ------: |
-| BM25                   | 0.1500 | 0.4271 | 0.6250 | 0.5885 | 0.4410 |  0.5797 |   0.652 |
-| Semantic               | 0.2000 | 0.5854 | 0.8125 | 0.4284 | 0.3497 |  0.4975 |   1.162 |
-| Hybrid (RRF)           | 0.2375 | 0.6792 | 0.9375 | 0.5792 | 0.4707 |  0.6304 |   1.843 |
-| Hybrid + LLM reranking | 0.3500 | 0.9042 | 1.0000 | 1.0000 | 0.9128 |  0.9730 |   8.314 |
+## Development evidence
 
-Ranking means: 16 answerable questions, grades 0/1/2; no-answer cases are N/A. Latency: 20 observations per method, sequential Python retrieval excluding rewriting/generation/judges, not web wall time. [Metrics](six-metrics-2026-11-30/translated-en/metrics.json) · [Uncertainty](methodology-2026-12-03/README.md) · [Latency/cost](rag-pipeline-2026-12-03/latency-cost-summary.csv).
+A labels 1,733 pooled pairs across 40 dev needs: 32 answerable and eight negative candidates. B labels 377 pairs from eight needs (20%). The user confirmed two humans worked independently and blind; a correction from supplied assistant identifiers to human pseudonyms and the later confirmation are retained. Weighted kappa is 1.00 with no disagreements in that sample; this does not establish exhaustive or error-free judgments.
 
-## Three findings
+The table compares the same **31 answerable dev needs**, because one of 32 reranking runs failed. Settings here are the baseline BM25 1.5/0.75 and RRF 60; negatives are N/A for ranking means.
 
-1. **Reranking traded latency for observed quality:** nDCG@10 0.9730 versus hybrid's 0.6304; retrieval p50 8.314 versus 1.843 seconds. The recorded reranker component averaged **USD 0.002711/query**; total cost is incomplete. All four methods are selectable. Cost-effectiveness and acceptable user latency were not established.
-2. **Combining rankings does not guarantee improvement:** hybrid versus BM25 did not establish an nDCG difference (six-pair Holm p=0.8105). Splitting identifiers alone reduced original BM25 nDCG from 0.5797 to 0.5359; adding stemming gave 0.5910 with unchanged k1/b. [Parameter sweep](parameter-sweep-2026-12-03/README.md) · [Lexical study](ir-understanding-2026-12-03/README.md).
-3. **HNSW existed but was not used in the 59 SQL cases measured:** the function chose exact retrieval. Forced HNSW lost neighbors; ef_search=200 still gave ANN Recall@50=0.9633 with API+version filtering. Neighbor recall differs from relevance recall. [Plans and measurements](ir-understanding-2026-12-03/README.md).
+| Method             |    P@5 |    R@5 |  Hit@5 | MRR@10 | MAP@10 | nDCG@10 |
+| ------------------ | -----: | -----: | -----: | -----: | -----: | ------: |
+| BM25               | 0.2258 | 0.6435 | 0.8387 | 0.5823 | 0.4463 |  0.5483 |
+| Semantic           | 0.1613 | 0.5108 | 0.6452 | 0.4049 | 0.3515 |  0.4493 |
+| Hybrid             | 0.2323 | 0.6597 | 0.8710 | 0.6382 | 0.5019 |  0.6034 |
+| Hybrid + reranking | 0.3806 | 0.9306 | 1.0000 | 0.9839 | 0.9081 |  0.9145 |
 
-## Implementation, candidates and the remaining validation
+The 69 known positive pairs impose a P@5 ceiling of **0.43125** across 32 answerable dev needs, or **0.43226** on the common 31. Reranking is close to that known-label ceiling. The ideal and recall denominator depend on the judged pool, not all possible relevant chunks.
 
-The application retains BM25 **1.5/0.75**, RRF **60** and the original tokenizer; BM25 parameters remain SQL constants. The selected standalone BM25 pair was **0.9/0.5**, while joint hybrid selected **0.9/0.3/30**. These are development candidates, not deployed or independently validated optima.
+Reranking minus hybrid nDCG is +0.3110, individual 95% CI [0.2055, 0.3701], Holm-six p=0.02344; conservative Holm over 36 comparisons gives p=0.14063. Hybrid minus BM25 is +0.0551, CI [−0.0502, 0.2327], Holm-six p=0.60547. These ten-family **development** comparisons do not establish held-out superiority or equivalence. [Intervals and contrasts](prospective-study-2026-12-04/dev/paired-comparisons.csv).
 
-**The main limitation is data validity:** assistant-origin labels, later positive confirmation, reused development questions, no completed independent double annotation or sealed test. The expanded bank remains a draft. Next: at least 50 newly reviewed answerable questions, blind annotation with a second annotator on ≥20%, and a frozen test before final evaluation.
+## Selection and held-out collection
 
-[Reviewer guide and verification](../REVIEWING.md). This summary adds no experimental results. Review assistance used [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065); this reference documents tools, not evidence for the results.
+On the same 32 dev answerable needs, the sweep selects standalone BM25 **0.9/0.5** (nDCG 0.5503 versus base 0.5386), and hybrid **0.9/0.3/RRF 60** (0.6325 versus 0.6104). These independently tuned systems have different lexical b values. The test reranker receives the selected hybrid's candidates. Production defaults remain unchanged.
+
+Eight proposed answerable test cases were excluded for evidence gaps in indexed chunks. The remaining **56 proposed answerable and 16 negative needs** were collected after freezing texts, models, corpus, code and parameters; all 72 rerankings completed. The recorded reranker component totals **USD 0.20453177**; total monetary cost is incomplete. Local exact-retrieval timings are not deployed Supabase latency. [Frozen configuration and evidence](prospective-study-2026-12-04/test/selected-config.json).
+
+## Remaining limits
+
+Final test labels, agreement, six metrics, uncertainty and conclusions are not complete. English translation equivalence lacks separate human validation. Pooling may miss relevant chunks, and a large query count alone does not guarantee independent needs or statistical power. RAGAS and DeepEval historically share gpt-4o-mini; two frameworks are not independent judge models, and human calibration, generation abstention and semantic citation precision remain pending.
+
+The earlier 16-answerable-question study retains its assistant-origin labels, reused development set, nDCG 0.9730 reranker result and P@5 ceiling 0.4000. It is preserved as historical exploration rather than upgraded by the new annotations. [Reviewer guide](../REVIEWING.md) includes offline verification. Review assistance used [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065); that documents tooling, not validation of results.

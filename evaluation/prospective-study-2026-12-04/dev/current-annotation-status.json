@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-12-04T20:47:48.285374+00:00",
+  "independent_blind_annotation": "confirmed_by_user",
+  "basis": "annotation-independence-confirmation.json",
+  "weighted_kappa": 1.0,
+  "paired_chunks": 377,
+  "double_annotated_dev_questions": 8,
+  "numeric_results_unchanged": true,
+  "supersedes_pending_status_in_historical_results": true
+}

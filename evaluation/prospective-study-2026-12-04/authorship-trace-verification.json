@@ -1,0 +1,21 @@
+{
+  "basis": "Publication-time comparison against local preserved backups; raw duplicate backups are excluded.",
+  "checks": [
+    {
+      "slot": "A",
+      "rows": 1733,
+      "checked_before_publication": "Only annotator changed; grading content, dates and other fields are unchanged.",
+      "sha256_fields_except_annotator": "de9933f76ba73350ceeb486b9697e1db59130b46305b4ac8c34f56a960d667ab",
+      "old_file_sha256": "655eb282565f59599ceabe8ec5294b7f60d4ebbce11f3a4413bd0fd63c794e2f",
+      "corrected_file_sha256": "008c61be5375bc66a16cbb5e9736a6677578919de726f17ab1848b6b9d328fb1"
+    },
+    {
+      "slot": "B",
+      "rows": 377,
+      "checked_before_publication": "Only annotator changed; grading content, dates and other fields are unchanged.",
+      "sha256_fields_except_annotator": "7956d129e2aa160f1c8a81b7df0af271856ce48ffec690105478e3d61b6064e5",
+      "old_file_sha256": "d7b8b95aabf60f1965008c7c9ac0c2d9fe8d1f90c1f65c2fe6c9b02713648451",
+      "corrected_file_sha256": "211d3fc0ad7aa855829e706a1c7adbe981a14d4c9bced058f4be93cd9f0553d0"
+    }
+  ]
+}

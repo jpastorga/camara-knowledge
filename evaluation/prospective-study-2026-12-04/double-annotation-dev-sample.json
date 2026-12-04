@@ -1,0 +1,16 @@
+{
+  "seed": 20261204,
+  "sampling": "one need per API; two proposed negative and six positive; selected before relevance labels",
+  "query_ids": [
+    "v5-negative-015",
+    "v5-negative-030",
+    "aligned-v2-kyc-match-version_comparison-03",
+    "aligned-v2-kyc-tenure-multi_step-02",
+    "aligned-v2-location-retrieval-multi_step-02",
+    "aligned-v2-location-verification-multi_step-01",
+    "aligned-v2-number-verification-multi_step-01",
+    "aligned-v2-sim-swap-schema_structure-01"
+  ],
+  "fraction_of_dev": 0.2,
+  "test_sample_pending": true
+}
