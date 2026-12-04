@@ -21,12 +21,24 @@ Reranking minus hybrid nDCG is +0.3110, individual 95% CI [0.2055, 0.3701], Holm
 
 ## Selection and held-out collection
 
-On the same 32 dev answerable needs, the sweep selects standalone BM25 **0.9/0.5** (nDCG 0.5503 versus base 0.5386), and hybrid **0.9/0.3/RRF 60** (0.6325 versus 0.6104). These independently tuned systems have different lexical b values. The test reranker receives the selected hybrid's candidates. Production defaults remain unchanged.
+On the same 32 dev answerable needs, the sweep selects standalone BM25 **0.9/0.5** (nDCG 0.5503 versus base 0.5386), and hybrid **0.9/0.3/RRF 60** (0.6325 versus 0.6104). These independently tuned systems have different lexical b values. The test reranker receives the selected hybrid's candidates. Production retains BM25 **1.5/0.75** and RRF **60** because the selected settings have only dev evidence; deployment awaits held-out validation.
 
 Eight proposed answerable test cases were excluded for evidence gaps in indexed chunks. The remaining **56 proposed answerable and 16 negative needs** were collected after freezing texts, models, corpus, code and parameters; all 72 rerankings completed. The recorded reranker component totals **USD 0.20453177**; total monetary cost is incomplete. Local exact-retrieval timings are not deployed Supabase latency. [Frozen configuration and evidence](prospective-study-2026-12-04/test/selected-config.json).
 
+## English query preparation: historical evidence
+
+The earlier comparison holds corpus, retrieval parameters, questions and qrels fixed, contrasting original Spanish queries with one frozen English preparation per query. Ranking means cover **16 answerable questions with assistant-origin labels**, separate from the prospective dev results above.
+
+| Method   | Spanish nDCG@10 | English nDCG@10 | Difference |
+| -------- | --------------: | --------------: | ---------: |
+| BM25     |          0.5679 |          0.5797 |    +0.0118 |
+| Semantic |          0.4563 |          0.4975 |    +0.0412 |
+| Hybrid   |          0.6205 |          0.6304 |    +0.0098 |
+
+The effect is mixed: BM25 P@5 falls from **0.225 to 0.150**, and Recall@10 from **0.7188 to 0.7104**. Across all 20 preparation calls, recorded latency p50/p95 is **1.60/1.92 seconds** (linear percentiles), with mean recorded cost **USD 0.00006777 per call**. This adds a model call and a failure point; fallback to the original question can reduce lexical matching quality. Reranker differences also include variability from new model calls, so they do not isolate preparation alone. These descriptive findings do not establish a benefit on the prospective test. [Ablation](rag-pipeline-2026-12-03/rewrite-ablation.csv), [preparation timing and cost](selected-2026-11-29-en/translations.json).
+
 ## Remaining limits
 
-Final test labels, agreement, six metrics, uncertainty and conclusions are not complete. English translation equivalence lacks separate human validation. Pooling may miss relevant chunks, and a large query count alone does not guarantee independent needs or statistical power. RAGAS and DeepEval historically share gpt-4o-mini; two frameworks are not independent judge models, and human calibration, generation abstention and semantic citation precision remain pending.
+Final test labels, agreement, six metrics, uncertainty and conclusions are not complete. Even a completed test would assess new queries within this corpus, not establish generalization to other APIs or domains. English translation equivalence lacks separate human validation. Pooling may miss relevant chunks, and a large query count alone does not guarantee independent needs or statistical power. RAGAS and DeepEval historically share gpt-4o-mini; two frameworks are not independent judge models, and human calibration, generation abstention and semantic citation precision remain pending.
 
 The earlier 16-answerable-question study retains its assistant-origin labels, reused development set, nDCG 0.9730 reranker result and P@5 ceiling 0.4000. It is preserved as historical exploration rather than upgraded by the new annotations. [Reviewer guide](../REVIEWING.md) includes offline verification. Review assistance used [Scientific Agent Skills](https://doi.org/10.48550/arXiv.2609.00065); that documents tooling, not validation of results.
