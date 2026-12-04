@@ -2,6 +2,8 @@
 
 An assistant for official [CAMARA](https://github.com/camaraproject) specifications, with citations to immutable commits, invitation-only access, and retrieval evaluation.
 
+**Reviewing the project?** Start with the [research executive summary](evaluation/EXECUTIVE_SUMMARY.md) and [credential-free reviewer guide](REVIEWING.md). The guide includes a single-command artifact/metric verifier and explains which scientific validation remains pending.
+
 The included corpus manifests cover **SIM Swap, Device Swap, KYC Match, KYC Fill-in, KYC Tenure, Location Retrieval, Location Verification, and Number Verification**. It includes **41 stable API-version combinations**, excluding preliminary versions and experimental releases. The pinned manifest is stored in `corpus/selected-manifest.json`, and the catalog of releases, commits, and original paths is in `corpus/selected-versions.json`. The application selects the newest completed snapshot unless another one is chosen.
 
 The `structural-openai-v4-semantic-sections` pipeline splits each operation into its description and configuration (`overview`), request body (`request`), and responses by HTTP status code (`response`). Each chunk includes the API, version, method, path, and location within its section. Large blocks are split by YAML fields, repeating schema constraints where appropriate; each chunk is valid YAML and contains at most 6000 characters. Descriptions exceeding this limit continue in numbered parts. Schemas already fully expanded within operations are not duplicated as standalone chunks; the remaining schemas retain their own evidence. All four methods continue to use the same retrieval algorithms.

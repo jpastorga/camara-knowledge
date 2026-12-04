@@ -42,3 +42,16 @@ jobs:
       - run: ruff format --check scripts tests_python
       - run: pytest
       - run: python -m compileall -q scripts
+
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-research.txt
+      - run: python -m scripts.verify_research
+      - run: python -m unittest tests_python.test_parameter_sweep tests_python.test_ir_understanding tests_python.test_rag_pipeline_study tests_python.test_methodology_statistics tests_python.test_recompute_evaluation tests_python.test_stopword_evaluation

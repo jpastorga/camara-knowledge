@@ -11,8 +11,8 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "lint": "eslint src tests --max-warnings 0",
-    "format": "prettier --write src tests config *.json *.ts eslint.config.mjs scripts/*.mjs .github/workflows/*.yml README.md",
-    "format:check": "prettier --check src tests config *.json *.ts eslint.config.mjs scripts/*.mjs .github/workflows/*.yml README.md"
+    "format": "prettier --write src tests config *.json *.ts eslint.config.mjs scripts/*.mjs .github/workflows/*.yml README.md REVIEWING.md evaluation/EXECUTIVE_SUMMARY.md",
+    "format:check": "prettier --check src tests config *.json *.ts eslint.config.mjs scripts/*.mjs .github/workflows/*.yml README.md REVIEWING.md evaluation/EXECUTIVE_SUMMARY.md"
   },
   "dependencies": {
     "@next/env": "16.4.6",

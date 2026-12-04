@@ -316,3 +316,6 @@ test-results/
 !/tests_python/test_rag_pipeline_study.py
 !/tests_python/test_recompute_evaluation.py
 !/tests_python/test_stopword_evaluation.py
+
+# Current research navigation; frozen experiment artifacts remain unchanged.
+!/evaluation/EXECUTIVE_SUMMARY.md

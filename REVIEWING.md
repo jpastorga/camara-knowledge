@@ -1,0 +1,53 @@
+# Reviewing CAMARA Knowledge
+
+Read [the one-page research summary](evaluation/EXECUTIVE_SUMMARY.md) first. The application guide is in English; dated research reports are preserved in Spanish. This guide separates a missing reviewer dependency, a failed check, and an unvalidated scientific claim.
+
+## Verify without a Supabase account or provider keys
+
+Use Python 3.12+ and Node 22.14–24. From a clean checkout, on POSIX systems:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-research.txt
+.venv/bin/python -m scripts.verify_research
+.venv/bin/python -m unittest tests_python.test_parameter_sweep tests_python.test_ir_understanding tests_python.test_rag_pipeline_study tests_python.test_methodology_statistics tests_python.test_recompute_evaluation tests_python.test_stopword_evaluation
+npm ci
+npm test
+```
+
+`verify_research` is read-only and exits nonzero on missing/changed frozen files, metric drift, changed denominators or N/A mismatches. Its JSON reports hashes and all six metrics for four archived conditions (320 method/query pairs). Changes to the three navigation/support files `.gitignore`, `README.md` and `evaluation/README.md` are reported separately: the publication manifest identifies the earlier release, not every subsequent documentation revision.
+
+This command does not need pytest, credentials, provider caches or an active database. It does not rerun retrieval or LLMs and cannot establish human correctness of the labels. Passing it means the frozen artifacts and metric calculations are consistent.
+
+For the complete product Python suite, including the RAGAS/DeepEval adapters:
+
+```sh
+.venv/bin/python -m pip install -r requirements-dev.txt
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest
+```
+
+If pytest is absent in a review environment, install the declared dependencies or report that the Python check was not executed. Optional adapter dependencies may cause skips in a minimal environment; inspect the test runner's summary. The CI workflow installs the full dependencies. Browser regressions additionally require Chromium; see [README verification](README.md#verification).
+
+## Trace each question to evidence
+
+| Review question                       | Current implementation                                                                                                    | Experiment or limitation                                                                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Are BM25 parameters configurable?     | Constants in `supabase/migrations/202611110001_knowledge.sql`; RRF/tokenizer contract in `config/retrieval-contract.json` | [12 BM25 / 36 hybrid configurations](evaluation/parameter-sweep-2026-12-03/README.md); optima are candidates, not deployed defaults        |
+| Does the tokenizer split identifiers? | `src/lib/bm25-query.ts`, `scripts/camara/corpus.py`, SQL tokenizer                                                        | [Factorial lexical experiment](evaluation/ir-understanding-2026-12-03/tokenization-summary.csv); expansion/stemming are experimental       |
+| Is HNSW actually used?                | `ck_search_dense` lets PostgreSQL choose the plan                                                                         | [59 SQL cases and ANN probes](evaluation/ir-understanding-2026-12-03/README.md); not proof of every authenticated HTTP plan                |
+| Are ranking metrics correct?          | `src/lib/evaluation-metrics.ts`, `scripts/camara/metrics.py` and shared fixtures                                          | [Recomputed metrics](evaluation/six-metrics-2026-11-30/); relevance validity is a separate question                                        |
+| Were qrels independently annotated?   | Historical assistant labels and later positive confirmation are retained                                                  | [Annotation guide and pending work](evaluation/methodology-2026-12-03/README.md); two completed independent annotations are not claimed    |
+| Is there a sealed test?               | The 20 historical questions were reused for development                                                                   | [Expanded query-bank draft](evaluation/research-delivery-2026-12-03/README.md); not an executed human-validated benchmark                  |
+| Are citations semantically verified?  | `CitationFilter` checks numeric source indices                                                                            | [Eight citation pairs awaiting review](evaluation/rag-pipeline-2026-12-03/citation-review.md)                                              |
+| Is the reranker worth its cost?       | Four methods are selectable; reranking has a hybrid fallback                                                              | [Latency and recorded cost](evaluation/rag-pipeline-2026-12-03/latency-cost-summary.csv); total cost and user utility were not established |
+| Are access controls tested?           | Dated RLS migrations, server-only writer, `tests/database.test.ts`                                                        | Local PGlite roles are tested; this does not audit a deployed Supabase instance                                                            |
+
+## Keep these distinctions when reviewing
+
+- Standalone BM25's selected b=0.5 differs from the joint hybrid optimum b=0.3. A tuple assembled from different experiments is not a validated optimum.
+- ANN Recall@50 measures overlap with exact neighbors; relevance Recall@k uses qrels. ef_search=200 did not yield perfect ANN recall for every filter scope.
+- Report reranker failures and method coverage. Excluding fallback from successful-reranking metrics alone can create selection bias; use common query sets for paired comparisons.
+- Two evaluation frameworks using gpt-4o-mini are not two independent judge models. A high reranker score suggests the need for independent annotation, not proof that circularity caused the score.
+- Default pytest collection is the product suite. The six archived research modules above run separately; both paths are exercised in CI.
+
+The [publication scope](evaluation/PUBLICATION.md) lists excluded caches and the boundary between offline metric replay and collecting a new experiment. Do not use `--collect`, change database state, or run provider-backed experiments just to review the repository. Use a new output directory for any new study; preserve frozen results.
