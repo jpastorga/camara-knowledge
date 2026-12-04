@@ -1,0 +1,226 @@
+[
+  {
+    "intent_id": "aligned-v2-device-swap-point_fact-01",
+    "comparison": "legacy_development",
+    "other_id": "s04",
+    "surface_similarity": 0.7058823529411765,
+    "review_needed": "Check semantic family overlap; similarity is only a screen."
+  },
+  {
+    "intent_id": "aligned-v2-device-swap-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-device-swap-schema_structure-03",
+    "surface_similarity": 0.7282608695652174,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-device-swap-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-device-swap-version_comparison-02",
+    "surface_similarity": 0.7258064516129032,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-device-swap-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-device-swap-version_comparison-03",
+    "surface_similarity": 0.7551867219917012,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-device-swap-multi_step-03",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-device-swap-point_fact-01",
+    "surface_similarity": 0.7894736842105263,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-kyc-fill-in-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-kyc-fill-in-schema_structure-02",
+    "surface_similarity": 0.7642276422764228,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-kyc-fill-in-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-kyc-fill-in-version_comparison-03",
+    "surface_similarity": 0.7153284671532847,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-kyc-fill-in-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-kyc-fill-in-version_comparison-03",
+    "surface_similarity": 0.8024691358024691,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-kyc-match-multi_step-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-kyc-match-multi_step-02",
+    "surface_similarity": 0.5815602836879432,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-kyc-match-multi_step-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-kyc-match-multi_step-03",
+    "surface_similarity": 0.5957446808510638,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-point_fact-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-point_fact-03",
+    "surface_similarity": 0.7087378640776699,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-point_fact-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-schema_structure-02",
+    "surface_similarity": 0.7420814479638009,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-point_fact-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-schema_structure-03",
+    "surface_similarity": 0.7884615384615384,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-point_fact-03",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-schema_structure-01",
+    "surface_similarity": 0.7272727272727273,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-schema_structure-02",
+    "surface_similarity": 0.75,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-schema_structure-03",
+    "surface_similarity": 0.7014218009478673,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-version_comparison-02",
+    "surface_similarity": 0.757201646090535,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-version_comparison-03",
+    "surface_similarity": 0.8433734939759037,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-multi_step-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-multi_step-02",
+    "surface_similarity": 0.797979797979798,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-retrieval-multi_step-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-retrieval-multi_step-03",
+    "surface_similarity": 0.8121827411167513,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-verification-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-verification-version_comparison-02",
+    "surface_similarity": 0.963855421686747,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-verification-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-verification-version_comparison-03",
+    "surface_similarity": 0.7286821705426356,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-verification-multi_step-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-verification-multi_step-02",
+    "surface_similarity": 0.7456140350877193,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-location-verification-multi_step-02",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-location-verification-point_fact-01",
+    "surface_similarity": 0.7162790697674418,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-number-verification-point_fact-02",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-number-verification-schema_structure-01",
+    "surface_similarity": 0.7007874015748031,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-number-verification-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-number-verification-schema_structure-02",
+    "surface_similarity": 0.7644787644787645,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-number-verification-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-number-verification-schema_structure-03",
+    "surface_similarity": 0.7846153846153846,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-number-verification-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-number-verification-version_comparison-02",
+    "surface_similarity": 0.671875,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-number-verification-multi_step-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-number-verification-multi_step-03",
+    "surface_similarity": 0.8356807511737089,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-sim-swap-schema_structure-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-sim-swap-schema_structure-03",
+    "surface_similarity": 0.8048780487804879,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-sim-swap-version_comparison-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-sim-swap-version_comparison-03",
+    "surface_similarity": 0.7575757575757576,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  },
+  {
+    "intent_id": "aligned-v2-sim-swap-multi_step-01",
+    "comparison": "proposed_dev_test",
+    "other_id": "aligned-v2-sim-swap-multi_step-02",
+    "surface_similarity": 0.5743589743589743,
+    "review_needed": "Do not seal split until family independence is reviewed."
+  }
+]

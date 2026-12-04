@@ -1,0 +1,7 @@
+{
+  "faithfulness": 0.8,
+  "evaluator": "RAGAS Faithfulness",
+  "model": "gpt-4o-mini",
+  "ragas_version": "0.4.4",
+  "origin": "automated judge; not manual citation precision"
+}

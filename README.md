@@ -86,7 +86,7 @@ You can select **Exportar evaluación JSON** (Export evaluation JSON) without an
 
 Exports also support DeepEval-only runs: `ragas` retains its historical name as the per-method container, while `evaluations.ragas` and `evaluations.deepeval` separate each engine's results. Exports include `retrieved_contexts` with the exact evaluated text and `metric_references` with both engines' definitions and URLs. Top-level RAGAS metric fields are retained for compatibility; use `evaluations` to distinguish engines and statuses in new exports.
 
-To check the application, run `npm run typecheck` and `npm run build`. Real searches and automatic evaluations require valid provider keys, an accessible corpus, and sufficient balance. Product regression tests are included. Saved evaluations and research annotations remain separate.
+To check the application, run `npm run typecheck` and `npm run build`. Real searches and automatic evaluations require valid provider keys, an accessible corpus, and sufficient balance. Product regression tests are included. Selected frozen research evidence is versioned under `evaluation/`; it is separate from current browser sessions and is not loaded by the application.
 
 ## Inspecting RAG requests and responses
 
@@ -193,9 +193,15 @@ npm run test:browser
 
 CI runs the web, desktop/mobile browser, and Python regression suites, linters, format checks, TypeScript checking, and the production build. Tests use synthetic fixtures and mocked providers, without live credentials or provider charges. PostgreSQL tests apply all migrations to PGlite with pgvector and exercise RLS as authenticated, anonymous, and server roles; they do not audit a deployed Supabase project.
 
-Coverage includes valid bounded YAML chunks, inherited constraints, lossless long-text splitting, hand-calculated ranking metrics and edge cases, RRF/reranker validation, fragmented streaming citations, and cross-user message isolation. `tests/fixtures/retrieval-parity.json` supplies common examples for TypeScript, Python, and PostgreSQL tokenization; `config/retrieval-contract.json` centralizes lexical rules and reranker text. `retrieve_all` remains the offline research runner and is covered by product parity tests. Private experiments and judgments are excluded from default pytest collection and from Git.
+Coverage includes valid bounded YAML chunks, inherited constraints, lossless long-text splitting, hand-calculated ranking metrics and edge cases, RRF/reranker validation, fragmented streaming citations, and cross-user message isolation. `tests/fixtures/retrieval-parity.json` supplies common examples for TypeScript, Python, and PostgreSQL tokenization; `config/retrieval-contract.json` centralizes lexical rules and reranker text. `retrieve_all` remains the offline research runner and is covered by product parity tests. Research regressions run separately from default pytest collection. Only the selected research files are versioned; provider caches and other private materials remain ignored.
 
 These checks do not validate live provider credentials or corpus availability. Run the browser suite separately after installing Chromium. Historical migration files remain unchanged; corrections use dated incremental migrations.
+
+## Research evidence
+
+The [research index](evaluation/README.md) links to the historical evaluation, BM25/RRF sweep, tokenization and HNSW studies, chunking ablations, and statistical analysis. [Publication scope and reproduction](evaluation/PUBLICATION.md) explains the frozen inputs, omitted caches, and research test commands. [The publication manifest](evaluation/publication-manifest.json) records file hashes.
+
+These are exploratory results on a development-used set of 20 questions (16 answerable), plus a proposed larger query bank. Human validation and a sealed test set remain pending. Publication does not establish a completed human-annotated benchmark or imply that experimental variants are deployed.
 
 ## Deployment
 

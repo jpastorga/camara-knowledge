@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "question_es": "¿Cuál es el formato y longitud requeridos para el campo tenureDate en POST /check-tenure de KYC Tenure 0.3.0?",
+      "question_en": "What is the required format and length for the tenureDate field in POST /check-tenure of KYC Tenure 0.3.0?",
+      "category": "point_fact",
+      "family": "request_parameters",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The tenureDate field must be in RFC 3339 / ISO 8601 compliant format 'YYYY-MM-DD' and has a length of 10 characters.",
+      "source_ids": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a"
+      ],
+      "source_reason": "This chunk provides the request body details including the tenureDate field specifications.",
+      "source_handles": [
+        "v0.3.0-C017"
+      ]
+    },
+    {
+      "question_es": "¿Qué código de respuesta se devuelve cuando hay un error 403 en KYC Tenure 0.3.0?",
+      "question_en": "What response code is returned when there is a 403 error in KYC Tenure 0.3.0?",
+      "category": "point_fact",
+      "family": "response_codes",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The response code returned for a 403 error is 403.",
+      "source_ids": [
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50"
+      ],
+      "source_reason": "This chunk describes the response for a 403 error.",
+      "source_handles": [
+        "v0.3.0-C011"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se devuelve en el campo tenureDateCheck en KYC Tenure 0.3.0?",
+      "question_en": "What information is returned in the tenureDateCheck field in KYC Tenure 0.3.0?",
+      "category": "point_fact",
+      "family": "response_fields",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The tenureDateCheck field indicates 'true' when the identified mobile subscription has had valid tenure since the specified tenureDate, otherwise 'false'.",
+      "source_ids": [
+        "90eee479-f7c9-53c4-b730-04f2d638a856"
+      ],
+      "source_reason": "This chunk provides details about the response fields including tenureDateCheck.",
+      "source_handles": [
+        "v0.3.0-C010"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se estructura la respuesta para un error 400 en KYC Tenure 0.3.0?",
+      "question_en": "How is the response structured for a 400 error in KYC Tenure 0.3.0?",
+      "category": "schema_structure",
+      "family": "response_structure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The response for a 400 error includes a status, code, and message, all structured as a JSON object.",
+      "source_ids": [
+        "ec0a398a-3146-5964-9977-4c472a40bde1"
+      ],
+      "source_reason": "This chunk outlines the structure of the response for a 400 error.",
+      "source_handles": [
+        "v0.3.0-C016"
+      ]
+    },
+    {
+      "question_es": "¿Qué propiedades se incluyen en la respuesta 200 de KYC Tenure 0.3.0?",
+      "question_en": "What properties are included in the 200 response of KYC Tenure 0.3.0?",
+      "category": "schema_structure",
+      "family": "response_properties",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The 200 response includes properties such as tenureDateCheck and contractType.",
+      "source_ids": [
+        "90eee479-f7c9-53c4-b730-04f2d638a856"
+      ],
+      "source_reason": "This chunk describes the properties returned in the 200 response.",
+      "source_handles": [
+        "v0.3.0-C010"
+      ]
+    },
+    {
+      "question_es": "¿Cuál es la estructura de la solicitud para POST /check-tenure en KYC Tenure 0.3.0?",
+      "question_en": "What is the structure of the request for POST /check-tenure in KYC Tenure 0.3.0?",
+      "category": "schema_structure",
+      "family": "request_structure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The request structure includes a JSON object with required properties phoneNumber and tenureDate.",
+      "source_ids": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a"
+      ],
+      "source_reason": "This chunk provides the structure of the request for POST /check-tenure.",
+      "source_handles": [
+        "v0.3.0-C017"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se compara la definición de tenureDate entre KYC Tenure 0.2.0 y 0.3.0?",
+      "question_en": "How does the definition of tenureDate compare between KYC Tenure 0.2.0 and 0.3.0?",
+      "category": "version_comparison",
+      "family": "definition_comparison",
+      "target_versions": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The definition of tenureDate remains unchanged between versions 0.2.0 and 0.3.0.",
+      "source_ids": [
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a"
+      ],
+      "source_reason": "Both chunks provide the definition of tenureDate in their respective versions.",
+      "source_handles": [
+        "v0.2.0-C006",
+        "v0.3.0-C017"
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en el manejo de errores 422 entre KYC Tenure 0.2.0 y 0.3.0?",
+      "question_en": "What changes were made in the handling of 422 errors between KYC Tenure 0.2.0 and 0.3.0?",
+      "category": "version_comparison",
+      "family": "error_handling",
+      "target_versions": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The handling of 422 errors was updated to include more specific error codes in version 0.3.0.",
+      "source_ids": [
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "0808c6db-b1ab-5a13-83f2-591e17507996"
+      ],
+      "source_reason": "These chunks detail the error handling for 422 responses in both versions.",
+      "source_handles": [
+        "v0.2.0-C009",
+        "v0.3.0-C002"
+      ]
+    },
+    {
+      "question_es": "¿Se mantuvo el formato de respuesta para el código 404 entre KYC Tenure 0.2.0 y 0.3.0?",
+      "question_en": "Did the response format for the 404 code remain unchanged between KYC Tenure 0.2.0 and 0.3.0?",
+      "category": "version_comparison",
+      "family": "response_format",
+      "target_versions": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "expected_answer_draft": "Yes, the response format for the 404 code remained unchanged between versions 0.2.0 and 0.3.0.",
+      "source_ids": [
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "1e540a33-fad4-547d-80bc-f0e36de50723"
+      ],
+      "source_reason": "Both chunks provide the response format for the 404 error in their respective versions.",
+      "source_handles": [
+        "v0.2.0-C008",
+        "v0.3.0-C004"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se requiere para autenticar una solicitud en KYC Tenure?",
+      "question_en": "What information is required to authenticate a request in KYC Tenure?",
+      "category": "multi_step",
+      "family": "authentication",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "Authentication requires an OpenID token and a correlator string in the request header.",
+      "source_ids": [
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2"
+      ],
+      "source_reason": "These chunks detail the authentication requirements for requests.",
+      "source_handles": [
+        "v0.3.0-C001",
+        "v0.3.0-C014"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se envía la fecha de tenencia y qué se espera en la respuesta en KYC Tenure?",
+      "question_en": "How is the tenure date sent and what is expected in the response in KYC Tenure?",
+      "category": "multi_step",
+      "family": "request_response",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "The tenure date is sent as a JSON property in the request body, and the response includes a tenureDateCheck indicating validity.",
+      "source_ids": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "90eee479-f7c9-53c4-b730-04f2d638a856"
+      ],
+      "source_reason": "These chunks provide details on how to send the tenure date and what to expect in the response.",
+      "source_handles": [
+        "v0.3.0-C017",
+        "v0.3.0-C010"
+      ]
+    },
+    {
+      "question_es": "¿Qué sucede si se proporciona un número de teléfono no asociado en KYC Tenure?",
+      "question_en": "What happens if an unassociated phone number is provided in KYC Tenure?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "expected_answer_draft": "If an unassociated phone number is provided, a 404 error response is returned indicating the identifier is not found.",
+      "source_ids": [
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "90eee479-f7c9-53c4-b730-04f2d638a856"
+      ],
+      "source_reason": "These chunks describe the response for unassociated phone numbers.",
+      "source_handles": [
+        "v0.3.0-C004",
+        "v0.3.0-C010"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se devuelve si la solicitud no está autenticada en KYC Tenure?",
+      "question_en": "What information is returned if the request is unauthenticated in KYC Tenure?",
+      "category": "out_of_scope",
+      "family": "unauthenticated_request",
+      "target_versions": [],
+      "expected_answer_draft": "No information is available regarding the response for unauthenticated requests.",
+      "source_ids": [],
+      "source_reason": "The provided chunks do not contain information about unauthenticated request responses.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué límites de tasa se aplican a las solicitudes en KYC Tenure?",
+      "question_en": "What rate limits apply to requests in KYC Tenure?",
+      "category": "out_of_scope",
+      "family": "rate_limits",
+      "target_versions": [],
+      "expected_answer_draft": "No information is available regarding rate limits for requests.",
+      "source_ids": [],
+      "source_reason": "The provided chunks do not specify any rate limits for the API.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué métodos de autenticación se utilizan en KYC Tenure?",
+      "question_en": "What authentication methods are used in KYC Tenure?",
+      "category": "out_of_scope",
+      "family": "authentication_methods",
+      "target_versions": [],
+      "expected_answer_draft": "No information is available regarding the authentication methods used.",
+      "source_ids": [],
+      "source_reason": "The provided chunks do not detail the authentication methods employed in KYC Tenure.",
+      "source_handles": []
+    }
+  ]
+}

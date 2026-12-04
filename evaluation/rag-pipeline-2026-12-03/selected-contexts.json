@@ -1,0 +1,2520 @@
+[
+  {
+    "language": "es",
+    "query_id": "s01",
+    "method": "bm25",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s01",
+    "method": "semantic",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s01",
+    "method": "hybrid",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s01",
+    "method": "rerank",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s02",
+    "method": "bm25",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s02",
+    "method": "semantic",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s02",
+    "method": "hybrid",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+      "e38f330f-503b-5985-a8df-088cf96472a6"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s02",
+    "method": "rerank",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s03",
+    "method": "bm25",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s03",
+    "method": "semantic",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+      "a84d977c-ba4b-58bb-826f-156de801c70b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s03",
+    "method": "hybrid",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2",
+      "2f451ef1-7f56-59e3-b666-6ecad5dd817b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s03",
+    "method": "rerank",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s04",
+    "method": "bm25",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "a84d977c-ba4b-58bb-826f-156de801c70b",
+      "255c0cde-fa5a-5088-8776-68d495e09238"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s04",
+    "method": "semantic",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "255c0cde-fa5a-5088-8776-68d495e09238"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s04",
+    "method": "hybrid",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "a84d977c-ba4b-58bb-826f-156de801c70b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s04",
+    "method": "rerank",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "2f451ef1-7f56-59e3-b666-6ecad5dd817b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s05",
+    "method": "bm25",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s05",
+    "method": "semantic",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s05",
+    "method": "hybrid",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s05",
+    "method": "rerank",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s06",
+    "method": "bm25",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": []
+  },
+  {
+    "language": "es",
+    "query_id": "s06",
+    "method": "semantic",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s06",
+    "method": "hybrid",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s06",
+    "method": "rerank",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "7ae47662-b045-51e2-8e83-f66767422c8c",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s07",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "c6cd061a-5328-51d0-845e-614502347997",
+      "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+      "fe9cf8ae-2784-51b6-95b8-871f913d3d95"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s07",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s07",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "31894562-73bd-50bc-b5e2-8764f7cedda7",
+      "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s07",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+      "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+      "31894562-73bd-50bc-b5e2-8764f7cedda7",
+      "41de91ca-3706-5de2-ba3e-e77999c477ea"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s08",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "31894562-73bd-50bc-b5e2-8764f7cedda7",
+      "9a64e6f6-cd00-5e33-ad57-18a988bb4264"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s08",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": []
+  },
+  {
+    "language": "es",
+    "query_id": "s08",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "31894562-73bd-50bc-b5e2-8764f7cedda7"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s08",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "31894562-73bd-50bc-b5e2-8764f7cedda7"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s09",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "705c6407-4392-5590-8227-10499393572b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s09",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s09",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "705c6407-4392-5590-8227-10499393572b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s09",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "705c6407-4392-5590-8227-10499393572b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s10",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "705c6407-4392-5590-8227-10499393572b",
+      "bc8e8be4-8135-558c-a2c3-974943ab3bf1"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s10",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s10",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "705c6407-4392-5590-8227-10499393572b",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "bc8e8be4-8135-558c-a2c3-974943ab3bf1"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s10",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "705c6407-4392-5590-8227-10499393572b",
+      "0868f8e3-4779-5d2c-b834-59b86a0120bd"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s11",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "1e540a33-fad4-547d-80bc-f0e36de50723"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s11",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s11",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s11",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "ec0a398a-3146-5964-9977-4c472a40bde1",
+      "1e540a33-fad4-547d-80bc-f0e36de50723",
+      "05647c60-049b-51fe-b907-711d69275b05",
+      "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+      "0808c6db-b1ab-5a13-83f2-591e17507996"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s12",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "1e540a33-fad4-547d-80bc-f0e36de50723",
+      "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+      "05647c60-049b-51fe-b907-711d69275b05"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s12",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "90eee479-f7c9-53c4-b730-04f2d638a856"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s12",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "05647c60-049b-51fe-b907-711d69275b05"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s12",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "0808c6db-b1ab-5a13-83f2-591e17507996"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s13",
+    "method": "bm25",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s13",
+    "method": "semantic",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "fc43d576-4d08-5764-8382-6056650e8741"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s13",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s13",
+    "method": "rerank",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "5459ab01-b6c3-5472-91bb-6342ced20343"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s14",
+    "method": "bm25",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s14",
+    "method": "semantic",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s14",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe",
+      "fded48a5-5116-5f76-9224-84768bc52b83",
+      "fc43d576-4d08-5764-8382-6056650e8741"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s14",
+    "method": "rerank",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "393aaff1-a844-57c8-8376-8a93b3ff59ca",
+      "fded48a5-5116-5f76-9224-84768bc52b83",
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s15",
+    "method": "bm25",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s15",
+    "method": "semantic",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "b87e0322-ab61-5af2-9371-74ee9489b1e7"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s15",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459",
+      "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s15",
+    "method": "rerank",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+      "87eaa593-9599-543a-9aa4-e84a5c603761"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s16",
+    "method": "bm25",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s16",
+    "method": "semantic",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s16",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459",
+      "c627bffc-b5a6-5da7-a7b2-cc138cbf3af3",
+      "65e4705c-3186-59c4-bf42-4f1ad17aa3f4"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s16",
+    "method": "rerank",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s17",
+    "method": "bm25",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s17",
+    "method": "semantic",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "73508c84-212d-5f07-a559-56897468873e",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s17",
+    "method": "hybrid",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "93db2701-125d-551c-8117-4da3eed75a5b"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s17",
+    "method": "rerank",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "93db2701-125d-551c-8117-4da3eed75a5b",
+      "0ff07226-8899-5b6b-afba-97ec5a603c7f"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s18",
+    "method": "bm25",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "9a64e6f6-cd00-5e33-ad57-18a988bb4264",
+      "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+      "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s18",
+    "method": "semantic",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "c67c8072-bd35-5f0f-b648-10ca1234003d"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s18",
+    "method": "hybrid",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s18",
+    "method": "rerank",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "d008db05-2409-57b7-96e9-eb8827d53e6e",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s19",
+    "method": "bm25",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": []
+  },
+  {
+    "language": "es",
+    "query_id": "s19",
+    "method": "semantic",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "6b7f1925-52e2-5b45-b735-cf679827912c",
+      "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+      "4f8df9be-9e73-5ea0-850c-f8022fd6c4bf"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s19",
+    "method": "hybrid",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "6b7f1925-52e2-5b45-b735-cf679827912c",
+      "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+      "4f8df9be-9e73-5ea0-850c-f8022fd6c4bf"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s19",
+    "method": "rerank",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "1a865a82-c02b-546f-be75-baf19c8caef1",
+      "a550f556-5702-529b-af38-9d0719ac8ad7",
+      "e8771e24-7957-5dc6-b746-0b8330d5868f",
+      "f19bdf2f-b11c-5156-b4a0-1fd5cf35a2ed",
+      "58072364-762c-5c42-86dd-6db8f6068846"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s20",
+    "method": "bm25",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "db9a192e-bb6b-5900-afe6-9003aa3b64a2",
+      "9a64e6f6-cd00-5e33-ad57-18a988bb4264"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s20",
+    "method": "semantic",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "c6cd061a-5328-51d0-845e-614502347997",
+      "283d2446-de04-5a34-a9c4-b870a4862661",
+      "d8398359-53d3-5c0a-ad04-0c7762b33cbc"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s20",
+    "method": "hybrid",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+      "9a64e6f6-cd00-5e33-ad57-18a988bb4264",
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "es",
+    "query_id": "s20",
+    "method": "rerank",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "d8398359-53d3-5c0a-ad04-0c7762b33cbc",
+      "c6cd061a-5328-51d0-845e-614502347997"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s01",
+    "method": "bm25",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "ab55ba13-7a5f-5bf7-bae1-dcd8f6ef0e54"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s01",
+    "method": "semantic",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s01",
+    "method": "hybrid",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s01",
+    "method": "rerank",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s02",
+    "method": "bm25",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s02",
+    "method": "semantic",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s02",
+    "method": "hybrid",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s02",
+    "method": "rerank",
+    "scope": {
+      "api": "sim-swap",
+      "versions": [
+        "2.2.0"
+      ]
+    },
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s03",
+    "method": "bm25",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "2f451ef1-7f56-59e3-b666-6ecad5dd817b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s03",
+    "method": "semantic",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+      "a84d977c-ba4b-58bb-826f-156de801c70b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s03",
+    "method": "hybrid",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s03",
+    "method": "rerank",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s04",
+    "method": "bm25",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s04",
+    "method": "semantic",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "2f451ef1-7f56-59e3-b666-6ecad5dd817b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s04",
+    "method": "hybrid",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "51b0ab82-3566-508e-8df1-57f7cac76813"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s04",
+    "method": "rerank",
+    "scope": {
+      "api": "device-swap",
+      "versions": [
+        "1.1.0"
+      ]
+    },
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+      "51b0ab82-3566-508e-8df1-57f7cac76813"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s05",
+    "method": "bm25",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s05",
+    "method": "semantic",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s05",
+    "method": "hybrid",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "93db2701-125d-551c-8117-4da3eed75a5b",
+      "73508c84-212d-5f07-a559-56897468873e"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s05",
+    "method": "rerank",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s06",
+    "method": "bm25",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s06",
+    "method": "semantic",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s06",
+    "method": "hybrid",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "93db2701-125d-551c-8117-4da3eed75a5b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s06",
+    "method": "rerank",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "93db2701-125d-551c-8117-4da3eed75a5b",
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+      "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s07",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "41de91ca-3706-5de2-ba3e-e77999c477ea",
+      "062d308e-f4a7-58e6-8ed1-2778aebfcd72"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s07",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s07",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+      "41de91ca-3706-5de2-ba3e-e77999c477ea"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s07",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+      "41de91ca-3706-5de2-ba3e-e77999c477ea",
+      "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+      "31894562-73bd-50bc-b5e2-8764f7cedda7"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s08",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "41de91ca-3706-5de2-ba3e-e77999c477ea",
+      "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+      "31894562-73bd-50bc-b5e2-8764f7cedda7"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s08",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": []
+  },
+  {
+    "language": "en",
+    "query_id": "s08",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "31894562-73bd-50bc-b5e2-8764f7cedda7"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s08",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-match",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "31894562-73bd-50bc-b5e2-8764f7cedda7",
+      "c6cd061a-5328-51d0-845e-614502347997"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s09",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s09",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s09",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "705c6407-4392-5590-8227-10499393572b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s09",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+      "705c6407-4392-5590-8227-10499393572b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s10",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s10",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s10",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s10",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-fill-in",
+      "versions": [
+        "0.5.0"
+      ]
+    },
+    "source_ids": [
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+      "463efd5d-df96-5688-9df5-011f09362ab5"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s11",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "95b04201-d2f0-5c43-88e4-1293e9c35d50"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s11",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s11",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "05647c60-049b-51fe-b907-711d69275b05"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s11",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "0808c6db-b1ab-5a13-83f2-591e17507996",
+      "1e540a33-fad4-547d-80bc-f0e36de50723"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s12",
+    "method": "bm25",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "c7d6e55b-af0a-5ad8-95a0-036dda251914"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s12",
+    "method": "semantic",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s12",
+    "method": "hybrid",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s12",
+    "method": "rerank",
+    "scope": {
+      "api": "kyc-tenure",
+      "versions": [
+        "0.3.0"
+      ]
+    },
+    "source_ids": [
+      "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+      "ee00e851-e635-5fb6-8272-740fd2d9957a",
+      "90eee479-f7c9-53c4-b730-04f2d638a856",
+      "0808c6db-b1ab-5a13-83f2-591e17507996"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s13",
+    "method": "bm25",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s13",
+    "method": "semantic",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "5459ab01-b6c3-5472-91bb-6342ced20343"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s13",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s13",
+    "method": "rerank",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "5459ab01-b6c3-5472-91bb-6342ced20343"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s14",
+    "method": "bm25",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s14",
+    "method": "semantic",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "fc43d576-4d08-5764-8382-6056650e8741",
+      "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe",
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s14",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s14",
+    "method": "rerank",
+    "scope": {
+      "api": "location-retrieval",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "e8ff055b-584b-5ada-a6a3-474b7dc0add3"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s15",
+    "method": "bm25",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "87eaa593-9599-543a-9aa4-e84a5c603761"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s15",
+    "method": "semantic",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "66ff29a7-7aff-5c3d-9605-597de2939878"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s15",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "b87e0322-ab61-5af2-9371-74ee9489b1e7"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s15",
+    "method": "rerank",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "66ff29a7-7aff-5c3d-9605-597de2939878"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s16",
+    "method": "bm25",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s16",
+    "method": "semantic",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s16",
+    "method": "hybrid",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s16",
+    "method": "rerank",
+    "scope": {
+      "api": "location-verification",
+      "versions": [
+        "3.1.0"
+      ]
+    },
+    "source_ids": [
+      "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+      "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+      "be4cf301-9da3-563b-a8fb-cef91f20a459",
+      "c627bffc-b5a6-5da7-a7b2-cc138cbf3af3",
+      "a345d518-c6d4-5916-905b-cc4621a7eee2"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s17",
+    "method": "bm25",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+      "0ff07226-8899-5b6b-afba-97ec5a603c7f"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s17",
+    "method": "semantic",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "73508c84-212d-5f07-a559-56897468873e",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s17",
+    "method": "hybrid",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "93db2701-125d-551c-8117-4da3eed75a5b"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s17",
+    "method": "rerank",
+    "scope": {
+      "api": "number-verification",
+      "versions": [
+        "2.1.1"
+      ]
+    },
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "93db2701-125d-551c-8117-4da3eed75a5b",
+      "73508c84-212d-5f07-a559-56897468873e",
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s18",
+    "method": "bm25",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s18",
+    "method": "semantic",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "c67c8072-bd35-5f0f-b648-10ca1234003d"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s18",
+    "method": "hybrid",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s18",
+    "method": "rerank",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "d008db05-2409-57b7-96e9-eb8827d53e6e",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s19",
+    "method": "bm25",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+      "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s19",
+    "method": "semantic",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "1a865a82-c02b-546f-be75-baf19c8caef1",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s19",
+    "method": "hybrid",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "1a865a82-c02b-546f-be75-baf19c8caef1",
+      "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "8bfcaab4-f629-55ca-a454-64287fc62603"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s19",
+    "method": "rerank",
+    "scope": {
+      "api": null,
+      "versions": []
+    },
+    "source_ids": [
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+      "7c43b498-75e8-5788-9102-760e177e71e1",
+      "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+      "1428f38c-1470-5aba-87f8-e81a4712bb94",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s20",
+    "method": "bm25",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": []
+  },
+  {
+    "language": "en",
+    "query_id": "s20",
+    "method": "semantic",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "283d2446-de04-5a34-a9c4-b870a4862661"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s20",
+    "method": "hybrid",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a1f17140-b301-52e3-ad0d-705d73abd025"
+    ]
+  },
+  {
+    "language": "en",
+    "query_id": "s20",
+    "method": "rerank",
+    "scope": {
+      "api": null,
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "source_ids": [
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "c6cd061a-5328-51d0-845e-614502347997"
+    ]
+  }
+]

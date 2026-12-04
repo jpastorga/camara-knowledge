@@ -1,0 +1,44 @@
+{
+  "collected_at": "2026-12-03T20:28:00.529436+00:00",
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "vector_version": "0.8.2",
+  "defaults": {
+    "ef_search": "40",
+    "iterative_scan": "off"
+  },
+  "table_indexes": [
+    [
+      "ck_chunks_pkey",
+      "CREATE UNIQUE INDEX ck_chunks_pkey ON public.ck_chunks USING btree (id)"
+    ],
+    [
+      "ck_chunks_filters",
+      "CREATE INDEX ck_chunks_filters ON public.ck_chunks USING btree (snapshot_id, api, version)"
+    ],
+    [
+      "ck_chunks_embedding",
+      "CREATE INDEX ck_chunks_embedding ON public.ck_chunks USING hnsw (embedding vector_cosine_ops)"
+    ]
+  ],
+  "snapshot_counts": [
+    [
+      "96a941a6-8383-520b-91a2-af464a914155",
+      322
+    ],
+    [
+      "bd8e1149-9332-5246-9cac-cf2419fd2b3e",
+      578
+    ],
+    [
+      "cd6092c2-ccf0-592a-aeeb-12962fade770",
+      589
+    ]
+  ],
+  "dense_function_definition": "CREATE OR REPLACE FUNCTION public.ck_search_dense(p_snapshot uuid, p_embedding vector, p_api text DEFAULT NULL::text, p_version text DEFAULT NULL::text, p_count integer DEFAULT 50)\n RETURNS TABLE(id uuid, api text, version text, title text, content text, source_url text, score double precision)\n LANGUAGE sql\n STABLE\n SET search_path TO 'public', 'extensions'\nAS $function$\n select c.id,c.api,c.version,c.title,c.content,c.source_url,(1-(c.embedding <=> p_embedding))::double precision\n from ck_chunks c where c.snapshot_id=p_snapshot and (p_api is null or c.api=p_api) and (p_version is null or c.version=p_version)\n order by c.embedding <=> p_embedding,c.id limit least(greatest(p_count,1),100);\n$function$\n",
+  "transaction": "REPEATABLE READ READ ONLY",
+  "persistent_changes": false,
+  "source_sha256": "8cf9f7b8efc48e52f7f0541ea417367093e6548a166f438d958d3a7b56330c2b",
+  "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+  "dense_cache_sha256": "6cdd5d515c1566a637d7d3e3a734b4b6cb3e0b264eb4eec0a673bd2d1df931cd",
+  "timing": "One EXPLAIN ANALYZE per case, followed by a SELECT to obtain ids; server time, no network. Not a repeated load benchmark."
+}

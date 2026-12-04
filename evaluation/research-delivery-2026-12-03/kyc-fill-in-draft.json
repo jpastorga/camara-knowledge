@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "question_es": "En KYC Fill-in 0.5.0, ¿cuál es el formato del campo phoneNumber?",
+      "question_en": "In KYC Fill-in 0.5.0, what is the format of the phoneNumber field?",
+      "category": "point_fact",
+      "family": "field_format",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The phoneNumber field must be formatted in international format according to the E.164 standard, prefixed with '+'.",
+      "source_ids": [
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1"
+      ],
+      "source_reason": "The request body specifies the format for the phoneNumber field.",
+      "source_handles": [
+        "v0.5.0-C013"
+      ]
+    },
+    {
+      "question_es": "En KYC Fill-in 0.5.0, ¿qué tipo de datos se espera en el campo idDocumentType?",
+      "question_en": "In KYC Fill-in 0.5.0, what type of data is expected in the idDocumentType field?",
+      "category": "point_fact",
+      "family": "field_type",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The idDocumentType field expects a string that can be one of the following: passport, national_id_card, residence_permit, diplomatic_id, driver_licence, social_security_id, or other.",
+      "source_ids": [
+        "463efd5d-df96-5688-9df5-011f09362ab5"
+      ],
+      "source_reason": "The schema for the idDocumentType field is defined in the response.",
+      "source_handles": [
+        "v0.5.0-C004"
+      ]
+    },
+    {
+      "question_es": "En KYC Fill-in 0.5.0, ¿qué representa el campo nationality?",
+      "question_en": "In KYC Fill-in 0.5.0, what does the nationality field represent?",
+      "category": "point_fact",
+      "family": "field_description",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The nationality field represents the ISO 3166-1 alpha-2 code of the customer’s nationality.",
+      "source_ids": [
+        "e5741d86-e049-529d-b453-959dbba51f52"
+      ],
+      "source_reason": "The description of the nationality field is provided in the schema.",
+      "source_handles": [
+        "v0.5.0-C019"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se estructura la respuesta 200 en KYC Fill-in 0.5.0?",
+      "question_en": "How is the 200 response structured in KYC Fill-in 0.5.0?",
+      "category": "schema_structure",
+      "family": "response_structure",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The 200 response is structured as an object containing fields such as phoneNumber, idDocument, idDocumentType, etc.",
+      "source_ids": [
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+      ],
+      "source_reason": "The response structure is detailed in the 200 response content.",
+      "source_handles": [
+        "v0.5.0-C009"
+      ]
+    },
+    {
+      "question_es": "¿Qué campos se incluyen en la respuesta 200 de KYC Fill-in 0.5.0?",
+      "question_en": "What fields are included in the 200 response of KYC Fill-in 0.5.0?",
+      "category": "schema_structure",
+      "family": "response_fields",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The 200 response includes fields such as phoneNumber, idDocument, idDocumentType, idDocumentExpiryDate, name, givenName, familyName, etc.",
+      "source_ids": [
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+      ],
+      "source_reason": "The fields included in the response are specified in the schema.",
+      "source_handles": [
+        "v0.5.0-C009"
+      ]
+    },
+    {
+      "question_es": "¿Cuál es la estructura del cuerpo de la solicitud en KYC Fill-in 0.5.0?",
+      "question_en": "What is the structure of the request body in KYC Fill-in 0.5.0?",
+      "category": "schema_structure",
+      "family": "request_structure",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The request body is structured as an object containing the phoneNumber field, which is required and must be formatted according to E.164.",
+      "source_ids": [
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1"
+      ],
+      "source_reason": "The structure of the request body is defined in the request section.",
+      "source_handles": [
+        "v0.5.0-C013"
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en el campo nationality entre KYC Fill-in 0.4.1 y 0.5.0?",
+      "question_en": "What changes were made to the nationality field between KYC Fill-in 0.4.1 and 0.5.0?",
+      "category": "version_comparison",
+      "family": "field_changes",
+      "target_versions": [
+        "0.4.1",
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The definition of the nationality field remained unchanged between versions 0.4.1 and 0.5.0.",
+      "source_ids": [
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "e5741d86-e049-529d-b453-959dbba51f52"
+      ],
+      "source_reason": "The definition of the nationality field is compared across both versions.",
+      "source_handles": [
+        "v0.4.1-C015",
+        "v0.5.0-C019"
+      ]
+    },
+    {
+      "question_es": "¿Se modificó el formato del campo phoneNumber entre KYC Fill-in 0.4.1 y 0.5.0?",
+      "question_en": "Was the format of the phoneNumber field modified between KYC Fill-in 0.4.1 and 0.5.0?",
+      "category": "version_comparison",
+      "family": "field_format_changes",
+      "target_versions": [
+        "0.4.1",
+        "0.5.0"
+      ],
+      "expected_answer_draft": "Yes, the phoneNumber field's maximum length was changed from unspecified to 16 characters in version 0.5.0.",
+      "source_ids": [
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "463efd5d-df96-5688-9df5-011f09362ab5"
+      ],
+      "source_reason": "The format and constraints of the phoneNumber field are detailed in both versions.",
+      "source_handles": [
+        "v0.4.1-C015",
+        "v0.5.0-C004"
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en la respuesta 200 entre KYC Fill-in 0.4.1 y 0.5.0?",
+      "question_en": "What changes were made to the 200 response between KYC Fill-in 0.4.1 and 0.5.0?",
+      "category": "version_comparison",
+      "family": "response_changes",
+      "target_versions": [
+        "0.4.1",
+        "0.5.0"
+      ],
+      "expected_answer_draft": "The response structure was updated to include additional fields such as bankAccountNumber in version 0.5.0.",
+      "source_ids": [
+        "485974bb-924d-5da8-a38b-5bd8400c54ca",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5"
+      ],
+      "source_reason": "The changes in the response structure are documented in both versions.",
+      "source_handles": [
+        "v0.4.1-C005",
+        "v0.5.0-C009"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se maneja la autenticación en KYC Fill-in 0.5.0?",
+      "question_en": "How is authentication handled in KYC Fill-in 0.5.0?",
+      "category": "multi_step",
+      "family": "authentication",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "Authentication is handled using OpenID Connect, requiring specific scopes for accessing various fields.",
+      "source_ids": [
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "8f1c5552-12ee-597a-b87e-10d79b3775d6"
+      ],
+      "source_reason": "The overview and response sections detail the authentication requirements.",
+      "source_handles": [
+        "v0.5.0-C020",
+        "v0.5.0-C011"
+      ]
+    },
+    {
+      "question_es": "¿Qué sucede si se proporciona un número de teléfono no asociado en KYC Fill-in 0.5.0?",
+      "question_en": "What happens if a non-associated phone number is provided in KYC Fill-in 0.5.0?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "If a non-associated phone number is provided, a 404 response with the code IDENTIFIER_NOT_FOUND will be returned.",
+      "source_ids": [
+        "48d34eb7-799d-5864-9d57-4cec57a7db99",
+        "e5741d86-e049-529d-b453-959dbba51f52"
+      ],
+      "source_reason": "The error handling for non-associated identifiers is specified in the response sections.",
+      "source_handles": [
+        "v0.5.0-C006",
+        "v0.5.0-C019"
+      ]
+    },
+    {
+      "question_es": "¿Qué ocurre si se envía un número de teléfono en KYC Fill-in 0.5.0 que ya está asociado?",
+      "question_en": "What happens if a phone number that is already associated is sent in KYC Fill-in 0.5.0?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "expected_answer_draft": "If an explicit phone number is provided when one is already associated, a 422 response with the code UNNECESSARY_IDENTIFIER will be returned.",
+      "source_ids": [
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "e5741d86-e049-529d-b453-959dbba51f52"
+      ],
+      "source_reason": "The error handling for unnecessary identifiers is detailed in the response sections.",
+      "source_handles": [
+        "v0.5.0-C018",
+        "v0.5.0-C019"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se requiere para la autenticación en KYC Fill-in?",
+      "question_en": "What information is required for authentication in KYC Fill-in?",
+      "category": "out_of_scope",
+      "family": "authentication_details",
+      "target_versions": [],
+      "expected_answer_draft": "The specific authentication details are not provided in the available documentation.",
+      "source_ids": [],
+      "source_reason": "The documentation does not specify the exact authentication details required.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué tipos de errores se pueden manejar en KYC Fill-in?",
+      "question_en": "What types of errors can be handled in KYC Fill-in?",
+      "category": "out_of_scope",
+      "family": "error_types",
+      "target_versions": [],
+      "expected_answer_draft": "The documentation does not provide a comprehensive list of error types that can be handled.",
+      "source_ids": [],
+      "source_reason": "The available documentation does not specify all possible error types.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué información se necesita para el registro de un nuevo usuario en KYC Fill-in?",
+      "question_en": "What information is needed for registering a new user in KYC Fill-in?",
+      "category": "out_of_scope",
+      "family": "user_registration",
+      "target_versions": [],
+      "expected_answer_draft": "The documentation does not include details about user registration requirements.",
+      "source_ids": [],
+      "source_reason": "User registration details are not covered in the provided documentation.",
+      "source_handles": []
+    }
+  ]
+}

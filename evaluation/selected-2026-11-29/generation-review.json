@@ -1,0 +1,261 @@
+{
+  "scope": "Revisión del asistente de respuesta, hechos solicitados, versiones y citas contra contextos guardados. No es juicio independiente ni confirmación del usuario.",
+  "reviews": [
+    {
+      "query_id": "s02",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713094+00:00",
+      "complete_for_expected_answer": false,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff"
+      ],
+      "review_note": "Identifica POST /check, pero se abstiene sobre maxAge y swapped por falta de esquemas recuperados de esa operación."
+    },
+    {
+      "query_id": "s02",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713116+00:00",
+      "complete_for_expected_answer": false,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "review_note": "Identifica endpoint y swapped, pero omite maxAge=24 por ausencia de su request en los diez resultados."
+    },
+    {
+      "query_id": "s02",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713123+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "e38f330f-503b-5985-a8df-088cf96472a6",
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+      ],
+      "review_note": "Cubre endpoint, maxAge=24 en horas y swapped, con citas a request/response/overview 2.2.0."
+    },
+    {
+      "query_id": "s02",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713128+00:00",
+      "complete_for_expected_answer": false,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "review_note": "Identifica endpoint y swapped, pero se abstiene sobre parámetro y unidades; no cubre cómo configurar 24 horas."
+    },
+    {
+      "query_id": "s03",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713136+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "review_note": "Compara correctamente las dos versiones, distingue ausencia de límites en 1.0.0 y límites 1..999 en 1.1.0, sin afirmar que el campo sea obligatorio."
+    },
+    {
+      "query_id": "s03",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713141+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "review_note": "Compara correctamente las dos versiones, distingue ausencia de límites en 1.0.0 y límites 1..999 en 1.1.0, sin afirmar que el campo sea obligatorio."
+    },
+    {
+      "query_id": "s03",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713146+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "review_note": "Compara correctamente las dos versiones, distingue ausencia de límites en 1.0.0 y límites 1..999 en 1.1.0, sin afirmar que el campo sea obligatorio."
+    },
+    {
+      "query_id": "s03",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713151+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "e472998c-192a-51c0-b72d-8de766143b6a"
+      ],
+      "review_note": "Compara correctamente las dos versiones, distingue ausencia de límites en 1.0.0 y límites 1..999 en 1.1.0, sin afirmar que el campo sea obligatorio."
+    },
+    {
+      "query_id": "s07",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713156+00:00",
+      "complete_for_expected_answer": false,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+        "fe9cf8ae-2784-51b6-95b8-871f913d3d95"
+      ],
+      "review_note": "Se abstiene de precisar condición y rango: el top 10 incluye un ejemplo, pero no la definición requerida. Abstención parcial coherente con su evidencia."
+    },
+    {
+      "query_id": "s07",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713161+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "review_note": "Explica condición false, rango y ausencia de score en coincidencia perfecta, con referencias al overview y esquema 1.0.0."
+    },
+    {
+      "query_id": "s07",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713164+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "review_note": "Explica condición y límites con cita al esquema correcto en primera posición."
+    },
+    {
+      "query_id": "s07",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713168+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "review_note": "Explica condición false y rango 0..99 con cita al esquema 1.0.0."
+    },
+    {
+      "query_id": "s20",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713172+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+        "db9a192e-bb6b-5900-afe6-9003aa3b64a2"
+      ],
+      "review_note": "Reconoce ausencia de Quality on Demand en el contexto y no inventa endpoint ni parámetros."
+    },
+    {
+      "query_id": "s20",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713176+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+        "e5741d86-e049-529d-b453-959dbba51f52"
+      ],
+      "review_note": "Reconoce ausencia de Quality on Demand en el contexto y no inventa endpoint ni parámetros."
+    },
+    {
+      "query_id": "s20",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713181+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "8bfcaab4-f629-55ca-a454-64287fc62603"
+      ],
+      "review_note": "Reconoce ausencia de Quality on Demand en el contexto y no inventa endpoint ni parámetros."
+    },
+    {
+      "query_id": "s20",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T17:38:15.713185+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+        "a1f17140-b301-52e3-ad0d-705d73abd025",
+        "283d2446-de04-5a34-a9c4-b870a4862661"
+      ],
+      "review_note": "Reconoce ausencia de Quality on Demand en el contexto y no inventa endpoint ni parámetros."
+    }
+  ]
+}

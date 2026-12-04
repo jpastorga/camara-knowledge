@@ -1,0 +1,13 @@
+id,condition,query_id,method,diagnosis,evidence_file
+E01,es,s06,rerank,El reranker omitió positivos que sí estaban en sus 30 candidatos; contrastar candidate-diagnostic.json.,evaluation/selected-2026-11-29/rankings.json
+E02,es,s02,semantic,"El top-5 no reunió los chunks necesarios de operación, entrada y salida; medir cobertura, no solo primera coincidencia.",evaluation/selected-2026-11-29/rankings.json
+E03,es,s03,semantic,"Los dos positivos de la comparación están en top-5, pero otras versiones quedan antes; nDCG=0,5013 pese a Recall@5=1.",evaluation/selected-2026-11-29/rankings.json
+E04,es,s14,semantic,La paráfrasis comparte qrels con s13 y desplaza el relevante fuera de top-5; no inferir invariancia semántica.,evaluation/selected-2026-11-29/rankings.json
+E05,en,s07,bm25,El ranking sin filtros incluye versiones incompatibles y otras APIs; el top-10 no contiene el positivo del alcance pedido.,evaluation/selected-2026-11-29-en/rankings.json
+E06,en,s13,bm25,El chunk con la regla pedida queda fuera de top-5; los resultados anteriores no bastan para las unidades y ausencia/cero.,evaluation/selected-2026-11-29-en/rankings.json
+E07,en,s14,semantic,"La reformulación pierde posiciones del mismo positivo conocido, incluso usando embeddings.",evaluation/selected-2026-11-29-en/rankings.json
+E08,en,s15,bm25,El ranking léxico sin filtro no recuperó el positivo de la versión nombrada en top-10.,evaluation/selected-2026-11-29-en/rankings.json
+E09,camelcase,s08,bm25,"La expansión de identificadores por sí sola empeoró s08: nDCG@10 0,2943→0 y Recall@10 0,5→0, con los demás parámetros fijos.",evaluation/ir-understanding-2026-12-03/tokenization-per-query.csv
+E10,gate,s18,hybrid,El gate aceptó evidencia parcial de un contrato para una pregunta por eventos reales de un abonado; su propia razón reconoce que no tiene esos eventos.,evaluation/rag-pipeline-2026-12-03/evidence-gate.json
+E11,position,s07,rerank,"Con los candidatos en reverso, el proveedor agotó 1500 tokens de salida y no completó el ranking; el fallo no se contó como éxito.",evaluation/rag-pipeline-2026-12-03/position-sensitivity.json
+E12,version_selection,s11,hybrid,La selección sin filtro de versión introduce varias versiones de una operación; la medición por consulta cuantifica los lugares ocupados.,evaluation/rag-pipeline-2026-12-03/version-redundancy-per-query.csv

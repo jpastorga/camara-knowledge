@@ -1,0 +1,1424 @@
+[
+  {
+    "query_id": "s02",
+    "method": "bm25",
+    "question": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        8
+      ],
+      "reason": "The chunks provide the necessary information for the SIM Swap API version 2.2.0. Chunk 1 specifies the endpoint '/check' for checking SIM swaps, and chunk 8 describes how to configure the period using the 'maxAge' field in hours. Additionally, it confirms that the response includes a 'swapped' field indicating whether a SIM swap has occurred."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        8
+      ],
+      "reason": "The chunks provide the necessary information for the SIM Swap API version 2.2.0. Chunk 1 specifies the endpoint '/check' for checking SIM swaps, and chunk 8 describes how to configure the period using the 'maxAge' field in hours. Additionally, it confirms that the response includes a 'swapped' field indicating whether a SIM swap has occurred."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "95886148-509f-52e1-839c-84be93f359b3",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "3fb134b4-9668-5828-aa71-88e67cdd1883",
+      "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142"
+    ],
+    "gate_ms": 2767.5022589974105,
+    "gate_usage": {
+      "prompt_tokens": 3845,
+      "completion_tokens": 102,
+      "total_tokens": 3947,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s02",
+    "method": "semantic",
+    "question": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        5
+      ],
+      "reason": "Chunk 5 provides the endpoint for checking SIM swaps in version 2.2.0, but it does not specify how to configure the period for the check or the exact field that returns the result."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        5
+      ],
+      "reason": "Chunk 5 provides the endpoint for checking SIM swaps in version 2.2.0, but it does not specify how to configure the period for the check or the exact field that returns the result."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "3fb134b4-9668-5828-aa71-88e67cdd1883",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+      "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+      "cdb1949d-6af1-53ed-a485-d374c6b73945"
+    ],
+    "gate_ms": 1899.3077280465513,
+    "gate_usage": {
+      "prompt_tokens": 3762,
+      "completion_tokens": 64,
+      "total_tokens": 3826,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s02",
+    "method": "hybrid",
+    "question": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        3,
+        9
+      ],
+      "reason": "Chunk 3 provides the endpoint '/check' for version 2.2.0, and chunk 9 specifies the configuration for the period (maxAge) which can be set in hours. Both chunks confirm that the response includes the 'swapped' field indicating whether a SIM swap has occurred."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        3,
+        9
+      ],
+      "reason": "Chunk 3 provides the endpoint '/check' for version 2.2.0, and chunk 9 specifies the configuration for the period (maxAge) which can be set in hours. Both chunks confirm that the response includes the 'swapped' field indicating whether a SIM swap has occurred."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "3fb134b4-9668-5828-aa71-88e67cdd1883",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+      "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "84743f5c-093d-5347-9ccc-c4186255f389"
+    ],
+    "gate_ms": 2385.747011983767,
+    "gate_usage": {
+      "prompt_tokens": 3910,
+      "completion_tokens": 87,
+      "total_tokens": 3997,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s02",
+    "method": "rerank",
+    "question": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide the necessary information for the SIM Swap API version 2.2.0. Specifically, chunk 1 describes the endpoint '/check' that allows checking for a SIM swap, how to configure the period using the 'maxAge' parameter, and chunk 2 confirms that the response includes a 'swapped' field indicating whether a SIM swap has occurred."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide the necessary information for the SIM Swap API version 2.2.0. Specifically, chunk 1 describes the endpoint '/check' that allows checking for a SIM swap, how to configure the period using the 'maxAge' parameter, and chunk 2 confirms that the response includes a 'swapped' field indicating whether a SIM swap has occurred."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+      "84743f5c-093d-5347-9ccc-c4186255f389",
+      "32180415-589b-5a1f-872a-40f657562f88",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "3fb134b4-9668-5828-aa71-88e67cdd1883",
+      "032bd081-8921-5d02-a219-9adb18368c0d",
+      "482e01e6-2257-562a-997f-208a4781b5a6",
+      "4060ed3d-0e4e-5911-8ad6-a2fefe961868"
+    ],
+    "gate_ms": 2223.1660439865664,
+    "gate_usage": {
+      "prompt_tokens": 3730,
+      "completion_tokens": 101,
+      "total_tokens": 3831,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s03",
+    "method": "bm25",
+    "question": "En Device Swap, ¿qué cambió en la definición y los límites de monitoredPeriod de POST /retrieve-date entre 1.0.0 y 1.1.0?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        3
+      ],
+      "reason": "The chunks provide the definitions and descriptions of the 'monitoredPeriod' field for both versions 1.0.0 and 1.1.0 of the Device Swap API. The differences in the definitions and limits of 'monitoredPeriod' are clearly outlined, fulfilling the requirements of the question."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        3
+      ],
+      "reason": "The chunks provide the definitions and descriptions of the 'monitoredPeriod' field for both versions 1.0.0 and 1.1.0 of the Device Swap API. The differences in the definitions and limits of 'monitoredPeriod' are clearly outlined, fulfilling the requirements of the question."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+      "d008db05-2409-57b7-96e9-eb8827d53e6e",
+      "59e4fa26-b398-51ea-b5b1-db4c82504274",
+      "6b1c0f44-017a-54c6-92a7-b4199f22629f"
+    ],
+    "gate_ms": 2666.6652869898826,
+    "gate_usage": {
+      "prompt_tokens": 5223,
+      "completion_tokens": 88,
+      "total_tokens": 5311,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s03",
+    "method": "semantic",
+    "question": "En Device Swap, ¿qué cambió en la definición y los límites de monitoredPeriod de POST /retrieve-date entre 1.0.0 y 1.1.0?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        4,
+        5
+      ],
+      "reason": "The chunks provide information about the monitoredPeriod in both versions 1.0.0 and 1.1.0, but do not explicitly state the changes between these versions. The descriptions of monitoredPeriod in both versions are present, but without a direct comparison or indication of what changed."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        4,
+        5
+      ],
+      "reason": "The chunks provide information about the monitoredPeriod in both versions 1.0.0 and 1.1.0, but do not explicitly state the changes between these versions. The descriptions of monitoredPeriod in both versions are present, but without a direct comparison or indication of what changed."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+      "9e4078ff-3f60-5702-ba87-29d14d82479f",
+      "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "75077687-a9fb-5508-926a-710971d78b6c",
+      "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+      "a84d977c-ba4b-58bb-826f-156de801c70b"
+    ],
+    "gate_ms": 2141.1773250438273,
+    "gate_usage": {
+      "prompt_tokens": 4746,
+      "completion_tokens": 84,
+      "total_tokens": 4830,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s03",
+    "method": "hybrid",
+    "question": "En Device Swap, ¿qué cambió en la definición y los límites de monitoredPeriod de POST /retrieve-date entre 1.0.0 y 1.1.0?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        3
+      ],
+      "reason": "The chunks provide the definitions and descriptions of the 'monitoredPeriod' for both versions 1.0.0 and 1.1.0 of the Device Swap API. The differences in the definition and limits of 'monitoredPeriod' are clearly outlined, showing that in version 1.1.0 it is described as an optional timeframe in days for device change supervision, while in version 1.0.0 it is similarly described but with slightly different wording. Both versions specify the type as integer and provide a range for the values."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        3
+      ],
+      "reason": "The chunks provide the definitions and descriptions of the 'monitoredPeriod' for both versions 1.0.0 and 1.1.0 of the Device Swap API. The differences in the definition and limits of 'monitoredPeriod' are clearly outlined, showing that in version 1.1.0 it is described as an optional timeframe in days for device change supervision, while in version 1.0.0 it is similarly described but with slightly different wording. Both versions specify the type as integer and provide a range for the values."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+      "9e4078ff-3f60-5702-ba87-29d14d82479f",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4"
+    ],
+    "gate_ms": 2774.2055049166083,
+    "gate_usage": {
+      "prompt_tokens": 5262,
+      "completion_tokens": 138,
+      "total_tokens": 5400,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s03",
+    "method": "rerank",
+    "question": "En Device Swap, ¿qué cambió en la definición y los límites de monitoredPeriod de POST /retrieve-date entre 1.0.0 y 1.1.0?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide detailed information about the definition and limits of 'monitoredPeriod' in the POST /retrieve-date API for both versions 1.0.0 and 1.1.0. Specifically, the changes in the description of 'monitoredPeriod' between these versions are clearly outlined, indicating how it is used in the response and its implications."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide detailed information about the definition and limits of 'monitoredPeriod' in the POST /retrieve-date API for both versions 1.0.0 and 1.1.0. Specifically, the changes in the description of 'monitoredPeriod' between these versions are clearly outlined, indicating how it is used in the response and its implications."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+      "e472998c-192a-51c0-b72d-8de766143b6a",
+      "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "75077687-a9fb-5508-926a-710971d78b6c",
+      "255c0cde-fa5a-5088-8776-68d495e09238",
+      "150c8182-6287-5572-81c2-211d7f126f2f",
+      "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2"
+    ],
+    "gate_ms": 2305.83692190703,
+    "gate_usage": {
+      "prompt_tokens": 5158,
+      "completion_tokens": 99,
+      "total_tokens": 5257,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s07",
+    "method": "bm25",
+    "question": "En KYC Match 1.0.0, ¿cuándo se devuelve emailMatchScore y cuál es su rango permitido?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        5,
+        9
+      ],
+      "reason": "The chunks provide information about the 'emailMatchScore' in the KYC Match API version 1.0.0, including when it is returned (only when the corresponding match field is false) and its allowed range (minimum 0, maximum 99)."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        5,
+        9
+      ],
+      "reason": "The chunks provide information about the 'emailMatchScore' in the KYC Match API version 1.0.0, including when it is returned (only when the corresponding match field is false) and its allowed range (minimum 0, maximum 99)."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "151e3444-73c6-5552-b4c3-327bec6de27d",
+      "7c43b498-75e8-5788-9102-760e177e71e1",
+      "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+      "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+      "41de91ca-3706-5de2-ba3e-e77999c477ea",
+      "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+      "d81e63d8-c179-5303-8b11-a7799ea629ed",
+      "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+      "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+      "337ebc75-29af-5980-bd45-b490ba9a7de6"
+    ],
+    "gate_ms": 2229.394692927599,
+    "gate_usage": {
+      "prompt_tokens": 13396,
+      "completion_tokens": 81,
+      "total_tokens": 13477,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s07",
+    "method": "semantic",
+    "question": "En KYC Match 1.0.0, ¿cuándo se devuelve emailMatchScore y cuál es su rango permitido?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        4
+      ],
+      "reason": "Chunk 4 provides the required information for KYC Match version 1.0.0, stating that 'emailMatchScore' is returned when 'emailMatch' is false, and specifies the allowed range for 'emailMatchScore' as minimum 0 and maximum 99."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        4
+      ],
+      "reason": "Chunk 4 provides the required information for KYC Match version 1.0.0, stating that 'emailMatchScore' is returned when 'emailMatch' is false, and specifies the allowed range for 'emailMatchScore' as minimum 0 and maximum 99."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "841922db-3b88-5547-b656-a03aaf531ea7",
+      "1d102726-4c6b-5023-bd5e-f22504a1fb3d",
+      "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+      "f6f93a51-e431-52be-882b-6a826779c292",
+      "3b4c1636-a704-5d0c-aeb6-eed775aa0294",
+      "e73b3f40-55fa-512f-89e8-c69ef12b32cb",
+      "ca046117-decf-53ff-af36-70c45fb6b60e",
+      "31cd3363-2ad4-5114-b717-a3da82efd9cb",
+      "337ebc75-29af-5980-bd45-b490ba9a7de6"
+    ],
+    "gate_ms": 2107.9816150013357,
+    "gate_usage": {
+      "prompt_tokens": 8508,
+      "completion_tokens": 80,
+      "total_tokens": 8588,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s07",
+    "method": "hybrid",
+    "question": "En KYC Match 1.0.0, ¿cuándo se devuelve emailMatchScore y cuál es su rango permitido?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        3
+      ],
+      "reason": "Chunk 3 provides the required information for KYC Match version 1.0.0, stating that 'emailMatchScore' is returned only when 'emailMatch' is false, and specifies the allowed range for 'emailMatchScore' as minimum 0 and maximum 99."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        3
+      ],
+      "reason": "Chunk 3 provides the required information for KYC Match version 1.0.0, stating that 'emailMatchScore' is returned only when 'emailMatch' is false, and specifies the allowed range for 'emailMatchScore' as minimum 0 and maximum 99."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+      "841922db-3b88-5547-b656-a03aaf531ea7",
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+      "41de91ca-3706-5de2-ba3e-e77999c477ea",
+      "1d102726-4c6b-5023-bd5e-f22504a1fb3d",
+      "337ebc75-29af-5980-bd45-b490ba9a7de6",
+      "ca046117-decf-53ff-af36-70c45fb6b60e",
+      "d81e63d8-c179-5303-8b11-a7799ea629ed",
+      "b940333a-fdc6-5da3-b146-d55e4d858380",
+      "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683"
+    ],
+    "gate_ms": 2415.202268981375,
+    "gate_usage": {
+      "prompt_tokens": 12047,
+      "completion_tokens": 81,
+      "total_tokens": 12128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s07",
+    "method": "rerank",
+    "question": "En KYC Match 1.0.0, ¿cuándo se devuelve emailMatchScore y cuál es su rango permitido?",
+    "answerable_in_corpus": true,
+    "abstains": false,
+    "classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1
+      ],
+      "reason": "The chunk provides detailed information about the `emailMatchScore` in version 1.0.0, including when it is returned (only when the corresponding `emailMatch` field is `false`) and its allowed range (minimum 0, maximum 99)."
+    },
+    "raw_classification": {
+      "status": "sufficient",
+      "supporting_indices": [
+        1
+      ],
+      "reason": "The chunk provides detailed information about the `emailMatchScore` in version 1.0.0, including when it is returned (only when the corresponding `emailMatch` field is `false`) and its allowed range (minimum 0, maximum 99)."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+      "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+      "841922db-3b88-5547-b656-a03aaf531ea7",
+      "1d102726-4c6b-5023-bd5e-f22504a1fb3d",
+      "e73b3f40-55fa-512f-89e8-c69ef12b32cb",
+      "3b4c1636-a704-5d0c-aeb6-eed775aa0294",
+      "f6f93a51-e431-52be-882b-6a826779c292",
+      "41de91ca-3706-5de2-ba3e-e77999c477ea",
+      "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+      "31894562-73bd-50bc-b5e2-8764f7cedda7"
+    ],
+    "gate_ms": 2124.6621790342033,
+    "gate_usage": {
+      "prompt_tokens": 9657,
+      "completion_tokens": 78,
+      "total_tokens": 9735,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s17",
+    "method": "bm25",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the commercial price per call for Number Verification 2.1.1 in Argentina."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the commercial price per call for Number Verification 2.1.1 in Argentina."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+      "a3ecb2ed-d642-5fe2-b276-aa6076cd547c",
+      "c28b36ec-df41-51b6-8711-749f25d8a80e",
+      "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+      "a1dac619-1769-5d1d-aa14-48441dc37693",
+      "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+      "7bf597f8-e935-5e7d-a8b1-57fad49fb500"
+    ],
+    "gate_ms": 1475.660691037774,
+    "gate_usage": {
+      "prompt_tokens": 5362,
+      "completion_tokens": 35,
+      "total_tokens": 5397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s17",
+    "method": "semantic",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the commercial price per call for Number Verification 2.1.1 in Argentina."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the commercial price per call for Number Verification 2.1.1 in Argentina."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "cfd2a380-864b-5e8b-99ce-9ba246f09576",
+      "e46facaf-f091-50e9-b7d4-2a65bc2b5459",
+      "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+      "c397bda7-5801-5a38-8792-190daae0e528",
+      "73508c84-212d-5f07-a559-56897468873e",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "948511a8-5ec5-5c03-828c-09d36ccca386",
+      "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1"
+    ],
+    "gate_ms": 1367.4234440550208,
+    "gate_usage": {
+      "prompt_tokens": 5887,
+      "completion_tokens": 35,
+      "total_tokens": 5922,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s17",
+    "method": "hybrid",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No evidence of the commercial price per call for Number Verification 2.1.1 in Argentina is provided in the supplied chunks."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No evidence of the commercial price per call for Number Verification 2.1.1 in Argentina is provided in the supplied chunks."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+      "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+      "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "948511a8-5ec5-5c03-828c-09d36ccca386",
+      "2dc8595e-f314-5267-b2ac-2ce6c5f5fbd6",
+      "5adb07f2-847c-54b8-97db-d1e274f1d7e0",
+      "93db2701-125d-551c-8117-4da3eed75a5b"
+    ],
+    "gate_ms": 2087.6394589431584,
+    "gate_usage": {
+      "prompt_tokens": 4427,
+      "completion_tokens": 39,
+      "total_tokens": 4466,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s17",
+    "method": "rerank",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No evidence of the commercial price per call for Number Verification 2.1.1 in Argentina is provided in the supplied chunks."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No evidence of the commercial price per call for Number Verification 2.1.1 in Argentina is provided in the supplied chunks."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "93db2701-125d-551c-8117-4da3eed75a5b",
+      "73508c84-212d-5f07-a559-56897468873e",
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+      "5adb07f2-847c-54b8-97db-d1e274f1d7e0",
+      "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+      "a3ecb2ed-d642-5fe2-b276-aa6076cd547c"
+    ],
+    "gate_ms": 1328.9711270481348,
+    "gate_usage": {
+      "prompt_tokens": 4983,
+      "completion_tokens": 39,
+      "total_tokens": 5022,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s18",
+    "method": "bm25",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "The provided chunks do not contain any information regarding the actual changes of the SIM for the specified phone number during the last 24 hours. They only describe the API structure and request/response formats."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "The provided chunks do not contain any information regarding the actual changes of the SIM for the specified phone number during the last 24 hours. They only describe the API structure and request/response formats."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "5fa82cd0-4b62-57ac-bf12-be2306a49f7c",
+      "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+      "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+      "84743f5c-093d-5347-9ccc-c4186255f389",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "4060ed3d-0e4e-5911-8ad6-a2fefe961868",
+      "3fb134b4-9668-5828-aa71-88e67cdd1883",
+      "32180415-589b-5a1f-872a-40f657562f88",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0"
+    ],
+    "gate_ms": 2099.6534819714725,
+    "gate_usage": {
+      "prompt_tokens": 3109,
+      "completion_tokens": 60,
+      "total_tokens": 3169,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s18",
+    "method": "semantic",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "answerable_in_corpus": false,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2,
+        3
+      ],
+      "reason": "The chunks provide information about the API versions (2.0.0, 2.1.0, 2.2.0) and the structure of the response that includes the latest SIM change timestamp. However, they do not contain specific information about the changes for the provided phone number (+5491100000000) in the last 24 hours."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2,
+        3
+      ],
+      "reason": "The chunks provide information about the API versions (2.0.0, 2.1.0, 2.2.0) and the structure of the response that includes the latest SIM change timestamp. However, they do not contain specific information about the changes for the provided phone number (+5491100000000) in the last 24 hours."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+      "cdb1949d-6af1-53ed-a485-d374c6b73945",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "0fb40f21-49a6-5264-bab5-b5a7483bfbc3",
+      "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+      "c67c8072-bd35-5f0f-b648-10ca1234003d",
+      "1084e4a4-391f-51e7-ad82-2661110febca"
+    ],
+    "gate_ms": 2373.387883999385,
+    "gate_usage": {
+      "prompt_tokens": 4396,
+      "completion_tokens": 102,
+      "total_tokens": 4498,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s18",
+    "method": "hybrid",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "answerable_in_corpus": false,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        3,
+        10
+      ],
+      "reason": "The chunks provide information about the API and version (2.1.0 and 2.2.0) for retrieving the SIM swap date, which is relevant to the question about changes to the SIM of the specified number. However, they do not provide specific details about the changes that occurred in the last 24 hours."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        3,
+        10
+      ],
+      "reason": "The chunks provide information about the API and version (2.1.0 and 2.2.0) for retrieving the SIM swap date, which is relevant to the question about changes to the SIM of the specified number. However, they do not provide specific details about the changes that occurred in the last 24 hours."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "5fa82cd0-4b62-57ac-bf12-be2306a49f7c",
+      "84743f5c-093d-5347-9ccc-c4186255f389",
+      "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+      "cdb1949d-6af1-53ed-a485-d374c6b73945",
+      "4060ed3d-0e4e-5911-8ad6-a2fefe961868",
+      "32180415-589b-5a1f-872a-40f657562f88",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923"
+    ],
+    "gate_ms": 2441.8081759940833,
+    "gate_usage": {
+      "prompt_tokens": 3862,
+      "completion_tokens": 97,
+      "total_tokens": 3959,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s18",
+    "method": "rerank",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "answerable_in_corpus": false,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2,
+        3
+      ],
+      "reason": "The chunks provide information about the API and its versions (2.2.0, 2.1.0, and 2.0.0) for retrieving SIM swap dates, including the required request format and response structure. However, they do not contain specific information about the actual changes to the SIM for the provided phone number during the last 24 hours."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2,
+        3
+      ],
+      "reason": "The chunks provide information about the API and its versions (2.2.0, 2.1.0, and 2.0.0) for retrieving SIM swap dates, including the required request format and response structure. However, they do not contain specific information about the actual changes to the SIM for the provided phone number during the last 24 hours."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "d008db05-2409-57b7-96e9-eb8827d53e6e",
+      "c67c8072-bd35-5f0f-b648-10ca1234003d",
+      "0fb40f21-49a6-5264-bab5-b5a7483bfbc3",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+      "cdb1949d-6af1-53ed-a485-d374c6b73945",
+      "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c"
+    ],
+    "gate_ms": 2396.958308061585,
+    "gate_usage": {
+      "prompt_tokens": 4501,
+      "completion_tokens": 103,
+      "total_tokens": 4604,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s19",
+    "method": "bm25",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "answerable_in_corpus": false,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide information about the API for device location retrieval, including examples of responses that contain coordinates (latitude and longitude). However, they do not specifically mention the current location of the phone number +5491100000000."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide information about the API for device location retrieval, including examples of responses that contain coordinates (latitude and longitude). However, they do not specifically mention the current location of the phone number +5491100000000."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "c074c92b-eb1f-5630-a800-92052b1c3a3b",
+      "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+      "39358ef0-956b-5611-aeb0-0593d8034aaf",
+      "c58e0edd-cfe9-53f2-b88c-491ef16af5ab",
+      "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f",
+      "ee9c8243-c0ac-5f72-84fb-9e71ffc9de60",
+      "4a1e9d01-2ab8-58bb-a2c7-243707b77f90",
+      "b617a07d-89ea-5c35-8d52-78acfa219cc2"
+    ],
+    "gate_ms": 1909.924102947116,
+    "gate_usage": {
+      "prompt_tokens": 2905,
+      "completion_tokens": 76,
+      "total_tokens": 2981,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s19",
+    "method": "semantic",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "The provided chunks do not contain any information regarding the current coordinates of the phone number +5491100000000. They only describe the API specifications for retrieving device locations but do not provide actual location data or coordinates."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "The provided chunks do not contain any information regarding the current coordinates of the phone number +5491100000000. They only describe the API specifications for retrieving device locations but do not provide actual location data or coordinates."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "1a865a82-c02b-546f-be75-baf19c8caef1",
+      "41e2cf6a-f673-55a5-8572-38a605597b35",
+      "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+      "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+      "471a974f-7c6b-5e8a-8cce-f698e3e1daef",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe"
+    ],
+    "gate_ms": 1787.2844939120114,
+    "gate_usage": {
+      "prompt_tokens": 8153,
+      "completion_tokens": 64,
+      "total_tokens": 8217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s19",
+    "method": "hybrid",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "answerable_in_corpus": false,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2,
+        3
+      ],
+      "reason": "The chunks provide information about the API for device location retrieval, including examples of responses that contain coordinates (latitude and longitude). However, they do not specifically mention the current location of the phone number +5491100000000."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2,
+        3
+      ],
+      "reason": "The chunks provide information about the API for device location retrieval, including examples of responses that contain coordinates (latitude and longitude). However, they do not specifically mention the current location of the phone number +5491100000000."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "1a865a82-c02b-546f-be75-baf19c8caef1",
+      "41e2cf6a-f673-55a5-8572-38a605597b35",
+      "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+      "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+      "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "b617a07d-89ea-5c35-8d52-78acfa219cc2"
+    ],
+    "gate_ms": 2590.0069470517337,
+    "gate_usage": {
+      "prompt_tokens": 8229,
+      "completion_tokens": 74,
+      "total_tokens": 8303,
+      "prompt_tokens_details": {
+        "cached_tokens": 1024,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s19",
+    "method": "rerank",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "answerable_in_corpus": false,
+    "abstains": false,
+    "classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide information about the API for device location retrieval, including the response structure that contains coordinates (latitude and longitude) for a device. However, they do not specifically mention the coordinates for the phone number +5491100000000, which is required to fully answer the question."
+    },
+    "raw_classification": {
+      "status": "partial",
+      "supporting_indices": [
+        1,
+        2
+      ],
+      "reason": "The chunks provide information about the API for device location retrieval, including the response structure that contains coordinates (latitude and longitude) for a device. However, they do not specifically mention the coordinates for the phone number +5491100000000, which is required to fully answer the question."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+      "7c43b498-75e8-5788-9102-760e177e71e1",
+      "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+      "1428f38c-1470-5aba-87f8-e81a4712bb94",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe",
+      "7998b22e-76d1-5a65-bd92-46be2bec1ed5"
+    ],
+    "gate_ms": 1940.0364600587636,
+    "gate_usage": {
+      "prompt_tokens": 8709,
+      "completion_tokens": 83,
+      "total_tokens": 8792,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s20",
+    "method": "bm25",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the endpoint for creating a quality session in Quality on Demand 1.0.0 or the required parameters."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the endpoint for creating a quality session in Quality on Demand 1.0.0 or the required parameters."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+      "da5b014b-c2d0-511f-97ba-494604fec66e",
+      "59bb4c72-846c-5782-9be3-489df681bcc2",
+      "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+      "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+      "621419ee-06e5-5327-9aca-994ef8ac7c00",
+      "463efd5d-df96-5688-9df5-011f09362ab5",
+      "cabe4532-bace-58f1-90ad-5d1bf127efad",
+      "338d8671-4bab-5ffe-8e7a-bcfa3e5ff531",
+      "457e8ae5-0fb8-5315-91d2-66c276b310af"
+    ],
+    "gate_ms": 1620.4352648928761,
+    "gate_usage": {
+      "prompt_tokens": 12882,
+      "completion_tokens": 48,
+      "total_tokens": 12930,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s20",
+    "method": "semantic",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about an endpoint that creates a quality session in Quality on Demand 1.0.0 or the required parameters."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about an endpoint that creates a quality session in Quality on Demand 1.0.0 or the required parameters."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "fa91e2ec-60c9-517e-9750-690c985a8656",
+      "67a33886-dbb2-5c21-ba09-375d95912908",
+      "705c6407-4392-5590-8227-10499393572b",
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "ab938924-e676-575d-99af-72e16b4124cd",
+      "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+      "109e1005-0bcc-5fdc-89e4-bd41efb2c10c",
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "283d2446-de04-5a34-a9c4-b870a4862661"
+    ],
+    "gate_ms": 1543.4293210273609,
+    "gate_usage": {
+      "prompt_tokens": 5130,
+      "completion_tokens": 48,
+      "total_tokens": 5178,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s20",
+    "method": "hybrid",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the endpoint that creates a quality session in Quality on Demand 1.0.0 or the required parameters."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "No chunks provide information about the endpoint that creates a quality session in Quality on Demand 1.0.0 or the required parameters."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "da5b014b-c2d0-511f-97ba-494604fec66e",
+      "59bb4c72-846c-5782-9be3-489df681bcc2",
+      "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "fa91e2ec-60c9-517e-9750-690c985a8656",
+      "67a33886-dbb2-5c21-ba09-375d95912908",
+      "705c6407-4392-5590-8227-10499393572b",
+      "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+      "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+      "e5741d86-e049-529d-b453-959dbba51f52"
+    ],
+    "gate_ms": 1645.197412930429,
+    "gate_usage": {
+      "prompt_tokens": 8841,
+      "completion_tokens": 48,
+      "total_tokens": 8889,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  },
+  {
+    "query_id": "s20",
+    "method": "rerank",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "answerable_in_corpus": false,
+    "abstains": true,
+    "classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "The provided chunks do not contain any information regarding the endpoint that creates a quality session in Quality on Demand 1.0.0 or the parameters it requires."
+    },
+    "raw_classification": {
+      "status": "none",
+      "supporting_indices": [],
+      "reason": "The provided chunks do not contain any information regarding the endpoint that creates a quality session in Quality on Demand 1.0.0 or the parameters it requires."
+    },
+    "schema_valid": true,
+    "source_ids": [
+      "338d8671-4bab-5ffe-8e7a-bcfa3e5ff531",
+      "ab938924-e676-575d-99af-72e16b4124cd",
+      "cabe4532-bace-58f1-90ad-5d1bf127efad",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "ef8f0aeb-eeef-5afc-8b54-6279dd625a95",
+      "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+      "0868f8e3-4779-5d2c-b834-59b86a0120bd",
+      "c6cd061a-5328-51d0-845e-614502347997",
+      "457e8ae5-0fb8-5315-91d2-66c276b310af"
+    ],
+    "gate_ms": 1800.6317410618067,
+    "gate_usage": {
+      "prompt_tokens": 6666,
+      "completion_tokens": 53,
+      "total_tokens": 6719,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "origin": "experimental gpt-4o-mini gate, not deployed"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "e68d07a2d03de92856ad608ac8365563e28422585a992aa71792af14386c5902",
+  "new_provider_calls": 0,
+  "depths": {
+    "bm25_en": 20,
+    "semantic_en": 20,
+    "hybrid_en": 20,
+    "bm25_es": 20,
+    "rerank_en": 10
+  },
+  "limitation": "Reranker only archived top10; no claim of top20 reranker output. This is retrospective pilot pooling, not a completed prospective annotation study.",
+  "original_pairs": 388,
+  "expanded_pairs": 838,
+  "new_pairs": 450,
+  "known_relevant_in_pool": 31
+}

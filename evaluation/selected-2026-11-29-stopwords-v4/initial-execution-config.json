@@ -1,0 +1,72 @@
+{
+  "started_at": "2026-11-29T21:01:47.596301+00:00",
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "frozen_inputs": {
+    "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+    "frozen_at": "2026-11-29T15:48:39.709228+00:00",
+    "queries_sha256": "f1ba02f0a9018675db4d69dd939b05cbdd7247ca3655b138d32bf5d5b9d890de",
+    "qrels_sha256": "17e549c4aa48c204fed1411e120eb8061fb3a8110d6e6b5855207a16613d0570",
+    "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+    "queries": 20,
+    "answerable": 16,
+    "no_answer": 4,
+    "judgments": 11780,
+    "translations_sha256": "28994b5da242480e4c37ebb55e6a6e37b9b86ebbf251162d2a48f97109d78a11"
+  },
+  "stopwords": {
+    "version": "english-conservative-v1",
+    "words": [
+      "a",
+      "an",
+      "the",
+      "of",
+      "is",
+      "are",
+      "was",
+      "were",
+      "be",
+      "been",
+      "being"
+    ]
+  },
+  "stopwords_sha256": "727ef8edc306c68741fe9fa990c252b4698b67cd16e0dc73bf4e473a0410f720",
+  "source": "/home/jp/personal/palermo/nlp/tp2/evaluation/selected-2026-11-29-en",
+  "conditions": {
+    "without_stopword_filter": false,
+    "with_stopword_filter": true
+  },
+  "concurrent_queries": 2,
+  "embedding_model": "text-embedding-3-small",
+  "embedding_dimensions": 768,
+  "rerank_model": "gpt-6-luna",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "rrf_constant": 60,
+  "candidates_per_index": 50,
+  "rerank_candidates": 30,
+  "top_k": 10,
+  "translation_calls": 0,
+  "generation_calls": 0,
+  "judge_calls": 0,
+  "order": "Query pairs; condition order alternates by query. Two query pairs in flight.",
+  "source_sha256": {
+    "scripts/camara/retrieval.py": "c282f1abd71d9f25ad6dce5d11f2bc3f50d6ecc34d29b07a8acf11a362252a1f",
+    "scripts/camara/bm25_query.py": "6de5e3f4520dfa14dbab9720e453ac7c7b6feb7a45db731b93fd241618f94879",
+    "scripts/run_stopword_evaluation.py": "ac399e65859c0a433ba285ef3d10004d9924b7d2a4b6f0891b5f1b21b914e330",
+    "scripts/camara/evaluation.py": "468fcb26d9f0fdfcccfa99b52e80ee13c56c93c10a7151478fe88f703034c685",
+    "scripts/recompute_evaluation.py": "8e81fdf319a31c34aff0e7a84c70148053dd3819a7ae8259a45b25e5a976bd5a"
+  },
+  "limitations": [
+    "Muestra exploratoria: mismos juicios y consultas usados durante el desarrollo, sin test reservado.",
+    "Los juicios positivos confirmados no implican revisión exhaustiva de los negativos.",
+    "Una ejecución por condición; el reranker LLM puede variar aun con candidatos idénticos.",
+    "Tiempos del pipeline Python secuencial; excluyen resolución del snapshot, traducción y generación.",
+    "Los costos disponibles corresponden solo al reranker; embeddings y base de datos no están cuantificados.",
+    "Los pares fallidos se repiten completos; el intento inicial queda archivado por separado."
+  ],
+  "retry_from": "evaluation/selected-2026-11-29-stopwords-v2",
+  "retried_query_ids": [
+    "s09"
+  ],
+  "reused_query_pairs": 19
+}

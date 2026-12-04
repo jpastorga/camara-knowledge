@@ -1,0 +1,123 @@
+{
+  "status": "post-hoc exploratory; not confirmatory",
+  "queries_per_language": 16,
+  "families_per_language": 14,
+  "families": {
+    "es": {
+      "s01": [
+        "s01"
+      ],
+      "s02": [
+        "s02"
+      ],
+      "s03": [
+        "s03"
+      ],
+      "s04": [
+        "s04"
+      ],
+      "s05": [
+        "s05"
+      ],
+      "s06": [
+        "s06"
+      ],
+      "s07": [
+        "s07"
+      ],
+      "s08": [
+        "s08"
+      ],
+      "fill-country": [
+        "s09",
+        "s10"
+      ],
+      "s11": [
+        "s11"
+      ],
+      "s12": [
+        "s12"
+      ],
+      "retrieval-age": [
+        "s13",
+        "s14"
+      ],
+      "s15": [
+        "s15"
+      ],
+      "s16": [
+        "s16"
+      ]
+    },
+    "en": {
+      "s01": [
+        "s01"
+      ],
+      "s02": [
+        "s02"
+      ],
+      "s03": [
+        "s03"
+      ],
+      "s04": [
+        "s04"
+      ],
+      "s05": [
+        "s05"
+      ],
+      "s06": [
+        "s06"
+      ],
+      "s07": [
+        "s07"
+      ],
+      "s08": [
+        "s08"
+      ],
+      "fill-country": [
+        "s09",
+        "s10"
+      ],
+      "s11": [
+        "s11"
+      ],
+      "s12": [
+        "s12"
+      ],
+      "retrieval-age": [
+        "s13",
+        "s14"
+      ],
+      "s15": [
+        "s15"
+      ],
+      "s16": [
+        "s16"
+      ]
+    }
+  },
+  "bootstrap_replicates": 20000,
+  "seed": 20261203,
+  "confidence_interval": "95% percentile; primary family bootstrap with query-weighted means; ordinary query bootstrap as sensitivity",
+  "paired_test": "Exact two-sided label swaps within query families, all 16384 sign patterns; no Monte Carlo approximation.",
+  "null_assumption": "Exchangeability of method labels within independent query families under the null; families may still share API-specific dependence.",
+  "multiplicity": [
+    "Holm for each metric/language family of six pairs",
+    "Sensitivity: Holm across all 84 comparisons"
+  ],
+  "primary_metric": "nDCG@10 (identified as primary in earlier calibration; hypotheses for historical observations are not preregistered)",
+  "effect": "Raw mean and median paired delta B-A, bootstrap CI, wins/ties/losses and paired win probability.",
+  "excluded": "Four no-known-relevant queries per language; no conversion to zero.",
+  "source_sha256": "23998617ed982e1dac09c62d4cccd187745db6d04f8252209da5177294366587",
+  "protocol_sha256": "d64f1c7198e07b558de55e04fc78440bdedf97ddf3c31454974c5afa583e949d",
+  "input_sha256": {
+    "evaluation/selected-2026-11-29/rankings.json": "db99b1366aecbe12b5fdd02b0961fb36e07ba07161e0dd84d75dbcc6b0acbfba",
+    "evaluation/selected-2026-11-29/qrels.json.gz": "f7d2d7886016b8ae6842e6b40f733a1be9fce96a0b2a25ac7eea53a6cbcb058e",
+    "evaluation/selected-2026-11-29/queries.json": "f1ba02f0a9018675db4d69dd939b05cbdd7247ca3655b138d32bf5d5b9d890de",
+    "evaluation/selected-2026-11-29-en/rankings.json": "d318483fd072748357308bf39bb77b8e115468f733ba09553e2422b256cd8a64",
+    "evaluation/selected-2026-11-29-en/qrels.json.gz": "f7d2d7886016b8ae6842e6b40f733a1be9fce96a0b2a25ac7eea53a6cbcb058e",
+    "evaluation/selected-2026-11-29-en/queries.json": "f1ba02f0a9018675db4d69dd939b05cbdd7247ca3655b138d32bf5d5b9d890de"
+  },
+  "human_kappa": null,
+  "kappa_status": "No independent second human labels supplied; function tested, empirical agreement not computed."
+}

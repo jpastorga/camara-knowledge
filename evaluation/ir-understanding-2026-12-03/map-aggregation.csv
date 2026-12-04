@@ -1,0 +1,9 @@
+language,method,answerable_queries,mean_ap_at_10,map_at_10_20_queries_if_no_answer_is_zero,no_answer_policy
+es,bm25,16,0.44947916666666665,0.3595833333333333,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.
+es,semantic,16,0.31225198412698413,0.2498015873015873,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.
+es,hybrid,16,0.48392857142857143,0.3871428571428571,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.
+es,rerank,16,0.9085069444444445,0.7268055555555556,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.
+en,bm25,16,0.44104662698412694,0.35283730158730153,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.
+en,semantic,16,0.34965277777777776,0.2797222222222222,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.
+en,hybrid,16,0.4706762566137566,0.3765410052910053,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.
+en,rerank,16,0.9128472222222223,0.7302777777777778,Primary MAP excludes four undefined APs; all-20 zero convention shown only as sensitivity.

@@ -1,0 +1,28 @@
+{
+  "status": "exploratory audit and analysis; prospective dataset and human judgments not completed",
+  "files_sha256": {
+    "README.md": "b830ab7b03d3fff1c15de3f75c730397d3e2398de7c7362c6e1568ae8797d3ce",
+    "annotation-guide.md": "ec42c6af9b25f50ee294de5affb645b625ae3a4a9cd8070eaac9223d1f977bec",
+    "annotator-A-template.json": "01213fa79f2e035c6089fed7111e8e8663d9027e75ea195d5dd384932ba998ab",
+    "annotator-B-template.json": "08bc9541eb5dc5a007d7c5ad5d64f75c218eb519139b43a3b6eec38634fe2c20",
+    "expanded-pilot-pool-audit.json": "b8a6356951dcdece96bdc55bacace8d2c8b30c14104e79ab29abd95f364145f7",
+    "expanded-pilot-pool-blind.json": "6469415ff5227348d0abcbb1ffbb29a6706603a4ada4b6c864a01beba3315d85",
+    "means-confidence-intervals.csv": "e28b6ec230cbe50727e541934f28fc5f262e77e52452ed9fe9d55432c32d403c",
+    "paired-comparisons.csv": "5eaee6304687c61d4064d40443e6d20072d415607abb682b40609be7d95faea7",
+    "per-query.csv": "b5a9b027a8ed2e0d9420eded61d62e238c1158848b70e83b25a2b4e51b0b81a0",
+    "pool-config.json": "1d4da420a7d3d664adf03d5fe58dd74e749d0180f9c3911f3899e1db62918540",
+    "pool-coverage.csv": "5c6de78c2c07bad5abc5d98317a3a610a3ffe8674d03b4793b30a5b91d5f19f2",
+    "pool_audit.py": "e68d07a2d03de92856ad608ac8365563e28422585a992aa71792af14386c5902",
+    "protocol.md": "d64f1c7198e07b558de55e04fc78440bdedf97ddf3c31454974c5afa583e949d",
+    "respuesta-criterio-3.md": "33b745f8813f29b77d5a43c45ac8b08b0c15c57e57959b056605319d07eeb654",
+    "statistical-config.json": "73e0b8b6278786fb1cd5cbb54066c99fac031ee23c77ad9c0a8ba9c6384a7352",
+    "statistical_analysis.py": "23998617ed982e1dac09c62d4cccd187745db6d04f8252209da5177294366587"
+  },
+  "verification": {
+    "deterministic_replay": true,
+    "mean_ci_rows": 56,
+    "paired_comparisons": 84,
+    "expanded_pilot_pairs": 838,
+    "actual_human_kappa": null
+  }
+}
