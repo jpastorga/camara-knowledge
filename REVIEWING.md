@@ -4,11 +4,11 @@ Read [the one-page research summary](evaluation/EXECUTIVE_SUMMARY.md) first. The
 
 ## Verify without a Supabase account or provider keys
 
-Use Python 3.12+ and Node 22.14–24. From a clean checkout, on POSIX systems:
+Use Python 3.12 and Node 22.14–24. From a clean checkout, on POSIX systems:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-research.txt
+.venv/bin/python -m pip install --require-hashes -r requirements-lock.txt
 .venv/bin/python -m scripts.verify_research
 .venv/bin/python evaluation/prospective-study-2026-12-04/review.py verify
 .venv/bin/python -m unittest discover -s evaluation/prospective-study-2026-12-04 -p test_review.py
@@ -24,17 +24,21 @@ This command does not need pytest, credentials, provider caches or an active dat
 For the complete product Python suite, including the RAGAS/DeepEval adapters:
 
 ```sh
-.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pip install --require-hashes -r requirements-lock.txt
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest
 ```
 
 If pytest is absent in a review environment, install the declared dependencies or report that the Python check was not executed. Optional adapter dependencies may cause skips in a minimal environment; inspect the test runner's summary. The CI workflow installs the full dependencies. Browser regressions additionally require Chromium; see [README verification](README.md#verification).
+
+The hashed lock includes transitive dependencies and is tested on Python 3.12. The reported eight service failures reproduce with OpenTelemetry API/SDK 1.46.0 and FastAPI 0.165.0; the locked 1.46.1 combination passes the affected tests. Passing in an older, already-installed environment would not refute that clean-install failure.
 
 ## Current prospective study
 
 The [prospective package](evaluation/prospective-study-2026-12-04/README.md) contains the 120-need bilingual bank, user-confirmed independent human dev annotations, the metadata authorship correction, six dev metrics with intervals, the 48-cell sweep, and the frozen test with 72 raw runs. Test annotation and final test scores remain pending. Its portable verifier uses the existing corpus and compressed data; no credentials, vectors or provider calls are required. Recorded collection sources are for provenance, not the review entry point.
 
 The historical verifier still covers the earlier 20-query study. Its labels retain their assistant origin; do not relabel those old results as human-annotated because a later study has human judgments. The later authorship/independence declarations are distinct records rather than backdated edits of old numeric evidence.
+
+The repository records the user's declaration of two independent human annotators; it does not independently authenticate their identities or the annotation procedure. Kappa=1.00 on 377 overlapping pairs establishes agreement in those files, not independence or label correctness. Direct confirmation of who annotated, whether they saw the other labels or AI suggestions, and how they used the guide remains for the actual annotators to provide. Correcting an author identifier supplies no additional independent evidence.
 
 ## Trace each question to evidence
 
@@ -54,6 +58,7 @@ The historical verifier still covers the earlier 20-query study. Its labels reta
 
 - Standalone BM25's selected b=0.5 differs from the joint hybrid optimum b=0.3. A tuple assembled from different experiments is not a validated optimum.
 - ANN Recall@50 measures overlap with exact neighbors; relevance Recall@k uses qrels. ef_search=200 did not yield perfect ANN recall for every filter scope.
+- The 59 actual-default SQL plans in `evaluation/ir-understanding-2026-12-03/live-function-plans.json` used exact search. Forcing HNSW with ef_search=40 gave ANN Recall@50 of 0.5510 without API filters, 0.5874 with an API filter and 0.4396 with API/version filters. This supports the review concern if an index plan is used; it does not show current default retrieval lost those neighbors.
 - Report reranker failures and method coverage. Excluding fallback from successful-reranking metrics alone can create selection bias; use common query sets for paired comparisons.
 - Two evaluation frameworks using gpt-4o-mini are not two independent judge models. A high reranker score suggests the need for independent annotation, not proof that circularity caused the score.
 - Default pytest collection is the product suite. The six archived research modules above run separately; both paths are exercised in CI.

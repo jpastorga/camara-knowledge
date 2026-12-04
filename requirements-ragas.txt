@@ -1,6 +1,8 @@
 -r requirements.txt
 ragas==0.4.4
 fastapi==0.165.0
+# 1.46.0 breaks FastAPI's positional get_logger call; verified with the service tests.
+opentelemetry-api==1.46.1
 uvicorn==0.54.0
 httpx==0.28.1
 openai==1.109.1

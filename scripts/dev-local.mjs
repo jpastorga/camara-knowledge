@@ -35,7 +35,7 @@ function fail(message) {
 }
 if (!existsSync(python))
   fail(
-    "Falta .venv. Crealo con python3 -m venv .venv y ejecutá .venv/bin/python -m pip install -r requirements-ragas.txt.",
+    "Falta .venv. Crealo con python3 -m venv .venv y ejecutá .venv/bin/python -m pip install --require-hashes -r requirements-lock.txt.",
   );
 const dependencies = spawnSync(
   python,
@@ -47,7 +47,7 @@ const dependencies = spawnSync(
 );
 if (dependencies.status !== 0)
   fail(
-    "Faltan dependencias de RAGAS / DeepEval o no son compatibles. Ejecutá .venv/bin/python -m pip install -r requirements-ragas.txt.",
+    "Faltan dependencias de RAGAS / DeepEval o no son compatibles. Ejecutá .venv/bin/python -m pip install --require-hashes -r requirements-lock.txt.",
   );
 for (const port of [pythonPort, webPort]) {
   if (!Number.isInteger(port) || port < 1 || port > 65535)

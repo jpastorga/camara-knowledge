@@ -25,7 +25,7 @@ npm ci
 cp .env.example .env.local
 python -m venv .venv
 . .venv/bin/activate
-pip install -r requirements.txt
+pip install --require-hashes -r requirements-lock.txt
 npm run dev
 ```
 
@@ -58,7 +58,7 @@ Next.js and the Python API run on your machine; Supabase continues to host the c
 ```sh
 npm ci
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-ragas.txt
+.venv/bin/python -m pip install --require-hashes -r requirements-lock.txt
 npm run dev:local
 ```
 
@@ -181,7 +181,7 @@ Once setup is complete, start the chat with `npm run dev` or the full local labo
 ## Verification
 
 ```sh
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-lock.txt
 npm run lint
 npm run format:check
 npm test
@@ -197,6 +197,14 @@ npm run test:browser
 
 CI runs the web, desktop/mobile browser, and Python regression suites, linters, format checks, TypeScript checking, and the production build. Tests use synthetic fixtures and mocked providers, without live credentials or provider charges. PostgreSQL tests apply all migrations to PGlite with pgvector and exercise RLS as authenticated, anonymous, and server roles; they do not audit a deployed Supabase project.
 
+`requirements-lock.txt` pins the complete Python environment, including transitive dependencies and distribution hashes, for application, development and research commands. CI installs this lock and runs `pip check`; Python 3.12 is the validation target. The smaller `requirements*.txt` files are dependency inputs, not locked environments. OpenTelemetry API 1.46.0 causes eight service-test failures with FastAPI 0.165.0 (`TypeError: get_logger()`); the lock uses 1.46.1. Existing adapter tests exercise the affected HTTP requests without paid model calls.
+
+To update the lock, edit the dependency inputs, regenerate with uv 0.11.7, then install into a new Python 3.12 virtual environment and run the checks above:
+
+```sh
+uv pip compile requirements-dev.txt requirements-research.txt --python-version 3.12 --universal --generate-hashes --no-annotate --output-file requirements-lock.txt
+```
+
 Coverage includes valid bounded YAML chunks, inherited constraints, lossless long-text splitting, hand-calculated ranking metrics and edge cases, RRF/reranker validation, fragmented streaming citations, and cross-user message isolation. `tests/fixtures/retrieval-parity.json` supplies common examples for TypeScript, Python, and PostgreSQL tokenization; `config/retrieval-contract.json` centralizes lexical rules and reranker text. `retrieve_all` remains the offline research runner and is covered by product parity tests. Research regressions run separately from default pytest collection. Only the selected research files are versioned; provider caches and other private materials remain ignored.
 
 These checks do not validate live provider credentials or corpus availability. Run the browser suite separately after installing Chromium. Historical migration files remain unchanged; corrections use dated incremental migrations.
@@ -205,7 +213,9 @@ These checks do not validate live provider credentials or corpus availability. R
 
 The [research index](evaluation/README.md) links to the historical evaluation, BM25/RRF sweep, tokenization and HNSW studies, chunking ablations, and statistical analysis. [Publication scope and reproduction](evaluation/PUBLICATION.md) explains the frozen inputs, omitted caches, and research test commands. [The publication manifest](evaluation/publication-manifest.json) records file hashes.
 
-These are exploratory results on a development-used set of 20 questions (16 answerable), plus a proposed larger query bank. Human validation and a sealed test set remain pending. Publication does not establish a completed human-annotated benchmark or imply that experimental variants are deployed.
+The historical results use 20 development questions (16 answerable) and assistant-origin relevance judgments. The [prospective study](evaluation/prospective-study-2026-12-04/README.md) publishes a 120-need bilingual bank, dev judgments declared by the user as coming from two independent humans, and a frozen 72-query test. Test judgments and final test relevance metrics remain pending. The declarations and authorship correction are traceable records; they do not independently authenticate who annotated or how. Publication does not establish a completed benchmark or imply that experimental variants are deployed.
+
+Production retains BM25 k1=1.5/b=0.75 in SQL and RRF=60 in the shared contract. New dev selection chose standalone BM25 0.9/0.5 and hybrid 0.9/0.3/RRF=60; these values have not been validated on the frozen test. Keeping production unchanged avoids promoting dev-only results. Centralizing k1 and b remains an implementation gap: the current shared contract does not configure them.
 
 ## Deployment
 
@@ -220,5 +230,7 @@ Keep the previous deployment and snapshot for rollback. Publishing code does not
 Configuration credentials are not automatically included in prompts. Questions, the history used, and retrieved chunks are sent to providers according to the RAG stage. Do not enter passwords, keys, or confidential information in questions.
 
 The chat prepares an English search query with OpenCode, preserving API names, identifiers, versions, and relevant conversational context. It retrieves chunks using that query and answers in the original question's language. The sources event records `retrieval_query`; usage and latency include `query_preparation`. If preparation fails, the original query is used with a warning. This adds one model call per chat query.
+
+Production BM25 uses the ASCII pattern `[a-z0-9_]+`, without accent normalization, identifier expansion or stemming. For example, `versión` becomes `versi` and `n`. Since the indexed OpenAPI text is predominantly English, Spanish lexical retrieval depends on the quality of the English preparation; fallback preserves availability but can reduce matching quality. Exact ASCII identifiers can still match in the original question. Identifier expansion, stemming and stopword removal were evaluated as experimental variants and are not production defaults.
 
 The laboratory also prepares an English search query: it calls `/api/prepare` once (one quota query) and sends that translation to `/api/search` for all four methods. `/api/search` does not translate on its own. Unlike the chat, the laboratory does not use conversation history.

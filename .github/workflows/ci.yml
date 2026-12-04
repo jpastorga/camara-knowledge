@@ -17,7 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements-lock.txt
+      - run: pip check
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
@@ -37,7 +38,10 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements-dev.txt
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install --require-hashes -r requirements-lock.txt
+      - run: pip check
+      - run: pip install --dry-run --no-index -r requirements-dev.txt -r requirements-research.txt
       - run: ruff check scripts tests_python
       - run: ruff format --check scripts tests_python
       - run: pytest
@@ -52,7 +56,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements-research.txt
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install --require-hashes -r requirements-lock.txt
+      - run: pip check
       - run: python -m scripts.verify_research
       - run: python evaluation/prospective-study-2026-12-04/review.py verify
       - run: python -m unittest discover -s evaluation/prospective-study-2026-12-04 -p test_review.py
