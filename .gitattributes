@@ -1,3 +1,5 @@
 # Preserve published evidence bytes so scientific hashes survive checkout.
 evaluation/prospective-study-2026-12-04/** -text
 evaluation/prospective-study-2026-12-04/**/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+evaluation/followup-2026-12-04/** -text
+evaluation/followup-2026-12-04/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

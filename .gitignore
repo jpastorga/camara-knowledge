@@ -50,6 +50,25 @@ test-results/
 /tests_python/test_stopword_evaluation.py
 .ruff_cache/
 
+# Reviewed follow-up measurements; provider caches and local working files remain excluded.
+!/evaluation/followup-2026-12-04/
+/evaluation/followup-2026-12-04/*
+!/evaluation/followup-2026-12-04/README.md
+!/evaluation/followup-2026-12-04/ANNOTATION_PROCESS.md
+!/evaluation/followup-2026-12-04/status.json
+!/evaluation/followup-2026-12-04/protocol.json
+!/evaluation/followup-2026-12-04/records.json
+!/evaluation/followup-2026-12-04/summary.json
+!/evaluation/followup-2026-12-04/rerank-summary.json
+!/evaluation/followup-2026-12-04/pooling.json
+!/evaluation/followup-2026-12-04/citation-review.csv
+!/evaluation/followup-2026-12-04/multiturn-protocol.json
+!/evaluation/followup-2026-12-04/multiturn-records.json
+!/evaluation/followup-2026-12-04/recorded-evaluate_multiturn.py
+!/evaluation/followup-2026-12-04/recorded-evaluate_followup.py
+!/evaluation/followup-2026-12-04/collection-environment-review.json
+!/evaluation/followup-2026-12-04/publication-manifest.json
+
 # Reviewed research publication: allow only the approved files.
 !/artifacts/evaluation/
 /artifacts/evaluation/*

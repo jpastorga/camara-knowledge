@@ -1,0 +1,4198 @@
+query_id,condition,question,span,index,source_id,source_url,source_text,human_support,annotator,reviewed_at,comment
+aligned-v2-device-swap-point_fact-01,api_hybrid,"En Device Swap 1.1.0, ¿qué propiedad devuelve el instante del último cambio de dispositivo y qué formato utiliza?","En **Device Swap 1.1.0**, la propiedad es `latestDeviceChange`. Es una cadena de fecha y hora (`date-time`) que debe seguir **RFC 3339** e incluir zona horaria; puede ser `null`. Por ejemplo: `2023-07-03T14:27:08.312+02:00`. [4]",4,90f64047-59f1-5d8d-be9f-0ca5d0c20ddf,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.1.0
+method: POST
+path: /retrieve-date
+operationId: retrieveDeviceSwapDate
+summary: Get last device swap date
+response_code: '200'
+kind: response
+section_path: /responses/200
+data:
+  description: Contains information about Device swap change
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Definition of the data that can be returned in the response body
+          for retrieve-date operation
+        required:
+        - latestDeviceChange
+        properties:
+          latestDeviceChange:
+            type: string
+            format: date-time
+            description: Timestamp of latest device swap performed. It must follow
+              [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)
+              and must have time zone.
+            maxLength: 64
+            nullable: true
+            example: '2023-07-03T14:27:08.312+02:00'
+          monitoredPeriod:
+            type: integer
+            description: Timeframe in days for device change supervision for the phone
+              number. Optional. Included in the response to indicate the monitored
+              time frame (in days) supported by the Network Operator. When present,
+              it indicates that no device swap events were detected during this monitored
+              period.
+            format: int32
+            minimum: 1
+            maximum: 999
+      examples:
+        RETRIEVE_DATE:
+          summary: Latest Device swap date is sent back
+          description: Latest device swap date is sent back
+          value:
+            latestDeviceChange: '2024-09-18T07:37:53.471829447Z'
+        RETRIEVE_MONITORED_PERIOD:
+          summary: null is sent back for the date but a monitoredPeriod is provided
+          description: As latest device swap date is too long ago, null value is sent
+            back with a monitored period
+          value:
+            latestDeviceChange: null
+            monitoredPeriod: 120
+        RETRIEVE_MONITORED_NULL:
+          summary: Only null value is retrieved
+          description: As latest device swap date is too long ago, null value is sent
+            back
+          value:
+            latestDeviceChange: null
+",,,,
+aligned-v2-device-swap-point_fact-01,api_rerank,"En Device Swap 1.1.0, ¿qué propiedad devuelve el instante del último cambio de dispositivo y qué formato utiliza?","En **Device Swap 1.1.0**, la propiedad es `latestDeviceChange`. Es una cadena con formato `date-time`: debe seguir **RFC 3339** e incluir zona horaria. Puede ser `null` cuando no se devuelve una fecha; por ejemplo, `2023-07-03T14:27:08.312+02:00`. [1]",1,90f64047-59f1-5d8d-be9f-0ca5d0c20ddf,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.1.0
+method: POST
+path: /retrieve-date
+operationId: retrieveDeviceSwapDate
+summary: Get last device swap date
+response_code: '200'
+kind: response
+section_path: /responses/200
+data:
+  description: Contains information about Device swap change
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Definition of the data that can be returned in the response body
+          for retrieve-date operation
+        required:
+        - latestDeviceChange
+        properties:
+          latestDeviceChange:
+            type: string
+            format: date-time
+            description: Timestamp of latest device swap performed. It must follow
+              [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)
+              and must have time zone.
+            maxLength: 64
+            nullable: true
+            example: '2023-07-03T14:27:08.312+02:00'
+          monitoredPeriod:
+            type: integer
+            description: Timeframe in days for device change supervision for the phone
+              number. Optional. Included in the response to indicate the monitored
+              time frame (in days) supported by the Network Operator. When present,
+              it indicates that no device swap events were detected during this monitored
+              period.
+            format: int32
+            minimum: 1
+            maximum: 999
+      examples:
+        RETRIEVE_DATE:
+          summary: Latest Device swap date is sent back
+          description: Latest device swap date is sent back
+          value:
+            latestDeviceChange: '2024-09-18T07:37:53.471829447Z'
+        RETRIEVE_MONITORED_PERIOD:
+          summary: null is sent back for the date but a monitoredPeriod is provided
+          description: As latest device swap date is too long ago, null value is sent
+            back with a monitored period
+          value:
+            latestDeviceChange: null
+            monitoredPeriod: 120
+        RETRIEVE_MONITORED_NULL:
+          summary: Only null value is retrieved
+          description: As latest device swap date is too long ago, null value is sent
+            back
+          value:
+            latestDeviceChange: null
+",,,,
+aligned-v2-device-swap-point_fact-01,api_all,"En Device Swap 1.1.0, ¿qué propiedad devuelve el instante del último cambio de dispositivo y qué formato utiliza?","En **Device Swap 1.1.0**, la propiedad es `latestDeviceChange`. Es una cadena con formato `date-time`: debe seguir **RFC 3339** e incluir zona horaria. Por ejemplo: `2023-07-03T14:27:08.312+02:00`. [65]",65,90f64047-59f1-5d8d-be9f-0ca5d0c20ddf,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.1.0
+method: POST
+path: /retrieve-date
+operationId: retrieveDeviceSwapDate
+summary: Get last device swap date
+response_code: '200'
+kind: response
+section_path: /responses/200
+data:
+  description: Contains information about Device swap change
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Definition of the data that can be returned in the response body
+          for retrieve-date operation
+        required:
+        - latestDeviceChange
+        properties:
+          latestDeviceChange:
+            type: string
+            format: date-time
+            description: Timestamp of latest device swap performed. It must follow
+              [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)
+              and must have time zone.
+            maxLength: 64
+            nullable: true
+            example: '2023-07-03T14:27:08.312+02:00'
+          monitoredPeriod:
+            type: integer
+            description: Timeframe in days for device change supervision for the phone
+              number. Optional. Included in the response to indicate the monitored
+              time frame (in days) supported by the Network Operator. When present,
+              it indicates that no device swap events were detected during this monitored
+              period.
+            format: int32
+            minimum: 1
+            maximum: 999
+      examples:
+        RETRIEVE_DATE:
+          summary: Latest Device swap date is sent back
+          description: Latest device swap date is sent back
+          value:
+            latestDeviceChange: '2024-09-18T07:37:53.471829447Z'
+        RETRIEVE_MONITORED_PERIOD:
+          summary: null is sent back for the date but a monitoredPeriod is provided
+          description: As latest device swap date is too long ago, null value is sent
+            back with a monitored period
+          value:
+            latestDeviceChange: null
+            monitoredPeriod: 120
+        RETRIEVE_MONITORED_NULL:
+          summary: Only null value is retrieved
+          description: As latest device swap date is too long ago, null value is sent
+            back
+          value:
+            latestDeviceChange: null
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_hybrid,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,"En **KYC Fill-in 0.5.0**, `nationality` representa la nacionalidad del cliente; si tiene más de una, corresponde a la vinculada al documento de identidad almacenado por el operador. [4]",4,e5741d86-e049-529d-b453-959dbba51f52,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  cityOfBirth:
+    type: string
+    maxLength: 100
+    description: City where the customer was born.
+  countryOfBirth:
+    description: Country where the customer was born. Format ISO 3166-1 alpha-2.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  nationality:
+    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case
+      a customer has more than one nationality, it is supposed to be the nationality
+      related to the ID document stored on the Operator's system.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_hybrid,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,Es una cadena con un código de país **ISO 3166-1 alpha-2** de dos letras: el esquema fija longitud mínima y máxima de 2 y el patrón `[A-Za-z]{2}`. El ejemplo es `DE`. [4],4,e5741d86-e049-529d-b453-959dbba51f52,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  cityOfBirth:
+    type: string
+    maxLength: 100
+    description: City where the customer was born.
+  countryOfBirth:
+    description: Country where the customer was born. Format ISO 3166-1 alpha-2.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  nationality:
+    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case
+      a customer has more than one nationality, it is supposed to be the nationality
+      related to the ID document stored on the Operator's system.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_rerank,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,"En **KYC Fill-in 0.5.0**, `nationality` representa la nacionalidad del cliente. Si tiene más de una, se indica la vinculada al documento de identidad almacenado en el sistema del operador. [1]",1,e5741d86-e049-529d-b453-959dbba51f52,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  cityOfBirth:
+    type: string
+    maxLength: 100
+    description: City where the customer was born.
+  countryOfBirth:
+    description: Country where the customer was born. Format ISO 3166-1 alpha-2.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  nationality:
+    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case
+      a customer has more than one nationality, it is supposed to be the nationality
+      related to the ID document stored on the Operator's system.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_rerank,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,El formato es un código de país **ISO 3166-1 alpha-2**: una cadena de dos letras; el ejemplo es `ES`. [1][2],1,e5741d86-e049-529d-b453-959dbba51f52,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  cityOfBirth:
+    type: string
+    maxLength: 100
+    description: City where the customer was born.
+  countryOfBirth:
+    description: Country where the customer was born. Format ISO 3166-1 alpha-2.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  nationality:
+    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case
+      a customer has more than one nationality, it is supposed to be the nationality
+      related to the ID document stored on the Operator's system.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_rerank,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,El formato es un código de país **ISO 3166-1 alpha-2**: una cadena de dos letras; el ejemplo es `ES`. [1][2],2,68731a97-4d75-5bf4-b4a1-5998e17b60c5,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json
+data:
+  examples:
+    KycFillin200Example:
+      value:
+        phoneNumber: '+34629255833'
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: '36'
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: MALE
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_all,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,"En **KYC Fill-in 0.5.0**, `nationality` representa la nacionalidad del cliente; si tiene más de una, corresponde informar la vinculada al documento de identidad almacenado por el operador. [59]",59,e5741d86-e049-529d-b453-959dbba51f52,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  cityOfBirth:
+    type: string
+    maxLength: 100
+    description: City where the customer was born.
+  countryOfBirth:
+    description: Country where the customer was born. Format ISO 3166-1 alpha-2.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  nationality:
+    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case
+      a customer has more than one nationality, it is supposed to be the nationality
+      related to the ID document stored on the Operator's system.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_all,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,El formato es un código de país **ISO 3166-1 alpha-2** de dos letras; el esquema admite letras mayúsculas o minúsculas y muestra `DE` como ejemplo. [59] La respuesta incluye `ES` como ejemplo de valor. [56],56,68731a97-4d75-5bf4-b4a1-5998e17b60c5,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json
+data:
+  examples:
+    KycFillin200Example:
+      value:
+        phoneNumber: '+34629255833'
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: '36'
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: MALE
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+",,,,
+aligned-v2-kyc-fill-in-point_fact-03,api_all,¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?,El formato es un código de país **ISO 3166-1 alpha-2** de dos letras; el esquema admite letras mayúsculas o minúsculas y muestra `DE` como ejemplo. [59] La respuesta incluye `ES` como ejemplo de valor. [56],59,e5741d86-e049-529d-b453-959dbba51f52,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  cityOfBirth:
+    type: string
+    maxLength: 100
+    description: City where the customer was born.
+  countryOfBirth:
+    description: Country where the customer was born. Format ISO 3166-1 alpha-2.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  nationality:
+    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case
+      a customer has more than one nationality, it is supposed to be the nationality
+      related to the ID document stored on the Operator's system.
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_hybrid,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,La condición que se conserva es que **`phoneNumber` puede omitirse del cuerpo cuando se usa un token de acceso de tres patas**: el ejemplo de 0.4.0 se titula “Three-Legged Without Phone Number” y no incluye ese campo; el ejemplo equivalente de 1.0.0 para un token de tres patas también lo omite. [2][9],2,964ea48f-5709-5856-9d2d-ed9deb554a4c,https://github.com/camaraproject/KnowYourCustomerMatch/blob/eaad6f65b480f895be408f367000d62716c96ce9/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 0.4.0
+method: POST
+path: /match
+operationId: KYC_Match
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+kind: request
+section_path: /requestBody/content/application~1json
+parent_constraints:
+  required: true
+data:
+  examples:
+    Two-Legged and Three-leg Access Token Example:
+      value:
+        phoneNumber: '+34629255833'
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+    Three-Legged Without Phone Number Example:
+      value:
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_hybrid,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,La condición que se conserva es que **`phoneNumber` puede omitirse del cuerpo cuando se usa un token de acceso de tres patas**: el ejemplo de 0.4.0 se titula “Three-Legged Without Phone Number” y no incluye ese campo; el ejemplo equivalente de 1.0.0 para un token de tres patas también lo omite. [2][9],9,c6cd061a-5328-51d0-845e-614502347997,https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 1.0.0
+method: POST
+path: /match
+operationId: kycMatch
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+kind: request
+section_path: /requestBody/content/application~1json
+parent_constraints:
+  required: true
+data:
+  examples:
+    Example when using a Two-legged access token:
+      value:
+        phoneNumber: '+34629255833'
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+    Example when using a Three-legged access token:
+      value:
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_rerank,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,"Se conserva que, si el token permite identificar el número, **se puede omitir `phoneNumber` del cuerpo**; la falta de número solo se considera un error cuando no está ni en la solicitud ni asociado al token [3][4][5].",3,b344c8d8-0d0a-56ca-9afe-2e64d4b34e23,https://github.com/camaraproject/KnowYourCustomerMatch/blob/eaad6f65b480f895be408f367000d62716c96ce9/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 0.4.0
+method: POST
+path: /match
+operationId: KYC_Match
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+response_code: '422'
+kind: response
+section_path: /responses/422
+data:
+  description: Unprocessable Content
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      required: false
+      schema:
+        type: string
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          required:
+          - status
+          - code
+          - message
+          properties:
+            message:
+              type: string
+              description: A human-readable description of what the event represents
+            status:
+              type: integer
+              description: HTTP response status code
+            code:
+              type: string
+              description: A human-readable code to describe the error
+        - type: object
+          properties:
+            status:
+              enum:
+              - 422
+            code:
+              enum:
+              - SERVICE_NOT_APPLICABLE
+              - MISSING_IDENTIFIER
+      examples:
+        GENERIC_422_SERVICE_NOT_APPLICABLE:
+          description: Service is not applicable for the provided phone number
+          value:
+            status: 422
+            code: SERVICE_NOT_APPLICABLE
+            message: The service is not applicable for the provided phone number
+        GENERIC_422_MISSING_IDENTIFIER:
+          description: No phone number has been provided either explicitly or associated
+            with the access token
+          value:
+            status: 422
+            code: MISSING_IDENTIFIER
+            message: No phone number has been provided
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_rerank,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,"Se conserva que, si el token permite identificar el número, **se puede omitir `phoneNumber` del cuerpo**; la falta de número solo se considera un error cuando no está ni en la solicitud ni asociado al token [3][4][5].",4,964ea48f-5709-5856-9d2d-ed9deb554a4c,https://github.com/camaraproject/KnowYourCustomerMatch/blob/eaad6f65b480f895be408f367000d62716c96ce9/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 0.4.0
+method: POST
+path: /match
+operationId: KYC_Match
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+kind: request
+section_path: /requestBody/content/application~1json
+parent_constraints:
+  required: true
+data:
+  examples:
+    Two-Legged and Three-leg Access Token Example:
+      value:
+        phoneNumber: '+34629255833'
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+    Three-Legged Without Phone Number Example:
+      value:
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_rerank,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,"Se conserva que, si el token permite identificar el número, **se puede omitir `phoneNumber` del cuerpo**; la falta de número solo se considera un error cuando no está ni en la solicitud ni asociado al token [3][4][5].",5,c6cd061a-5328-51d0-845e-614502347997,https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 1.0.0
+method: POST
+path: /match
+operationId: kycMatch
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+kind: request
+section_path: /requestBody/content/application~1json
+parent_constraints:
+  required: true
+data:
+  examples:
+    Example when using a Two-legged access token:
+      value:
+        phoneNumber: '+34629255833'
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+    Example when using a Three-legged access token:
+      value:
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_rerank,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,"La diferencia es que en **1.0.0** se documenta además como error `422 UNNECESSARY_IDENTIFIER` incluir `phoneNumber` cuando el token ya lo identifica. En **0.4.0**, las fuentes aportadas no documentan ese error específico [1][3].",1,ab8b4a1b-84a1-5458-b506-464d7ab90da5,https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 1.0.0
+method: POST
+path: /match
+operationId: kycMatch
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+response_code: '422'
+kind: response
+section_path: /responses/422
+data:
+  description: Unprocessable Content
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          description: A structured error response providing details about a failed
+            request, including the HTTP status code, an error code, and a human-readable
+            message
+          required:
+          - status
+          - code
+          - message
+          properties:
+            status:
+              type: integer
+              format: int32
+              minimum: 100
+              maximum: 599
+              description: HTTP response status code
+            code:
+              type: string
+              maxLength: 96
+              description: A human-readable code to describe the error
+            message:
+              type: string
+              maxLength: 512
+              description: A human-readable description of what the event represents
+        - type: object
+          properties:
+            status:
+              enum:
+              - 422
+            code:
+              enum:
+              - SERVICE_NOT_APPLICABLE
+              - MISSING_IDENTIFIER
+              - UNNECESSARY_IDENTIFIER
+      examples:
+        GENERIC_422_SERVICE_NOT_APPLICABLE:
+          description: Service not applicable for the provided identifier
+          value:
+            status: 422
+            code: SERVICE_NOT_APPLICABLE
+            message: The service is not available for the provided identifier.
+        GENERIC_422_MISSING_IDENTIFIER_PHONE_NUMBER:
+          description: The phone number is not included in the request and cannot
+            be derived from the access token
+          value:
+            status: 422
+            code: MISSING_IDENTIFIER
+            message: The phone number cannot be identified.
+        GENERIC_422_UNNECESSARY_IDENTIFIER_PHONE_NUMBER:
+          description: An explicit phone number is provided when the phone number
+            has already been identified from the access token
+          value:
+            status: 422
+            code: UNNECESSARY_IDENTIFIER
+            message: The phone number is already identified by the access token.
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_rerank,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,"La diferencia es que en **1.0.0** se documenta además como error `422 UNNECESSARY_IDENTIFIER` incluir `phoneNumber` cuando el token ya lo identifica. En **0.4.0**, las fuentes aportadas no documentan ese error específico [1][3].",3,b344c8d8-0d0a-56ca-9afe-2e64d4b34e23,https://github.com/camaraproject/KnowYourCustomerMatch/blob/eaad6f65b480f895be408f367000d62716c96ce9/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 0.4.0
+method: POST
+path: /match
+operationId: KYC_Match
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+response_code: '422'
+kind: response
+section_path: /responses/422
+data:
+  description: Unprocessable Content
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      required: false
+      schema:
+        type: string
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          required:
+          - status
+          - code
+          - message
+          properties:
+            message:
+              type: string
+              description: A human-readable description of what the event represents
+            status:
+              type: integer
+              description: HTTP response status code
+            code:
+              type: string
+              description: A human-readable code to describe the error
+        - type: object
+          properties:
+            status:
+              enum:
+              - 422
+            code:
+              enum:
+              - SERVICE_NOT_APPLICABLE
+              - MISSING_IDENTIFIER
+      examples:
+        GENERIC_422_SERVICE_NOT_APPLICABLE:
+          description: Service is not applicable for the provided phone number
+          value:
+            status: 422
+            code: SERVICE_NOT_APPLICABLE
+            message: The service is not applicable for the provided phone number
+        GENERIC_422_MISSING_IDENTIFIER:
+          description: No phone number has been provided either explicitly or associated
+            with the access token
+          value:
+            status: 422
+            code: MISSING_IDENTIFIER
+            message: No phone number has been provided
+",,,,
+aligned-v2-kyc-tenure-point_fact-01,api_hybrid,¿Qué formato y longitud debe tener tenureDate en POST /check-tenure de KYC Tenure 0.3.0?,"En **KYC Tenure 0.3.0**, `tenureDate` debe ser una cadena con formato de fecha **RFC 3339 / ISO 8601 `YYYY-MM-DD`**, exactamente **10 caracteres** (`minLength` y `maxLength` son 10). Ejemplo: `2023-07-03`. El campo es obligatorio en el cuerpo de la solicitud. [1]",1,ee00e851-e635-5fb6-8272-740fd2d9957a,https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml,"api: KYC Tenure
+version: 0.3.0
+method: POST
+path: /check-tenure
+operationId: checkTenure
+summary: The KYC Tenure service API
+kind: request
+section_path: /requestBody
+data:
+  required: true
+  content:
+    application/json:
+      schema:
+        description: Specifies date from which continuous tenure of the identified
+          mobile subscriber is required to be confirmed
+        type: object
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          tenureDate:
+            type: string
+            description: The date, in RFC 3339 / ISO 8601 compliant format ""YYYY-MM-DD"",
+              from which continuous tenure of the identified network subscriber is
+              required to be confirmed
+            format: date
+            minLength: 10
+            maxLength: 10
+            example: '2023-07-03'
+        required:
+        - tenureDate
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_all,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,"En **1.0.0**, si el token ya permite identificar el número, no se debe incluir `phoneNumber` explícitamente: la documentación clasifica esa solicitud como `422 UNNECESSARY_IDENTIFIER` [84].",84,ab8b4a1b-84a1-5458-b506-464d7ab90da5,https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 1.0.0
+method: POST
+path: /match
+operationId: kycMatch
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+response_code: '422'
+kind: response
+section_path: /responses/422
+data:
+  description: Unprocessable Content
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          description: A structured error response providing details about a failed
+            request, including the HTTP status code, an error code, and a human-readable
+            message
+          required:
+          - status
+          - code
+          - message
+          properties:
+            status:
+              type: integer
+              format: int32
+              minimum: 100
+              maximum: 599
+              description: HTTP response status code
+            code:
+              type: string
+              maxLength: 96
+              description: A human-readable code to describe the error
+            message:
+              type: string
+              maxLength: 512
+              description: A human-readable description of what the event represents
+        - type: object
+          properties:
+            status:
+              enum:
+              - 422
+            code:
+              enum:
+              - SERVICE_NOT_APPLICABLE
+              - MISSING_IDENTIFIER
+              - UNNECESSARY_IDENTIFIER
+      examples:
+        GENERIC_422_SERVICE_NOT_APPLICABLE:
+          description: Service not applicable for the provided identifier
+          value:
+            status: 422
+            code: SERVICE_NOT_APPLICABLE
+            message: The service is not available for the provided identifier.
+        GENERIC_422_MISSING_IDENTIFIER_PHONE_NUMBER:
+          description: The phone number is not included in the request and cannot
+            be derived from the access token
+          value:
+            status: 422
+            code: MISSING_IDENTIFIER
+            message: The phone number cannot be identified.
+        GENERIC_422_UNNECESSARY_IDENTIFIER_PHONE_NUMBER:
+          description: An explicit phone number is provided when the phone number
+            has already been identified from the access token
+          value:
+            status: 422
+            code: UNNECESSARY_IDENTIFIER
+            message: The phone number is already identified by the access token.
+",,,,
+aligned-v2-kyc-match-version_comparison-03,api_all,¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?,"Lo que puede considerarse común a ambas versiones es que el número puede omitirse cuando se obtiene del token: **0.4.0** muestra un ejemplo de token de tres partes sin `phoneNumber` y contempla `MISSING_IDENTIFIER` cuando no se proporciona ni puede derivarse [52, 65]; **1.0.0** también muestra un ejemplo sin ese campo [68]. Pero la evidencia de **0.4.0** no establece que incluirlo cuando el token ya lo identifica esté prohibido. Por eso, la regla explícita de rechazo por número redundante está documentada en **1.0.0**, no puede afirmarse que se conserve desde **0.4.0**.",68,c6cd061a-5328-51d0-845e-614502347997,https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml,"api: Know Your Customer Match
+version: 1.0.0
+method: POST
+path: /match
+operationId: kycMatch
+summary: Matching a customer identity by checking a set of attributes related against
+  the account data bound to their phone number.
+kind: request
+section_path: /requestBody/content/application~1json
+parent_constraints:
+  required: true
+data:
+  examples:
+    Example when using a Two-legged access token:
+      value:
+        phoneNumber: '+34629255833'
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+    Example when using a Three-legged access token:
+      value:
+        idDocument: 66666666q
+        idDocumentType: passport
+        idDocumentExpiryDate: '2027-07-12'
+        bankAccountNumber: IBAN:NL59ABNA0123456789
+        name: Federica Sanchez Arjona
+        givenName: Federica
+        familyName: Sanchez Arjona
+        nameKanaHankaku: federica
+        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ
+        middleNames: Sanchez
+        familyNameAtBirth: YYYY
+        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10
+        streetName: Nicolas Salmeron
+        streetNumber: '4'
+        postalCode: '1028460'
+        region: Tokyo
+        locality: ZZZZ
+        country: JP
+        houseNumberExtension: VVVV
+        birthdate: '1978-08-22'
+        email: abc@example.com
+        gender: OTHER
+        cityOfBirth: Madrid
+        countryOfBirth: ES
+        nationality: ES
+",,,,
+aligned-v2-kyc-tenure-point_fact-01,api_rerank,¿Qué formato y longitud debe tener tenureDate en POST /check-tenure de KYC Tenure 0.3.0?,"En **KYC Tenure 0.3.0**, `tenureDate` debe ser una cadena con formato de fecha **`YYYY-MM-DD`**, compatible con RFC 3339 / ISO 8601. Su longitud mínima y máxima es **10 caracteres**. Por ejemplo: `""2023-07-03""`. El campo es obligatorio en el cuerpo de la solicitud. [1]",1,ee00e851-e635-5fb6-8272-740fd2d9957a,https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml,"api: KYC Tenure
+version: 0.3.0
+method: POST
+path: /check-tenure
+operationId: checkTenure
+summary: The KYC Tenure service API
+kind: request
+section_path: /requestBody
+data:
+  required: true
+  content:
+    application/json:
+      schema:
+        description: Specifies date from which continuous tenure of the identified
+          mobile subscriber is required to be confirmed
+        type: object
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          tenureDate:
+            type: string
+            description: The date, in RFC 3339 / ISO 8601 compliant format ""YYYY-MM-DD"",
+              from which continuous tenure of the identified network subscriber is
+              required to be confirmed
+            format: date
+            minLength: 10
+            maxLength: 10
+            example: '2023-07-03'
+        required:
+        - tenureDate
+",,,,
+aligned-v2-kyc-tenure-point_fact-01,api_all,¿Qué formato y longitud debe tener tenureDate en POST /check-tenure de KYC Tenure 0.3.0?,"En **KYC Tenure 0.3.0**, `tenureDate` debe ser una cadena con formato de fecha **`YYYY-MM-DD`** (RFC 3339 / ISO 8601), por ejemplo, `""2023-07-03""`. Su longitud mínima y máxima es **10 caracteres**; el campo es obligatorio. [18]",18,ee00e851-e635-5fb6-8272-740fd2d9957a,https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml,"api: KYC Tenure
+version: 0.3.0
+method: POST
+path: /check-tenure
+operationId: checkTenure
+summary: The KYC Tenure service API
+kind: request
+section_path: /requestBody
+data:
+  required: true
+  content:
+    application/json:
+      schema:
+        description: Specifies date from which continuous tenure of the identified
+          mobile subscriber is required to be confirmed
+        type: object
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          tenureDate:
+            type: string
+            description: The date, in RFC 3339 / ISO 8601 compliant format ""YYYY-MM-DD"",
+              from which continuous tenure of the identified network subscriber is
+              required to be confirmed
+            format: date
+            minLength: 10
+            maxLength: 10
+            example: '2023-07-03'
+        required:
+        - tenureDate
+",,,,
+aligned-v2-location-retrieval-point_fact-02,api_hybrid,¿Qué tipo y formato utiliza lastLocationTime en Location Retrieval 1.0.0?,"En **Location Retrieval 1.0.0**, `lastLocationTime` es una **cadena** (`string`) con formato `date-time`. Debe cumplir **RFC 3339** e incluir zona horaria; por ejemplo, `2023-09-07T10:40:52Z`. [4]",4,e8ff055b-584b-5ada-a6a3-474b7dc0add3,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml,"api: Device Location Retrieval
+version: 1.0.0
+method: POST
+path: /retrieve
+operationId: retrieveLocation
+summary: Execute location retrieval for a user device
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+  required:
+  - lastLocationTime
+  - area
+data:
+  lastLocationTime:
+    description: Last date and time when the device was localized. It must follow
+      [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) and must
+      have time zone.
+    type: string
+    format: date-time
+    maxLength: 64
+    example: '2023-09-07T10:40:52Z'
+  area:
+    description: Base schema for all areas
+    type: object
+    properties:
+      areaType:
+        type: string
+        description: 'Type of this area.
+
+          CIRCLE - The area is defined as a circle.
+
+          POLYGON - The area is defined as a polygon.
+
+          '
+        enum:
+        - CIRCLE
+        - POLYGON
+    required:
+    - areaType
+    discriminator:
+      propertyName: areaType
+      mapping:
+        CIRCLE: '#/components/schemas/Circle'
+        POLYGON: '#/components/schemas/Polygon'
+",,,,
+aligned-v2-location-retrieval-point_fact-02,api_rerank,¿Qué tipo y formato utiliza lastLocationTime en Location Retrieval 1.0.0?,"En **Location Retrieval 1.0.0**, `lastLocationTime` es una **cadena** (`string`) con formato **`date-time`**. Debe seguir **RFC 3339** e incluir zona horaria; por ejemplo, `2023-09-07T10:40:52Z`. El campo es obligatorio en la respuesta [1].",1,e8ff055b-584b-5ada-a6a3-474b7dc0add3,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml,"api: Device Location Retrieval
+version: 1.0.0
+method: POST
+path: /retrieve
+operationId: retrieveLocation
+summary: Execute location retrieval for a user device
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+  required:
+  - lastLocationTime
+  - area
+data:
+  lastLocationTime:
+    description: Last date and time when the device was localized. It must follow
+      [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) and must
+      have time zone.
+    type: string
+    format: date-time
+    maxLength: 64
+    example: '2023-09-07T10:40:52Z'
+  area:
+    description: Base schema for all areas
+    type: object
+    properties:
+      areaType:
+        type: string
+        description: 'Type of this area.
+
+          CIRCLE - The area is defined as a circle.
+
+          POLYGON - The area is defined as a polygon.
+
+          '
+        enum:
+        - CIRCLE
+        - POLYGON
+    required:
+    - areaType
+    discriminator:
+      propertyName: areaType
+      mapping:
+        CIRCLE: '#/components/schemas/Circle'
+        POLYGON: '#/components/schemas/Polygon'
+",,,,
+aligned-v2-location-retrieval-point_fact-02,api_all,¿Qué tipo y formato utiliza lastLocationTime en Location Retrieval 1.0.0?,"En **Location Retrieval 1.0.0**, `lastLocationTime` es una **cadena** (`type: string`, `format: date-time`), y es un campo obligatorio de la respuesta. Debe seguir **RFC 3339** e incluir zona horaria. [76][77]",76,2bac0634-a687-5f0e-8e05-165430fe62fe,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml,"api: Device Location Retrieval
+version: 1.0.0
+method: POST
+path: /retrieve
+operationId: retrieveLocation
+summary: Execute location retrieval for a user device
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema
+data:
+  type: object
+  description: Device location
+  required:
+  - lastLocationTime
+  - area
+",,,,
+aligned-v2-location-retrieval-point_fact-02,api_all,¿Qué tipo y formato utiliza lastLocationTime en Location Retrieval 1.0.0?,"En **Location Retrieval 1.0.0**, `lastLocationTime` es una **cadena** (`type: string`, `format: date-time`), y es un campo obligatorio de la respuesta. Debe seguir **RFC 3339** e incluir zona horaria. [76][77]",77,e8ff055b-584b-5ada-a6a3-474b7dc0add3,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml,"api: Device Location Retrieval
+version: 1.0.0
+method: POST
+path: /retrieve
+operationId: retrieveLocation
+summary: Execute location retrieval for a user device
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+  required:
+  - lastLocationTime
+  - area
+data:
+  lastLocationTime:
+    description: Last date and time when the device was localized. It must follow
+      [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) and must
+      have time zone.
+    type: string
+    format: date-time
+    maxLength: 64
+    example: '2023-09-07T10:40:52Z'
+  area:
+    description: Base schema for all areas
+    type: object
+    properties:
+      areaType:
+        type: string
+        description: 'Type of this area.
+
+          CIRCLE - The area is defined as a circle.
+
+          POLYGON - The area is defined as a polygon.
+
+          '
+        enum:
+        - CIRCLE
+        - POLYGON
+    required:
+    - areaType
+    discriminator:
+      propertyName: areaType
+      mapping:
+        CIRCLE: '#/components/schemas/Circle'
+        POLYGON: '#/components/schemas/Polygon'
+",,,,
+aligned-v2-location-retrieval-point_fact-02,api_all,¿Qué tipo y formato utiliza lastLocationTime en Location Retrieval 1.0.0?,Ejemplo: `2023-09-07T10:40:52Z`. [77] La documentación de esta versión no especifica un formato recomendado con milisegundos.,77,e8ff055b-584b-5ada-a6a3-474b7dc0add3,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml,"api: Device Location Retrieval
+version: 1.0.0
+method: POST
+path: /retrieve
+operationId: retrieveLocation
+summary: Execute location retrieval for a user device
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+  required:
+  - lastLocationTime
+  - area
+data:
+  lastLocationTime:
+    description: Last date and time when the device was localized. It must follow
+      [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) and must
+      have time zone.
+    type: string
+    format: date-time
+    maxLength: 64
+    example: '2023-09-07T10:40:52Z'
+  area:
+    description: Base schema for all areas
+    type: object
+    properties:
+      areaType:
+        type: string
+        description: 'Type of this area.
+
+          CIRCLE - The area is defined as a circle.
+
+          POLYGON - The area is defined as a polygon.
+
+          '
+        enum:
+        - CIRCLE
+        - POLYGON
+    required:
+    - areaType
+    discriminator:
+      propertyName: areaType
+      mapping:
+        CIRCLE: '#/components/schemas/Circle'
+        POLYGON: '#/components/schemas/Polygon'
+",,,,
+aligned-v2-location-verification-point_fact-01,api_hybrid,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"En **VerifyLocationRequest 3.1.0**, el campo requerido del esquema es **`area`** [2]. El cuerpo de la solicitud también es obligatorio [2].",2,b87e0322-ab61-5af2-9371-74ee9489b1e7,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json/schema
+parent_constraints:
+  required: true
+data:
+  description: Request to verify the location of a device. Device is not required
+    when using a 3-legged access token, following the rules in the description.
+  type: object
+  properties:
+    device:
+      description: ""End-user equipment able to connect to a mobile network. Examples\
+        \ of devices include smartphones or IoT sensors/actuators.\n    The developer\
+        \ can choose to provide the below specified device identifiers:\n    * `ipv4Address`\n\
+        \    * `ipv6Address`\n    * `phoneNumber`\n    * `networkAccessIdentifier`\n\
+        \    NOTE1: the network operator might support only a subset of these options.\
+        \ The API Consumer can provide multiple identifiers to ensure compatibility\
+        \ across different network operators. In this case, the API Provider will\
+        \ use one of the identifiers for the API logic without performing any matching\
+        \ checks among the provided identifiers.\n    NOTE2: as for this Commonalities\
+        \ release, we are enforcing that the networkAccessIdentifier is only part\
+        \ of the schema for future-proofing, and CAMARA does not currently allow its\
+        \ use. After the CAMARA meta-release work is concluded and the relevant issues\
+        \ are resolved, its use will need to be explicitly documented in the guidelines.\n""
+      type: object
+      properties:
+        phoneNumber:
+          description: A public identifier addressing a telephone subscription. In
+            mobile networks it corresponds to the MSISDN (Mobile Station International
+            Subscriber Directory Number). In order to be globally unique it has to
+            be formatted in international format, according to E.164 standard, prefixed
+            with '+'.
+          type: string
+          pattern: ^\+[1-9][0-9]{4,14}$
+          maxLength: 16
+          example: '+123456789'
+        networkAccessIdentifier:
+          description: A public identifier addressing a subscription in a mobile network.
+            In 3GPP terminology, it corresponds to the GPSI formatted with the External
+            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone
+            number, the network access identifier is not subjected to portability
+            ruling in force, and is individually managed by each operator.
+          type: string
+          maxLength: 2048
+          example: 123456789@example.com
+        ipv4Address:
+          type: object
+          description: 'The device should be identified by either the public (observed)
+            IP address and port as seen by the application server, or the private
+            (local) and any public (observed) IP addresses in use by the device (this
+            information can be obtained by various means, for example from some DNS
+            servers).
+
+
+            If the allocated and observed IP addresses are the same (i.e. NAT is not
+            in use) then  the same address should be specified for both publicAddress
+            and privateAddress.
+
+
+            If NAT64 is in use, the device should be identified by its publicAddress
+            and publicPort, or separately by its allocated IPv6 address (field ipv6Address
+            of the Device object)
+
+
+            In all cases, publicAddress must be specified, along with at least one
+            of either privateAddress or publicPort, dependent upon which is known.
+            In general, mobile devices cannot be identified by their public IPv4 address
+            alone.
+
+            '
+          properties:
+            publicAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            privateAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            publicPort:
+              description: TCP or UDP port number
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 65535
+          anyOf:
+          - required:
+            - publicAddress
+            - privateAddress
+          - required:
+            - publicAddress
+            - publicPort
+          example:
+            publicAddress: 84.125.93.10
+            publicPort: 59765
+        ipv6Address:
+          description: 'The device should be identified by the observed IPv6 address,
+            or by any single IPv6 address from within the subnet allocated to the
+            device (e.g. adding ::0 to the /64 prefix).
+
+            '
+          allOf:
+          - description: A single IPv6 address with no subnet mask
+            type: string
+            format: ipv6
+            maxLength: 45
+            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344
+      minProperties: 1
+    area:
+      description: Base schema for all areas
+      type: object
+      properties:
+        areaType:
+          type: string
+          description: 'Type of this area.
+
+            CIRCLE - The area is defined as a circle.
+
+            '
+          enum:
+          - CIRCLE
+      required:
+      - areaType
+      discriminator:
+        propertyName: areaType
+        mapping:
+          CIRCLE: '#/components/schemas/Circle'
+    maxAge:
+      description: The maximum age (in seconds) for the location known by the implementation,
+        which is accepted for the verification. Absence of maxAge means ""any age""
+        and maxAge=0 means a fresh calculation.
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      example: 120
+  required:
+  - area
+",,,,
+aligned-v2-location-verification-point_fact-01,api_hybrid,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"**`device` no es obligatorio**: puede omitirse cuando se usa un token de acceso de tres partes; en ese caso, el ejemplo indica que se deduce del token [2][3]. Si se incluye, debe contener al menos una propiedad [2].",2,b87e0322-ab61-5af2-9371-74ee9489b1e7,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json/schema
+parent_constraints:
+  required: true
+data:
+  description: Request to verify the location of a device. Device is not required
+    when using a 3-legged access token, following the rules in the description.
+  type: object
+  properties:
+    device:
+      description: ""End-user equipment able to connect to a mobile network. Examples\
+        \ of devices include smartphones or IoT sensors/actuators.\n    The developer\
+        \ can choose to provide the below specified device identifiers:\n    * `ipv4Address`\n\
+        \    * `ipv6Address`\n    * `phoneNumber`\n    * `networkAccessIdentifier`\n\
+        \    NOTE1: the network operator might support only a subset of these options.\
+        \ The API Consumer can provide multiple identifiers to ensure compatibility\
+        \ across different network operators. In this case, the API Provider will\
+        \ use one of the identifiers for the API logic without performing any matching\
+        \ checks among the provided identifiers.\n    NOTE2: as for this Commonalities\
+        \ release, we are enforcing that the networkAccessIdentifier is only part\
+        \ of the schema for future-proofing, and CAMARA does not currently allow its\
+        \ use. After the CAMARA meta-release work is concluded and the relevant issues\
+        \ are resolved, its use will need to be explicitly documented in the guidelines.\n""
+      type: object
+      properties:
+        phoneNumber:
+          description: A public identifier addressing a telephone subscription. In
+            mobile networks it corresponds to the MSISDN (Mobile Station International
+            Subscriber Directory Number). In order to be globally unique it has to
+            be formatted in international format, according to E.164 standard, prefixed
+            with '+'.
+          type: string
+          pattern: ^\+[1-9][0-9]{4,14}$
+          maxLength: 16
+          example: '+123456789'
+        networkAccessIdentifier:
+          description: A public identifier addressing a subscription in a mobile network.
+            In 3GPP terminology, it corresponds to the GPSI formatted with the External
+            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone
+            number, the network access identifier is not subjected to portability
+            ruling in force, and is individually managed by each operator.
+          type: string
+          maxLength: 2048
+          example: 123456789@example.com
+        ipv4Address:
+          type: object
+          description: 'The device should be identified by either the public (observed)
+            IP address and port as seen by the application server, or the private
+            (local) and any public (observed) IP addresses in use by the device (this
+            information can be obtained by various means, for example from some DNS
+            servers).
+
+
+            If the allocated and observed IP addresses are the same (i.e. NAT is not
+            in use) then  the same address should be specified for both publicAddress
+            and privateAddress.
+
+
+            If NAT64 is in use, the device should be identified by its publicAddress
+            and publicPort, or separately by its allocated IPv6 address (field ipv6Address
+            of the Device object)
+
+
+            In all cases, publicAddress must be specified, along with at least one
+            of either privateAddress or publicPort, dependent upon which is known.
+            In general, mobile devices cannot be identified by their public IPv4 address
+            alone.
+
+            '
+          properties:
+            publicAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            privateAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            publicPort:
+              description: TCP or UDP port number
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 65535
+          anyOf:
+          - required:
+            - publicAddress
+            - privateAddress
+          - required:
+            - publicAddress
+            - publicPort
+          example:
+            publicAddress: 84.125.93.10
+            publicPort: 59765
+        ipv6Address:
+          description: 'The device should be identified by the observed IPv6 address,
+            or by any single IPv6 address from within the subnet allocated to the
+            device (e.g. adding ::0 to the /64 prefix).
+
+            '
+          allOf:
+          - description: A single IPv6 address with no subnet mask
+            type: string
+            format: ipv6
+            maxLength: 45
+            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344
+      minProperties: 1
+    area:
+      description: Base schema for all areas
+      type: object
+      properties:
+        areaType:
+          type: string
+          description: 'Type of this area.
+
+            CIRCLE - The area is defined as a circle.
+
+            '
+          enum:
+          - CIRCLE
+      required:
+      - areaType
+      discriminator:
+        propertyName: areaType
+        mapping:
+          CIRCLE: '#/components/schemas/Circle'
+    maxAge:
+      description: The maximum age (in seconds) for the location known by the implementation,
+        which is accepted for the verification. Absence of maxAge means ""any age""
+        and maxAge=0 means a fresh calculation.
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      example: 120
+  required:
+  - area
+",,,,
+aligned-v2-location-verification-point_fact-01,api_hybrid,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"**`device` no es obligatorio**: puede omitirse cuando se usa un token de acceso de tres partes; en ese caso, el ejemplo indica que se deduce del token [2][3]. Si se incluye, debe contener al menos una propiedad [2].",3,87eaa593-9599-543a-9aa4-e84a5c603761,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json
+parent_constraints:
+  required: true
+data:
+  examples:
+    INPUT_PHONE_NUMBER_CIRCLE:
+      summary: Phone number, circle and maxAge
+      description: Verify if device identified by a phone number is within a circle,
+        providing a maxAge
+      value:
+        device:
+          phoneNumber: '+123456789'
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+        maxAge: 120
+    INPUT_IP_ADDRESS_V4_CIRCLE:
+      summary: IPv4 address, circle, without maxAge
+      description: Verify if device identified by an IPv4 address is within a circle,
+        not indicating a maxAge
+      value:
+        device:
+          ipv4Address:
+            publicAddress: 123.234.1.2
+            publicPort: 1234
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+    INPUT_PHONE_NUMBER_IP_ADDRESS_V4_CIRCLE:
+      summary: Both phone number and IPv4 address, circle and maxAge
+      description: Verify if device identified both by a phone number and an IPv4
+        address is within a circle, providing a maxAge
+      value:
+        device:
+          phoneNumber: '+123456789'
+          ipv4Address:
+            publicAddress: 123.234.1.2
+            publicPort: 1234
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+        maxAge: 120
+    INPUT_NO_DEVICE:
+      summary: Device not provided
+      description: The device has to be deducted from token
+      value:
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+        maxAge: 120
+",,,,
+aligned-v2-location-verification-point_fact-01,api_rerank,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"En **VerifyLocationRequest 3.1.0**, el único campo obligatorio del objeto de solicitud es **`area`**; `device` no figura en la lista `required`. [1]",1,b87e0322-ab61-5af2-9371-74ee9489b1e7,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json/schema
+parent_constraints:
+  required: true
+data:
+  description: Request to verify the location of a device. Device is not required
+    when using a 3-legged access token, following the rules in the description.
+  type: object
+  properties:
+    device:
+      description: ""End-user equipment able to connect to a mobile network. Examples\
+        \ of devices include smartphones or IoT sensors/actuators.\n    The developer\
+        \ can choose to provide the below specified device identifiers:\n    * `ipv4Address`\n\
+        \    * `ipv6Address`\n    * `phoneNumber`\n    * `networkAccessIdentifier`\n\
+        \    NOTE1: the network operator might support only a subset of these options.\
+        \ The API Consumer can provide multiple identifiers to ensure compatibility\
+        \ across different network operators. In this case, the API Provider will\
+        \ use one of the identifiers for the API logic without performing any matching\
+        \ checks among the provided identifiers.\n    NOTE2: as for this Commonalities\
+        \ release, we are enforcing that the networkAccessIdentifier is only part\
+        \ of the schema for future-proofing, and CAMARA does not currently allow its\
+        \ use. After the CAMARA meta-release work is concluded and the relevant issues\
+        \ are resolved, its use will need to be explicitly documented in the guidelines.\n""
+      type: object
+      properties:
+        phoneNumber:
+          description: A public identifier addressing a telephone subscription. In
+            mobile networks it corresponds to the MSISDN (Mobile Station International
+            Subscriber Directory Number). In order to be globally unique it has to
+            be formatted in international format, according to E.164 standard, prefixed
+            with '+'.
+          type: string
+          pattern: ^\+[1-9][0-9]{4,14}$
+          maxLength: 16
+          example: '+123456789'
+        networkAccessIdentifier:
+          description: A public identifier addressing a subscription in a mobile network.
+            In 3GPP terminology, it corresponds to the GPSI formatted with the External
+            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone
+            number, the network access identifier is not subjected to portability
+            ruling in force, and is individually managed by each operator.
+          type: string
+          maxLength: 2048
+          example: 123456789@example.com
+        ipv4Address:
+          type: object
+          description: 'The device should be identified by either the public (observed)
+            IP address and port as seen by the application server, or the private
+            (local) and any public (observed) IP addresses in use by the device (this
+            information can be obtained by various means, for example from some DNS
+            servers).
+
+
+            If the allocated and observed IP addresses are the same (i.e. NAT is not
+            in use) then  the same address should be specified for both publicAddress
+            and privateAddress.
+
+
+            If NAT64 is in use, the device should be identified by its publicAddress
+            and publicPort, or separately by its allocated IPv6 address (field ipv6Address
+            of the Device object)
+
+
+            In all cases, publicAddress must be specified, along with at least one
+            of either privateAddress or publicPort, dependent upon which is known.
+            In general, mobile devices cannot be identified by their public IPv4 address
+            alone.
+
+            '
+          properties:
+            publicAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            privateAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            publicPort:
+              description: TCP or UDP port number
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 65535
+          anyOf:
+          - required:
+            - publicAddress
+            - privateAddress
+          - required:
+            - publicAddress
+            - publicPort
+          example:
+            publicAddress: 84.125.93.10
+            publicPort: 59765
+        ipv6Address:
+          description: 'The device should be identified by the observed IPv6 address,
+            or by any single IPv6 address from within the subnet allocated to the
+            device (e.g. adding ::0 to the /64 prefix).
+
+            '
+          allOf:
+          - description: A single IPv6 address with no subnet mask
+            type: string
+            format: ipv6
+            maxLength: 45
+            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344
+      minProperties: 1
+    area:
+      description: Base schema for all areas
+      type: object
+      properties:
+        areaType:
+          type: string
+          description: 'Type of this area.
+
+            CIRCLE - The area is defined as a circle.
+
+            '
+          enum:
+          - CIRCLE
+      required:
+      - areaType
+      discriminator:
+        propertyName: areaType
+        mapping:
+          CIRCLE: '#/components/schemas/Circle'
+    maxAge:
+      description: The maximum age (in seconds) for the location known by the implementation,
+        which is accepted for the verification. Absence of maxAge means ""any age""
+        and maxAge=0 means a fresh calculation.
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      example: 120
+  required:
+  - area
+",,,,
+aligned-v2-location-verification-point_fact-01,api_rerank,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"`device` puede omitirse al usar un **token de acceso de tres partes**: en ese caso, se deduce el dispositivo del token, como muestra también el ejemplo sin `device`. [1][2] Si no se incluye y no es posible derivarlo del token, la respuesta documentada es **422 `MISSING_IDENTIFIER`**. [3]",1,b87e0322-ab61-5af2-9371-74ee9489b1e7,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json/schema
+parent_constraints:
+  required: true
+data:
+  description: Request to verify the location of a device. Device is not required
+    when using a 3-legged access token, following the rules in the description.
+  type: object
+  properties:
+    device:
+      description: ""End-user equipment able to connect to a mobile network. Examples\
+        \ of devices include smartphones or IoT sensors/actuators.\n    The developer\
+        \ can choose to provide the below specified device identifiers:\n    * `ipv4Address`\n\
+        \    * `ipv6Address`\n    * `phoneNumber`\n    * `networkAccessIdentifier`\n\
+        \    NOTE1: the network operator might support only a subset of these options.\
+        \ The API Consumer can provide multiple identifiers to ensure compatibility\
+        \ across different network operators. In this case, the API Provider will\
+        \ use one of the identifiers for the API logic without performing any matching\
+        \ checks among the provided identifiers.\n    NOTE2: as for this Commonalities\
+        \ release, we are enforcing that the networkAccessIdentifier is only part\
+        \ of the schema for future-proofing, and CAMARA does not currently allow its\
+        \ use. After the CAMARA meta-release work is concluded and the relevant issues\
+        \ are resolved, its use will need to be explicitly documented in the guidelines.\n""
+      type: object
+      properties:
+        phoneNumber:
+          description: A public identifier addressing a telephone subscription. In
+            mobile networks it corresponds to the MSISDN (Mobile Station International
+            Subscriber Directory Number). In order to be globally unique it has to
+            be formatted in international format, according to E.164 standard, prefixed
+            with '+'.
+          type: string
+          pattern: ^\+[1-9][0-9]{4,14}$
+          maxLength: 16
+          example: '+123456789'
+        networkAccessIdentifier:
+          description: A public identifier addressing a subscription in a mobile network.
+            In 3GPP terminology, it corresponds to the GPSI formatted with the External
+            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone
+            number, the network access identifier is not subjected to portability
+            ruling in force, and is individually managed by each operator.
+          type: string
+          maxLength: 2048
+          example: 123456789@example.com
+        ipv4Address:
+          type: object
+          description: 'The device should be identified by either the public (observed)
+            IP address and port as seen by the application server, or the private
+            (local) and any public (observed) IP addresses in use by the device (this
+            information can be obtained by various means, for example from some DNS
+            servers).
+
+
+            If the allocated and observed IP addresses are the same (i.e. NAT is not
+            in use) then  the same address should be specified for both publicAddress
+            and privateAddress.
+
+
+            If NAT64 is in use, the device should be identified by its publicAddress
+            and publicPort, or separately by its allocated IPv6 address (field ipv6Address
+            of the Device object)
+
+
+            In all cases, publicAddress must be specified, along with at least one
+            of either privateAddress or publicPort, dependent upon which is known.
+            In general, mobile devices cannot be identified by their public IPv4 address
+            alone.
+
+            '
+          properties:
+            publicAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            privateAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            publicPort:
+              description: TCP or UDP port number
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 65535
+          anyOf:
+          - required:
+            - publicAddress
+            - privateAddress
+          - required:
+            - publicAddress
+            - publicPort
+          example:
+            publicAddress: 84.125.93.10
+            publicPort: 59765
+        ipv6Address:
+          description: 'The device should be identified by the observed IPv6 address,
+            or by any single IPv6 address from within the subnet allocated to the
+            device (e.g. adding ::0 to the /64 prefix).
+
+            '
+          allOf:
+          - description: A single IPv6 address with no subnet mask
+            type: string
+            format: ipv6
+            maxLength: 45
+            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344
+      minProperties: 1
+    area:
+      description: Base schema for all areas
+      type: object
+      properties:
+        areaType:
+          type: string
+          description: 'Type of this area.
+
+            CIRCLE - The area is defined as a circle.
+
+            '
+          enum:
+          - CIRCLE
+      required:
+      - areaType
+      discriminator:
+        propertyName: areaType
+        mapping:
+          CIRCLE: '#/components/schemas/Circle'
+    maxAge:
+      description: The maximum age (in seconds) for the location known by the implementation,
+        which is accepted for the verification. Absence of maxAge means ""any age""
+        and maxAge=0 means a fresh calculation.
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      example: 120
+  required:
+  - area
+",,,,
+aligned-v2-location-verification-point_fact-01,api_rerank,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"`device` puede omitirse al usar un **token de acceso de tres partes**: en ese caso, se deduce el dispositivo del token, como muestra también el ejemplo sin `device`. [1][2] Si no se incluye y no es posible derivarlo del token, la respuesta documentada es **422 `MISSING_IDENTIFIER`**. [3]",2,87eaa593-9599-543a-9aa4-e84a5c603761,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json
+parent_constraints:
+  required: true
+data:
+  examples:
+    INPUT_PHONE_NUMBER_CIRCLE:
+      summary: Phone number, circle and maxAge
+      description: Verify if device identified by a phone number is within a circle,
+        providing a maxAge
+      value:
+        device:
+          phoneNumber: '+123456789'
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+        maxAge: 120
+    INPUT_IP_ADDRESS_V4_CIRCLE:
+      summary: IPv4 address, circle, without maxAge
+      description: Verify if device identified by an IPv4 address is within a circle,
+        not indicating a maxAge
+      value:
+        device:
+          ipv4Address:
+            publicAddress: 123.234.1.2
+            publicPort: 1234
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+    INPUT_PHONE_NUMBER_IP_ADDRESS_V4_CIRCLE:
+      summary: Both phone number and IPv4 address, circle and maxAge
+      description: Verify if device identified both by a phone number and an IPv4
+        address is within a circle, providing a maxAge
+      value:
+        device:
+          phoneNumber: '+123456789'
+          ipv4Address:
+            publicAddress: 123.234.1.2
+            publicPort: 1234
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+        maxAge: 120
+    INPUT_NO_DEVICE:
+      summary: Device not provided
+      description: The device has to be deducted from token
+      value:
+        area:
+          areaType: CIRCLE
+          center:
+            latitude: 50.735851
+            longitude: 7.10066
+          radius: 50000
+        maxAge: 120
+",,,,
+aligned-v2-location-verification-point_fact-01,api_rerank,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"`device` puede omitirse al usar un **token de acceso de tres partes**: en ese caso, se deduce el dispositivo del token, como muestra también el ejemplo sin `device`. [1][2] Si no se incluye y no es posible derivarlo del token, la respuesta documentada es **422 `MISSING_IDENTIFIER`**. [3]",3,66ff29a7-7aff-5c3d-9605-597de2939878,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+response_code: '422'
+kind: response
+section_path: /responses/422
+data:
+  description: Unprocessable Content
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          description: A structured error response providing details about a failed
+            request, including the HTTP status code, an error code, and a human-readable
+            message
+          required:
+          - status
+          - code
+          - message
+          properties:
+            status:
+              type: integer
+              format: int32
+              minimum: 100
+              maximum: 599
+              description: HTTP response status code
+            code:
+              type: string
+              maxLength: 96
+              description: A human-readable code to describe the error
+            message:
+              type: string
+              maxLength: 512
+              description: A human-readable description of what the event represents
+        - type: object
+          properties:
+            status:
+              enum:
+              - 422
+            code:
+              enum:
+              - SERVICE_NOT_APPLICABLE
+              - MISSING_IDENTIFIER
+              - UNSUPPORTED_IDENTIFIER
+              - UNNECESSARY_IDENTIFIER
+              - LOCATION_VERIFICATION.AREA_NOT_COVERED
+              - LOCATION_VERIFICATION.INVALID_AREA
+              - LOCATION_VERIFICATION.UNABLE_TO_FULFILL_MAX_AGE
+              - LOCATION_VERIFICATION.UNABLE_TO_LOCATE
+      examples:
+        GENERIC_422_SERVICE_NOT_APPLICABLE:
+          description: Service not applicable for the provided identifier
+          value:
+            status: 422
+            code: SERVICE_NOT_APPLICABLE
+            message: The service is not available for the provided identifier.
+        GENERIC_422_MISSING_IDENTIFIER_DEVICE:
+          description: The device identifier is not included in the request and the
+            device cannot be derived from the access token
+          value:
+            status: 422
+            code: MISSING_IDENTIFIER
+            message: The device cannot be identified.
+        GENERIC_422_UNSUPPORTED_IDENTIFIER_DEVICE:
+          description: None of the provided device identifiers is supported by the
+            implementation
+          value:
+            status: 422
+            code: UNSUPPORTED_IDENTIFIER
+            message: The identifier provided is not supported.
+        GENERIC_422_UNNECESSARY_IDENTIFIER_DEVICE:
+          description: An explicit device identifier is provided when the device has
+            already been identified from the access token
+          value:
+            status: 422
+            code: UNNECESSARY_IDENTIFIER
+            message: The device is already identified by the access token.
+        LOCATION_VERIFICATION_422_AREA_NOT_COVERED:
+          summary: The area cannot be covered
+          description: The system is not able cover the requested area
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.AREA_NOT_COVERED
+            message: Unable to cover the requested area
+        LOCATION_VERIFICATION_422_INVALID_AREA:
+          summary: Invalid area
+          description: The requested area is too small to be supported by the system.
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.INVALID_AREA
+            message: The requested area is too small
+        LOCATION_VERIFICATION_422_UNABLE_TO_FULFILL_MAX_AGE:
+          summary: Unable to fulfill maxAge
+          description: The system is not able to provide the fresh location required
+            by the client
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.UNABLE_TO_FULFILL_MAX_AGE
+            message: Unable to provide expected freshness for location
+        LOCATION_VERIFICATION_422_UNABLE_TO_LOCATE:
+          summary: Unable to locate device
+          description: The network cannot locate the device
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.UNABLE_TO_LOCATE
+            message: The network is unable to locate the device
+",,,,
+aligned-v2-location-verification-point_fact-01,api_all,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"En **Device Location Verification 3.1.0**, el único campo obligatorio de primer nivel en `VerifyLocationRequest` es **`area`**; `device` no figura como obligatorio. [76]",76,b87e0322-ab61-5af2-9371-74ee9489b1e7,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json/schema
+parent_constraints:
+  required: true
+data:
+  description: Request to verify the location of a device. Device is not required
+    when using a 3-legged access token, following the rules in the description.
+  type: object
+  properties:
+    device:
+      description: ""End-user equipment able to connect to a mobile network. Examples\
+        \ of devices include smartphones or IoT sensors/actuators.\n    The developer\
+        \ can choose to provide the below specified device identifiers:\n    * `ipv4Address`\n\
+        \    * `ipv6Address`\n    * `phoneNumber`\n    * `networkAccessIdentifier`\n\
+        \    NOTE1: the network operator might support only a subset of these options.\
+        \ The API Consumer can provide multiple identifiers to ensure compatibility\
+        \ across different network operators. In this case, the API Provider will\
+        \ use one of the identifiers for the API logic without performing any matching\
+        \ checks among the provided identifiers.\n    NOTE2: as for this Commonalities\
+        \ release, we are enforcing that the networkAccessIdentifier is only part\
+        \ of the schema for future-proofing, and CAMARA does not currently allow its\
+        \ use. After the CAMARA meta-release work is concluded and the relevant issues\
+        \ are resolved, its use will need to be explicitly documented in the guidelines.\n""
+      type: object
+      properties:
+        phoneNumber:
+          description: A public identifier addressing a telephone subscription. In
+            mobile networks it corresponds to the MSISDN (Mobile Station International
+            Subscriber Directory Number). In order to be globally unique it has to
+            be formatted in international format, according to E.164 standard, prefixed
+            with '+'.
+          type: string
+          pattern: ^\+[1-9][0-9]{4,14}$
+          maxLength: 16
+          example: '+123456789'
+        networkAccessIdentifier:
+          description: A public identifier addressing a subscription in a mobile network.
+            In 3GPP terminology, it corresponds to the GPSI formatted with the External
+            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone
+            number, the network access identifier is not subjected to portability
+            ruling in force, and is individually managed by each operator.
+          type: string
+          maxLength: 2048
+          example: 123456789@example.com
+        ipv4Address:
+          type: object
+          description: 'The device should be identified by either the public (observed)
+            IP address and port as seen by the application server, or the private
+            (local) and any public (observed) IP addresses in use by the device (this
+            information can be obtained by various means, for example from some DNS
+            servers).
+
+
+            If the allocated and observed IP addresses are the same (i.e. NAT is not
+            in use) then  the same address should be specified for both publicAddress
+            and privateAddress.
+
+
+            If NAT64 is in use, the device should be identified by its publicAddress
+            and publicPort, or separately by its allocated IPv6 address (field ipv6Address
+            of the Device object)
+
+
+            In all cases, publicAddress must be specified, along with at least one
+            of either privateAddress or publicPort, dependent upon which is known.
+            In general, mobile devices cannot be identified by their public IPv4 address
+            alone.
+
+            '
+          properties:
+            publicAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            privateAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            publicPort:
+              description: TCP or UDP port number
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 65535
+          anyOf:
+          - required:
+            - publicAddress
+            - privateAddress
+          - required:
+            - publicAddress
+            - publicPort
+          example:
+            publicAddress: 84.125.93.10
+            publicPort: 59765
+        ipv6Address:
+          description: 'The device should be identified by the observed IPv6 address,
+            or by any single IPv6 address from within the subnet allocated to the
+            device (e.g. adding ::0 to the /64 prefix).
+
+            '
+          allOf:
+          - description: A single IPv6 address with no subnet mask
+            type: string
+            format: ipv6
+            maxLength: 45
+            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344
+      minProperties: 1
+    area:
+      description: Base schema for all areas
+      type: object
+      properties:
+        areaType:
+          type: string
+          description: 'Type of this area.
+
+            CIRCLE - The area is defined as a circle.
+
+            '
+          enum:
+          - CIRCLE
+      required:
+      - areaType
+      discriminator:
+        propertyName: areaType
+        mapping:
+          CIRCLE: '#/components/schemas/Circle'
+    maxAge:
+      description: The maximum age (in seconds) for the location known by the implementation,
+        which is accepted for the verification. Absence of maxAge means ""any age""
+        and maxAge=0 means a fresh calculation.
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      example: 120
+  required:
+  - area
+",,,,
+aligned-v2-location-verification-point_fact-01,api_all,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"Si se omite `device`, puede deducirse del token cuando se usa un **token de acceso de tres partes**. Si no se incluye un identificador y tampoco puede obtenerse del token, la API contempla un error **422 `MISSING_IDENTIFIER`**. [76][86]",76,b87e0322-ab61-5af2-9371-74ee9489b1e7,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+kind: request
+section_path: /requestBody/content/application~1json/schema
+parent_constraints:
+  required: true
+data:
+  description: Request to verify the location of a device. Device is not required
+    when using a 3-legged access token, following the rules in the description.
+  type: object
+  properties:
+    device:
+      description: ""End-user equipment able to connect to a mobile network. Examples\
+        \ of devices include smartphones or IoT sensors/actuators.\n    The developer\
+        \ can choose to provide the below specified device identifiers:\n    * `ipv4Address`\n\
+        \    * `ipv6Address`\n    * `phoneNumber`\n    * `networkAccessIdentifier`\n\
+        \    NOTE1: the network operator might support only a subset of these options.\
+        \ The API Consumer can provide multiple identifiers to ensure compatibility\
+        \ across different network operators. In this case, the API Provider will\
+        \ use one of the identifiers for the API logic without performing any matching\
+        \ checks among the provided identifiers.\n    NOTE2: as for this Commonalities\
+        \ release, we are enforcing that the networkAccessIdentifier is only part\
+        \ of the schema for future-proofing, and CAMARA does not currently allow its\
+        \ use. After the CAMARA meta-release work is concluded and the relevant issues\
+        \ are resolved, its use will need to be explicitly documented in the guidelines.\n""
+      type: object
+      properties:
+        phoneNumber:
+          description: A public identifier addressing a telephone subscription. In
+            mobile networks it corresponds to the MSISDN (Mobile Station International
+            Subscriber Directory Number). In order to be globally unique it has to
+            be formatted in international format, according to E.164 standard, prefixed
+            with '+'.
+          type: string
+          pattern: ^\+[1-9][0-9]{4,14}$
+          maxLength: 16
+          example: '+123456789'
+        networkAccessIdentifier:
+          description: A public identifier addressing a subscription in a mobile network.
+            In 3GPP terminology, it corresponds to the GPSI formatted with the External
+            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone
+            number, the network access identifier is not subjected to portability
+            ruling in force, and is individually managed by each operator.
+          type: string
+          maxLength: 2048
+          example: 123456789@example.com
+        ipv4Address:
+          type: object
+          description: 'The device should be identified by either the public (observed)
+            IP address and port as seen by the application server, or the private
+            (local) and any public (observed) IP addresses in use by the device (this
+            information can be obtained by various means, for example from some DNS
+            servers).
+
+
+            If the allocated and observed IP addresses are the same (i.e. NAT is not
+            in use) then  the same address should be specified for both publicAddress
+            and privateAddress.
+
+
+            If NAT64 is in use, the device should be identified by its publicAddress
+            and publicPort, or separately by its allocated IPv6 address (field ipv6Address
+            of the Device object)
+
+
+            In all cases, publicAddress must be specified, along with at least one
+            of either privateAddress or publicPort, dependent upon which is known.
+            In general, mobile devices cannot be identified by their public IPv4 address
+            alone.
+
+            '
+          properties:
+            publicAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            privateAddress:
+              description: A single IPv4 address with no subnet mask
+              type: string
+              format: ipv4
+              maxLength: 15
+              example: 84.125.93.10
+            publicPort:
+              description: TCP or UDP port number
+              type: integer
+              format: int32
+              minimum: 1
+              maximum: 65535
+          anyOf:
+          - required:
+            - publicAddress
+            - privateAddress
+          - required:
+            - publicAddress
+            - publicPort
+          example:
+            publicAddress: 84.125.93.10
+            publicPort: 59765
+        ipv6Address:
+          description: 'The device should be identified by the observed IPv6 address,
+            or by any single IPv6 address from within the subnet allocated to the
+            device (e.g. adding ::0 to the /64 prefix).
+
+            '
+          allOf:
+          - description: A single IPv6 address with no subnet mask
+            type: string
+            format: ipv6
+            maxLength: 45
+            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344
+      minProperties: 1
+    area:
+      description: Base schema for all areas
+      type: object
+      properties:
+        areaType:
+          type: string
+          description: 'Type of this area.
+
+            CIRCLE - The area is defined as a circle.
+
+            '
+          enum:
+          - CIRCLE
+      required:
+      - areaType
+      discriminator:
+        propertyName: areaType
+        mapping:
+          CIRCLE: '#/components/schemas/Circle'
+    maxAge:
+      description: The maximum age (in seconds) for the location known by the implementation,
+        which is accepted for the verification. Absence of maxAge means ""any age""
+        and maxAge=0 means a fresh calculation.
+      type: integer
+      format: int32
+      minimum: 0
+      maximum: 2147483647
+      example: 120
+  required:
+  - area
+",,,,
+aligned-v2-location-verification-point_fact-01,api_all,¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?,"Si se omite `device`, puede deducirse del token cuando se usa un **token de acceso de tres partes**. Si no se incluye un identificador y tampoco puede obtenerse del token, la API contempla un error **422 `MISSING_IDENTIFIER`**. [76][86]",86,66ff29a7-7aff-5c3d-9605-597de2939878,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml,"api: Device Location Verification
+version: 3.1.0
+method: POST
+path: /verify
+operationId: verifyLocation
+summary: Verify the location of a device
+response_code: '422'
+kind: response
+section_path: /responses/422
+data:
+  description: Unprocessable Content
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          description: A structured error response providing details about a failed
+            request, including the HTTP status code, an error code, and a human-readable
+            message
+          required:
+          - status
+          - code
+          - message
+          properties:
+            status:
+              type: integer
+              format: int32
+              minimum: 100
+              maximum: 599
+              description: HTTP response status code
+            code:
+              type: string
+              maxLength: 96
+              description: A human-readable code to describe the error
+            message:
+              type: string
+              maxLength: 512
+              description: A human-readable description of what the event represents
+        - type: object
+          properties:
+            status:
+              enum:
+              - 422
+            code:
+              enum:
+              - SERVICE_NOT_APPLICABLE
+              - MISSING_IDENTIFIER
+              - UNSUPPORTED_IDENTIFIER
+              - UNNECESSARY_IDENTIFIER
+              - LOCATION_VERIFICATION.AREA_NOT_COVERED
+              - LOCATION_VERIFICATION.INVALID_AREA
+              - LOCATION_VERIFICATION.UNABLE_TO_FULFILL_MAX_AGE
+              - LOCATION_VERIFICATION.UNABLE_TO_LOCATE
+      examples:
+        GENERIC_422_SERVICE_NOT_APPLICABLE:
+          description: Service not applicable for the provided identifier
+          value:
+            status: 422
+            code: SERVICE_NOT_APPLICABLE
+            message: The service is not available for the provided identifier.
+        GENERIC_422_MISSING_IDENTIFIER_DEVICE:
+          description: The device identifier is not included in the request and the
+            device cannot be derived from the access token
+          value:
+            status: 422
+            code: MISSING_IDENTIFIER
+            message: The device cannot be identified.
+        GENERIC_422_UNSUPPORTED_IDENTIFIER_DEVICE:
+          description: None of the provided device identifiers is supported by the
+            implementation
+          value:
+            status: 422
+            code: UNSUPPORTED_IDENTIFIER
+            message: The identifier provided is not supported.
+        GENERIC_422_UNNECESSARY_IDENTIFIER_DEVICE:
+          description: An explicit device identifier is provided when the device has
+            already been identified from the access token
+          value:
+            status: 422
+            code: UNNECESSARY_IDENTIFIER
+            message: The device is already identified by the access token.
+        LOCATION_VERIFICATION_422_AREA_NOT_COVERED:
+          summary: The area cannot be covered
+          description: The system is not able cover the requested area
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.AREA_NOT_COVERED
+            message: Unable to cover the requested area
+        LOCATION_VERIFICATION_422_INVALID_AREA:
+          summary: Invalid area
+          description: The requested area is too small to be supported by the system.
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.INVALID_AREA
+            message: The requested area is too small
+        LOCATION_VERIFICATION_422_UNABLE_TO_FULFILL_MAX_AGE:
+          summary: Unable to fulfill maxAge
+          description: The system is not able to provide the fresh location required
+            by the client
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.UNABLE_TO_FULFILL_MAX_AGE
+            message: Unable to provide expected freshness for location
+        LOCATION_VERIFICATION_422_UNABLE_TO_LOCATE:
+          summary: Unable to locate device
+          description: The network cannot locate the device
+          value:
+            status: 422
+            code: LOCATION_VERIFICATION.UNABLE_TO_LOCATE
+            message: The network is unable to locate the device
+",,,,
+aligned-v2-number-verification-point_fact-01,api_hybrid,¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?,"En **Number Verification 2.1.1**, el cuerpo de `POST /verify` debe incluir **exactamente una** de estas dos propiedades: `phoneNumber` o `hashedPhoneNumber`; no ambas. [8]",8,770cb1fd-24a0-5c9b-b77e-34b075a6df6c,https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml,"api: Number Verification
+version: 2.1.1
+method: POST
+path: /verify
+operationId: phoneNumberVerify
+summary: Verifies if the received hashed/plain text phone number matches the phone
+  number associated with the access token
+kind: request
+section_path: /requestBody
+data:
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Payload to verify the phone number.
+        minProperties: 1
+        maxProperties: 1
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          hashedPhoneNumber:
+            description: Hashed phone number. SHA-256 (in hexadecimal representation)
+              of the mobile phone number in **E.164 format (starting with country
+              code)**. Prefixed with '+'.
+            type: string
+            pattern: ^[a-fA-F0-9]{64}$
+            maxLength: 64
+            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba
+  required: true
+",,,,
+aligned-v2-number-verification-point_fact-01,api_hybrid,¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?,"- `phoneNumber`: número en formato internacional E.164, con prefijo `+`. [8]",8,770cb1fd-24a0-5c9b-b77e-34b075a6df6c,https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml,"api: Number Verification
+version: 2.1.1
+method: POST
+path: /verify
+operationId: phoneNumberVerify
+summary: Verifies if the received hashed/plain text phone number matches the phone
+  number associated with the access token
+kind: request
+section_path: /requestBody
+data:
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Payload to verify the phone number.
+        minProperties: 1
+        maxProperties: 1
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          hashedPhoneNumber:
+            description: Hashed phone number. SHA-256 (in hexadecimal representation)
+              of the mobile phone number in **E.164 format (starting with country
+              code)**. Prefixed with '+'.
+            type: string
+            pattern: ^[a-fA-F0-9]{64}$
+            maxLength: 64
+            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba
+  required: true
+",,,,
+aligned-v2-number-verification-point_fact-01,api_hybrid,¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?,"- `hashedPhoneNumber`: hash SHA-256, representado en hexadecimal, del número en formato E.164. [8]",8,770cb1fd-24a0-5c9b-b77e-34b075a6df6c,https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml,"api: Number Verification
+version: 2.1.1
+method: POST
+path: /verify
+operationId: phoneNumberVerify
+summary: Verifies if the received hashed/plain text phone number matches the phone
+  number associated with the access token
+kind: request
+section_path: /requestBody
+data:
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Payload to verify the phone number.
+        minProperties: 1
+        maxProperties: 1
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          hashedPhoneNumber:
+            description: Hashed phone number. SHA-256 (in hexadecimal representation)
+              of the mobile phone number in **E.164 format (starting with country
+              code)**. Prefixed with '+'.
+            type: string
+            pattern: ^[a-fA-F0-9]{64}$
+            maxLength: 64
+            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba
+  required: true
+",,,,
+aligned-v2-number-verification-point_fact-01,api_rerank,¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?,"En Number Verification **2.1.1**, el cuerpo de `POST /verify` debe contener **exactamente una** propiedad: `phoneNumber` o `hashedPhoneNumber`. No se deben incluir ambas a la vez. [1][2]",1,770cb1fd-24a0-5c9b-b77e-34b075a6df6c,https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml,"api: Number Verification
+version: 2.1.1
+method: POST
+path: /verify
+operationId: phoneNumberVerify
+summary: Verifies if the received hashed/plain text phone number matches the phone
+  number associated with the access token
+kind: request
+section_path: /requestBody
+data:
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Payload to verify the phone number.
+        minProperties: 1
+        maxProperties: 1
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          hashedPhoneNumber:
+            description: Hashed phone number. SHA-256 (in hexadecimal representation)
+              of the mobile phone number in **E.164 format (starting with country
+              code)**. Prefixed with '+'.
+            type: string
+            pattern: ^[a-fA-F0-9]{64}$
+            maxLength: 64
+            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba
+  required: true
+",,,,
+aligned-v2-number-verification-point_fact-01,api_rerank,¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?,"En Number Verification **2.1.1**, el cuerpo de `POST /verify` debe contener **exactamente una** propiedad: `phoneNumber` o `hashedPhoneNumber`. No se deben incluir ambas a la vez. [1][2]",2,0c24e7d3-b02b-55ff-81e2-6ab25e71024b,https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml,"api: Number Verification
+version: 2.1.1
+method: POST
+path: /verify
+operationId: phoneNumberVerify
+summary: Verifies if the received hashed/plain text phone number matches the phone
+  number associated with the access token
+kind: overview
+section_path: /overview
+data:
+  api: Number Verification
+  version: 2.1.1
+  servers:
+  - url: '{apiRoot}/number-verification/v2'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - number-verification:verify
+  securitySchemes:
+    openId:
+      description: OpenID Connect authentication.
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Phone Number Verify
+    summary: Verifies if the received hashed/plain text phone number matches the phone
+      number associated with the access token
+    description: 'Verifies if the specified phone number (either in plain text or
+      hashed format) matches the one that the user is currently using. Only one of
+      the plain or hashed formats must be provided.
+
+      - The number verification will be done for the user that has authenticated via
+      mobile network
+
+      - It returns true/false depending on if the hashed phone number received as
+      input matches the authenticated user''s `device phone number` associated to
+      the access token
+
+      '
+    operationId: phoneNumberVerify
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+    security:
+    - openId:
+      - number-verification:verify
+",,,,
+aligned-v2-number-verification-point_fact-01,api_rerank,¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?,"`phoneNumber` es el número en formato internacional E.164, con prefijo `+`; `hashedPhoneNumber` es el hash SHA-256 del número en formato E.164, representado en hexadecimal. [1]",1,770cb1fd-24a0-5c9b-b77e-34b075a6df6c,https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml,"api: Number Verification
+version: 2.1.1
+method: POST
+path: /verify
+operationId: phoneNumberVerify
+summary: Verifies if the received hashed/plain text phone number matches the phone
+  number associated with the access token
+kind: request
+section_path: /requestBody
+data:
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Payload to verify the phone number.
+        minProperties: 1
+        maxProperties: 1
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          hashedPhoneNumber:
+            description: Hashed phone number. SHA-256 (in hexadecimal representation)
+              of the mobile phone number in **E.164 format (starting with country
+              code)**. Prefixed with '+'.
+            type: string
+            pattern: ^[a-fA-F0-9]{64}$
+            maxLength: 64
+            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba
+  required: true
+",,,,
+aligned-v2-sim-swap-point_fact-03,api_hybrid,¿Cuál es el valor máximo de maxAge en POST /check de SIM Swap 2.2.0 y en qué unidad?,"En **SIM Swap 2.2.0**, `maxAge` tiene un valor máximo de **2400 horas**. [5]",5,99607aae-df50-58f4-b975-5265b3a8e6a0,https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml,"api: SIM Swap
+version: 2.2.0
+method: POST
+path: /check
+operationId: checkSimSwap
+summary: Check SIM swap
+kind: request
+section_path: /requestBody
+data:
+  description: 'Create a check SIM swap request for a phone number.
+
+    '
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Definition of the data that must be provided in the request body
+          for check operation
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          maxAge:
+            type: integer
+            example: 240
+            description: 'Period in hours to be checked for SIM swap.
+
+              '
+            format: int32
+            minimum: 1
+            maximum: 2400
+            default: 240
+      examples:
+        CHECK_3LEGS:
+          summary: Check request with 3-legged access tokens
+          description: Check request with 3-legged access tokens
+          value:
+            maxAge: 120
+        CHECK_2LEGS:
+          summary: Check request without 3-legged access tokens
+          description: Check request in 2-legs (with phoneNumber in the request body)
+          value:
+            phoneNumber: '+346661113334'
+            maxAge: 120
+  required: true
+",,,,
+aligned-v2-number-verification-point_fact-01,api_all,¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?,"En **Number Verification 2.1.1**, el cuerpo de `POST /verify` debe contener **exactamente una** propiedad: `phoneNumber` o `hashedPhoneNumber`; no ambas [63]. `phoneNumber` es el número en formato internacional E.164, y `hashedPhoneNumber` es su hash SHA-256 en representación hexadecimal [63].",63,770cb1fd-24a0-5c9b-b77e-34b075a6df6c,https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml,"api: Number Verification
+version: 2.1.1
+method: POST
+path: /verify
+operationId: phoneNumberVerify
+summary: Verifies if the received hashed/plain text phone number matches the phone
+  number associated with the access token
+kind: request
+section_path: /requestBody
+data:
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Payload to verify the phone number.
+        minProperties: 1
+        maxProperties: 1
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          hashedPhoneNumber:
+            description: Hashed phone number. SHA-256 (in hexadecimal representation)
+              of the mobile phone number in **E.164 format (starting with country
+              code)**. Prefixed with '+'.
+            type: string
+            pattern: ^[a-fA-F0-9]{64}$
+            maxLength: 64
+            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba
+  required: true
+",,,,
+aligned-v2-sim-swap-point_fact-03,api_rerank,¿Cuál es el valor máximo de maxAge en POST /check de SIM Swap 2.2.0 y en qué unidad?,"En **SIM Swap 2.2.0**, `maxAge` tiene un valor máximo de **2400 horas** en `POST /check`.[1]",1,99607aae-df50-58f4-b975-5265b3a8e6a0,https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml,"api: SIM Swap
+version: 2.2.0
+method: POST
+path: /check
+operationId: checkSimSwap
+summary: Check SIM swap
+kind: request
+section_path: /requestBody
+data:
+  description: 'Create a check SIM swap request for a phone number.
+
+    '
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Definition of the data that must be provided in the request body
+          for check operation
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          maxAge:
+            type: integer
+            example: 240
+            description: 'Period in hours to be checked for SIM swap.
+
+              '
+            format: int32
+            minimum: 1
+            maximum: 2400
+            default: 240
+      examples:
+        CHECK_3LEGS:
+          summary: Check request with 3-legged access tokens
+          description: Check request with 3-legged access tokens
+          value:
+            maxAge: 120
+        CHECK_2LEGS:
+          summary: Check request without 3-legged access tokens
+          description: Check request in 2-legs (with phoneNumber in the request body)
+          value:
+            phoneNumber: '+346661113334'
+            maxAge: 120
+  required: true
+",,,,
+aligned-v2-sim-swap-point_fact-03,api_all,¿Cuál es el valor máximo de maxAge en POST /check de SIM Swap 2.2.0 y en qué unidad?,"En **SIM Swap 2.2.0**, `maxAge` puede ser como máximo **2400 horas**. [82]",82,99607aae-df50-58f4-b975-5265b3a8e6a0,https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml,"api: SIM Swap
+version: 2.2.0
+method: POST
+path: /check
+operationId: checkSimSwap
+summary: Check SIM swap
+kind: request
+section_path: /requestBody
+data:
+  description: 'Create a check SIM swap request for a phone number.
+
+    '
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Definition of the data that must be provided in the request body
+          for check operation
+        properties:
+          phoneNumber:
+            description: A public identifier addressing a telephone subscription.
+              In mobile networks it corresponds to the MSISDN (Mobile Station International
+              Subscriber Directory Number). In order to be globally unique it has
+              to be formatted in international format, according to E.164 standard,
+              prefixed with '+'.
+            type: string
+            pattern: ^\+[1-9][0-9]{4,14}$
+            maxLength: 16
+            example: '+123456789'
+          maxAge:
+            type: integer
+            example: 240
+            description: 'Period in hours to be checked for SIM swap.
+
+              '
+            format: int32
+            minimum: 1
+            maximum: 2400
+            default: 240
+      examples:
+        CHECK_3LEGS:
+          summary: Check request with 3-legged access tokens
+          description: Check request with 3-legged access tokens
+          value:
+            maxAge: 120
+        CHECK_2LEGS:
+          summary: Check request without 3-legged access tokens
+          description: Check request in 2-legs (with phoneNumber in the request body)
+          value:
+            phoneNumber: '+346661113334'
+            maxAge: 120
+  required: true
+",,,,
+v5-negative-015,api_hybrid,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,La evidencia disponible no muestra ninguna operación de Device Swap para bloquear remotamente un dispositivo. **`checkDeviceSwap`** consulta si hubo un cambio de dispositivo en un período; **`retrieveDeviceSwapDate`** obtiene la fecha del último cambio [1][4].,1,96bf9216-d0a3-50d3-95ec-13bdc1391655,https://github.com/camaraproject/DeviceSwap/blob/de63e67178d665c537219591a577961b74f7ff8e/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 0.2.0
+method: POST
+path: /check
+operationId: checkDeviceSwap
+kind: overview
+section_path: /overview
+data:
+  api: Device Swap
+  version: 0.2.0
+  servers:
+  - url: '{apiRoot}/device-swap/v0.2'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - device-swap
+  - openId:
+    - device-swap:check
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Check Device Swap
+    description: Check if device swap has been performed during a past period
+    operationId: checkDeviceSwap
+    security:
+    - openId:
+      - device-swap
+    - openId:
+      - device-swap:check
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        pattern: ^[a-zA-Z0-9-]{0,55}$
+",,,,
+v5-negative-015,api_hybrid,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,La evidencia disponible no muestra ninguna operación de Device Swap para bloquear remotamente un dispositivo. **`checkDeviceSwap`** consulta si hubo un cambio de dispositivo en un período; **`retrieveDeviceSwapDate`** obtiene la fecha del último cambio [1][4].,4,9e4078ff-3f60-5702-ba87-29d14d82479f,https://github.com/camaraproject/DeviceSwap/blob/de63e67178d665c537219591a577961b74f7ff8e/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 0.2.0
+method: POST
+path: /retrieve-date
+operationId: retrieveDeviceSwapDate
+kind: overview
+section_path: /overview
+data:
+  api: Device Swap
+  version: 0.2.0
+  servers:
+  - url: '{apiRoot}/device-swap/v0.2'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - device-swap
+  - openId:
+    - device-swap:retrieve-date
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Retrieve Device Swap Date
+    description: Get timestamp of last device swap for a mobile user account provided
+      with phone number.
+    operationId: retrieveDeviceSwapDate
+    security:
+    - openId:
+      - device-swap
+    - openId:
+      - device-swap:retrieve-date
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        pattern: ^[a-zA-Z0-9-]{0,55}$
+",,,,
+v5-negative-015,api_rerank,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,"En la evidencia disponible no aparece una operación de Device Swap para bloquear remotamente un dispositivo. La operación documentada en la versión **1.1.0** es `checkDeviceSwap` (`POST /check`), que comprueba si hubo un cambio de dispositivo durante un período; no lo bloquea.[1][8]",1,a84d977c-ba4b-58bb-826f-156de801c70b,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.1.0
+method: POST
+path: /check
+operationId: checkDeviceSwap
+summary: Check last device swap date
+kind: overview
+section_path: /overview
+data:
+  api: Device Swap
+  version: 1.1.0
+  servers:
+  - url: '{apiRoot}/device-swap/v1'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - device-swap
+  - openId:
+    - device-swap:check
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+      description: OpenID Connect authentication via discovery metadata.
+  pathParameters: []
+  operation:
+    tags:
+    - Check Device Swap
+    summary: Check last device swap date
+    description: Check if device swap has been performed during a past period
+    operationId: checkDeviceSwap
+    security:
+    - openId:
+      - device-swap
+    - openId:
+      - device-swap:check
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-015,api_rerank,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,"En la evidencia disponible no aparece una operación de Device Swap para bloquear remotamente un dispositivo. La operación documentada en la versión **1.1.0** es `checkDeviceSwap` (`POST /check`), que comprueba si hubo un cambio de dispositivo durante un período; no lo bloquea.[1][8]",8,95886148-509f-52e1-839c-84be93f359b3,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.1.0
+method: POST
+path: /check
+operationId: checkDeviceSwap
+summary: Check last device swap date
+response_code: '200'
+kind: response
+section_path: /responses/200
+data:
+  description: Returns whether a device swap has been performed during a past period
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        type: object
+        description: Definition of the data that can be returned in the response body
+          for check operation
+        required:
+        - swapped
+        properties:
+          swapped:
+            type: boolean
+            description: Indicates whether the device has been swapped during the
+              period within the provided age.
+",,,,
+v5-negative-030,api_hybrid,¿Cuántos días conserva el operador X los registros internos de consultas KYC Fill-in?,"La evidencia disponible no especifica cuántos días el operador conserva los registros internos de consultas KYC Fill-in. Describe la API y los datos del sistema del operador, pero no una política de retención. [1][7]",1,e26e94c9-3012-5ccc-9c03-c3532acfb2d2,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/f8f0d740746e72fe38cdc09924ba9c3379984074/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.4.1
+method: POST
+path: /fill-in
+operationId: KYC_Fill-in
+summary: Providing information related to a customer identity stored the account data
+  bound to the customer's phone number.
+kind: overview
+section_path: /overview
+data:
+  api: Know Your Customer Fill-in
+  version: 0.4.1
+  servers:
+  - url: '{apiRoot}/kyc-fill-in/v0.4'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - kyc-fill-in:set-all
+  - openId:
+    - kyc-fill-in:phoneNumber
+  - openId:
+    - kyc-fill-in:idDocument
+  - openId:
+    - kyc-fill-in:idDocumentType
+  - openId:
+    - kyc-fill-in:idDocumentExpiryDate
+  - openId:
+    - kyc-fill-in:name
+  - openId:
+    - kyc-fill-in:givenName
+  - openId:
+    - kyc-fill-in:familyName
+  - openId:
+    - kyc-fill-in:nameKanaHankaku
+  - openId:
+    - kyc-fill-in:nameKanaZenkaku
+  - openId:
+    - kyc-fill-in:middleNames
+  - openId:
+    - kyc-fill-in:familyNameAtBirth
+  - openId:
+    - kyc-fill-in:address
+  - openId:
+    - kyc-fill-in:streetName
+  - openId:
+    - kyc-fill-in:streetNumber
+  - openId:
+    - kyc-fill-in:postalCode
+  - openId:
+    - kyc-fill-in:region
+  - openId:
+    - kyc-fill-in:locality
+  - openId:
+    - kyc-fill-in:country
+  - openId:
+    - kyc-fill-in:houseNumberExtension
+  - openId:
+    - kyc-fill-in:birthdate
+  - openId:
+    - kyc-fill-in:email
+  - openId:
+    - kyc-fill-in:gender
+  - openId:
+    - kyc-fill-in:cityOfBirth
+  - openId:
+    - kyc-fill-in:countryOfBirth
+  - openId:
+    - kyc-fill-in:nationality
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Fill-in
+    summary: Providing information related to a customer identity stored the account
+      data bound to the customer's phone number.
+    operationId: KYC_Fill-in
+    security:
+    - openId:
+      - kyc-fill-in:set-all
+    - openId:
+      - kyc-fill-in:phoneNumber
+    - openId:
+      - kyc-fill-in:idDocument
+    - openId:
+      - kyc-fill-in:idDocumentType
+    - openId:
+      - kyc-fill-in:idDocumentExpiryDate
+    - openId:
+      - kyc-fill-in:name
+    - openId:
+      - kyc-fill-in:givenName
+    - openId:
+      - kyc-fill-in:familyName
+    - openId:
+      - kyc-fill-in:nameKanaHankaku
+    - openId:
+      - kyc-fill-in:nameKanaZenkaku
+    - openId:
+      - kyc-fill-in:middleNames
+    - openId:
+      - kyc-fill-in:familyNameAtBirth
+    - openId:
+      - kyc-fill-in:address
+    - openId:
+      - kyc-fill-in:streetName
+    - openId:
+      - kyc-fill-in:streetNumber
+    - openId:
+      - kyc-fill-in:postalCode
+    - openId:
+      - kyc-fill-in:region
+    - openId:
+      - kyc-fill-in:locality
+    - openId:
+      - kyc-fill-in:country
+    - openId:
+      - kyc-fill-in:houseNumberExtension
+    - openId:
+      - kyc-fill-in:birthdate
+    - openId:
+      - kyc-fill-in:email
+    - openId:
+      - kyc-fill-in:gender
+    - openId:
+      - kyc-fill-in:cityOfBirth
+    - openId:
+      - kyc-fill-in:countryOfBirth
+    - openId:
+      - kyc-fill-in:nationality
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-030,api_hybrid,¿Cuántos días conserva el operador X los registros internos de consultas KYC Fill-in?,"La evidencia disponible no especifica cuántos días el operador conserva los registros internos de consultas KYC Fill-in. Describe la API y los datos del sistema del operador, pero no una política de retención. [1][7]",7,ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+kind: overview
+section_path: /overview
+data:
+  api: Know Your Customer Fill-in
+  version: 0.5.0
+  servers:
+  - url: '{apiRoot}/kyc-fill-in/v0.5'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - kyc-fill-in:set-all
+  - openId:
+    - kyc-fill-in:phoneNumber
+  - openId:
+    - kyc-fill-in:idDocument
+  - openId:
+    - kyc-fill-in:idDocumentType
+  - openId:
+    - kyc-fill-in:idDocumentExpiryDate
+  - openId:
+    - kyc-fill-in:bankAccountNumber
+  - openId:
+    - kyc-fill-in:name
+  - openId:
+    - kyc-fill-in:givenName
+  - openId:
+    - kyc-fill-in:familyName
+  - openId:
+    - kyc-fill-in:nameKanaHankaku
+  - openId:
+    - kyc-fill-in:nameKanaZenkaku
+  - openId:
+    - kyc-fill-in:middleNames
+  - openId:
+    - kyc-fill-in:familyNameAtBirth
+  - openId:
+    - kyc-fill-in:address
+  - openId:
+    - kyc-fill-in:streetName
+  - openId:
+    - kyc-fill-in:streetNumber
+  - openId:
+    - kyc-fill-in:postalCode
+  - openId:
+    - kyc-fill-in:region
+  - openId:
+    - kyc-fill-in:locality
+  - openId:
+    - kyc-fill-in:country
+  - openId:
+    - kyc-fill-in:houseNumberExtension
+  - openId:
+    - kyc-fill-in:birthdate
+  - openId:
+    - kyc-fill-in:email
+  - openId:
+    - kyc-fill-in:gender
+  - openId:
+    - kyc-fill-in:cityOfBirth
+  - openId:
+    - kyc-fill-in:countryOfBirth
+  - openId:
+    - kyc-fill-in:nationality
+  securitySchemes:
+    openId:
+      description: OpenID Connect authentication
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Retrieve Subscriber Information
+    summary: Providing information related to a customer identity stored in the account
+      data bound to the customer's phone number.
+    description: 'Provides information related to a customer identity stored in the
+      account data bound to the customer''s phone number.
+
+      '
+    operationId: kycFillin
+    security:
+    - openId:
+      - kyc-fill-in:set-all
+    - openId:
+      - kyc-fill-in:phoneNumber
+    - openId:
+      - kyc-fill-in:idDocument
+    - openId:
+      - kyc-fill-in:idDocumentType
+    - openId:
+      - kyc-fill-in:idDocumentExpiryDate
+    - openId:
+      - kyc-fill-in:bankAccountNumber
+    - openId:
+      - kyc-fill-in:name
+    - openId:
+      - kyc-fill-in:givenName
+    - openId:
+      - kyc-fill-in:familyName
+    - openId:
+      - kyc-fill-in:nameKanaHankaku
+    - openId:
+      - kyc-fill-in:nameKanaZenkaku
+    - openId:
+      - kyc-fill-in:middleNames
+    - openId:
+      - kyc-fill-in:familyNameAtBirth
+    - openId:
+      - kyc-fill-in:address
+    - openId:
+      - kyc-fill-in:streetName
+    - openId:
+      - kyc-fill-in:streetNumber
+    - openId:
+      - kyc-fill-in:postalCode
+    - openId:
+      - kyc-fill-in:region
+    - openId:
+      - kyc-fill-in:locality
+    - openId:
+      - kyc-fill-in:country
+    - openId:
+      - kyc-fill-in:houseNumberExtension
+    - openId:
+      - kyc-fill-in:birthdate
+    - openId:
+      - kyc-fill-in:email
+    - openId:
+      - kyc-fill-in:gender
+    - openId:
+      - kyc-fill-in:cityOfBirth
+    - openId:
+      - kyc-fill-in:countryOfBirth
+    - openId:
+      - kyc-fill-in:nationality
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-015,api_all,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,Ninguna. La documentación de Device Swap (versiones 0.1.0–1.1.0) describe operaciones para comprobar si hubo un cambio de dispositivo (`checkDeviceSwap`) y obtener la fecha del último cambio (`retrieveDeviceSwapDate`); no documenta una operación para bloquearlo remotamente. [39][47][55][63],39,30ce89b6-31d4-599b-b979-d8f4cffe4fbf,https://github.com/camaraproject/DeviceSwap/blob/12d431130b84ee4ed392c2c22407f86243cf8651/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.0.0
+method: POST
+path: /check
+operationId: checkDeviceSwap
+summary: Check last device swap date
+kind: overview
+section_path: /overview
+data:
+  api: Device Swap
+  version: 1.0.0
+  servers:
+  - url: '{apiRoot}/device-swap/v1'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - device-swap
+  - openId:
+    - device-swap:check
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Check Device Swap
+    summary: Check last device swap date
+    description: Check if device swap has been performed during a past period
+    operationId: checkDeviceSwap
+    security:
+    - openId:
+      - device-swap
+    - openId:
+      - device-swap:check
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-015,api_all,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,Ninguna. La documentación de Device Swap (versiones 0.1.0–1.1.0) describe operaciones para comprobar si hubo un cambio de dispositivo (`checkDeviceSwap`) y obtener la fecha del último cambio (`retrieveDeviceSwapDate`); no documenta una operación para bloquearlo remotamente. [39][47][55][63],47,150c8182-6287-5572-81c2-211d7f126f2f,https://github.com/camaraproject/DeviceSwap/blob/12d431130b84ee4ed392c2c22407f86243cf8651/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.0.0
+method: POST
+path: /retrieve-date
+operationId: retrieveDeviceSwapDate
+summary: Get last device swap date
+kind: overview
+section_path: /overview
+data:
+  api: Device Swap
+  version: 1.0.0
+  servers:
+  - url: '{apiRoot}/device-swap/v1'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - device-swap
+  - openId:
+    - device-swap:retrieve-date
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Retrieve Device Swap Date
+    summary: Get last device swap date
+    description: Get timestamp of last device swap for a mobile user account provided
+      with phone number.
+    operationId: retrieveDeviceSwapDate
+    security:
+    - openId:
+      - device-swap
+    - openId:
+      - device-swap:retrieve-date
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-015,api_all,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,Ninguna. La documentación de Device Swap (versiones 0.1.0–1.1.0) describe operaciones para comprobar si hubo un cambio de dispositivo (`checkDeviceSwap`) y obtener la fecha del último cambio (`retrieveDeviceSwapDate`); no documenta una operación para bloquearlo remotamente. [39][47][55][63],55,a84d977c-ba4b-58bb-826f-156de801c70b,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.1.0
+method: POST
+path: /check
+operationId: checkDeviceSwap
+summary: Check last device swap date
+kind: overview
+section_path: /overview
+data:
+  api: Device Swap
+  version: 1.1.0
+  servers:
+  - url: '{apiRoot}/device-swap/v1'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - device-swap
+  - openId:
+    - device-swap:check
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+      description: OpenID Connect authentication via discovery metadata.
+  pathParameters: []
+  operation:
+    tags:
+    - Check Device Swap
+    summary: Check last device swap date
+    description: Check if device swap has been performed during a past period
+    operationId: checkDeviceSwap
+    security:
+    - openId:
+      - device-swap
+    - openId:
+      - device-swap:check
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-015,api_all,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,Ninguna. La documentación de Device Swap (versiones 0.1.0–1.1.0) describe operaciones para comprobar si hubo un cambio de dispositivo (`checkDeviceSwap`) y obtener la fecha del último cambio (`retrieveDeviceSwapDate`); no documenta una operación para bloquearlo remotamente. [39][47][55][63],63,255c0cde-fa5a-5088-8776-68d495e09238,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,"api: Device Swap
+version: 1.1.0
+method: POST
+path: /retrieve-date
+operationId: retrieveDeviceSwapDate
+summary: Get last device swap date
+kind: overview
+section_path: /overview
+data:
+  api: Device Swap
+  version: 1.1.0
+  servers:
+  - url: '{apiRoot}/device-swap/v1'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - device-swap
+  - openId:
+    - device-swap:retrieve-date
+  securitySchemes:
+    openId:
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+      description: OpenID Connect authentication via discovery metadata.
+  pathParameters: []
+  operation:
+    tags:
+    - Retrieve Device Swap Date
+    summary: Get last device swap date
+    description: Get timestamp of last device swap for a mobile user account provided
+      with phone number.
+    operationId: retrieveDeviceSwapDate
+    security:
+    - openId:
+      - device-swap
+    - openId:
+      - device-swap:retrieve-date
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-030,api_rerank,¿Cuántos días conserva el operador X los registros internos de consultas KYC Fill-in?,"La evidencia disponible no especifica cuántos días conserva el operador los registros internos de consultas KYC Fill-in. Describe la API y sus datos de respuesta, pero no una política de retención de registros. [1][10]",1,ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+kind: overview
+section_path: /overview
+data:
+  api: Know Your Customer Fill-in
+  version: 0.5.0
+  servers:
+  - url: '{apiRoot}/kyc-fill-in/v0.5'
+    variables:
+      apiRoot:
+        default: http://localhost:9091
+        description: API root, defined by the service provider, e.g. `api.example.com`
+          or `api.example.com/somepath`
+  security:
+  - openId:
+    - kyc-fill-in:set-all
+  - openId:
+    - kyc-fill-in:phoneNumber
+  - openId:
+    - kyc-fill-in:idDocument
+  - openId:
+    - kyc-fill-in:idDocumentType
+  - openId:
+    - kyc-fill-in:idDocumentExpiryDate
+  - openId:
+    - kyc-fill-in:bankAccountNumber
+  - openId:
+    - kyc-fill-in:name
+  - openId:
+    - kyc-fill-in:givenName
+  - openId:
+    - kyc-fill-in:familyName
+  - openId:
+    - kyc-fill-in:nameKanaHankaku
+  - openId:
+    - kyc-fill-in:nameKanaZenkaku
+  - openId:
+    - kyc-fill-in:middleNames
+  - openId:
+    - kyc-fill-in:familyNameAtBirth
+  - openId:
+    - kyc-fill-in:address
+  - openId:
+    - kyc-fill-in:streetName
+  - openId:
+    - kyc-fill-in:streetNumber
+  - openId:
+    - kyc-fill-in:postalCode
+  - openId:
+    - kyc-fill-in:region
+  - openId:
+    - kyc-fill-in:locality
+  - openId:
+    - kyc-fill-in:country
+  - openId:
+    - kyc-fill-in:houseNumberExtension
+  - openId:
+    - kyc-fill-in:birthdate
+  - openId:
+    - kyc-fill-in:email
+  - openId:
+    - kyc-fill-in:gender
+  - openId:
+    - kyc-fill-in:cityOfBirth
+  - openId:
+    - kyc-fill-in:countryOfBirth
+  - openId:
+    - kyc-fill-in:nationality
+  securitySchemes:
+    openId:
+      description: OpenID Connect authentication
+      type: openIdConnect
+      openIdConnectUrl: https://example.com/.well-known/openid-configuration
+  pathParameters: []
+  operation:
+    tags:
+    - Retrieve Subscriber Information
+    summary: Providing information related to a customer identity stored in the account
+      data bound to the customer's phone number.
+    description: 'Provides information related to a customer identity stored in the
+      account data bound to the customer''s phone number.
+
+      '
+    operationId: kycFillin
+    security:
+    - openId:
+      - kyc-fill-in:set-all
+    - openId:
+      - kyc-fill-in:phoneNumber
+    - openId:
+      - kyc-fill-in:idDocument
+    - openId:
+      - kyc-fill-in:idDocumentType
+    - openId:
+      - kyc-fill-in:idDocumentExpiryDate
+    - openId:
+      - kyc-fill-in:bankAccountNumber
+    - openId:
+      - kyc-fill-in:name
+    - openId:
+      - kyc-fill-in:givenName
+    - openId:
+      - kyc-fill-in:familyName
+    - openId:
+      - kyc-fill-in:nameKanaHankaku
+    - openId:
+      - kyc-fill-in:nameKanaZenkaku
+    - openId:
+      - kyc-fill-in:middleNames
+    - openId:
+      - kyc-fill-in:familyNameAtBirth
+    - openId:
+      - kyc-fill-in:address
+    - openId:
+      - kyc-fill-in:streetName
+    - openId:
+      - kyc-fill-in:streetNumber
+    - openId:
+      - kyc-fill-in:postalCode
+    - openId:
+      - kyc-fill-in:region
+    - openId:
+      - kyc-fill-in:locality
+    - openId:
+      - kyc-fill-in:country
+    - openId:
+      - kyc-fill-in:houseNumberExtension
+    - openId:
+      - kyc-fill-in:birthdate
+    - openId:
+      - kyc-fill-in:email
+    - openId:
+      - kyc-fill-in:gender
+    - openId:
+      - kyc-fill-in:cityOfBirth
+    - openId:
+      - kyc-fill-in:countryOfBirth
+    - openId:
+      - kyc-fill-in:nationality
+    parameters:
+    - name: x-correlator
+      in: header
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+",,,,
+v5-negative-030,api_rerank,¿Cuántos días conserva el operador X los registros internos de consultas KYC Fill-in?,"La evidencia disponible no especifica cuántos días conserva el operador los registros internos de consultas KYC Fill-in. Describe la API y sus datos de respuesta, pero no una política de retención de registros. [1][10]",10,463efd5d-df96-5688-9df5-011f09362ab5,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,"api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  phoneNumber:
+    description: A public identifier addressing a telephone subscription. In mobile
+      networks it corresponds to the MSISDN (Mobile Station International Subscriber
+      Directory Number). In order to be globally unique it has to be formatted in
+      international format, according to E.164 standard, prefixed with '+'.
+    type: string
+    pattern: ^\+[1-9][0-9]{4,14}$
+    maxLength: 16
+    example: '+123456789'
+  idDocument:
+    type: string
+    maxLength: 50
+    description: Id number associated to the id_document of the customer stored on
+      the Operator's system.
+  idDocumentType:
+    type: string
+    maxLength: 50
+    enum:
+    - passport
+    - national_id_card
+    - residence_permit
+    - diplomatic_id
+    - driver_licence
+    - social_security_id
+    - other
+    description: Type of the official identity document provided.
+  idDocumentExpiryDate:
+    type: string
+    format: date
+    maxLength: 10
+    description: Expiration date of the identity document (ISO 8601).
+  bankAccountNumber:
+    type: string
+    maxLength: 50
+    pattern: ^[A-Z]+:[A-Za-z0-9]+$
+    description: The bank account number maintained by the API Provider (Telco operator)
+      to collect monthly subscription payments from the contract owner. The string
+      is formatted as `PREFIX:VALUE`. The uppercase prefix before the colon (':')
+      indicates the type of account number (e.g., IBAN, SWIFT), and the alphanumeric
+      string after the colon represents the actual bank account number.
+  name:
+    type: string
+    maxLength: 256
+    description: Complete name of the customer stored on the Operator's system.  It
+      is usually composed of first/given name and last/family/sur- name in a country.  Depending
+      on the country, the order of first/given name and last/family/sur- name varies,
+      and middle name could be included.  It can use givenName, middleNames, familyName
+      and/or familyNameAtBirth. For example, in ESP, name+familyName; in NLD, it can
+      be name+middleNames+familyName or name+middleNames+familyNameAtBirth, etc.
+  givenName:
+    type: string
+    maxLength: 100
+    description: First/given name or compound first/given name of the customer on
+      the Operator's system.
+  familyName:
+    type: string
+    maxLength: 150
+    description: Last name, family name, or surname of the customer stored on the
+      Operator's system.
+  nameKanaHankaku:
+    type: string
+    maxLength: 256
+    description: Complete name of the customer in Hankaku-Kana format (reading of
+      name) for Japan, stored on the Operator's system.
+  nameKanaZenkaku:
+    type: string
+    maxLength: 256
+    description: Complete name of the customer in Zenkaku-Kana format (reading of
+      name) for Japan, stored on the Operator's system.
+  middleNames:
+    type: string
+    maxLength: 100
+    description: Middle name/s of the customer stored on the Operator's system.
+  familyNameAtBirth:
+    type: string
+    maxLength: 150
+    description: Last/family/sur- name at birth of the customer stored on the Operator's
+      system.
+  address:
+    type: string
+    maxLength: 256
+    description: Complete address of the customer stored on the Operator's system.  For
+      some countries, it is built following the usual concatenation of parameters
+      in a country, but for other countries, this is not the case.  For some countries,
+      it can use streetName, streetNumber and/or houseNumberExtension. For example,
+      in ESP, streetName+streetNumber; in NLD, it can be streetName+streetNumber or
+      streetName+streetNumber+houseNumberExtension.
+  streetName:
+    type: string
+    maxLength: 150
+    description: Name of the street of the customer's address on the Operator's system.  It
+      should not include the type of the street.
+  streetNumber:
+    type: string
+    maxLength: 20
+    description: The street number of the customer's address on the Operator's system.  Number
+      identifying a specific property on the 'streetName'.
+  postalCode:
+    type: string
+    maxLength: 20
+    description: The postal code or Zip code of the customer's address, stored on
+      the Operator's system.
+  region:
+    type: string
+    maxLength: 100
+    description: Region/prefecture of the customer's address, stored on the Operator's
+      system.
+  locality:
+    type: string
+    maxLength: 100
+    description: Locality of the customer's address, stored on the Operator's system.
+  country:
+    description: Country of the customer's address. Format ISO 3166-1 alpha-2
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  houseNumberExtension:
+    type: string
+    maxLength: 20
+    description: House number extension of the customer stored on the Operator's system.  Specific
+      identifier of the house needed depending on the property type. For example,
+      number of apartment in an apartment building.
+  birthdate:
+    type: string
+    format: date
+    maxLength: 10
+    description: Birthdate of the customer, in ISO 8601 calendar date format (YYYY-MM-DD),
+      stored on the Operator's system.
+  email:
+    type: string
+    format: email
+    maxLength: 254
+    description: Email address of the customer in the RFC specified format (local-part@domain),
+      stored on the Operator's system.
+  gender:
+    type: string
+    maxLength: 6
+    description: Gender of the customer stored on the Operator's system (Male/Female/Other).
+    enum:
+    - MALE
+    - FEMALE
+    - OTHER
+",,,,

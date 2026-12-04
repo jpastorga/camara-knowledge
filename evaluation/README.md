@@ -2,6 +2,8 @@
 
 Este directorio reúne la selección de evidencia de investigación publicada junto con la aplicación. El [alcance de publicación](PUBLICATION.md) identifica los archivos entregados, los excluidos y las limitaciones de reproducción; el [manifiesto](publication-manifest.json) conserva sus hashes. Los informes fechados mantienen su estado histórico original.
 
+Para empezar, leer el [resumen ejecutivo](EXECUTIVE_SUMMARY.md), después el [seguimiento A–H](followup-2026-12-04/README.md) y finalmente la [guía de verificación](../REVIEWING.md). El seguimiento añade contribuciones al pool, repeticiones del reranker, comparación con contexto largo y evaluación automática de respuestas; conserva pendientes los juicios humanos del test y la calibración del juez.
+
 ## Actualización: estudio prospectivo del 4 de diciembre
 
 El [paquete prospectivo](prospective-study-2026-12-04/README.md) publica el banco bilingüe revisado, juicios dev A/B con independencia confirmada por el usuario, métricas e intervalos reproducibles, barrido de parámetros y configuración congelada antes de recoger 72 consultas test. La procedencia y corrección de autoría están documentadas. Las etiquetas y métricas finales de test siguen pendientes. Este paquete tiene su propio manifiesto; no reemplaza los hashes ni resultados históricos.
