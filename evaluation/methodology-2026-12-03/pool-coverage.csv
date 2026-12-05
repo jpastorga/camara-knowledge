@@ -1,0 +1,21 @@
+query_id,original_pool_size,expanded_pool_size,new_pairs,known_relevant_total,known_relevant_in_expanded_pool,top10_formally_unjudged_fraction,note
+s01,13,32,19,1,1,0.0,Formal qrels completeness does not establish independent human review.
+s02,19,36,17,3,3,0.0,Formal qrels completeness does not establish independent human review.
+s03,18,36,18,2,2,0.0,Formal qrels completeness does not establish independent human review.
+s04,20,54,34,1,1,0.0,Formal qrels completeness does not establish independent human review.
+s05,17,47,30,2,2,0.0,Formal qrels completeness does not establish independent human review.
+s06,25,52,27,5,5,0.0,Formal qrels completeness does not establish independent human review.
+s07,21,45,24,2,2,0.0,Formal qrels completeness does not establish independent human review.
+s08,29,59,30,2,1,0.0,Formal qrels completeness does not establish independent human review.
+s09,22,43,21,2,2,0.0,Formal qrels completeness does not establish independent human review.
+s10,18,38,20,2,2,0.0,Formal qrels completeness does not establish independent human review.
+s11,15,24,9,1,1,0.0,Formal qrels completeness does not establish independent human review.
+s12,12,30,18,3,3,0.0,Formal qrels completeness does not establish independent human review.
+s13,11,34,23,1,1,0.0,Formal qrels completeness does not establish independent human review.
+s14,24,46,22,1,1,0.0,Formal qrels completeness does not establish independent human review.
+s15,19,34,15,1,1,0.0,Formal qrels completeness does not establish independent human review.
+s16,13,40,27,3,3,0.0,Formal qrels completeness does not establish independent human review.
+s17,22,44,22,0,0,0.0,Formal qrels completeness does not establish independent human review.
+s18,22,54,32,0,0,0.0,Formal qrels completeness does not establish independent human review.
+s19,23,40,17,0,0,0.0,Formal qrels completeness does not establish independent human review.
+s20,25,50,25,0,0,0.0,Formal qrels completeness does not establish independent human review.

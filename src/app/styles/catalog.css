@@ -1,0 +1,123 @@
+.catalog-view {
+  margin-top: 4px;
+}
+.catalog-search {
+  display: block;
+  margin: 24px 0;
+}
+.catalog-search > label {
+  display: block;
+  margin-bottom: 8px;
+}
+.search-input {
+  position: relative;
+  max-width: 440px;
+}
+.search-input svg {
+  position: absolute;
+  left: 13px;
+  top: 15px;
+  color: #738568;
+}
+.search-input input {
+  width: 100%;
+  border: 1px solid #97a498;
+  border-radius: 7px;
+  background: white;
+  padding: 12px 13px 12px 41px;
+  font-size: 0.85rem;
+}
+.api-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.api-card {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  padding: 21px 21px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.api-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.api-index {
+  font:
+    0.63rem Consolas,
+    monospace;
+  color: #80916d;
+}
+.api-card-icon {
+  margin-block: 20px 15px;
+  color: #5b8055;
+}
+.api-card h3 {
+  font-size: 1.12rem;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  margin-bottom: 7px;
+}
+.api-card p {
+  color: #7c8b70;
+  margin-bottom: 20px;
+}
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--teal);
+  padding: 0;
+  font-size: 0.75rem;
+  text-align: left;
+  min-height: 48px;
+}
+.api-card .text-button {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  justify-content: space-between;
+}
+.coverage-details {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 17px;
+  background: #fff;
+}
+.coverage-details > summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+.coverage-details pre {
+  max-height: 350px;
+  overflow: auto;
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.empty-state {
+  text-align: center;
+  padding: 65px 25px;
+  color: #728367;
+  border: 1px dashed #cbd6bd;
+  border-radius: 10px;
+}
+.empty-state h3 {
+  font-size: 1.1rem;
+  margin: 17px 0 9px;
+  color: #415c3f;
+}
+.empty-state p {
+  font-size: 0.82rem;
+  margin: 0;
+}

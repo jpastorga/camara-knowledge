@@ -1,0 +1,38 @@
+{
+  "corrected_at": "2026-12-04T20:32:50.484305+00:00",
+  "basis": "Explicit user correction in conversation",
+  "user_confirmation": "[Private conversation quotation removed]",
+  "annotation_origin": "human_as_declared_by_user",
+  "annotator_ids": "Pseudonymous identifiers; personal names not supplied",
+  "independent_blind_annotation": "pending_user_confirmation",
+  "changed_fields": [
+    "annotator"
+  ],
+  "unchanged_fields": "grades, comments, dates, query/chunk identities and evidence metadata",
+  "files": [
+    {
+      "slot": "A",
+      "path": "artifacts/prospective-study-2026-12-04/anotador-A/anotaciones-A-completado.csv",
+      "backup": "artifacts/prospective-study-2026-12-04/anotador-A/anotaciones-A-completado-antes-corregir-autoria.csv",
+      "rows": 1733,
+      "previous_annotators": [
+        "asistente-claude"
+      ],
+      "corrected_annotator": "humano-A",
+      "old_sha256": "655eb282565f59599ceabe8ec5294b7f60d4ebbce11f3a4413bd0fd63c794e2f",
+      "new_sha256": "008c61be5375bc66a16cbb5e9736a6677578919de726f17ab1848b6b9d328fb1"
+    },
+    {
+      "slot": "B",
+      "path": "artifacts/prospective-study-2026-12-04/anotador-B/anotaciones-B-completado.csv",
+      "backup": "artifacts/prospective-study-2026-12-04/anotador-B/anotaciones-B-completado-antes-corregir-autoria.csv",
+      "rows": 377,
+      "previous_annotators": [
+        "asistente-claude"
+      ],
+      "corrected_annotator": "humano-B",
+      "old_sha256": "d7b8b95aabf60f1965008c7c9ac0c2d9fe8d1f90c1f65c2fe6c9b02713648451",
+      "new_sha256": "211d3fc0ad7aa855829e706a1c7adbe981a14d4c9bced058f4be93cd9f0553d0"
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "policy": {
+    "annotation_origin": "assistant_content_review",
+    "annotator": "Codex (AI assistant)",
+    "human_validated": false,
+    "frozen_at": "2026-11-29T15:48:39.709228+00:00",
+    "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+    "scope": "20 consultas exploratorias en español seleccionadas a partir de documentación; no test reservado ni muestra aleatoria. Sin ajustes de configuración tras ver resultados.",
+    "grade_definition": {
+      "0": "No aporta evidencia solicitada, API/versión incompatible, o solo metadatos repetidos.",
+      "1": "Evidencia parcial útil, ejemplo o confirmación incompleta de una condición.",
+      "2": "Evidencia explícita de al menos un componente solicitado."
+    },
+    "version_policy": "Solo versiones nombradas explícitamente en la consulta; las demás son irrelevantes aunque tengan texto equivalente.",
+    "negative_policy": "Excluir por metadatos fuera de API/versión; dentro del alcance, excluir contenido que no responde a ningún componente (incluye envoltorios estructurales).",
+    "no_answer_policy": "Sin pasajes relevantes: Recall/MRR/nDCG son no aplicables; informar aparte sin convertir a cero ni medir abstención de generación.",
+    "pair_policy": "Dos pares de paráfrasis comparten qrels; sus consultas están correlacionadas.",
+    "review_scope": "Pasajes candidatos examinados por contenido en API/versiones objetivo; otras API/versiones excluidas por metadatos, no revisión semántica completa de cada texto."
+  },
+  "reviews": [
+    {
+      "query_id": "s01",
+      "query": "En SIM Swap 2.2.0, ¿qué unidad, mínimo, máximo y valor por defecto tiene maxAge en POST /check?",
+      "expected_answer": "maxAge es un entero en horas; mínimo 1, máximo 2400 y valor por defecto 240.",
+      "in_scope_chunks": [
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "223c5972-f9cc-5711-a600-e35fdee34c8e",
+        "2ec00f65-d577-5d60-87a7-bdd941a1635b",
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "59e4fa26-b398-51ea-b5b1-db4c82504274",
+        "911b2b71-5614-554c-8caa-d4f53e954a6c",
+        "931fa0da-709c-5e5c-826f-fa4aafffdd8f",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "a469a729-98cb-58a6-9764-c7e52d369b50",
+        "ab55ba13-7a5f-5bf7-bae1-dcd8f6ef0e54",
+        "b5f44ce3-a7ef-5497-a518-9d2316d1504f",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "e38f330f-503b-5985-a8df-088cf96472a6",
+        "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+        "f12804b1-7420-524a-8905-7276529297b4"
+      ],
+      "relevant_passages": [
+        {
+          "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "api": "sim-swap",
+          "version": "2.2.0",
+          "title": "POST /check · checkSimSwap · request",
+          "content": "api: SIM Swap\nversion: 2.2.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nkind: request\nsection_path: /requestBody\ndata:\n  description: 'Create a check SIM swap request for a phone number.\n\n    '\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Definition of the data that must be provided in the request body\n          for check operation\n        properties:\n          phoneNumber:\n            description: A public identifier addressing a telephone subscription.\n              In mobile networks it corresponds to the MSISDN (Mobile Station International\n              Subscriber Directory Number). In order to be globally unique it has\n              to be formatted in international format, according to E.164 standard,\n              prefixed with '+'.\n            type: string\n            pattern: ^\\+[1-9][0-9]{4,14}$\n            maxLength: 16\n            example: '+123456789'\n          maxAge:\n            type: integer\n            example: 240\n            description: 'Period in hours to be checked for SIM swap.\n\n              '\n            format: int32\n            minimum: 1\n            maximum: 2400\n            default: 240\n      examples:\n        CHECK_3LEGS:\n          summary: Check request with 3-legged access tokens\n          description: Check request with 3-legged access tokens\n          value:\n            maxAge: 120\n        CHECK_2LEGS:\n          summary: Check request without 3-legged access tokens\n          description: Check request in 2-legs (with phoneNumber in the request body)\n          value:\n            phoneNumber: '+346661113334'\n            maxAge: 120\n  required: true\n",
+          "source_url": "https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml",
+          "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "grade": 2,
+          "reason": "Define maxAge, unidad, límites y default."
+        }
+      ]
+    },
+    {
+      "query_id": "s02",
+      "query": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+      "expected_answer": "POST /check, maxAge=24 (horas); la respuesta contiene swapped booleano.",
+      "in_scope_chunks": [
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "223c5972-f9cc-5711-a600-e35fdee34c8e",
+        "2ec00f65-d577-5d60-87a7-bdd941a1635b",
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "59e4fa26-b398-51ea-b5b1-db4c82504274",
+        "911b2b71-5614-554c-8caa-d4f53e954a6c",
+        "931fa0da-709c-5e5c-826f-fa4aafffdd8f",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "a469a729-98cb-58a6-9764-c7e52d369b50",
+        "ab55ba13-7a5f-5bf7-bae1-dcd8f6ef0e54",
+        "b5f44ce3-a7ef-5497-a518-9d2316d1504f",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "e38f330f-503b-5985-a8df-088cf96472a6",
+        "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+        "f12804b1-7420-524a-8905-7276529297b4"
+      ],
+      "relevant_passages": [
+        {
+          "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+          "api": "sim-swap",
+          "version": "2.2.0",
+          "title": "POST /check · checkSimSwap · overview",
+          "content": "api: SIM Swap\nversion: 2.2.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nkind: overview\nsection_path: /overview\ndata:\n  api: SIM Swap\n  version: 2.2.0\n  servers:\n  - url: '{apiRoot}/sim-swap/v2'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - sim-swap:check\n  - openId:\n    - sim-swap\n  securitySchemes:\n    openId:\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n      description: OpenID Connect authentication via discovery metadata.\n  pathParameters: []\n  operation:\n    security:\n    - openId:\n      - sim-swap:check\n    - openId:\n      - sim-swap\n    tags:\n    - Check SIM Swap\n    summary: Check SIM swap\n    description: Check if SIM swap has been performed during a past period\n    operationId: checkSimSwap\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n",
+          "source_url": "https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml",
+          "chunk_id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+          "grade": 2,
+          "reason": "Define el endpoint y la operación de comprobación."
+        },
+        {
+          "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "api": "sim-swap",
+          "version": "2.2.0",
+          "title": "POST /check · checkSimSwap · request",
+          "content": "api: SIM Swap\nversion: 2.2.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nkind: request\nsection_path: /requestBody\ndata:\n  description: 'Create a check SIM swap request for a phone number.\n\n    '\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Definition of the data that must be provided in the request body\n          for check operation\n        properties:\n          phoneNumber:\n            description: A public identifier addressing a telephone subscription.\n              In mobile networks it corresponds to the MSISDN (Mobile Station International\n              Subscriber Directory Number). In order to be globally unique it has\n              to be formatted in international format, according to E.164 standard,\n              prefixed with '+'.\n            type: string\n            pattern: ^\\+[1-9][0-9]{4,14}$\n            maxLength: 16\n            example: '+123456789'\n          maxAge:\n            type: integer\n            example: 240\n            description: 'Period in hours to be checked for SIM swap.\n\n              '\n            format: int32\n            minimum: 1\n            maximum: 2400\n            default: 240\n      examples:\n        CHECK_3LEGS:\n          summary: Check request with 3-legged access tokens\n          description: Check request with 3-legged access tokens\n          value:\n            maxAge: 120\n        CHECK_2LEGS:\n          summary: Check request without 3-legged access tokens\n          description: Check request in 2-legs (with phoneNumber in the request body)\n          value:\n            phoneNumber: '+346661113334'\n            maxAge: 120\n  required: true\n",
+          "source_url": "https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml",
+          "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "grade": 2,
+          "reason": "Define maxAge en horas para configurar 24 horas."
+        },
+        {
+          "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+          "api": "sim-swap",
+          "version": "2.2.0",
+          "title": "POST /check · checkSimSwap · response 200",
+          "content": "api: SIM Swap\nversion: 2.2.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Returns whether a SIM swap has been performed during a past period\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Definition of the data that can be returned in the response body\n          for check operation\n        required:\n        - swapped\n        properties:\n          swapped:\n            type: boolean\n            description: Indicates whether the SIM card has been swapped during the\n              period within the provided age.\n",
+          "source_url": "https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml",
+          "chunk_id": "e38f330f-503b-5985-a8df-088cf96472a6",
+          "grade": 2,
+          "reason": "Define swapped booleano en la respuesta."
+        }
+      ]
+    },
+    {
+      "query_id": "s03",
+      "query": "En Device Swap, ¿qué cambió en la definición y los límites de monitoredPeriod de POST /retrieve-date entre 1.0.0 y 1.1.0?",
+      "expected_answer": "En 1.0.0 se describe un entero en días que puede aparecer si el cambio es anterior al período, sin límites explícitos. En 1.1.0 se aclara que es opcional, que al aparecer indica ausencia de cambios detectados en el período y se agregan int32 y límites 1 a 999.",
+      "in_scope_chunks": [
+        "0d581dbf-5748-5ef7-9607-0b94b5ac52f1",
+        "0f768cc5-52c5-5b19-8d22-3141dae3a21a",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "1fcc6f49-5d97-5c6e-9a21-9c4a69fc5e3d",
+        "20a1d567-8336-5abd-aa51-e48600f2b2c6",
+        "20e28963-48b8-547e-a0a8-6c5aa9fdd64d",
+        "21abe73d-ca94-5922-9458-041902277760",
+        "250b6b14-1697-51a4-9391-41abdc53559c",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "2fc7e34e-f60f-5d24-951f-63e82a5b269d",
+        "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+        "38cc2ab5-f23e-5f7d-913a-266506f8eec5",
+        "39db9779-f06a-5502-9599-549437036fa1",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+        "63bf1c96-afe4-58c2-8794-fac00e4d9332",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "95886148-509f-52e1-839c-84be93f359b3",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "b9d0c8bb-3762-5b9c-8379-4ff8950ff115",
+        "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "c8a01758-8049-5da6-bbac-f325e532ea19",
+        "d3c6c10b-f770-5e40-8c31-be865d57d518",
+        "db565279-f7df-5c1c-8518-919279ecbe26",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "ec1355de-9de5-5db2-b607-2d33cc7ed909",
+        "f28faeff-8f10-5b29-bfcd-af304b5b8666",
+        "f2f223db-6483-5c06-b325-83c73123f246",
+        "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2"
+      ],
+      "relevant_passages": [
+        {
+          "id": "e472998c-192a-51c0-b72d-8de766143b6a",
+          "api": "device-swap",
+          "version": "1.0.0",
+          "title": "POST /retrieve-date · retrieveDeviceSwapDate · response 200",
+          "content": "api: Device Swap\nversion: 1.0.0\nmethod: POST\npath: /retrieve-date\noperationId: retrieveDeviceSwapDate\nsummary: Get last device swap date\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Contains information about Device swap change\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        required:\n        - latestDeviceChange\n        properties:\n          latestDeviceChange:\n            type: string\n            format: date-time\n            description: Timestamp of latest device swap performed. It must follow\n              [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)\n              and must have time zone.\n            nullable: true\n            example: '2023-07-03T14:27:08.312+02:00'\n          monitoredPeriod:\n            type: integer\n            description: Timeframe in days for device change supervision for the phone\n              number. It could be valued in the response if the latest Device swap\n              occurred before this monitored period.\n            example: 120\n      examples:\n        RETRIEVE_DATE:\n          summary: Lastest Device swap date is send back\n          value:\n            latestDeviceChange: 2024-09-18 07:37:53.471829+00:00\n        RETRIEVE_MONITORED_PERIOD:\n          summary: null is send back for the date but a monitoredPeriod is provided\n          value:\n            latestDeviceChange: null\n            monitoredPeriod: 120\n        RETRIEVE_MONITORED_NULL:\n          summary: Only null value is retrieved\n          value:\n            latestDeviceChange: null\n",
+          "source_url": "https://github.com/camaraproject/DeviceSwap/blob/12d431130b84ee4ed392c2c22407f86243cf8651/code/API_definitions/device-swap.yaml",
+          "chunk_id": "e472998c-192a-51c0-b72d-8de766143b6a",
+          "grade": 2,
+          "reason": "Definición anterior de monitoredPeriod, sin minimum/maximum."
+        },
+        {
+          "id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "api": "device-swap",
+          "version": "1.1.0",
+          "title": "POST /retrieve-date · retrieveDeviceSwapDate · response 200",
+          "content": "api: Device Swap\nversion: 1.1.0\nmethod: POST\npath: /retrieve-date\noperationId: retrieveDeviceSwapDate\nsummary: Get last device swap date\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Contains information about Device swap change\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Definition of the data that can be returned in the response body\n          for retrieve-date operation\n        required:\n        - latestDeviceChange\n        properties:\n          latestDeviceChange:\n            type: string\n            format: date-time\n            description: Timestamp of latest device swap performed. It must follow\n              [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)\n              and must have time zone.\n            maxLength: 64\n            nullable: true\n            example: '2023-07-03T14:27:08.312+02:00'\n          monitoredPeriod:\n            type: integer\n            description: Timeframe in days for device change supervision for the phone\n              number. Optional. Included in the response to indicate the monitored\n              time frame (in days) supported by the Network Operator. When present,\n              it indicates that no device swap events were detected during this monitored\n              period.\n            format: int32\n            minimum: 1\n            maximum: 999\n      examples:\n        RETRIEVE_DATE:\n          summary: Latest Device swap date is sent back\n          description: Latest device swap date is sent back\n          value:\n            latestDeviceChange: '2024-09-18T07:37:53.471829447Z'\n        RETRIEVE_MONITORED_PERIOD:\n          summary: null is sent back for the date but a monitoredPeriod is provided\n          description: As latest device swap date is too long ago, null value is sent\n            back with a monitored period\n          value:\n            latestDeviceChange: null\n            monitoredPeriod: 120\n        RETRIEVE_MONITORED_NULL:\n          summary: Only null value is retrieved\n          description: As latest device swap date is too long ago, null value is sent\n            back\n          value:\n            latestDeviceChange: null\n",
+          "source_url": "https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml",
+          "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "grade": 2,
+          "reason": "Nueva definición y límites 1..999."
+        }
+      ]
+    },
+    {
+      "query_id": "s04",
+      "query": "En Device Swap 1.1.0, ¿en qué campo recibo la fecha del último cambio de dispositivo y qué puede devolver si no hay una fecha disponible?",
+      "expected_answer": "latestDeviceChange es fecha/hora RFC 3339 con zona y puede ser null; monitoredPeriod puede indicar el período sin eventos detectados.",
+      "in_scope_chunks": [
+        "0d581dbf-5748-5ef7-9607-0b94b5ac52f1",
+        "21abe73d-ca94-5922-9458-041902277760",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "38cc2ab5-f23e-5f7d-913a-266506f8eec5",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "95886148-509f-52e1-839c-84be93f359b3",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "db565279-f7df-5c1c-8518-919279ecbe26",
+        "ec1355de-9de5-5db2-b607-2d33cc7ed909",
+        "f28faeff-8f10-5b29-bfcd-af304b5b8666",
+        "f2f223db-6483-5c06-b325-83c73123f246"
+      ],
+      "relevant_passages": [
+        {
+          "id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "api": "device-swap",
+          "version": "1.1.0",
+          "title": "POST /retrieve-date · retrieveDeviceSwapDate · response 200",
+          "content": "api: Device Swap\nversion: 1.1.0\nmethod: POST\npath: /retrieve-date\noperationId: retrieveDeviceSwapDate\nsummary: Get last device swap date\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Contains information about Device swap change\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Definition of the data that can be returned in the response body\n          for retrieve-date operation\n        required:\n        - latestDeviceChange\n        properties:\n          latestDeviceChange:\n            type: string\n            format: date-time\n            description: Timestamp of latest device swap performed. It must follow\n              [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)\n              and must have time zone.\n            maxLength: 64\n            nullable: true\n            example: '2023-07-03T14:27:08.312+02:00'\n          monitoredPeriod:\n            type: integer\n            description: Timeframe in days for device change supervision for the phone\n              number. Optional. Included in the response to indicate the monitored\n              time frame (in days) supported by the Network Operator. When present,\n              it indicates that no device swap events were detected during this monitored\n              period.\n            format: int32\n            minimum: 1\n            maximum: 999\n      examples:\n        RETRIEVE_DATE:\n          summary: Latest Device swap date is sent back\n          description: Latest device swap date is sent back\n          value:\n            latestDeviceChange: '2024-09-18T07:37:53.471829447Z'\n        RETRIEVE_MONITORED_PERIOD:\n          summary: null is sent back for the date but a monitoredPeriod is provided\n          description: As latest device swap date is too long ago, null value is sent\n            back with a monitored period\n          value:\n            latestDeviceChange: null\n            monitoredPeriod: 120\n        RETRIEVE_MONITORED_NULL:\n          summary: Only null value is retrieved\n          description: As latest device swap date is too long ago, null value is sent\n            back\n          value:\n            latestDeviceChange: null\n",
+          "source_url": "https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml",
+          "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "grade": 2,
+          "reason": "Define latestDeviceChange nullable y ejemplos con monitoredPeriod."
+        }
+      ]
+    },
+    {
+      "query_id": "s05",
+      "query": "En Number Verification 2.1.1, ¿qué algoritmo y formato exige hashedPhoneNumber y puedo enviarlo junto con phoneNumber en POST /verify?",
+      "expected_answer": "SHA-256 hexadecimal de 64 caracteres del número E.164 con +; se envía exactamente una propiedad, phoneNumber o hashedPhoneNumber.",
+      "in_scope_chunks": [
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+        "11823eaf-4f06-56ed-b2ad-7a62234cfb92",
+        "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "7394fd5d-5d3b-5ee2-98d0-9ef66a04ea8c",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "7ae47662-b045-51e2-8e83-f66767422c8c",
+        "87151390-918e-5613-9f87-fc86591058b9",
+        "93db2701-125d-551c-8117-4da3eed75a5b",
+        "bc8c1048-dd97-5a25-aa61-6ba8b8aceec8"
+      ],
+      "relevant_passages": [
+        {
+          "id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "api": "number-verification",
+          "version": "2.1.1",
+          "title": "POST /verify · phoneNumberVerify · request",
+          "content": "api: Number Verification\nversion: 2.1.1\nmethod: POST\npath: /verify\noperationId: phoneNumberVerify\nsummary: Verifies if the received hashed/plain text phone number matches the phone\n  number associated with the access token\nkind: request\nsection_path: /requestBody\ndata:\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Payload to verify the phone number.\n        minProperties: 1\n        maxProperties: 1\n        properties:\n          phoneNumber:\n            description: A public identifier addressing a telephone subscription.\n              In mobile networks it corresponds to the MSISDN (Mobile Station International\n              Subscriber Directory Number). In order to be globally unique it has\n              to be formatted in international format, according to E.164 standard,\n              prefixed with '+'.\n            type: string\n            pattern: ^\\+[1-9][0-9]{4,14}$\n            maxLength: 16\n            example: '+123456789'\n          hashedPhoneNumber:\n            description: Hashed phone number. SHA-256 (in hexadecimal representation)\n              of the mobile phone number in **E.164 format (starting with country\n              code)**. Prefixed with '+'.\n            type: string\n            pattern: ^[a-fA-F0-9]{64}$\n            maxLength: 64\n            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba\n  required: true\n",
+          "source_url": "https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml",
+          "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "grade": 2,
+          "reason": "Algoritmo, patrón y minProperties=maxProperties=1."
+        },
+        {
+          "id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "api": "number-verification",
+          "version": "2.1.1",
+          "title": "POST /verify · phoneNumberVerify · overview",
+          "content": "api: Number Verification\nversion: 2.1.1\nmethod: POST\npath: /verify\noperationId: phoneNumberVerify\nsummary: Verifies if the received hashed/plain text phone number matches the phone\n  number associated with the access token\nkind: overview\nsection_path: /overview\ndata:\n  api: Number Verification\n  version: 2.1.1\n  servers:\n  - url: '{apiRoot}/number-verification/v2'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - number-verification:verify\n  securitySchemes:\n    openId:\n      description: OpenID Connect authentication.\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n  pathParameters: []\n  operation:\n    tags:\n    - Phone Number Verify\n    summary: Verifies if the received hashed/plain text phone number matches the phone\n      number associated with the access token\n    description: 'Verifies if the specified phone number (either in plain text or\n      hashed format) matches the one that the user is currently using. Only one of\n      the plain or hashed formats must be provided.\n\n      - The number verification will be done for the user that has authenticated via\n      mobile network\n\n      - It returns true/false depending on if the hashed phone number received as\n      input matches the authenticated user''s `device phone number` associated to\n      the access token\n\n      '\n    operationId: phoneNumberVerify\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n    security:\n    - openId:\n      - number-verification:verify\n",
+          "source_url": "https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml",
+          "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "grade": 1,
+          "reason": "Explica exclusión entre formato plano y hash; no detalla SHA-256."
+        }
+      ]
+    },
+    {
+      "query_id": "s06",
+      "query": "En Number Verification 2.1.1, ¿qué diferencia hay entre confirmar un número y obtener el número asociado al token, y qué endpoint y campo de respuesta usa cada opción?",
+      "expected_answer": "POST /verify confirma coincidencia con devicePhoneNumberVerified booleano; GET /device-phone-number devuelve devicePhoneNumber.",
+      "in_scope_chunks": [
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+        "11823eaf-4f06-56ed-b2ad-7a62234cfb92",
+        "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "7394fd5d-5d3b-5ee2-98d0-9ef66a04ea8c",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "7ae47662-b045-51e2-8e83-f66767422c8c",
+        "87151390-918e-5613-9f87-fc86591058b9",
+        "93db2701-125d-551c-8117-4da3eed75a5b",
+        "bc8c1048-dd97-5a25-aa61-6ba8b8aceec8"
+      ],
+      "relevant_passages": [
+        {
+          "id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "api": "number-verification",
+          "version": "2.1.1",
+          "title": "POST /verify · phoneNumberVerify · overview",
+          "content": "api: Number Verification\nversion: 2.1.1\nmethod: POST\npath: /verify\noperationId: phoneNumberVerify\nsummary: Verifies if the received hashed/plain text phone number matches the phone\n  number associated with the access token\nkind: overview\nsection_path: /overview\ndata:\n  api: Number Verification\n  version: 2.1.1\n  servers:\n  - url: '{apiRoot}/number-verification/v2'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - number-verification:verify\n  securitySchemes:\n    openId:\n      description: OpenID Connect authentication.\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n  pathParameters: []\n  operation:\n    tags:\n    - Phone Number Verify\n    summary: Verifies if the received hashed/plain text phone number matches the phone\n      number associated with the access token\n    description: 'Verifies if the specified phone number (either in plain text or\n      hashed format) matches the one that the user is currently using. Only one of\n      the plain or hashed formats must be provided.\n\n      - The number verification will be done for the user that has authenticated via\n      mobile network\n\n      - It returns true/false depending on if the hashed phone number received as\n      input matches the authenticated user''s `device phone number` associated to\n      the access token\n\n      '\n    operationId: phoneNumberVerify\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n    security:\n    - openId:\n      - number-verification:verify\n",
+          "source_url": "https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml",
+          "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "grade": 2,
+          "reason": "Define endpoint de verificación y propósito."
+        },
+        {
+          "id": "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+          "api": "number-verification",
+          "version": "2.1.1",
+          "title": "GET /device-phone-number · phoneNumberShare · overview",
+          "content": "api: Number Verification\nversion: 2.1.1\nmethod: GET\npath: /device-phone-number\noperationId: phoneNumberShare\nsummary: Returns the phone number associated with the access token\nkind: overview\nsection_path: /overview\ndata:\n  api: Number Verification\n  version: 2.1.1\n  servers:\n  - url: '{apiRoot}/number-verification/v2'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - number-verification:device-phone-number:read\n  securitySchemes:\n    openId:\n      description: OpenID Connect authentication.\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n  pathParameters: []\n  operation:\n    tags:\n    - Phone Number Share\n    summary: Returns the phone number associated with the access token\n    description: 'Returns the phone number so the API clients can verify the number\n      themselves:\n\n      - It will be done for the user that has authenticated via mobile network\n\n      - It returns the authenticated user''s `device phone number` associated to the\n      access token\n\n      '\n    operationId: phoneNumberShare\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n    security:\n    - openId:\n      - number-verification:device-phone-number:read\n",
+          "source_url": "https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml",
+          "chunk_id": "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+          "grade": 2,
+          "reason": "Define endpoint para obtener el número asociado al token."
+        },
+        {
+          "id": "93db2701-125d-551c-8117-4da3eed75a5b",
+          "api": "number-verification",
+          "version": "2.1.1",
+          "title": "POST /verify · phoneNumberVerify · response 200",
+          "content": "api: Number Verification\nversion: 2.1.1\nmethod: POST\npath: /verify\noperationId: phoneNumberVerify\nsummary: Verifies if the received hashed/plain text phone number matches the phone\n  number associated with the access token\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: OK\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Number verification result\n        required:\n        - devicePhoneNumberVerified\n        properties:\n          devicePhoneNumberVerified:\n            description: Number verification. True, if it matches\n            type: boolean\n",
+          "source_url": "https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml",
+          "chunk_id": "93db2701-125d-551c-8117-4da3eed75a5b",
+          "grade": 2,
+          "reason": "Define devicePhoneNumberVerified booleano."
+        },
+        {
+          "id": "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+          "api": "number-verification",
+          "version": "2.1.1",
+          "title": "GET /device-phone-number · phoneNumberShare · response 200",
+          "content": "api: Number Verification\nversion: 2.1.1\nmethod: GET\npath: /device-phone-number\noperationId: phoneNumberShare\nsummary: Returns the phone number associated with the access token\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: OK\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Number verification share result\n        required:\n        - devicePhoneNumber\n        properties:\n          devicePhoneNumber:\n            description: A public identifier addressing a telephone subscription.\n              In mobile networks it corresponds to the MSISDN (Mobile Station International\n              Subscriber Directory Number). In order to be globally unique it has\n              to be formatted in international format, according to E.164 standard,\n              prefixed with '+'.\n            type: string\n            pattern: ^\\+[1-9][0-9]{4,14}$\n            maxLength: 16\n            example: '+123456789'\n",
+          "source_url": "https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml",
+          "chunk_id": "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+          "grade": 2,
+          "reason": "Define devicePhoneNumber en respuesta."
+        },
+        {
+          "id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "api": "number-verification",
+          "version": "2.1.1",
+          "title": "POST /verify · phoneNumberVerify · request",
+          "content": "api: Number Verification\nversion: 2.1.1\nmethod: POST\npath: /verify\noperationId: phoneNumberVerify\nsummary: Verifies if the received hashed/plain text phone number matches the phone\n  number associated with the access token\nkind: request\nsection_path: /requestBody\ndata:\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Payload to verify the phone number.\n        minProperties: 1\n        maxProperties: 1\n        properties:\n          phoneNumber:\n            description: A public identifier addressing a telephone subscription.\n              In mobile networks it corresponds to the MSISDN (Mobile Station International\n              Subscriber Directory Number). In order to be globally unique it has\n              to be formatted in international format, according to E.164 standard,\n              prefixed with '+'.\n            type: string\n            pattern: ^\\+[1-9][0-9]{4,14}$\n            maxLength: 16\n            example: '+123456789'\n          hashedPhoneNumber:\n            description: Hashed phone number. SHA-256 (in hexadecimal representation)\n              of the mobile phone number in **E.164 format (starting with country\n              code)**. Prefixed with '+'.\n            type: string\n            pattern: ^[a-fA-F0-9]{64}$\n            maxLength: 64\n            example: 32f67ab4e4312618b09cd23ed8ce41b13e095fe52b73b2e8da8ef49830e50dba\n  required: true\n",
+          "source_url": "https://github.com/camaraproject/NumberVerification/blob/193c5713f1a1761a7db33743a29ce853e2699ed6/code/API_definitions/number-verification.yaml",
+          "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "grade": 1,
+          "reason": "Muestra el número plano/hash de entrada para la opción de verificar."
+        }
+      ]
+    },
+    {
+      "query_id": "s07",
+      "query": "En KYC Match 1.0.0, ¿cuándo se devuelve emailMatchScore y cuál es su rango permitido?",
+      "expected_answer": "Solo cuando emailMatch es false; entero de 0 a 99. Una coincidencia perfecta usa emailMatch=true y no devuelve score.",
+      "in_scope_chunks": [
+        "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+        "27dd6ef8-e61e-5cba-b402-42f07f634b05",
+        "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "39de0586-588f-54ff-bc70-d59a58ded597",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "478f38bf-e36b-5072-adce-d2d0300a131d",
+        "4939e45e-b89a-5e1c-a916-c542c37aab8f",
+        "8d0ca1a1-f5a6-54a4-b421-0a0b9ad40bf9",
+        "8dfc3330-ada8-59aa-986e-9b1e7fa68ca9",
+        "9a64e6f6-cd00-5e33-ad57-18a988bb4264",
+        "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+        "a1f17140-b301-52e3-ad0d-705d73abd025",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+        "ab8b4a1b-84a1-5458-b506-464d7ab90da5",
+        "c6cd061a-5328-51d0-845e-614502347997",
+        "db9a192e-bb6b-5900-afe6-9003aa3b64a2",
+        "e988af31-316b-5a26-822d-a381f14fa152",
+        "f51ae648-6dd8-57fa-9713-38729d7dd2a0",
+        "fe9cf8ae-2784-51b6-95b8-871f913d3d95"
+      ],
+      "relevant_passages": [
+        {
+          "id": "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+          "api": "kyc-match",
+          "version": "1.0.0",
+          "title": "POST /match · kycMatch · response 200 · /responses/200/content/application~1json/schema/properties",
+          "content": "api: Know Your Customer Match\nversion: 1.0.0\nmethod: POST\npath: /match\noperationId: kycMatch\nsummary: Matching a customer identity by checking a set of attributes related against\n  the account data bound to their phone number.\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json/schema/properties\nparent_constraints:\n  type: object\ndata:\n  countryMatch:\n    description: Indicates whether the country of the customer's address matches with\n      the one on the Operator's system.\n    allOf:\n    - type: string\n      maxLength: 13\n      description: 'true -  the attribute provided matches with the one in the Operator\n        systems, which is equal to a `match_score` of 100.\n\n        false - the attribute provided does not match with the one in the Operator\n        systems.\n\n        not_available - the attribute is not available to validate.\n\n        '\n      enum:\n      - 'true'\n      - 'false'\n      - not_available\n  houseNumberExtensionMatch:\n    description: Indicates whether the house number extension of the customer's address\n      with the one on the Operator's system.\n    allOf:\n    - type: string\n      maxLength: 13\n      description: 'true -  the attribute provided matches with the one in the Operator\n        systems, which is equal to a `match_score` of 100.\n\n        false - the attribute provided does not match with the one in the Operator\n        systems.\n\n        not_available - the attribute is not available to validate.\n\n        '\n      enum:\n      - 'true'\n      - 'false'\n      - not_available\n  birthdateMatch:\n    description: Indicates whether the birthdate of the customer matches with the\n      one on the Operator's system.\n    allOf:\n    - type: string\n      maxLength: 13\n      description: 'true -  the attribute provided matches with the one in the Operator\n        systems, which is equal to a `match_score` of 100.\n\n        false - the attribute provided does not match with the one in the Operator\n        systems.\n\n        not_available - the attribute is not available to validate.\n\n        '\n      enum:\n      - 'true'\n      - 'false'\n      - not_available\n  emailMatch:\n    description: Indicates whether the email address of the customer matches with\n      the one on the Operator's system.\n    allOf:\n    - type: string\n      maxLength: 13\n      description: 'true -  the attribute provided matches with the one in the Operator\n        systems, which is equal to a `match_score` of 100.\n\n        false - the attribute provided does not match with the one in the Operator\n        systems.\n\n        not_available - the attribute is not available to validate.\n\n        '\n      enum:\n      - 'true'\n      - 'false'\n      - not_available\n  emailMatchScore:\n    type: integer\n    format: int32\n    description: 'Indicates the similarity score assigned to the input value when\n      it does not exactly match the value stored in the operator''s system.\n\n      This property shall only be returned when the value of the corresponding match\n      field is `false`.\n\n      A perfect match with a score of 100 is indicated by `match` being ''true'' and\n      no `matchScore` is returned in this case.\n\n      '\n    minimum: 0\n    maximum: 99\n  genderMatch:\n    description: Indicates whether the gender of the customer matches with the one\n      on the Operator's system.\n    allOf:\n    - type: string\n      maxLength: 13\n      description: 'true -  the attribute provided matches with the one in the Operator\n        systems, which is equal to a `match_score` of 100.\n\n        false - the attribute provided does not match with the one in the Operator\n        systems.\n\n        not_available - the attribute is not available to validate.\n\n        '\n      enum:\n      - 'true'\n      - 'false'\n      - not_available\n  cityOfBirthMatch:\n    description: Indicates whether the city at birth of the customer matches with\n      the one on the Operator's system\n    allOf:\n    - type: string\n      maxLength: 13\n      description: 'true -  the attribute provided matches with the one in the Operator\n        systems, which is equal to a `match_score` of 100.\n\n        false - the attribute provided does not match with the one in the Operator\n        systems.\n\n        not_available - the attribute is not available to validate.\n\n        '\n      enum:\n      - 'true'\n      - 'false'\n      - not_available\n  cityOfBirthMatchScore:\n    type: integer\n    format: int32\n    description: 'Indicates the similarity score assigned to the input value when\n      it does not exactly match the value stored in the operator''s system.\n\n      This property shall only be returned when the value of the corresponding match\n      field is `false`.\n\n      A perfect match with a score of 100 is indicated by `match` being ''true'' and\n      no `matchScore` is returned in this case.\n\n      '\n    minimum: 0\n    maximum: 99\n  countryOfBirthMatch:\n    description: Indicates whether the country at birth of the customer matches with\n      the one on the Operator's system\n    allOf:\n    - type: string\n      maxLength: 13\n      description: 'true -  the attribute provided matches with the one in the Operator\n        systems, which is equal to a `match_score` of 100.\n\n        false - the attribute provided does not match with the one in the Operator\n        systems.\n\n        not_available - the attribute is not available to validate.\n\n        '\n      enum:\n      - 'true'\n      - 'false'\n      - not_available\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml",
+          "chunk_id": "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+          "grade": 2,
+          "reason": "Define condición de presencia y límites de emailMatchScore."
+        },
+        {
+          "id": "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+          "api": "kyc-match",
+          "version": "1.0.0",
+          "title": "POST /match · kycMatch · response 200 · /responses/200/content/application~1json",
+          "content": "api: Know Your Customer Match\nversion: 1.0.0\nmethod: POST\npath: /match\noperationId: kycMatch\nsummary: Matching a customer identity by checking a set of attributes related against\n  the account data bound to their phone number.\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json\ndata:\n  examples:\n    KycMatch200Example:\n      value:\n        idDocumentMatch: 'true'\n        idDocumentTypeMatch: 'true'\n        idDocumentExpiryDateMatch: 'true'\n        bankAccountNumberMatch: 'true'\n        nameMatch: 'true'\n        givenNameMatch: not_available\n        familyNameMatch: not_available\n        nameKanaHankakuMatch: 'true'\n        nameKanaZenkakuMatch: 'false'\n        middleNamesMatch: 'true'\n        familyNameAtBirthMatch: 'false'\n        familyNameAtBirthMatchScore: 90\n        addressMatch: 'true'\n        streetNameMatch: 'true'\n        streetNumberMatch: 'true'\n        postalCodeMatch: 'true'\n        regionMatch: 'true'\n        localityMatch: not_available\n        countryMatch: 'true'\n        houseNumberExtensionMatch: not_available\n        birthdateMatch: 'false'\n        emailMatch: 'false'\n        emailMatchScore: 87\n        genderMatch: 'false'\n        cityOfBirthMatch: 'false'\n        cityOfBirthMatchScore: 86\n        countryOfBirthMatch: 'true'\n        nationalityMatch: 'true'\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml",
+          "chunk_id": "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+          "grade": 1,
+          "reason": "Ejemplo emailMatch=false y emailMatchScore=87, sin regla ni límites."
+        }
+      ]
+    },
+    {
+      "query_id": "s08",
+      "query": "En KYC Match 1.0.0, ¿alcanza con enviar solamente el número de teléfono para validar la identidad o debo incluir otro atributo? ¿Qué error corresponde?",
+      "expected_answer": "Debe incluir al menos un atributo adicional a phoneNumber; de lo contrario HTTP 400 KNOW_YOUR_CUSTOMER.INVALID_PARAM_COMBINATION.",
+      "in_scope_chunks": [
+        "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+        "27dd6ef8-e61e-5cba-b402-42f07f634b05",
+        "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "39de0586-588f-54ff-bc70-d59a58ded597",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "478f38bf-e36b-5072-adce-d2d0300a131d",
+        "4939e45e-b89a-5e1c-a916-c542c37aab8f",
+        "8d0ca1a1-f5a6-54a4-b421-0a0b9ad40bf9",
+        "8dfc3330-ada8-59aa-986e-9b1e7fa68ca9",
+        "9a64e6f6-cd00-5e33-ad57-18a988bb4264",
+        "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+        "a1f17140-b301-52e3-ad0d-705d73abd025",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+        "ab8b4a1b-84a1-5458-b506-464d7ab90da5",
+        "c6cd061a-5328-51d0-845e-614502347997",
+        "db9a192e-bb6b-5900-afe6-9003aa3b64a2",
+        "e988af31-316b-5a26-822d-a381f14fa152",
+        "f51ae648-6dd8-57fa-9713-38729d7dd2a0",
+        "fe9cf8ae-2784-51b6-95b8-871f913d3d95"
+      ],
+      "relevant_passages": [
+        {
+          "id": "31894562-73bd-50bc-b5e2-8764f7cedda7",
+          "api": "kyc-match",
+          "version": "1.0.0",
+          "title": "POST /match · kycMatch · overview",
+          "content": "api: Know Your Customer Match\nversion: 1.0.0\nmethod: POST\npath: /match\noperationId: kycMatch\nsummary: Matching a customer identity by checking a set of attributes related against\n  the account data bound to their phone number.\nkind: overview\nsection_path: /overview\ndata:\n  api: Know Your Customer Match\n  version: 1.0.0\n  servers:\n  - url: '{apiRoot}/kyc-match/v1'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - kyc-match:match\n  securitySchemes:\n    openId:\n      description: OpenID Connect authentication\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n  pathParameters: []\n  operation:\n    tags:\n    - Check Subscriber Information\n    summary: Matching a customer identity by checking a set of attributes related\n      against the account data bound to their phone number.\n    description: \"Verify matching of a number of attributes related to a customer\\\n      \\ identity against the verified data bound to their phone number in the Operator\\\n      \\ systems. Regardless of whether the `phoneNumber` is explicitly stated in the\\\n      \\ request body, at least one of the other fields must be provided, otherwise\\\n      \\ a `HTTP 400 - KNOW_YOUR_CUSTOMER.INVALID_PARAM_COMBINATION` error will be\\\n      \\ returned.\\n\\nThe API will return the result of the matching process for each\\\n      \\ requested attribute. This means that the response will **only** contain the\\\n      \\ attributes for which validation has been requested. Possible values are:\\n\\\n      \\  - **true**: the attribute provided matches with the one in the Operator systems,\\\n      \\ which is equal to a `match_score` of 100.\\n  - **false**: the attribute provided\\\n      \\ does not match with the one in the Operator systems.\\n  - **not_available**:\\\n      \\ the attribute is not available to validate.\"\n    operationId: kycMatch\n    security:\n    - openId:\n      - kyc-match:match\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml",
+          "chunk_id": "31894562-73bd-50bc-b5e2-8764f7cedda7",
+          "grade": 2,
+          "reason": "Explica requisito adicional y error exacto."
+        },
+        {
+          "id": "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+          "api": "kyc-match",
+          "version": "1.0.0",
+          "title": "POST /match · kycMatch · response 400",
+          "content": "api: Know Your Customer Match\nversion: 1.0.0\nmethod: POST\npath: /match\noperationId: kycMatch\nsummary: Matching a customer identity by checking a set of attributes related against\n  the account data bound to their phone number.\nresponse_code: '400'\nkind: response\nsection_path: /responses/400\ndata:\n  description: Bad Request\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        allOf:\n        - type: object\n          description: A structured error response providing details about a failed\n            request, including the HTTP status code, an error code, and a human-readable\n            message\n          required:\n          - status\n          - code\n          - message\n          properties:\n            status:\n              type: integer\n              format: int32\n              minimum: 100\n              maximum: 599\n              description: HTTP response status code\n            code:\n              type: string\n              maxLength: 96\n              description: A human-readable code to describe the error\n            message:\n              type: string\n              maxLength: 512\n              description: A human-readable description of what the event represents\n        - type: object\n          properties:\n            status:\n              enum:\n              - 400\n            code:\n              enum:\n              - INVALID_ARGUMENT\n              - KNOW_YOUR_CUSTOMER.INVALID_PARAM_COMBINATION\n      examples:\n        GENERIC_400_INVALID_ARGUMENT:\n          description: Invalid Argument. Generic Syntax Exception\n          value:\n            status: 400\n            code: INVALID_ARGUMENT\n            message: Client specified an invalid argument, request body or query param.\n        KNOW_YOUR_CUSTOMER.INVALID_PARAM_COMBINATION:\n          description: Indicated param combination is invalid\n          value:\n            status: 400\n            code: KNOW_YOUR_CUSTOMER.INVALID_PARAM_COMBINATION\n            message: Indicated parameter combination is invalid\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerMatch/blob/49a32c9e5b978543b01c5f6b0706884a93ba7437/code/API_definitions/kyc-match.yaml",
+          "chunk_id": "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+          "grade": 1,
+          "reason": "Confirma HTTP 400 y código, sin vincularlo a enviar solo phoneNumber."
+        }
+      ]
+    },
+    {
+      "query_id": "s09",
+      "query": "En KYC Fill-in 0.5.0, ¿qué formato tienen countryOfBirth y nationality, y qué nacionalidad se elige cuando hay más de una?",
+      "expected_answer": "Códigos ISO 3166-1 alpha-2 de dos letras; para múltiples nacionalidades se usa la del documento de identidad almacenado por el operador.",
+      "in_scope_chunks": [
+        "0868f8e3-4779-5d2c-b834-59b86a0120bd",
+        "109e1005-0bcc-5fdc-89e4-bd41efb2c10c",
+        "463efd5d-df96-5688-9df5-011f09362ab5",
+        "48d34eb7-799d-5864-9d57-4cec57a7db99",
+        "67a33886-dbb2-5c21-ba09-375d95912908",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+        "705c6407-4392-5590-8227-10499393572b",
+        "8f1c5552-12ee-597a-b87e-10d79b3775d6",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "fa91e2ec-60c9-517e-9750-690c985a8656"
+      ],
+      "relevant_passages": [
+        {
+          "id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "api": "kyc-fill-in",
+          "version": "0.5.0",
+          "title": "POST /fill-in · kycFillin · response 200 · /responses/200/content/application~1json/schema/properties",
+          "content": "api: Know Your Customer Fill-in\nversion: 0.5.0\nmethod: POST\npath: /fill-in\noperationId: kycFillin\nsummary: Providing information related to a customer identity stored in the account\n  data bound to the customer's phone number.\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json/schema/properties\nparent_constraints:\n  type: object\ndata:\n  cityOfBirth:\n    type: string\n    maxLength: 100\n    description: City where the customer was born.\n  countryOfBirth:\n    description: Country where the customer was born. Format ISO 3166-1 alpha-2.\n    allOf:\n    - type: string\n      format: iso3166-1-alpha-2\n      description: Two-letter ISO 3166-1 alpha-2 country code\n      pattern: ^[A-Za-z]{2}$\n      minLength: 2\n      maxLength: 2\n      example: DE\n  nationality:\n    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case\n      a customer has more than one nationality, it is supposed to be the nationality\n      related to the ID document stored on the Operator's system.\n    allOf:\n    - type: string\n      format: iso3166-1-alpha-2\n      description: Two-letter ISO 3166-1 alpha-2 country code\n      pattern: ^[A-Za-z]{2}$\n      minLength: 2\n      maxLength: 2\n      example: DE\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml",
+          "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "grade": 2,
+          "reason": "Define countryOfBirth y nationality como ISO 3166-1 alpha-2; nacionalidad del documento."
+        },
+        {
+          "id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "api": "kyc-fill-in",
+          "version": "0.5.0",
+          "title": "POST /fill-in · kycFillin · response 200 · /responses/200/content/application~1json",
+          "content": "api: Know Your Customer Fill-in\nversion: 0.5.0\nmethod: POST\npath: /fill-in\noperationId: kycFillin\nsummary: Providing information related to a customer identity stored in the account\n  data bound to the customer's phone number.\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json\ndata:\n  examples:\n    KycFillin200Example:\n      value:\n        phoneNumber: '+34629255833'\n        idDocument: 66666666q\n        idDocumentType: passport\n        idDocumentExpiryDate: '2027-07-12'\n        bankAccountNumber: IBAN:NL59ABNA0123456789\n        name: Federica Sanchez Arjona\n        givenName: Federica\n        familyName: Sanchez Arjona\n        nameKanaHankaku: federica\n        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ\n        middleNames: Sanchez\n        familyNameAtBirth: YYYY\n        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10\n        streetName: Nicolas Salmeron\n        streetNumber: '4'\n        postalCode: '1028460'\n        region: Tokyo\n        locality: ZZZZ\n        country: JP\n        houseNumberExtension: '36'\n        birthdate: '1978-08-22'\n        email: abc@example.com\n        gender: MALE\n        cityOfBirth: Madrid\n        countryOfBirth: ES\n        nationality: ES\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml",
+          "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "grade": 1,
+          "reason": "Ejemplos countryOfBirth=ES y nationality=ES; no define estándar."
+        }
+      ]
+    },
+    {
+      "query_id": "s10",
+      "query": "En KYC Fill-in 0.5.0, ¿cómo se codifican el país de nacimiento y la nacionalidad del cliente, y cuál se informa si tiene varias nacionalidades?",
+      "expected_answer": "Códigos de país de dos letras ISO 3166-1 alpha-2; nacionalidad relacionada con el documento de identidad almacenado.",
+      "in_scope_chunks": [
+        "0868f8e3-4779-5d2c-b834-59b86a0120bd",
+        "109e1005-0bcc-5fdc-89e4-bd41efb2c10c",
+        "463efd5d-df96-5688-9df5-011f09362ab5",
+        "48d34eb7-799d-5864-9d57-4cec57a7db99",
+        "67a33886-dbb2-5c21-ba09-375d95912908",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+        "705c6407-4392-5590-8227-10499393572b",
+        "8f1c5552-12ee-597a-b87e-10d79b3775d6",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "fa91e2ec-60c9-517e-9750-690c985a8656"
+      ],
+      "relevant_passages": [
+        {
+          "id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "api": "kyc-fill-in",
+          "version": "0.5.0",
+          "title": "POST /fill-in · kycFillin · response 200 · /responses/200/content/application~1json/schema/properties",
+          "content": "api: Know Your Customer Fill-in\nversion: 0.5.0\nmethod: POST\npath: /fill-in\noperationId: kycFillin\nsummary: Providing information related to a customer identity stored in the account\n  data bound to the customer's phone number.\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json/schema/properties\nparent_constraints:\n  type: object\ndata:\n  cityOfBirth:\n    type: string\n    maxLength: 100\n    description: City where the customer was born.\n  countryOfBirth:\n    description: Country where the customer was born. Format ISO 3166-1 alpha-2.\n    allOf:\n    - type: string\n      format: iso3166-1-alpha-2\n      description: Two-letter ISO 3166-1 alpha-2 country code\n      pattern: ^[A-Za-z]{2}$\n      minLength: 2\n      maxLength: 2\n      example: DE\n  nationality:\n    description: ISO 3166-1 alpha-2 code of the customer’s nationality. In the case\n      a customer has more than one nationality, it is supposed to be the nationality\n      related to the ID document stored on the Operator's system.\n    allOf:\n    - type: string\n      format: iso3166-1-alpha-2\n      description: Two-letter ISO 3166-1 alpha-2 country code\n      pattern: ^[A-Za-z]{2}$\n      minLength: 2\n      maxLength: 2\n      example: DE\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml",
+          "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "grade": 2,
+          "reason": "Define countryOfBirth y nationality como ISO 3166-1 alpha-2; nacionalidad del documento."
+        },
+        {
+          "id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "api": "kyc-fill-in",
+          "version": "0.5.0",
+          "title": "POST /fill-in · kycFillin · response 200 · /responses/200/content/application~1json",
+          "content": "api: Know Your Customer Fill-in\nversion: 0.5.0\nmethod: POST\npath: /fill-in\noperationId: kycFillin\nsummary: Providing information related to a customer identity stored in the account\n  data bound to the customer's phone number.\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json\ndata:\n  examples:\n    KycFillin200Example:\n      value:\n        phoneNumber: '+34629255833'\n        idDocument: 66666666q\n        idDocumentType: passport\n        idDocumentExpiryDate: '2027-07-12'\n        bankAccountNumber: IBAN:NL59ABNA0123456789\n        name: Federica Sanchez Arjona\n        givenName: Federica\n        familyName: Sanchez Arjona\n        nameKanaHankaku: federica\n        nameKanaZenkaku: Ｆｅｄｅｒｉｃａ\n        middleNames: Sanchez\n        familyNameAtBirth: YYYY\n        address: Tokyo-to Chiyoda-ku Iidabashi 3-10-10\n        streetName: Nicolas Salmeron\n        streetNumber: '4'\n        postalCode: '1028460'\n        region: Tokyo\n        locality: ZZZZ\n        country: JP\n        houseNumberExtension: '36'\n        birthdate: '1978-08-22'\n        email: abc@example.com\n        gender: MALE\n        cityOfBirth: Madrid\n        countryOfBirth: ES\n        nationality: ES\n",
+          "source_url": "https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml",
+          "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "grade": 1,
+          "reason": "Ejemplos countryOfBirth=ES y nationality=ES; no define estándar."
+        }
+      ]
+    },
+    {
+      "query_id": "s11",
+      "query": "En KYC Tenure 0.3.0, ¿tenureDate es obligatorio y qué formato y longitud exige POST /check-tenure?",
+      "expected_answer": "Es obligatorio; string format date YYYY-MM-DD, longitud 10.",
+      "in_scope_chunks": [
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a"
+      ],
+      "relevant_passages": [
+        {
+          "id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "api": "kyc-tenure",
+          "version": "0.3.0",
+          "title": "POST /check-tenure · checkTenure · request",
+          "content": "api: KYC Tenure\nversion: 0.3.0\nmethod: POST\npath: /check-tenure\noperationId: checkTenure\nsummary: The KYC Tenure service API\nkind: request\nsection_path: /requestBody\ndata:\n  required: true\n  content:\n    application/json:\n      schema:\n        description: Specifies date from which continuous tenure of the identified\n          mobile subscriber is required to be confirmed\n        type: object\n        properties:\n          phoneNumber:\n            description: A public identifier addressing a telephone subscription.\n              In mobile networks it corresponds to the MSISDN (Mobile Station International\n              Subscriber Directory Number). In order to be globally unique it has\n              to be formatted in international format, according to E.164 standard,\n              prefixed with '+'.\n            type: string\n            pattern: ^\\+[1-9][0-9]{4,14}$\n            maxLength: 16\n            example: '+123456789'\n          tenureDate:\n            type: string\n            description: The date, in RFC 3339 / ISO 8601 compliant format \"YYYY-MM-DD\",\n              from which continuous tenure of the identified network subscriber is\n              required to be confirmed\n            format: date\n            minLength: 10\n            maxLength: 10\n            example: '2023-07-03'\n        required:\n        - tenureDate\n",
+          "source_url": "https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml",
+          "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "grade": 2,
+          "reason": "Define required tenureDate, formato date y longitud 10."
+        }
+      ]
+    },
+    {
+      "query_id": "s12",
+      "query": "En KYC Tenure 0.3.0, ¿qué operación permite comprobar si una suscripción se mantiene desde una fecha, cómo envío esa fecha y cómo interpreto el resultado?",
+      "expected_answer": "POST /check-tenure, tenureDate YYYY-MM-DD; tenureDateCheck=true confirma continuidad desde esa fecha, false no la confirma.",
+      "in_scope_chunks": [
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a"
+      ],
+      "relevant_passages": [
+        {
+          "id": "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+          "api": "kyc-tenure",
+          "version": "0.3.0",
+          "title": "POST /check-tenure · checkTenure · overview",
+          "content": "api: KYC Tenure\nversion: 0.3.0\nmethod: POST\npath: /check-tenure\noperationId: checkTenure\nsummary: The KYC Tenure service API\nkind: overview\nsection_path: /overview\ndata:\n  api: KYC Tenure\n  version: 0.3.0\n  servers:\n  - url: '{apiRoot}/kyc-tenure/v0.3'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - kyc-tenure:check-tenure\n  securitySchemes:\n    openId:\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n      description: OpenID Connect authentication via discovery metadata.\n  pathParameters: []\n  operation:\n    tags:\n    - Check Subscriber Tenure\n    summary: The KYC Tenure service API\n    description: 'Verifies a specified length of tenure, based on a provided date,\n      for a network subscriber to establish a level of trust for the network subscription\n      identifier.\n\n      '\n    security:\n    - openId:\n      - kyc-tenure:check-tenure\n    operationId: checkTenure\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n",
+          "source_url": "https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml",
+          "chunk_id": "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+          "grade": 2,
+          "reason": "Define operación y propósito de antigüedad."
+        },
+        {
+          "id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "api": "kyc-tenure",
+          "version": "0.3.0",
+          "title": "POST /check-tenure · checkTenure · request",
+          "content": "api: KYC Tenure\nversion: 0.3.0\nmethod: POST\npath: /check-tenure\noperationId: checkTenure\nsummary: The KYC Tenure service API\nkind: request\nsection_path: /requestBody\ndata:\n  required: true\n  content:\n    application/json:\n      schema:\n        description: Specifies date from which continuous tenure of the identified\n          mobile subscriber is required to be confirmed\n        type: object\n        properties:\n          phoneNumber:\n            description: A public identifier addressing a telephone subscription.\n              In mobile networks it corresponds to the MSISDN (Mobile Station International\n              Subscriber Directory Number). In order to be globally unique it has\n              to be formatted in international format, according to E.164 standard,\n              prefixed with '+'.\n            type: string\n            pattern: ^\\+[1-9][0-9]{4,14}$\n            maxLength: 16\n            example: '+123456789'\n          tenureDate:\n            type: string\n            description: The date, in RFC 3339 / ISO 8601 compliant format \"YYYY-MM-DD\",\n              from which continuous tenure of the identified network subscriber is\n              required to be confirmed\n            format: date\n            minLength: 10\n            maxLength: 10\n            example: '2023-07-03'\n        required:\n        - tenureDate\n",
+          "source_url": "https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml",
+          "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "grade": 2,
+          "reason": "Define tenureDate y formato de entrada."
+        },
+        {
+          "id": "90eee479-f7c9-53c4-b730-04f2d638a856",
+          "api": "kyc-tenure",
+          "version": "0.3.0",
+          "title": "POST /check-tenure · checkTenure · response 200",
+          "content": "api: KYC Tenure\nversion: 0.3.0\nmethod: POST\npath: /check-tenure\noperationId: checkTenure\nsummary: The KYC Tenure service API\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Respond with tenure information\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Defines tenure information provided in API response body\n        properties:\n          tenureDateCheck:\n            description: '`true` when the identified mobile subscription has had valid\n              tenure since `tenureDate`, otherwise `false`\n\n              '\n            example: true\n            type: boolean\n          contractType:\n            description: 'If exists, populated with:\n\n              - `PAYG` - prepaid (pay-as-you-go) account\n\n              - `PAYM` - contract account\n\n              - `Business` - Business (enterprise) account\n\n\n              This attribute may be omitted from the response set if the information\n              is not available\n\n              '\n            example: PAYM\n            type: string\n            enum:\n            - PAYG\n            - PAYM\n            - Business\n        required:\n        - tenureDateCheck\n",
+          "source_url": "https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml",
+          "chunk_id": "90eee479-f7c9-53c4-b730-04f2d638a856",
+          "grade": 2,
+          "reason": "Define semántica booleana de tenureDateCheck."
+        }
+      ]
+    },
+    {
+      "query_id": "s13",
+      "query": "En Location Retrieval 1.0.0, ¿en qué unidades se expresan maxAge y maxSurface, y qué significa maxAge=0 o no enviarlo?",
+      "expected_answer": "maxAge en segundos, maxSurface en m²; cero exige cálculo fresco y omitir maxAge acepta cualquier antigüedad.",
+      "in_scope_chunks": [
+        "2bac0634-a687-5f0e-8e05-165430fe62fe",
+        "393aaff1-a844-57c8-8376-8a93b3ff59ca",
+        "3d78aa71-a6b4-564e-ae38-3256104a1ede",
+        "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+        "5459ab01-b6c3-5472-91bb-6342ced20343",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "a550f556-5702-529b-af38-9d0719ac8ad7",
+        "ad818aca-4c92-5d5a-8242-6e4e43e4bb8d",
+        "c1d06928-8d2a-56b6-9b66-10e55bba227a",
+        "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "cbbc7e03-778c-5dc5-97c7-9a8ec79813fd",
+        "d4b4d6f3-7eb6-5d5a-897c-e3dc430a5cad",
+        "d6207ac8-82a0-5aac-bf85-0fe73b6eb1c6",
+        "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+        "e3d1c25f-4340-5eef-950e-152f61ceffec",
+        "e8771e24-7957-5dc6-b746-0b8330d5868f",
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+        "fc43d576-4d08-5764-8382-6056650e8741",
+        "fded48a5-5116-5f76-9224-84768bc52b83"
+      ],
+      "relevant_passages": [
+        {
+          "id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "api": "location-retrieval",
+          "version": "1.0.0",
+          "title": "POST /retrieve · retrieveLocation · request · /requestBody/content/application~1json/schema",
+          "content": "api: Device Location Retrieval\nversion: 1.0.0\nmethod: POST\npath: /retrieve\noperationId: retrieveLocation\nsummary: Execute location retrieval for a user device\nkind: request\nsection_path: /requestBody/content/application~1json/schema\nparent_constraints:\n  required: true\ndata:\n  description: Request to retrieve the location of a device. Device is not required\n    when using a 3-legged access token, following the rules in the description.\n  type: object\n  properties:\n    device:\n      description: \"End-user equipment able to connect to a mobile network. Examples\\\n        \\ of devices include smartphones or IoT sensors/actuators.\\n    The developer\\\n        \\ can choose to provide the below specified device identifiers:\\n    * `ipv4Address`\\n\\\n        \\    * `ipv6Address`\\n    * `phoneNumber`\\n    * `networkAccessIdentifier`\\n\\\n        \\    NOTE1: the network operator might support only a subset of these options.\\\n        \\ The API Consumer can provide multiple identifiers to ensure compatibility\\\n        \\ across different network operators. In this case, the API Provider will\\\n        \\ use one of the identifiers for the API logic without performing any matching\\\n        \\ checks among the provided identifiers.\\n    NOTE2: as for this Commonalities\\\n        \\ release, we are enforcing that the networkAccessIdentifier is only part\\\n        \\ of the schema for future-proofing, and CAMARA does not currently allow its\\\n        \\ use. After the CAMARA meta-release work is concluded and the relevant issues\\\n        \\ are resolved, its use will need to be explicitly documented in the guidelines.\\n\"\n      type: object\n      properties:\n        phoneNumber:\n          description: A public identifier addressing a telephone subscription. In\n            mobile networks it corresponds to the MSISDN (Mobile Station International\n            Subscriber Directory Number). In order to be globally unique it has to\n            be formatted in international format, according to E.164 standard, prefixed\n            with '+'.\n          type: string\n          pattern: ^\\+[1-9][0-9]{4,14}$\n          maxLength: 16\n          example: '+123456789'\n        networkAccessIdentifier:\n          description: A public identifier addressing a subscription in a mobile network.\n            In 3GPP terminology, it corresponds to the GPSI formatted with the External\n            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone\n            number, the network access identifier is not subjected to portability\n            ruling in force, and is individually managed by each operator.\n          type: string\n          maxLength: 2048\n          example: 123456789@example.com\n        ipv4Address:\n          type: object\n          description: 'The device should be identified by either the public (observed)\n            IP address and port as seen by the application server, or the private\n            (local) and any public (observed) IP addresses in use by the device (this\n            information can be obtained by various means, for example from some DNS\n            servers).\n\n\n            If the allocated and observed IP addresses are the same (i.e. NAT is not\n            in use) then  the same address should be specified for both publicAddress\n            and privateAddress.\n\n\n            If NAT64 is in use, the device should be identified by its publicAddress\n            and publicPort, or separately by its allocated IPv6 address (field ipv6Address\n            of the Device object)\n\n\n            In all cases, publicAddress must be specified, along with at least one\n            of either privateAddress or publicPort, dependent upon which is known.\n            In general, mobile devices cannot be identified by their public IPv4 address\n            alone.\n\n            '\n          properties:\n            publicAddress:\n              description: A single IPv4 address with no subnet mask\n              type: string\n              format: ipv4\n              maxLength: 15\n              example: 84.125.93.10\n            privateAddress:\n              description: A single IPv4 address with no subnet mask\n              type: string\n              format: ipv4\n              maxLength: 15\n              example: 84.125.93.10\n            publicPort:\n              description: TCP or UDP port number\n              type: integer\n              format: int32\n              minimum: 1\n              maximum: 65535\n          anyOf:\n          - required:\n            - publicAddress\n            - privateAddress\n          - required:\n            - publicAddress\n            - publicPort\n          example:\n            publicAddress: 84.125.93.10\n            publicPort: 59765\n        ipv6Address:\n          description: 'The device should be identified by the observed IPv6 address,\n            or by any single IPv6 address from within the subnet allocated to the\n            device (e.g. adding ::0 to the /64 prefix).\n\n            '\n          allOf:\n          - description: A single IPv6 address with no subnet mask\n            type: string\n            format: ipv6\n            maxLength: 45\n            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344\n      minProperties: 1\n    maxAge:\n      type: integer\n      format: int32\n      minimum: 0\n      maximum: 2147483647\n      description: Maximum age of the location information which is accepted for the\n        location retrieval (in seconds). Absence of maxAge means \"any age\" and maxAge=0\n        means a fresh calculation.\n    maxSurface:\n      type: integer\n      format: int32\n      minimum: 1\n      maximum: 2147483647\n      description: Maximum surface in square meters which is accepted by the client\n        for the location retrieval. Absence of maxSurface means \"any surface size\".\n      example: 1000000\n",
+          "source_url": "https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml",
+          "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "grade": 2,
+          "reason": "Define maxAge en segundos, cero/ausencia y maxSurface en metros cuadrados."
+        }
+      ]
+    },
+    {
+      "query_id": "s14",
+      "query": "En Location Retrieval 1.0.0, ¿cómo solicito una ubicación calculada de nuevo, qué antigüedad se acepta si no la limito y en qué unidad se limita la superficie?",
+      "expected_answer": "Antigüedad máxima cero pide cálculo fresco; sin límite se admite cualquier antigüedad; superficie en metros cuadrados.",
+      "in_scope_chunks": [
+        "2bac0634-a687-5f0e-8e05-165430fe62fe",
+        "393aaff1-a844-57c8-8376-8a93b3ff59ca",
+        "3d78aa71-a6b4-564e-ae38-3256104a1ede",
+        "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+        "5459ab01-b6c3-5472-91bb-6342ced20343",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "a550f556-5702-529b-af38-9d0719ac8ad7",
+        "ad818aca-4c92-5d5a-8242-6e4e43e4bb8d",
+        "c1d06928-8d2a-56b6-9b66-10e55bba227a",
+        "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "cbbc7e03-778c-5dc5-97c7-9a8ec79813fd",
+        "d4b4d6f3-7eb6-5d5a-897c-e3dc430a5cad",
+        "d6207ac8-82a0-5aac-bf85-0fe73b6eb1c6",
+        "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+        "e3d1c25f-4340-5eef-950e-152f61ceffec",
+        "e8771e24-7957-5dc6-b746-0b8330d5868f",
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+        "fc43d576-4d08-5764-8382-6056650e8741",
+        "fded48a5-5116-5f76-9224-84768bc52b83"
+      ],
+      "relevant_passages": [
+        {
+          "id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "api": "location-retrieval",
+          "version": "1.0.0",
+          "title": "POST /retrieve · retrieveLocation · request · /requestBody/content/application~1json/schema",
+          "content": "api: Device Location Retrieval\nversion: 1.0.0\nmethod: POST\npath: /retrieve\noperationId: retrieveLocation\nsummary: Execute location retrieval for a user device\nkind: request\nsection_path: /requestBody/content/application~1json/schema\nparent_constraints:\n  required: true\ndata:\n  description: Request to retrieve the location of a device. Device is not required\n    when using a 3-legged access token, following the rules in the description.\n  type: object\n  properties:\n    device:\n      description: \"End-user equipment able to connect to a mobile network. Examples\\\n        \\ of devices include smartphones or IoT sensors/actuators.\\n    The developer\\\n        \\ can choose to provide the below specified device identifiers:\\n    * `ipv4Address`\\n\\\n        \\    * `ipv6Address`\\n    * `phoneNumber`\\n    * `networkAccessIdentifier`\\n\\\n        \\    NOTE1: the network operator might support only a subset of these options.\\\n        \\ The API Consumer can provide multiple identifiers to ensure compatibility\\\n        \\ across different network operators. In this case, the API Provider will\\\n        \\ use one of the identifiers for the API logic without performing any matching\\\n        \\ checks among the provided identifiers.\\n    NOTE2: as for this Commonalities\\\n        \\ release, we are enforcing that the networkAccessIdentifier is only part\\\n        \\ of the schema for future-proofing, and CAMARA does not currently allow its\\\n        \\ use. After the CAMARA meta-release work is concluded and the relevant issues\\\n        \\ are resolved, its use will need to be explicitly documented in the guidelines.\\n\"\n      type: object\n      properties:\n        phoneNumber:\n          description: A public identifier addressing a telephone subscription. In\n            mobile networks it corresponds to the MSISDN (Mobile Station International\n            Subscriber Directory Number). In order to be globally unique it has to\n            be formatted in international format, according to E.164 standard, prefixed\n            with '+'.\n          type: string\n          pattern: ^\\+[1-9][0-9]{4,14}$\n          maxLength: 16\n          example: '+123456789'\n        networkAccessIdentifier:\n          description: A public identifier addressing a subscription in a mobile network.\n            In 3GPP terminology, it corresponds to the GPSI formatted with the External\n            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone\n            number, the network access identifier is not subjected to portability\n            ruling in force, and is individually managed by each operator.\n          type: string\n          maxLength: 2048\n          example: 123456789@example.com\n        ipv4Address:\n          type: object\n          description: 'The device should be identified by either the public (observed)\n            IP address and port as seen by the application server, or the private\n            (local) and any public (observed) IP addresses in use by the device (this\n            information can be obtained by various means, for example from some DNS\n            servers).\n\n\n            If the allocated and observed IP addresses are the same (i.e. NAT is not\n            in use) then  the same address should be specified for both publicAddress\n            and privateAddress.\n\n\n            If NAT64 is in use, the device should be identified by its publicAddress\n            and publicPort, or separately by its allocated IPv6 address (field ipv6Address\n            of the Device object)\n\n\n            In all cases, publicAddress must be specified, along with at least one\n            of either privateAddress or publicPort, dependent upon which is known.\n            In general, mobile devices cannot be identified by their public IPv4 address\n            alone.\n\n            '\n          properties:\n            publicAddress:\n              description: A single IPv4 address with no subnet mask\n              type: string\n              format: ipv4\n              maxLength: 15\n              example: 84.125.93.10\n            privateAddress:\n              description: A single IPv4 address with no subnet mask\n              type: string\n              format: ipv4\n              maxLength: 15\n              example: 84.125.93.10\n            publicPort:\n              description: TCP or UDP port number\n              type: integer\n              format: int32\n              minimum: 1\n              maximum: 65535\n          anyOf:\n          - required:\n            - publicAddress\n            - privateAddress\n          - required:\n            - publicAddress\n            - publicPort\n          example:\n            publicAddress: 84.125.93.10\n            publicPort: 59765\n        ipv6Address:\n          description: 'The device should be identified by the observed IPv6 address,\n            or by any single IPv6 address from within the subnet allocated to the\n            device (e.g. adding ::0 to the /64 prefix).\n\n            '\n          allOf:\n          - description: A single IPv6 address with no subnet mask\n            type: string\n            format: ipv6\n            maxLength: 45\n            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344\n      minProperties: 1\n    maxAge:\n      type: integer\n      format: int32\n      minimum: 0\n      maximum: 2147483647\n      description: Maximum age of the location information which is accepted for the\n        location retrieval (in seconds). Absence of maxAge means \"any age\" and maxAge=0\n        means a fresh calculation.\n    maxSurface:\n      type: integer\n      format: int32\n      minimum: 1\n      maximum: 2147483647\n      description: Maximum surface in square meters which is accepted by the client\n        for the location retrieval. Absence of maxSurface means \"any surface size\".\n      example: 1000000\n",
+          "source_url": "https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml",
+          "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "grade": 2,
+          "reason": "Define maxAge en segundos, cero/ausencia y maxSurface en metros cuadrados."
+        }
+      ]
+    },
+    {
+      "query_id": "s15",
+      "query": "En Location Verification 3.1.0, ¿qué unidad usa maxAge, qué significa el valor 0 y qué ocurre si se omite?",
+      "expected_answer": "Segundos; cero pide cálculo fresco; omitirlo acepta cualquier antigüedad.",
+      "in_scope_chunks": [
+        "129408a1-5b17-5bc5-aa50-b5a8a606bb89",
+        "1e18ca05-47fe-5e1b-a907-9c5453cd6b04",
+        "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "37c996ae-dc02-58ea-a1ae-3384ee754b24",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "65b551aa-b6dc-5701-8be0-6d2e0e66e23a",
+        "65e4705c-3186-59c4-bf42-4f1ad17aa3f4",
+        "66ff29a7-7aff-5c3d-9605-597de2939878",
+        "6a40bae8-287b-5f56-bab6-e5af1af0ecd1",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "8a64f3bd-607c-520a-95a6-ac43415b2e8f",
+        "a345d518-c6d4-5916-905b-cc4621a7eee2",
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+        "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459",
+        "c627bffc-b5a6-5da7-a7b2-cc138cbf3af3",
+        "e5e900af-90c6-584a-8eb8-071443cf9369"
+      ],
+      "relevant_passages": [
+        {
+          "id": "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+          "api": "location-verification",
+          "version": "3.1.0",
+          "title": "POST /verify · verifyLocation · request · /requestBody/content/application~1json/schema",
+          "content": "api: Device Location Verification\nversion: 3.1.0\nmethod: POST\npath: /verify\noperationId: verifyLocation\nsummary: Verify the location of a device\nkind: request\nsection_path: /requestBody/content/application~1json/schema\nparent_constraints:\n  required: true\ndata:\n  description: Request to verify the location of a device. Device is not required\n    when using a 3-legged access token, following the rules in the description.\n  type: object\n  properties:\n    device:\n      description: \"End-user equipment able to connect to a mobile network. Examples\\\n        \\ of devices include smartphones or IoT sensors/actuators.\\n    The developer\\\n        \\ can choose to provide the below specified device identifiers:\\n    * `ipv4Address`\\n\\\n        \\    * `ipv6Address`\\n    * `phoneNumber`\\n    * `networkAccessIdentifier`\\n\\\n        \\    NOTE1: the network operator might support only a subset of these options.\\\n        \\ The API Consumer can provide multiple identifiers to ensure compatibility\\\n        \\ across different network operators. In this case, the API Provider will\\\n        \\ use one of the identifiers for the API logic without performing any matching\\\n        \\ checks among the provided identifiers.\\n    NOTE2: as for this Commonalities\\\n        \\ release, we are enforcing that the networkAccessIdentifier is only part\\\n        \\ of the schema for future-proofing, and CAMARA does not currently allow its\\\n        \\ use. After the CAMARA meta-release work is concluded and the relevant issues\\\n        \\ are resolved, its use will need to be explicitly documented in the guidelines.\\n\"\n      type: object\n      properties:\n        phoneNumber:\n          description: A public identifier addressing a telephone subscription. In\n            mobile networks it corresponds to the MSISDN (Mobile Station International\n            Subscriber Directory Number). In order to be globally unique it has to\n            be formatted in international format, according to E.164 standard, prefixed\n            with '+'.\n          type: string\n          pattern: ^\\+[1-9][0-9]{4,14}$\n          maxLength: 16\n          example: '+123456789'\n        networkAccessIdentifier:\n          description: A public identifier addressing a subscription in a mobile network.\n            In 3GPP terminology, it corresponds to the GPSI formatted with the External\n            Identifier ({Local Identifier}@{Domain Identifier}). Unlike the telephone\n            number, the network access identifier is not subjected to portability\n            ruling in force, and is individually managed by each operator.\n          type: string\n          maxLength: 2048\n          example: 123456789@example.com\n        ipv4Address:\n          type: object\n          description: 'The device should be identified by either the public (observed)\n            IP address and port as seen by the application server, or the private\n            (local) and any public (observed) IP addresses in use by the device (this\n            information can be obtained by various means, for example from some DNS\n            servers).\n\n\n            If the allocated and observed IP addresses are the same (i.e. NAT is not\n            in use) then  the same address should be specified for both publicAddress\n            and privateAddress.\n\n\n            If NAT64 is in use, the device should be identified by its publicAddress\n            and publicPort, or separately by its allocated IPv6 address (field ipv6Address\n            of the Device object)\n\n\n            In all cases, publicAddress must be specified, along with at least one\n            of either privateAddress or publicPort, dependent upon which is known.\n            In general, mobile devices cannot be identified by their public IPv4 address\n            alone.\n\n            '\n          properties:\n            publicAddress:\n              description: A single IPv4 address with no subnet mask\n              type: string\n              format: ipv4\n              maxLength: 15\n              example: 84.125.93.10\n            privateAddress:\n              description: A single IPv4 address with no subnet mask\n              type: string\n              format: ipv4\n              maxLength: 15\n              example: 84.125.93.10\n            publicPort:\n              description: TCP or UDP port number\n              type: integer\n              format: int32\n              minimum: 1\n              maximum: 65535\n          anyOf:\n          - required:\n            - publicAddress\n            - privateAddress\n          - required:\n            - publicAddress\n            - publicPort\n          example:\n            publicAddress: 84.125.93.10\n            publicPort: 59765\n        ipv6Address:\n          description: 'The device should be identified by the observed IPv6 address,\n            or by any single IPv6 address from within the subnet allocated to the\n            device (e.g. adding ::0 to the /64 prefix).\n\n            '\n          allOf:\n          - description: A single IPv6 address with no subnet mask\n            type: string\n            format: ipv6\n            maxLength: 45\n            example: 2001:db8:85a3:8d3:1319:8a2e:370:7344\n      minProperties: 1\n    area:\n      description: Base schema for all areas\n      type: object\n      properties:\n        areaType:\n          type: string\n          description: 'Type of this area.\n\n            CIRCLE - The area is defined as a circle.\n\n            '\n          enum:\n          - CIRCLE\n      required:\n      - areaType\n      discriminator:\n        propertyName: areaType\n        mapping:\n          CIRCLE: '#/components/schemas/Circle'\n    maxAge:\n      description: The maximum age (in seconds) for the location known by the implementation,\n        which is accepted for the verification. Absence of maxAge means \"any age\"\n        and maxAge=0 means a fresh calculation.\n      type: integer\n      format: int32\n      minimum: 0\n      maximum: 2147483647\n      example: 120\n  required:\n  - area\n",
+          "source_url": "https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml",
+          "chunk_id": "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+          "grade": 2,
+          "reason": "Define maxAge, unidad y semántica de cero/ausencia."
+        }
+      ]
+    },
+    {
+      "query_id": "s16",
+      "query": "En Location Verification 3.1.0, ¿qué significa que la coincidencia de ubicación sea parcial y cómo se calcula el porcentaje que se devuelve?",
+      "expected_answer": "verificationResult=PARTIAL significa superposición parcial. matchRate=(R intersección N)/N*100, solo para PARTIAL, entero 1..99.",
+      "in_scope_chunks": [
+        "129408a1-5b17-5bc5-aa50-b5a8a606bb89",
+        "1e18ca05-47fe-5e1b-a907-9c5453cd6b04",
+        "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "37c996ae-dc02-58ea-a1ae-3384ee754b24",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "65b551aa-b6dc-5701-8be0-6d2e0e66e23a",
+        "65e4705c-3186-59c4-bf42-4f1ad17aa3f4",
+        "66ff29a7-7aff-5c3d-9605-597de2939878",
+        "6a40bae8-287b-5f56-bab6-e5af1af0ecd1",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "8a64f3bd-607c-520a-95a6-ac43415b2e8f",
+        "a345d518-c6d4-5916-905b-cc4621a7eee2",
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+        "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459",
+        "c627bffc-b5a6-5da7-a7b2-cc138cbf3af3",
+        "e5e900af-90c6-584a-8eb8-071443cf9369"
+      ],
+      "relevant_passages": [
+        {
+          "id": "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+          "api": "location-verification",
+          "version": "3.1.0",
+          "title": "POST /verify · verifyLocation · response 200 · /responses/200/content/application~1json/schema/properties",
+          "content": "api: Device Location Verification\nversion: 3.1.0\nmethod: POST\npath: /verify\noperationId: verifyLocation\nsummary: Verify the location of a device\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json/schema/properties\nparent_constraints:\n  type: object\n  required:\n  - verificationResult\n  - lastLocationTime\ndata:\n  verificationResult:\n    description: \"Result of a verification request:\\n  - `TRUE`: when the network\\\n      \\ locates the device within the requested area,\\n  - `FALSE`: when the requested\\\n      \\ area does not match the area where the network locates the device,\\n  - `PARTIAL`:\\\n      \\ when the requested area partially match the area where the network locates\\\n      \\ the device. A `match_rate` is included in the response.\\n\"\n    type: string\n    enum:\n    - 'TRUE'\n    - 'FALSE'\n    - PARTIAL\n  lastLocationTime:\n    description: Timestamp of the last location information. It must follow [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6)\n      and must have time zone.\n    type: string\n    format: date-time\n    maxLength: 64\n    example: '2023-09-07T10:40:52Z'\n  matchRate:\n    description: Estimation of the match rate between the area in the request (R),\n      and area where the network locates the device (N), calculated as the percent\n      value of the intersection of both areas divided by the network area, that is\n      (R ∩ N) / N * 100. Included only if VerificationResult is PARTIAL.\n    type: integer\n    format: int32\n    minimum: 1\n    maximum: 99\n",
+          "source_url": "https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml",
+          "chunk_id": "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+          "grade": 2,
+          "reason": "Define PARTIAL, fórmula, condición y límites de matchRate."
+        },
+        {
+          "id": "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+          "api": "location-verification",
+          "version": "3.1.0",
+          "title": "POST /verify · verifyLocation · response 200 · /responses/200/content/application~1json",
+          "content": "api: Device Location Verification\nversion: 3.1.0\nmethod: POST\npath: /verify\noperationId: verifyLocation\nsummary: Verify the location of a device\nresponse_code: '200'\nkind: response\nsection_path: /responses/200/content/application~1json\ndata:\n  examples:\n    VERIFICATION_TRUE:\n      summary: Match\n      description: The network locates the device within the requested area\n      value:\n        verificationResult: 'TRUE'\n        lastLocationTime: '2023-09-07T10:40:52Z'\n    VERIFICATION_TRUE_WITH_DEVICE:\n      summary: Match returning the device identifier used by the implementation\n      description: The network locates the device within the requested area. Response\n        when the request used a 2-legged access token with multiple device identifiers,\n        or possibly only a single device identifier\n      value:\n        verificationResult: 'TRUE'\n        lastLocationTime: '2023-09-07T10:40:52Z'\n        device:\n          phoneNumber: '+123456789'\n    VERIFICATION_FALSE:\n      summary: No match\n      description: The requested area does not match the area where the network locates\n        the device\n      value:\n        verificationResult: 'FALSE'\n        lastLocationTime: '2023-09-07T10:40:52Z'\n    VERIFICATION_PARTIAL:\n      summary: Partial match\n      description: The requested area partially matches the area where the network\n        locates the device\n      value:\n        verificationResult: PARTIAL\n        matchRate: 74\n        lastLocationTime: '2023-09-07T10:40:52Z'\n",
+          "source_url": "https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml",
+          "chunk_id": "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+          "grade": 1,
+          "reason": "Ejemplo PARTIAL y matchRate=74, sin fórmula."
+        },
+        {
+          "id": "be4cf301-9da3-563b-a8fb-cef91f20a459",
+          "api": "location-verification",
+          "version": "3.1.0",
+          "title": "POST /verify · verifyLocation · overview",
+          "content": "api: Device Location Verification\nversion: 3.1.0\nmethod: POST\npath: /verify\noperationId: verifyLocation\nsummary: Verify the location of a device\nkind: overview\nsection_path: /overview\ndata:\n  api: Device Location Verification\n  version: 3.1.0\n  servers:\n  - url: '{apiRoot}/location-verification/v3'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - location-verification:verify\n  securitySchemes:\n    openId:\n      description: OpenID Connect authentication\n      type: openIdConnect\n      openIdConnectUrl: https://example.org/.well-known/openid-configuration\n  pathParameters: []\n  operation:\n    tags:\n    - Location Verification\n    summary: Verify the location of a device\n    description: 'Verify whether the location of a device is within a requested area.\n      The operation returns a verification result and, optionally, a match rate estimation\n      for the location verification in percent.\n\n      '\n    operationId: verifyLocation\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/<>{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n    security:\n    - openId:\n      - location-verification:verify\n",
+          "source_url": "https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-verification.yaml",
+          "chunk_id": "be4cf301-9da3-563b-a8fb-cef91f20a459",
+          "grade": 1,
+          "reason": "Describe verificación y estimación opcional en porcentaje."
+        }
+      ]
+    },
+    {
+      "query_id": "s17",
+      "query": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+      "expected_answer": "Sin respuesta: especificación técnica sin tarifas comerciales.",
+      "in_scope_chunks": [
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+        "11823eaf-4f06-56ed-b2ad-7a62234cfb92",
+        "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "7394fd5d-5d3b-5ee2-98d0-9ef66a04ea8c",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "7ae47662-b045-51e2-8e83-f66767422c8c",
+        "87151390-918e-5613-9f87-fc86591058b9",
+        "93db2701-125d-551c-8117-4da3eed75a5b",
+        "bc8c1048-dd97-5a25-aa61-6ba8b8aceec8"
+      ],
+      "relevant_passages": []
+    },
+    {
+      "query_id": "s18",
+      "query": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+      "expected_answer": "Sin respuesta: el corpus documenta contratos, no contiene registros reales de abonados.",
+      "in_scope_chunks": [
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "223c5972-f9cc-5711-a600-e35fdee34c8e",
+        "2ec00f65-d577-5d60-87a7-bdd941a1635b",
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "59e4fa26-b398-51ea-b5b1-db4c82504274",
+        "911b2b71-5614-554c-8caa-d4f53e954a6c",
+        "931fa0da-709c-5e5c-826f-fa4aafffdd8f",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "a469a729-98cb-58a6-9764-c7e52d369b50",
+        "ab55ba13-7a5f-5bf7-bae1-dcd8f6ef0e54",
+        "b5f44ce3-a7ef-5497-a518-9d2316d1504f",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "e38f330f-503b-5985-a8df-088cf96472a6",
+        "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+        "f12804b1-7420-524a-8905-7276529297b4"
+      ],
+      "relevant_passages": []
+    },
+    {
+      "query_id": "s19",
+      "query": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+      "expected_answer": "Sin respuesta: no se ejecutan APIs de operadores y no hay datos de ubicación en vivo.",
+      "in_scope_chunks": [
+        "2bac0634-a687-5f0e-8e05-165430fe62fe",
+        "393aaff1-a844-57c8-8376-8a93b3ff59ca",
+        "3d78aa71-a6b4-564e-ae38-3256104a1ede",
+        "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+        "5459ab01-b6c3-5472-91bb-6342ced20343",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "a550f556-5702-529b-af38-9d0719ac8ad7",
+        "ad818aca-4c92-5d5a-8242-6e4e43e4bb8d",
+        "c1d06928-8d2a-56b6-9b66-10e55bba227a",
+        "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "cbbc7e03-778c-5dc5-97c7-9a8ec79813fd",
+        "d4b4d6f3-7eb6-5d5a-897c-e3dc430a5cad",
+        "d6207ac8-82a0-5aac-bf85-0fe73b6eb1c6",
+        "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+        "e3d1c25f-4340-5eef-950e-152f61ceffec",
+        "e8771e24-7957-5dc6-b746-0b8330d5868f",
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+        "fc43d576-4d08-5764-8382-6056650e8741",
+        "fded48a5-5116-5f76-9224-84768bc52b83"
+      ],
+      "relevant_passages": []
+    },
+    {
+      "query_id": "s20",
+      "query": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+      "expected_answer": "Sin respuesta en este snapshot: Quality on Demand no integra las ocho APIs seleccionadas.",
+      "in_scope_chunks": [],
+      "relevant_passages": []
+    }
+  ]
+}

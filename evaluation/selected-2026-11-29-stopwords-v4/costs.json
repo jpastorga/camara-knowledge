@@ -1,0 +1,15 @@
+{
+  "rerank_usd": 0.0944499,
+  "embeddings_usd": null,
+  "database_usd": null,
+  "translation_calls": 0,
+  "generation_calls": 0,
+  "judge_calls": 0,
+  "retained_rerank_usd": 0.0944499,
+  "known_rerank_usd_all_attempts": 0.0957573,
+  "failed_rerank_cost_usd": null,
+  "rerank_requests_all_attempts": 46,
+  "failed_rerank_requests": 4,
+  "successful_rerank_requests": 42,
+  "note": "rerank_usd corresponde a los 40 resultados retenidos. El total conocido incluye salidas válidas descartadas; no incluye costos no expuestos de fallos, embeddings ni base de datos."
+}

@@ -1,0 +1,256 @@
+{
+  "created_at": "2026-12-05T18:04:40.817Z",
+  "slides": 15,
+  "table_cells_verified": 24,
+  "keyboard_navigation": "2 / 15",
+  "notes_opened": true,
+  "errors": [],
+  "layouts": [
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 1,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 2,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 3,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 4,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 5,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 6,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 7,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 8,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 9,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 10,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 11,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 12,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 13,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 14,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "slide": 15,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 1,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 2,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 3,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 4,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 5,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 6,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 7,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 8,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 9,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 10,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 11,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 12,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 13,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 14,
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "slide": 15,
+      "overflow": []
+    }
+  ],
+  "html_sha256": "0a2ccb4d0cf7bd11642d5e9fd5252b6b03d7ecab3dbbebd746427b3e6e47662f",
+  "pdf_sha256": "ac3fd3c45104ea0135989ef8460422177d2f259f74a2c5f652228cb5941d2148",
+  "per_query_sha256": "40eefda8509da43ea6fb4626fed5df6b0a5585a06b5213eae22ba81363e2055d",
+  "pdf_pages": 15,
+  "pdf_table_cells_verified": 24,
+  "pdf_limits_and_denominators_verified": true
+}

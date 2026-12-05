@@ -1,0 +1,16 @@
+{
+  "es": {
+    "baseline_bm25_ndcg_matches_archive": true,
+    "identical_baseline_bm25_rankings": 20,
+    "queries": 20,
+    "semantic_ndcg_delta_vs_archive": 0.0,
+    "rrf_ndcg_delta_vs_archive": 0.0
+  },
+  "en": {
+    "baseline_bm25_ndcg_matches_archive": true,
+    "identical_baseline_bm25_rankings": 18,
+    "queries": 20,
+    "semantic_ndcg_delta_vs_archive": 0.0,
+    "rrf_ndcg_delta_vs_archive": 0.0
+  }
+}

@@ -1,0 +1,393 @@
+[
+  {
+    "query_id": "s01",
+    "query": "En SIM Swap 2.2.0, ¿qué unidad, mínimo, máximo y valor por defecto tiene maxAge en POST /check?",
+    "retrieval_query": "In SIM Swap 2.2.0, what are the unit, minimum, maximum, and default value of maxAge in POST /check?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "In SIM Swap 2.2.0, what are the unit, minimum, maximum, and default value of maxAge in POST /check?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "in sim swap 2 2 0 what unit minimum maximum and default value maxage in post check",
+      "removed_terms": [
+        "are",
+        "the",
+        "of"
+      ]
+    }
+  },
+  {
+    "query_id": "s02",
+    "query": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+    "retrieval_query": "SIM Swap 2.2.0 endpoint to check whether a SIM change occurred in the last 24 hours, configure the period, and identify the field that returns the result",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "SIM Swap 2.2.0 endpoint to check whether a SIM change occurred in the last 24 hours, configure the period, and identify the field that returns the result",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "sim swap 2 2 0 endpoint to check whether sim change occurred in last 24 hours configure period and identify field that returns result",
+      "removed_terms": [
+        "a",
+        "the",
+        "the",
+        "the",
+        "the"
+      ]
+    }
+  },
+  {
+    "query_id": "s03",
+    "query": "En Device Swap, ¿qué cambió en la definición y los límites de monitoredPeriod de POST /retrieve-date entre 1.0.0 y 1.1.0?",
+    "retrieval_query": "In Device Swap, what changed in the definition and limits of monitoredPeriod for POST /retrieve-date between 1.0.0 and 1.1.0?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "In Device Swap, what changed in the definition and limits of monitoredPeriod for POST /retrieve-date between 1.0.0 and 1.1.0?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "in device swap what changed in definition and limits monitoredperiod for post retrieve date between 1 0 0 and 1 1 0",
+      "removed_terms": [
+        "the",
+        "of"
+      ]
+    }
+  },
+  {
+    "query_id": "s04",
+    "query": "En Device Swap 1.1.0, ¿en qué campo recibo la fecha del último cambio de dispositivo y qué puede devolver si no hay una fecha disponible?",
+    "retrieval_query": "Device Swap 1.1.0 field for the last device change date and possible return value when no date is available",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Device Swap 1.1.0 field for the last device change date and possible return value when no date is available",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "device swap 1 1 0 field for last device change date and possible return value when no date available",
+      "removed_terms": [
+        "the",
+        "is"
+      ]
+    }
+  },
+  {
+    "query_id": "s05",
+    "query": "En Number Verification 2.1.1, ¿qué algoritmo y formato exige hashedPhoneNumber y puedo enviarlo junto con phoneNumber en POST /verify?",
+    "retrieval_query": "For Number Verification 2.1.1, what algorithm and format does hashedPhoneNumber require, and can it be sent together with phoneNumber in POST /verify?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "For Number Verification 2.1.1, what algorithm and format does hashedPhoneNumber require, and can it be sent together with phoneNumber in POST /verify?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "for number verification 2 1 1 what algorithm and format does hashedphonenumber require and can it sent together with phonenumber in post verify",
+      "removed_terms": [
+        "be"
+      ]
+    }
+  },
+  {
+    "query_id": "s06",
+    "query": "En Number Verification 2.1.1, ¿qué diferencia hay entre confirmar un número y obtener el número asociado al token, y qué endpoint y campo de respuesta usa cada opción?",
+    "retrieval_query": "Number Verification 2.1.1 difference between confirming a number and retrieving the number associated with the token: endpoint and response field for each option",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Number Verification 2.1.1 difference between confirming a number and retrieving the number associated with the token: endpoint and response field for each option",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "number verification 2 1 1 difference between confirming number and retrieving number associated with token endpoint and response field for each option",
+      "removed_terms": [
+        "a",
+        "the",
+        "the"
+      ]
+    }
+  },
+  {
+    "query_id": "s07",
+    "query": "En KYC Match 1.0.0, ¿cuándo se devuelve emailMatchScore y cuál es su rango permitido?",
+    "retrieval_query": "In KYC Match 1.0.0, when is emailMatchScore returned and what is its allowed range?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "In KYC Match 1.0.0, when is emailMatchScore returned and what is its allowed range?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "in kyc match 1 0 0 when emailmatchscore returned and what its allowed range",
+      "removed_terms": [
+        "is",
+        "is"
+      ]
+    }
+  },
+  {
+    "query_id": "s08",
+    "query": "En KYC Match 1.0.0, ¿alcanza con enviar solamente el número de teléfono para validar la identidad o debo incluir otro atributo? ¿Qué error corresponde?",
+    "retrieval_query": "KYC Match 1.0.0 validate identity using only phone number or include another attribute; corresponding error?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "KYC Match 1.0.0 validate identity using only phone number or include another attribute; corresponding error?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "kyc match 1 0 0 validate identity using only phone number or include another attribute corresponding error",
+      "removed_terms": []
+    }
+  },
+  {
+    "query_id": "s09",
+    "query": "En KYC Fill-in 0.5.0, ¿qué formato tienen countryOfBirth y nationality, y qué nacionalidad se elige cuando hay más de una?",
+    "retrieval_query": "KYC Fill-in 0.5.0 countryOfBirth and nationality format; which nationality is selected when more than one exists?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "KYC Fill-in 0.5.0 countryOfBirth and nationality format; which nationality is selected when more than one exists?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "kyc fill in 0 5 0 countryofbirth and nationality format which nationality selected when more than one exists",
+      "removed_terms": [
+        "is"
+      ]
+    }
+  },
+  {
+    "query_id": "s10",
+    "query": "En KYC Fill-in 0.5.0, ¿cómo se codifican el país de nacimiento y la nacionalidad del cliente, y cuál se informa si tiene varias nacionalidades?",
+    "retrieval_query": "KYC Fill-in 0.5.0 customer country of birth and nationality encoding; which nationality to report when the customer has multiple nationalities?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "KYC Fill-in 0.5.0 customer country of birth and nationality encoding; which nationality to report when the customer has multiple nationalities?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "kyc fill in 0 5 0 customer country birth and nationality encoding which nationality to report when customer has multiple nationalities",
+      "removed_terms": [
+        "of",
+        "the"
+      ]
+    }
+  },
+  {
+    "query_id": "s11",
+    "query": "En KYC Tenure 0.3.0, ¿tenureDate es obligatorio y qué formato y longitud exige POST /check-tenure?",
+    "retrieval_query": "In KYC Tenure 0.3.0, is tenureDate mandatory, and what format and length does POST /check-tenure require?",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "In KYC Tenure 0.3.0, is tenureDate mandatory, and what format and length does POST /check-tenure require?",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "in kyc tenure 0 3 0 tenuredate mandatory and what format and length does post check tenure require",
+      "removed_terms": [
+        "is"
+      ]
+    }
+  },
+  {
+    "query_id": "s12",
+    "query": "En KYC Tenure 0.3.0, ¿qué operación permite comprobar si una suscripción se mantiene desde una fecha, cómo envío esa fecha y cómo interpreto el resultado?",
+    "retrieval_query": "KYC Tenure 0.3.0 operation to check whether a subscription has been maintained since a given date, how to send the date, and how to interpret the result",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "KYC Tenure 0.3.0 operation to check whether a subscription has been maintained since a given date, how to send the date, and how to interpret the result",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "kyc tenure 0 3 0 operation to check whether subscription has maintained since given date how to send date and how to interpret result",
+      "removed_terms": [
+        "a",
+        "been",
+        "a",
+        "the",
+        "the"
+      ]
+    }
+  },
+  {
+    "query_id": "s13",
+    "query": "En Location Retrieval 1.0.0, ¿en qué unidades se expresan maxAge y maxSurface, y qué significa maxAge=0 o no enviarlo?",
+    "retrieval_query": "Location Retrieval 1.0.0 maxAge and maxSurface units; meaning of maxAge=0 or omitting maxAge",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Location Retrieval 1.0.0 maxAge and maxSurface units; meaning of maxAge=0 or omitting maxAge",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "location retrieval 1 0 0 maxage and maxsurface units meaning maxage 0 or omitting maxage",
+      "removed_terms": [
+        "of"
+      ]
+    }
+  },
+  {
+    "query_id": "s14",
+    "query": "En Location Retrieval 1.0.0, ¿cómo solicito una ubicación calculada de nuevo, qué antigüedad se acepta si no la limito y en qué unidad se limita la superficie?",
+    "retrieval_query": "Location Retrieval 1.0.0 request a newly calculated location, accepted age when not limited, unit for limiting the area",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Location Retrieval 1.0.0 request a newly calculated location, accepted age when not limited, unit for limiting the area",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "location retrieval 1 0 0 request newly calculated location accepted age when not limited unit for limiting area",
+      "removed_terms": [
+        "a",
+        "the"
+      ]
+    }
+  },
+  {
+    "query_id": "s15",
+    "query": "En Location Verification 3.1.0, ¿qué unidad usa maxAge, qué significa el valor 0 y qué ocurre si se omite?",
+    "retrieval_query": "Location Verification 3.1.0 maxAge unit value 0 meaning omitted behavior",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Location Verification 3.1.0 maxAge unit value 0 meaning omitted behavior",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "location verification 3 1 0 maxage unit value 0 meaning omitted behavior",
+      "removed_terms": []
+    }
+  },
+  {
+    "query_id": "s16",
+    "query": "En Location Verification 3.1.0, ¿qué significa que la coincidencia de ubicación sea parcial y cómo se calcula el porcentaje que se devuelve?",
+    "retrieval_query": "Location Verification 3.1.0 partial location match meaning and calculation of returned percentage",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Location Verification 3.1.0 partial location match meaning and calculation of returned percentage",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "location verification 3 1 0 partial location match meaning and calculation returned percentage",
+      "removed_terms": [
+        "of"
+      ]
+    }
+  },
+  {
+    "query_id": "s17",
+    "query": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "retrieval_query": "Exact commercial price per call for Number Verification 2.1.1 in Argentina",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Exact commercial price per call for Number Verification 2.1.1 in Argentina",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "exact commercial price per call for number verification 2 1 1 in argentina",
+      "removed_terms": []
+    }
+  },
+  {
+    "query_id": "s18",
+    "query": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "retrieval_query": "CAMARA documentation for actual SIM changes for phone number +5491100000000 during the last 24 hours",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "CAMARA documentation for actual SIM changes for phone number +5491100000000 during the last 24 hours",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "camara documentation for actual sim changes for phone number 5491100000000 during last 24 hours",
+      "removed_terms": [
+        "the"
+      ]
+    }
+  },
+  {
+    "query_id": "s19",
+    "query": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "retrieval_query": "current coordinates of phone +5491100000000 CAMARA API documentation",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "current coordinates of phone +5491100000000 CAMARA API documentation",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "current coordinates phone 5491100000000 camara api documentation",
+      "removed_terms": [
+        "of"
+      ]
+    }
+  },
+  {
+    "query_id": "s20",
+    "query": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "retrieval_query": "Quality on Demand 1.0.0 endpoint to create a quality session and required parameters",
+    "without_stopword_filter": {
+      "enabled": false,
+      "version": "english-conservative-v1",
+      "query": "Quality on Demand 1.0.0 endpoint to create a quality session and required parameters",
+      "removed_terms": []
+    },
+    "with_stopword_filter": {
+      "enabled": true,
+      "version": "english-conservative-v1",
+      "query": "quality on demand 1 0 0 endpoint to create quality session and required parameters",
+      "removed_terms": [
+        "a"
+      ]
+    }
+  }
+]

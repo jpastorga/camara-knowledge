@@ -1,0 +1,31 @@
+{
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "started_at": "2026-11-29T15:49:56.997664+00:00",
+  "code_commit": "96bf0ccd550d4a3043ae166aef392275b533186b",
+  "working_tree_dirty": true,
+  "embedding_model": "text-embedding-3-small",
+  "embedding_dimensions": 768,
+  "rerank_model": "gpt-6-luna",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "candidates_per_index": 50,
+  "rrf_constant": 60,
+  "rerank_candidates": 30,
+  "top_k": 10,
+  "retrieval_filters": {},
+  "query_translation": false,
+  "query_rewriting": false,
+  "repetitions": 1,
+  "concurrent_queries": 2,
+  "judgments_frozen_before_rankings": true,
+  "runner": "scripts.camara.retrieval.retrieve_all",
+  "source_sha256": {
+    "scripts/camara/retrieval.py": "d0d910440f06d1805235abc7822f4342fa2c1edacfe26059da80a145cbe94121",
+    "scripts/camara/evaluation.py": "468fcb26d9f0fdfcccfa99b52e80ee13c56c93c10a7151478fe88f703034c685",
+    "scripts/camara/common.py": "bc0a97f784e1da4d9f5eb954fd1844182e804c9509ff91a2214f2742526dea62"
+  },
+  "credential_source": "OPENAI_API_KEY from .env.local, same precedence as scripts/dev-local.mjs",
+  "initial_attempt": "failed-attempt-ambient-key.json; all queries failed before rankings completed; no annotations changed",
+  "finished_at": "2026-11-29T15:51:16.077771+00:00",
+  "corpus_unchanged_after_execution": true
+}

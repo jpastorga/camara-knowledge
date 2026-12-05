@@ -1,0 +1,673 @@
+language,stratum,value,method,metric,queries,families,mean,ci_low,ci_high,ci_note
+es,api,device-swap,bm25,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+es,api,device-swap,bm25,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,bm25,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,bm25,mrr_at_10,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,bm25,map_at_10,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,bm25,ndcg_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,bm25,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,semantic,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+es,api,device-swap,semantic,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,semantic,mrr_at_10,2,2,0.29166666666666663,0.25,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,device-swap,semantic,map_at_10,2,2,0.32916666666666666,0.325,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,device-swap,semantic,ndcg_at_10,2,2,0.5006329176709436,0.5,0.5012658353418872,Exploratory percentile cluster bootstrap
+es,api,device-swap,semantic,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,hybrid,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+es,api,device-swap,hybrid,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,hybrid,mrr_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,hybrid,map_at_10,2,2,0.7916666666666666,0.5833333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,hybrid,ndcg_at_10,2,2,0.8467132018086354,0.6934264036172708,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,hybrid,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,rerank,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+es,api,device-swap,rerank,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,rerank,map_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,rerank,ndcg_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,device-swap,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-fill-in,bm25,precision_at_5,2,1,0.30000000000000004,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,bm25,recall_at_5,2,1,0.75,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,bm25,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,bm25,mrr_at_10,2,1,0.75,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,bm25,map_at_10,2,1,0.475,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,bm25,ndcg_at_10,2,1,0.7270372089622154,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,bm25,recall_at_10,2,1,0.75,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,semantic,precision_at_5,2,1,0.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,semantic,recall_at_5,2,1,0.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,semantic,hit_rate_at_5,2,1,0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,semantic,mrr_at_10,2,1,0.14285714285714285,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,semantic,map_at_10,2,1,0.18392857142857144,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,semantic,ndcg_at_10,2,1,0.35865878437082777,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,semantic,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,hybrid,precision_at_5,2,1,0.4,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,hybrid,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,hybrid,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,hybrid,mrr_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,hybrid,map_at_10,2,1,0.7916666666666666,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,hybrid,ndcg_at_10,2,1,0.9543941949381196,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,hybrid,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,rerank,precision_at_5,2,1,0.4,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,rerank,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,rerank,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,rerank,mrr_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,rerank,map_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,rerank,ndcg_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-fill-in,rerank,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,kyc-match,bm25,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+es,api,kyc-match,bm25,recall_at_5,2,2,0.5,0.5,0.5,Exploratory percentile cluster bootstrap
+es,api,kyc-match,bm25,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,bm25,mrr_at_10,2,2,0.29166666666666663,0.25,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,kyc-match,bm25,map_at_10,2,2,0.14583333333333331,0.125,0.16666666666666666,Exploratory percentile cluster bootstrap
+es,api,kyc-match,bm25,ndcg_at_10,2,2,0.265865313997653,0.11861329943102608,0.41311732856427996,Exploratory percentile cluster bootstrap
+es,api,kyc-match,bm25,recall_at_10,2,2,0.5,0.5,0.5,Exploratory percentile cluster bootstrap
+es,api,kyc-match,semantic,precision_at_5,2,2,0.0,0.0,0.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,semantic,recall_at_5,2,2,0.0,0.0,0.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,semantic,hit_rate_at_5,2,2,0,0.0,0.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,semantic,mrr_at_10,2,2,0.07142857142857142,0.0,0.14285714285714285,Exploratory percentile cluster bootstrap
+es,api,kyc-match,semantic,map_at_10,2,2,0.03571428571428571,0.0,0.07142857142857142,Exploratory percentile cluster bootstrap
+es,api,kyc-match,semantic,ndcg_at_10,2,2,0.13770577618809332,0.0,0.27541155237618664,Exploratory percentile cluster bootstrap
+es,api,kyc-match,semantic,recall_at_10,2,2,0.25,0.0,0.5,Exploratory percentile cluster bootstrap
+es,api,kyc-match,hybrid,precision_at_5,2,2,0.0,0.0,0.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,hybrid,recall_at_5,2,2,0.0,0.0,0.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,hybrid,hit_rate_at_5,2,2,0,0.0,0.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,hybrid,mrr_at_10,2,2,0.1388888888888889,0.1111111111111111,0.16666666666666666,Exploratory percentile cluster bootstrap
+es,api,kyc-match,hybrid,map_at_10,2,2,0.11944444444444444,0.08333333333333333,0.15555555555555556,Exploratory percentile cluster bootstrap
+es,api,kyc-match,hybrid,ndcg_at_10,2,2,0.308026619592613,0.2943107231069255,0.32174251607830057,Exploratory percentile cluster bootstrap
+es,api,kyc-match,hybrid,recall_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,rerank,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+es,api,kyc-match,rerank,recall_at_5,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,rerank,map_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,rerank,ndcg_at_10,2,2,0.91311732856428,0.8262346571285599,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-match,rerank,recall_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,bm25,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,bm25,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,bm25,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,bm25,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,bm25,map_at_10,2,2,0.8500000000000001,0.7000000000000001,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,bm25,ndcg_at_10,2,2,0.9264639325303284,0.8529278650606569,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,bm25,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,semantic,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,semantic,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,semantic,mrr_at_10,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,semantic,map_at_10,2,2,0.7388888888888888,0.4777777777777777,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,semantic,ndcg_at_10,2,2,0.8091442510246394,0.6182885020492787,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,semantic,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,hybrid,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,hybrid,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,hybrid,mrr_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,hybrid,map_at_10,2,2,0.7666666666666666,0.5333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,hybrid,ndcg_at_10,2,2,0.8398655250018828,0.6797310500037657,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,hybrid,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,rerank,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,rerank,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,rerank,map_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,rerank,ndcg_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,kyc-tenure,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,location-retrieval,bm25,precision_at_5,2,1,0.2,,,Not estimable: fewer than two query families
+es,api,location-retrieval,bm25,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,bm25,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+es,api,location-retrieval,bm25,mrr_at_10,2,1,0.625,,,Not estimable: fewer than two query families
+es,api,location-retrieval,bm25,map_at_10,2,1,0.625,,,Not estimable: fewer than two query families
+es,api,location-retrieval,bm25,ndcg_at_10,2,1,0.7153382790366966,,,Not estimable: fewer than two query families
+es,api,location-retrieval,bm25,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,semantic,precision_at_5,2,1,0.1,,,Not estimable: fewer than two query families
+es,api,location-retrieval,semantic,recall_at_5,2,1,0.5,,,Not estimable: fewer than two query families
+es,api,location-retrieval,semantic,hit_rate_at_5,2,1,0.5,,,Not estimable: fewer than two query families
+es,api,location-retrieval,semantic,mrr_at_10,2,1,0.5714285714285714,,,Not estimable: fewer than two query families
+es,api,location-retrieval,semantic,map_at_10,2,1,0.5714285714285714,,,Not estimable: fewer than two query families
+es,api,location-retrieval,semantic,ndcg_at_10,2,1,0.6666666666666666,,,Not estimable: fewer than two query families
+es,api,location-retrieval,semantic,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,hybrid,precision_at_5,2,1,0.2,,,Not estimable: fewer than two query families
+es,api,location-retrieval,hybrid,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,hybrid,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+es,api,location-retrieval,hybrid,mrr_at_10,2,1,0.75,,,Not estimable: fewer than two query families
+es,api,location-retrieval,hybrid,map_at_10,2,1,0.75,,,Not estimable: fewer than two query families
+es,api,location-retrieval,hybrid,ndcg_at_10,2,1,0.8154648767857287,,,Not estimable: fewer than two query families
+es,api,location-retrieval,hybrid,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,rerank,precision_at_5,2,1,0.2,,,Not estimable: fewer than two query families
+es,api,location-retrieval,rerank,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,rerank,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+es,api,location-retrieval,rerank,mrr_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,rerank,map_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,rerank,ndcg_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-retrieval,rerank,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+es,api,location-verification,bm25,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+es,api,location-verification,bm25,recall_at_5,2,2,0.16666666666666666,0.0,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,location-verification,bm25,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,bm25,mrr_at_10,2,2,0.25,0.0,0.5,Exploratory percentile cluster bootstrap
+es,api,location-verification,bm25,map_at_10,2,2,0.11666666666666665,0.0,0.2333333333333333,Exploratory percentile cluster bootstrap
+es,api,location-verification,bm25,ndcg_at_10,2,2,0.2640875320072806,0.0,0.5281750640145612,Exploratory percentile cluster bootstrap
+es,api,location-verification,bm25,recall_at_10,2,2,0.3333333333333333,0.0,0.6666666666666666,Exploratory percentile cluster bootstrap
+es,api,location-verification,semantic,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+es,api,location-verification,semantic,recall_at_5,2,2,0.16666666666666666,0.0,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,location-verification,semantic,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,semantic,mrr_at_10,2,2,0.20833333333333331,0.16666666666666666,0.25,Exploratory percentile cluster bootstrap
+es,api,location-verification,semantic,map_at_10,2,2,0.2361111111111111,0.16666666666666666,0.3055555555555555,Exploratory percentile cluster bootstrap
+es,api,location-verification,semantic,ndcg_at_10,2,2,0.41403920288105356,0.3562071871080222,0.471871218654085,Exploratory percentile cluster bootstrap
+es,api,location-verification,semantic,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,hybrid,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+es,api,location-verification,hybrid,recall_at_5,2,2,0.16666666666666666,0.0,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,location-verification,hybrid,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,hybrid,mrr_at_10,2,2,0.3214285714285714,0.14285714285714285,0.5,Exploratory percentile cluster bootstrap
+es,api,location-verification,hybrid,map_at_10,2,2,0.2103174603174603,0.14285714285714285,0.27777777777777773,Exploratory percentile cluster bootstrap
+es,api,location-verification,hybrid,ndcg_at_10,2,2,0.43888098426405386,0.3333333333333333,0.5444286351947745,Exploratory percentile cluster bootstrap
+es,api,location-verification,hybrid,recall_at_10,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,rerank,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+es,api,location-verification,rerank,recall_at_5,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,rerank,map_at_10,2,2,0.8958333333333333,0.7916666666666666,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,rerank,ndcg_at_10,2,2,0.9776642143267229,0.9553284286534457,1.0,Exploratory percentile cluster bootstrap
+es,api,location-verification,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,bm25,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+es,api,number-verification,bm25,recall_at_5,2,2,0.25,0.0,0.5,Exploratory percentile cluster bootstrap
+es,api,number-verification,bm25,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,bm25,mrr_at_10,2,2,0.16666666666666666,0.0,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,number-verification,bm25,map_at_10,2,2,0.13333333333333333,0.0,0.26666666666666666,Exploratory percentile cluster bootstrap
+es,api,number-verification,bm25,ndcg_at_10,2,2,0.24636456055892111,0.0,0.49272912111784223,Exploratory percentile cluster bootstrap
+es,api,number-verification,bm25,recall_at_10,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,semantic,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+es,api,number-verification,semantic,recall_at_5,2,2,0.35,0.2,0.5,Exploratory percentile cluster bootstrap
+es,api,number-verification,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,semantic,mrr_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,semantic,map_at_10,2,2,0.275,0.2,0.35,Exploratory percentile cluster bootstrap
+es,api,number-verification,semantic,ndcg_at_10,2,2,0.4862890198294648,0.3716702184910474,0.6009078211678822,Exploratory percentile cluster bootstrap
+es,api,number-verification,semantic,recall_at_10,2,2,0.6,0.2,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,hybrid,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+es,api,number-verification,hybrid,recall_at_5,2,2,0.35,0.2,0.5,Exploratory percentile cluster bootstrap
+es,api,number-verification,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,hybrid,mrr_at_10,2,2,0.29166666666666663,0.25,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,number-verification,hybrid,map_at_10,2,2,0.19166666666666665,0.05,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,number-verification,hybrid,ndcg_at_10,2,2,0.3356452766856827,0.16006965043811028,0.5112209029332552,Exploratory percentile cluster bootstrap
+es,api,number-verification,hybrid,recall_at_10,2,2,0.6,0.2,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,rerank,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+es,api,number-verification,rerank,recall_at_5,2,2,0.6,0.2,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,rerank,map_at_10,2,2,0.6222222222222222,0.24444444444444446,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,rerank,ndcg_at_10,2,2,0.7044824232889888,0.4089648465779777,1.0,Exploratory percentile cluster bootstrap
+es,api,number-verification,rerank,recall_at_10,2,2,0.7,0.4,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,bm25,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+es,api,sim-swap,bm25,recall_at_5,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,bm25,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,bm25,mrr_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,bm25,map_at_10,2,2,0.5833333333333334,0.16666666666666666,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,bm25,ndcg_at_10,2,2,0.6480409554829326,0.2960819109658653,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,bm25,recall_at_10,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,semantic,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+es,api,sim-swap,semantic,recall_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,semantic,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,semantic,mrr_at_10,2,2,0.18333333333333335,0.16666666666666666,0.2,Exploratory percentile cluster bootstrap
+es,api,sim-swap,semantic,map_at_10,2,2,0.12777777777777777,0.05555555555555555,0.2,Exploratory percentile cluster bootstrap
+es,api,sim-swap,semantic,ndcg_at_10,2,2,0.27700663110037194,0.1671604549662023,0.38685280723454163,Exploratory percentile cluster bootstrap
+es,api,sim-swap,semantic,recall_at_10,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,hybrid,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+es,api,sim-swap,hybrid,recall_at_5,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,hybrid,mrr_at_10,2,2,0.29166666666666663,0.25,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,sim-swap,hybrid,map_at_10,2,2,0.25,0.16666666666666666,0.3333333333333333,Exploratory percentile cluster bootstrap
+es,api,sim-swap,hybrid,ndcg_at_10,2,2,0.4250741509917401,0.35014830198348024,0.5,Exploratory percentile cluster bootstrap
+es,api,sim-swap,hybrid,recall_at_10,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,rerank,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+es,api,sim-swap,rerank,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,rerank,map_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,rerank,ndcg_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,api,sim-swap,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,bm25,precision_at_5,7,7,0.2,0.1142857142857143,0.2857142857142857,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,bm25,recall_at_5,7,7,0.7142857142857143,0.42857142857142855,0.9285714285714286,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,bm25,hit_rate_at_5,7,7,0.8571428571428571,0.5714285714285714,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,bm25,mrr_at_10,7,7,0.5476190476190477,0.2619047619047619,0.8571428571428571,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,bm25,map_at_10,7,7,0.47738095238095235,0.20357142857142857,0.7678571428571429,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,bm25,ndcg_at_10,7,7,0.5678281954189103,0.2807749511162138,0.8454623759351136,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,bm25,recall_at_10,7,7,0.7857142857142857,0.5,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,semantic,precision_at_5,7,7,0.1142857142857143,0.028571428571428574,0.17142857142857146,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,semantic,recall_at_5,7,7,0.5,0.14285714285714285,0.8571428571428571,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,semantic,hit_rate_at_5,7,7,0.5714285714285714,0.14285714285714285,0.8571428571428571,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,semantic,mrr_at_10,7,7,0.45034013605442175,0.2020408163265306,0.7428571428571429,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,semantic,map_at_10,7,7,0.4227891156462585,0.1704081632653061,0.7000000000000001,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,semantic,ndcg_at_10,7,7,0.567771816116626,0.3677417128565425,0.7983812070814723,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,semantic,recall_at_10,7,7,0.9285714285714286,0.7857142857142857,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,hybrid,precision_at_5,7,7,0.17142857142857143,0.08571428571428573,0.2571428571428572,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,hybrid,recall_at_5,7,7,0.6428571428571429,0.2857142857142857,0.9285714285714286,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,hybrid,hit_rate_at_5,7,7,0.7142857142857143,0.42857142857142855,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,hybrid,mrr_at_10,7,7,0.48866213151927435,0.2437641723356009,0.761904761904762,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,hybrid,map_at_10,7,7,0.45929705215419503,0.2537414965986394,0.6873015873015873,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,hybrid,ndcg_at_10,7,7,0.6060106374965618,0.4266721275387573,0.8010891828221325,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,hybrid,recall_at_10,7,7,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,rerank,precision_at_5,7,7,0.28571428571428575,0.22857142857142856,0.37142857142857144,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,rerank,recall_at_5,7,7,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,rerank,hit_rate_at_5,7,7,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,rerank,mrr_at_10,7,7,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,rerank,map_at_10,7,7,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,rerank,ndcg_at_10,7,7,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,exact_identifier,rerank,recall_at_10,7,7,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,bm25,precision_at_5,3,3,0.26666666666666666,0.0,0.6,Exploratory percentile cluster bootstrap
+es,category,multi_passage,bm25,recall_at_5,3,3,0.4444444444444444,0.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,bm25,hit_rate_at_5,3,3,0.6666666666666666,0.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,bm25,mrr_at_10,3,3,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,bm25,map_at_10,3,3,0.2888888888888889,0.0,0.7000000000000001,Exploratory percentile cluster bootstrap
+es,category,multi_passage,bm25,ndcg_at_10,3,3,0.3830032586755074,0.0,0.8529278650606568,Exploratory percentile cluster bootstrap
+es,category,multi_passage,bm25,recall_at_10,3,3,0.4444444444444444,0.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,semantic,precision_at_5,3,3,0.26666666666666666,0.0,0.6,Exploratory percentile cluster bootstrap
+es,category,multi_passage,semantic,recall_at_5,3,3,0.4,0.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,semantic,hit_rate_at_5,3,3,0.6666666666666666,0.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,semantic,mrr_at_10,3,3,0.5,0.16666666666666666,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,semantic,map_at_10,3,3,0.2444444444444444,0.05555555555555555,0.4777777777777777,Exploratory percentile cluster bootstrap
+es,category,multi_passage,semantic,ndcg_at_10,3,3,0.3857063918355095,0.16716045496620233,0.6182885020492787,Exploratory percentile cluster bootstrap
+es,category,multi_passage,semantic,recall_at_10,3,3,0.5111111111111111,0.20000000000000004,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,hybrid,precision_at_5,3,3,0.3333333333333333,0.20000000000000004,0.6,Exploratory percentile cluster bootstrap
+es,category,multi_passage,hybrid,recall_at_5,3,3,0.5111111111111111,0.20000000000000004,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,hybrid,hit_rate_at_5,3,3,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,hybrid,mrr_at_10,3,3,0.3333333333333333,0.25,0.5,Exploratory percentile cluster bootstrap
+es,category,multi_passage,hybrid,map_at_10,3,3,0.25,0.05000000000000001,0.5333333333333333,Exploratory percentile cluster bootstrap
+es,category,multi_passage,hybrid,ndcg_at_10,3,3,0.3966496674751187,0.16006965043811028,0.6797310500037655,Exploratory percentile cluster bootstrap
+es,category,multi_passage,hybrid,recall_at_10,3,3,0.6222222222222222,0.20000000000000004,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,rerank,precision_at_5,3,3,0.4666666666666667,0.20000000000000004,0.6,Exploratory percentile cluster bootstrap
+es,category,multi_passage,rerank,recall_at_5,3,3,0.7333333333333334,0.20000000000000004,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,rerank,hit_rate_at_5,3,3,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,rerank,mrr_at_10,3,3,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,rerank,map_at_10,3,3,0.7481481481481481,0.24444444444444446,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,rerank,ndcg_at_10,3,3,0.8029882821926593,0.40896484657797777,1.0,Exploratory percentile cluster bootstrap
+es,category,multi_passage,rerank,recall_at_10,3,3,0.8,0.4000000000000001,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,bm25,precision_at_5,5,5,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+es,category,natural_language,bm25,recall_at_5,5,5,0.6666666666666666,0.4333333333333333,0.9,Exploratory percentile cluster bootstrap
+es,category,natural_language,bm25,hit_rate_at_5,5,5,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,bm25,mrr_at_10,5,5,0.5333333333333333,0.36666666666666664,0.7666666666666667,Exploratory percentile cluster bootstrap
+es,category,natural_language,bm25,map_at_10,5,5,0.39666666666666667,0.20999999999999996,0.7,Exploratory percentile cluster bootstrap
+es,category,natural_language,bm25,ndcg_at_10,5,5,0.5925176842386323,0.4577646156643442,0.8056350128029122,Exploratory percentile cluster bootstrap
+es,category,natural_language,bm25,recall_at_10,5,5,0.7333333333333333,0.5333333333333333,0.9333333333333333,Exploratory percentile cluster bootstrap
+es,category,natural_language,semantic,precision_at_5,5,5,0.08,0.0,0.16,Exploratory percentile cluster bootstrap
+es,category,natural_language,semantic,recall_at_5,5,5,0.26666666666666666,0.0,0.6666666666666667,Exploratory percentile cluster bootstrap
+es,category,natural_language,semantic,hit_rate_at_5,5,5,0.4,0.0,0.8,Exploratory percentile cluster bootstrap
+es,category,natural_language,semantic,mrr_at_10,5,5,0.1738095238095238,0.07857142857142857,0.26666666666666666,Exploratory percentile cluster bootstrap
+es,category,natural_language,semantic,map_at_10,5,5,0.19563492063492063,0.08968253968253967,0.2948412698412698,Exploratory percentile cluster bootstrap
+es,category,natural_language,semantic,ndcg_at_10,5,5,0.333499755159865,0.16666666666666666,0.46120733222401533,Exploratory percentile cluster bootstrap
+es,category,natural_language,semantic,recall_at_10,5,5,0.8,0.4,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,hybrid,precision_at_5,5,5,0.2,0.08,0.32,Exploratory percentile cluster bootstrap
+es,category,natural_language,hybrid,recall_at_5,5,5,0.6666666666666666,0.26666666666666666,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,hybrid,hit_rate_at_5,5,5,0.8,0.4,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,hybrid,mrr_at_10,5,5,0.7333333333333333,0.4,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,hybrid,map_at_10,5,5,0.6388888888888888,0.3055555555555555,0.9666666666666666,Exploratory percentile cluster bootstrap
+es,category,natural_language,hybrid,ndcg_at_10,5,5,0.7605359583236706,0.48547216090311024,0.9927880866633305,Exploratory percentile cluster bootstrap
+es,category,natural_language,hybrid,recall_at_10,5,5,0.8333333333333334,0.6333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,rerank,precision_at_5,5,5,0.28,0.2,0.36000000000000004,Exploratory percentile cluster bootstrap
+es,category,natural_language,rerank,recall_at_5,5,5,0.8333333333333334,0.6333333333333333,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,rerank,hit_rate_at_5,5,5,1,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,rerank,mrr_at_10,5,5,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,rerank,map_at_10,5,5,0.8583333333333333,0.6583333333333333,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,rerank,ndcg_at_10,5,5,0.9563126171564011,0.8868064800078251,1.0,Exploratory percentile cluster bootstrap
+es,category,natural_language,rerank,recall_at_10,5,5,0.9,0.7,1.0,Exploratory percentile cluster bootstrap
+es,category,version_comparison,bm25,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+es,category,version_comparison,bm25,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,bm25,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+es,category,version_comparison,bm25,mrr_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,bm25,map_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,bm25,ndcg_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,bm25,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,semantic,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+es,category,version_comparison,semantic,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,semantic,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+es,category,version_comparison,semantic,mrr_at_10,1,1,0.25,,,Not estimable: fewer than two query families
+es,category,version_comparison,semantic,map_at_10,1,1,0.325,,,Not estimable: fewer than two query families
+es,category,version_comparison,semantic,ndcg_at_10,1,1,0.5012658353418872,,,Not estimable: fewer than two query families
+es,category,version_comparison,semantic,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,hybrid,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+es,category,version_comparison,hybrid,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,hybrid,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+es,category,version_comparison,hybrid,mrr_at_10,1,1,0.5,,,Not estimable: fewer than two query families
+es,category,version_comparison,hybrid,map_at_10,1,1,0.5833333333333333,,,Not estimable: fewer than two query families
+es,category,version_comparison,hybrid,ndcg_at_10,1,1,0.6934264036172708,,,Not estimable: fewer than two query families
+es,category,version_comparison,hybrid,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,rerank,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+es,category,version_comparison,rerank,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,rerank,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+es,category,version_comparison,rerank,mrr_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,rerank,map_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,rerank,ndcg_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+es,category,version_comparison,rerank,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,api,device-swap,bm25,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+en,api,device-swap,bm25,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,bm25,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,bm25,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,bm25,map_at_10,2,2,0.9166666666666666,0.8333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,bm25,ndcg_at_10,2,2,0.9598603945740938,0.9197207891481876,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,bm25,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,semantic,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+en,api,device-swap,semantic,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,semantic,mrr_at_10,2,2,0.225,0.2,0.25,Exploratory percentile cluster bootstrap
+en,api,device-swap,semantic,map_at_10,2,2,0.2625,0.2,0.325,Exploratory percentile cluster bootstrap
+en,api,device-swap,semantic,ndcg_at_10,2,2,0.4440593212882144,0.38685280723454163,0.5012658353418872,Exploratory percentile cluster bootstrap
+en,api,device-swap,semantic,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,hybrid,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+en,api,device-swap,hybrid,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,hybrid,mrr_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,hybrid,map_at_10,2,2,0.6666666666666666,0.5,0.8333333333333333,Exploratory percentile cluster bootstrap
+en,api,device-swap,hybrid,ndcg_at_10,2,2,0.7753252713598224,0.6309297535714574,0.9197207891481876,Exploratory percentile cluster bootstrap
+en,api,device-swap,hybrid,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,rerank,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+en,api,device-swap,rerank,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,rerank,map_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,rerank,ndcg_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,device-swap,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-fill-in,bm25,precision_at_5,2,1,0.2,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,bm25,recall_at_5,2,1,0.5,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,bm25,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,bm25,mrr_at_10,2,1,0.75,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,bm25,map_at_10,2,1,0.4305555555555556,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,bm25,ndcg_at_10,2,1,0.7152189120802468,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,bm25,recall_at_10,2,1,0.75,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,semantic,precision_at_5,2,1,0.1,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,semantic,recall_at_5,2,1,0.25,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,semantic,hit_rate_at_5,2,1,0.5,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,semantic,mrr_at_10,2,1,0.5714285714285714,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,semantic,map_at_10,2,1,0.39821428571428574,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,semantic,ndcg_at_10,2,1,0.6340703367470144,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,semantic,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,hybrid,precision_at_5,2,1,0.30000000000000004,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,hybrid,recall_at_5,2,1,0.75,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,hybrid,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,hybrid,mrr_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,hybrid,map_at_10,2,1,0.6964285714285714,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,hybrid,ndcg_at_10,2,1,0.9314432322401041,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,hybrid,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,rerank,precision_at_5,2,1,0.4,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,rerank,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,rerank,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,rerank,mrr_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,rerank,map_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,rerank,ndcg_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-fill-in,rerank,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,kyc-match,bm25,precision_at_5,2,2,0.0,0.0,0.0,Exploratory percentile cluster bootstrap
+en,api,kyc-match,bm25,recall_at_5,2,2,0.0,0.0,0.0,Exploratory percentile cluster bootstrap
+en,api,kyc-match,bm25,hit_rate_at_5,2,2,0,0.0,0.0,Exploratory percentile cluster bootstrap
+en,api,kyc-match,bm25,mrr_at_10,2,2,0.08333333333333333,0.0,0.16666666666666666,Exploratory percentile cluster bootstrap
+en,api,kyc-match,bm25,map_at_10,2,2,0.041666666666666664,0.0,0.08333333333333333,Exploratory percentile cluster bootstrap
+en,api,kyc-match,bm25,ndcg_at_10,2,2,0.14715536155346276,0.0,0.2943107231069255,Exploratory percentile cluster bootstrap
+en,api,kyc-match,bm25,recall_at_10,2,2,0.25,0.0,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-match,semantic,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+en,api,kyc-match,semantic,recall_at_5,2,2,0.25,0.0,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-match,semantic,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-match,semantic,mrr_at_10,2,2,0.125,0.0,0.25,Exploratory percentile cluster bootstrap
+en,api,kyc-match,semantic,map_at_10,2,2,0.0625,0.0,0.125,Exploratory percentile cluster bootstrap
+en,api,kyc-match,semantic,ndcg_at_10,2,2,0.17791994914653914,0.0,0.35583989829307827,Exploratory percentile cluster bootstrap
+en,api,kyc-match,semantic,recall_at_10,2,2,0.25,0.0,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-match,hybrid,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,kyc-match,hybrid,recall_at_5,2,2,0.5,0.5,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-match,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-match,hybrid,mrr_at_10,2,2,0.29166666666666663,0.25,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,kyc-match,hybrid,map_at_10,2,2,0.14583333333333331,0.125,0.16666666666666666,Exploratory percentile cluster bootstrap
+en,api,kyc-match,hybrid,ndcg_at_10,2,2,0.3844786134286791,0.35583989829307827,0.41311732856427996,Exploratory percentile cluster bootstrap
+en,api,kyc-match,hybrid,recall_at_10,2,2,0.5,0.5,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-match,rerank,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,kyc-match,rerank,recall_at_5,2,2,0.5,0.5,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-match,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-match,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-match,rerank,map_at_10,2,2,0.5,0.5,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-match,rerank,ndcg_at_10,2,2,0.8262346571285599,0.8262346571285599,0.8262346571285599,Exploratory percentile cluster bootstrap
+en,api,kyc-match,rerank,recall_at_10,2,2,0.5,0.5,0.5,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,bm25,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,bm25,recall_at_5,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,bm25,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,bm25,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,bm25,map_at_10,2,2,0.9047619047619047,0.8095238095238094,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,bm25,ndcg_at_10,2,2,0.9608934394981037,0.9217868789962073,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,bm25,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,semantic,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,semantic,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,semantic,mrr_at_10,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,semantic,map_at_10,2,2,0.7388888888888888,0.4777777777777777,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,semantic,ndcg_at_10,2,2,0.8091442510246394,0.6182885020492787,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,semantic,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,hybrid,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,hybrid,recall_at_5,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,hybrid,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,hybrid,map_at_10,2,2,0.8492063492063491,0.6984126984126983,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,hybrid,ndcg_at_10,2,2,0.9301721655208601,0.8603443310417203,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,hybrid,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,rerank,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,rerank,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,rerank,map_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,rerank,ndcg_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,kyc-tenure,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-retrieval,bm25,precision_at_5,2,1,0.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,bm25,recall_at_5,2,1,0.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,bm25,hit_rate_at_5,2,1,0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,bm25,mrr_at_10,2,1,0.14583333333333331,,,Not estimable: fewer than two query families
+en,api,location-retrieval,bm25,map_at_10,2,1,0.14583333333333331,,,Not estimable: fewer than two query families
+en,api,location-retrieval,bm25,ndcg_at_10,2,1,0.33583603194687545,,,Not estimable: fewer than two query families
+en,api,location-retrieval,bm25,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,semantic,precision_at_5,2,1,0.1,,,Not estimable: fewer than two query families
+en,api,location-retrieval,semantic,recall_at_5,2,1,0.5,,,Not estimable: fewer than two query families
+en,api,location-retrieval,semantic,hit_rate_at_5,2,1,0.5,,,Not estimable: fewer than two query families
+en,api,location-retrieval,semantic,mrr_at_10,2,1,0.5555555555555556,,,Not estimable: fewer than two query families
+en,api,location-retrieval,semantic,map_at_10,2,1,0.5555555555555556,,,Not estimable: fewer than two query families
+en,api,location-retrieval,semantic,ndcg_at_10,2,1,0.6505149978319906,,,Not estimable: fewer than two query families
+en,api,location-retrieval,semantic,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,hybrid,precision_at_5,2,1,0.2,,,Not estimable: fewer than two query families
+en,api,location-retrieval,hybrid,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,hybrid,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+en,api,location-retrieval,hybrid,mrr_at_10,2,1,0.625,,,Not estimable: fewer than two query families
+en,api,location-retrieval,hybrid,map_at_10,2,1,0.625,,,Not estimable: fewer than two query families
+en,api,location-retrieval,hybrid,ndcg_at_10,2,1,0.7153382790366966,,,Not estimable: fewer than two query families
+en,api,location-retrieval,hybrid,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,rerank,precision_at_5,2,1,0.2,,,Not estimable: fewer than two query families
+en,api,location-retrieval,rerank,recall_at_5,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,rerank,hit_rate_at_5,2,1,1,,,Not estimable: fewer than two query families
+en,api,location-retrieval,rerank,mrr_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,rerank,map_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,rerank,ndcg_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-retrieval,rerank,recall_at_10,2,1,1.0,,,Not estimable: fewer than two query families
+en,api,location-verification,bm25,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+en,api,location-verification,bm25,recall_at_5,2,2,0.16666666666666666,0.0,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,location-verification,bm25,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,bm25,mrr_at_10,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,bm25,map_at_10,2,2,0.2847222222222222,0.0,0.5694444444444444,Exploratory percentile cluster bootstrap
+en,api,location-verification,bm25,ndcg_at_10,2,2,0.4444123094467234,0.0,0.8888246188934468,Exploratory percentile cluster bootstrap
+en,api,location-verification,bm25,recall_at_10,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,semantic,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,location-verification,semantic,recall_at_5,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,semantic,mrr_at_10,2,2,0.3333333333333333,0.3333333333333333,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,location-verification,semantic,map_at_10,2,2,0.32539682539682535,0.31746031746031744,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,location-verification,semantic,ndcg_at_10,2,2,0.46799329728457295,0.43598659456914596,0.5,Exploratory percentile cluster bootstrap
+en,api,location-verification,semantic,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,hybrid,precision_at_5,2,2,0.2,0.0,0.4,Exploratory percentile cluster bootstrap
+en,api,location-verification,hybrid,recall_at_5,2,2,0.3333333333333333,0.0,0.6666666666666666,Exploratory percentile cluster bootstrap
+en,api,location-verification,hybrid,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,hybrid,mrr_at_10,2,2,0.21666666666666667,0.1,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,location-verification,hybrid,map_at_10,2,2,0.2444444444444444,0.1,0.38888888888888884,Exploratory percentile cluster bootstrap
+en,api,location-verification,hybrid,ndcg_at_10,2,2,0.4146539943608415,0.2890648263178878,0.5402431624037951,Exploratory percentile cluster bootstrap
+en,api,location-verification,hybrid,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,rerank,precision_at_5,2,2,0.30000000000000004,0.2,0.4,Exploratory percentile cluster bootstrap
+en,api,location-verification,rerank,recall_at_5,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,rerank,map_at_10,2,2,0.8402777777777777,0.6805555555555555,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,rerank,ndcg_at_10,2,2,0.9618167221903267,0.9236334443806533,1.0,Exploratory percentile cluster bootstrap
+en,api,location-verification,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,bm25,precision_at_5,2,2,0.1,0.0,0.2,Exploratory percentile cluster bootstrap
+en,api,number-verification,bm25,recall_at_5,2,2,0.25,0.0,0.5,Exploratory percentile cluster bootstrap
+en,api,number-verification,bm25,hit_rate_at_5,2,2,0.5,0.0,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,bm25,mrr_at_10,2,2,0.22916666666666666,0.125,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,number-verification,bm25,map_at_10,2,2,0.09583333333333333,0.025,0.16666666666666666,Exploratory percentile cluster bootstrap
+en,api,number-verification,bm25,ndcg_at_10,2,2,0.26518311412274154,0.11724889968120315,0.41311732856427996,Exploratory percentile cluster bootstrap
+en,api,number-verification,bm25,recall_at_10,2,2,0.35,0.2,0.5,Exploratory percentile cluster bootstrap
+en,api,number-verification,semantic,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,number-verification,semantic,recall_at_5,2,2,0.35,0.2,0.5,Exploratory percentile cluster bootstrap
+en,api,number-verification,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,semantic,mrr_at_10,2,2,0.75,0.5,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,semantic,map_at_10,2,2,0.3208333333333333,0.26666666666666666,0.375,Exploratory percentile cluster bootstrap
+en,api,number-verification,semantic,ndcg_at_10,2,2,0.511989726447297,0.4158007528445541,0.60817870005004,Exploratory percentile cluster bootstrap
+en,api,number-verification,semantic,recall_at_10,2,2,0.7,0.4,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,hybrid,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,number-verification,hybrid,recall_at_5,2,2,0.35,0.2,0.5,Exploratory percentile cluster bootstrap
+en,api,number-verification,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,hybrid,mrr_at_10,2,2,0.41666666666666663,0.3333333333333333,0.5,Exploratory percentile cluster bootstrap
+en,api,number-verification,hybrid,map_at_10,2,2,0.2785714285714286,0.22380952380952382,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,number-verification,hybrid,ndcg_at_10,2,2,0.45345170160647047,0.39568250027968577,0.5112209029332552,Exploratory percentile cluster bootstrap
+en,api,number-verification,hybrid,recall_at_10,2,2,0.8,0.6,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,rerank,precision_at_5,2,2,0.6000000000000001,0.4,0.8,Exploratory percentile cluster bootstrap
+en,api,number-verification,rerank,recall_at_5,2,2,0.9,0.8,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,rerank,map_at_10,2,2,0.9625,0.925,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,rerank,ndcg_at_10,2,2,0.9955778720487444,0.9911557440974887,1.0,Exploratory percentile cluster bootstrap
+en,api,number-verification,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,bm25,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,sim-swap,bm25,recall_at_5,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,bm25,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,bm25,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,bm25,map_at_10,2,2,0.7083333333333334,0.4166666666666667,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,bm25,ndcg_at_10,2,2,0.8086598407528446,0.6173196815056892,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,bm25,recall_at_10,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,semantic,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,sim-swap,semantic,recall_at_5,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,semantic,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,semantic,mrr_at_10,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,sim-swap,semantic,map_at_10,2,2,0.13333333333333333,0.06666666666666667,0.2,Exploratory percentile cluster bootstrap
+en,api,sim-swap,semantic,ndcg_at_10,2,2,0.28419729988594716,0.1815417925373527,0.38685280723454163,Exploratory percentile cluster bootstrap
+en,api,sim-swap,semantic,recall_at_10,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,hybrid,precision_at_5,2,2,0.2,0.2,0.2,Exploratory percentile cluster bootstrap
+en,api,sim-swap,hybrid,recall_at_5,2,2,0.6666666666666666,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,hybrid,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,hybrid,mrr_at_10,2,2,0.3333333333333333,0.3333333333333333,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,sim-swap,hybrid,map_at_10,2,2,0.25925925925925924,0.1851851851851852,0.3333333333333333,Exploratory percentile cluster bootstrap
+en,api,sim-swap,hybrid,ndcg_at_10,2,2,0.4379531679356037,0.3759063358712073,0.5,Exploratory percentile cluster bootstrap
+en,api,sim-swap,hybrid,recall_at_10,2,2,0.8333333333333333,0.6666666666666666,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,rerank,precision_at_5,2,2,0.4,0.2,0.6,Exploratory percentile cluster bootstrap
+en,api,sim-swap,rerank,recall_at_5,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,rerank,hit_rate_at_5,2,2,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,rerank,mrr_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,rerank,map_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,rerank,ndcg_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,api,sim-swap,rerank,recall_at_10,2,2,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,bm25,precision_at_5,7,7,0.1142857142857143,0.028571428571428574,0.17142857142857146,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,bm25,recall_at_5,7,7,0.42857142857142855,0.14285714285714285,0.7142857142857143,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,bm25,hit_rate_at_5,7,7,0.5714285714285714,0.14285714285714285,0.8571428571428571,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,bm25,mrr_at_10,7,7,0.5,0.19047619047619047,0.8571428571428571,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,bm25,map_at_10,7,7,0.40476190476190477,0.11904761904761904,0.7142857142857143,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,bm25,ndcg_at_10,7,7,0.5136513104001231,0.2198070044778006,0.8074956163224457,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,bm25,recall_at_10,7,7,0.5714285714285714,0.2857142857142857,0.8571428571428571,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,semantic,precision_at_5,7,7,0.17142857142857143,0.1142857142857143,0.2,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,semantic,recall_at_5,7,7,0.7142857142857143,0.42857142857142855,0.9285714285714286,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,semantic,hit_rate_at_5,7,7,0.8571428571428571,0.5714285714285714,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,semantic,mrr_at_10,7,7,0.4894557823129252,0.25510204081632654,0.7551020408163265,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,semantic,map_at_10,7,7,0.45782312925170066,0.2151360544217687,0.7261904761904762,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,semantic,ndcg_at_10,7,7,0.6008421072153441,0.4166797133900337,0.815720955694214,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,semantic,recall_at_10,7,7,0.9285714285714286,0.7857142857142857,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,hybrid,precision_at_5,7,7,0.17142857142857143,0.1142857142857143,0.2,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,hybrid,recall_at_5,7,7,0.6428571428571429,0.35714285714285715,0.8571428571428571,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,hybrid,hit_rate_at_5,7,7,0.8571428571428571,0.5714285714285714,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,hybrid,mrr_at_10,7,7,0.47857142857142854,0.25476190476190474,0.7142857142857143,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,hybrid,map_at_10,7,7,0.40374149659863945,0.20952380952380953,0.6394557823129252,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,hybrid,ndcg_at_10,7,7,0.580302589115634,0.40911728575429956,0.7740055011315174,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,hybrid,recall_at_10,7,7,0.9285714285714286,0.7857142857142857,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,rerank,precision_at_5,7,7,0.2571428571428572,0.19999999999999998,0.3142857142857144,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,rerank,recall_at_5,7,7,0.9285714285714286,0.7857142857142857,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,rerank,hit_rate_at_5,7,7,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,rerank,mrr_at_10,7,7,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,rerank,map_at_10,7,7,0.9285714285714286,0.7857142857142857,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,rerank,ndcg_at_10,7,7,0.9751763795897943,0.9255291387693828,1.0,Exploratory percentile cluster bootstrap
+en,category,exact_identifier,rerank,recall_at_10,7,7,0.9285714285714286,0.7857142857142857,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,bm25,precision_at_5,3,3,0.2,0.0,0.4000000000000001,Exploratory percentile cluster bootstrap
+en,category,multi_passage,bm25,recall_at_5,3,3,0.3333333333333333,0.0,0.6666666666666666,Exploratory percentile cluster bootstrap
+en,category,multi_passage,bm25,hit_rate_at_5,3,3,0.6666666666666666,0.0,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,bm25,mrr_at_10,3,3,0.7083333333333334,0.125,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,bm25,map_at_10,3,3,0.417063492063492,0.025000000000000005,0.8095238095238094,Exploratory percentile cluster bootstrap
+en,category,multi_passage,bm25,ndcg_at_10,3,3,0.5521184867276998,0.11724889968120315,0.9217868789962073,Exploratory percentile cluster bootstrap
+en,category,multi_passage,bm25,recall_at_10,3,3,0.6222222222222222,0.20000000000000004,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,semantic,precision_at_5,3,3,0.3333333333333333,0.20000000000000004,0.6,Exploratory percentile cluster bootstrap
+en,category,multi_passage,semantic,recall_at_5,3,3,0.5111111111111111,0.20000000000000004,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,semantic,hit_rate_at_5,3,3,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,semantic,mrr_at_10,3,3,0.5111111111111111,0.20000000000000004,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,semantic,map_at_10,3,3,0.2703703703703703,0.06666666666666667,0.4777777777777777,Exploratory percentile cluster bootstrap
+en,category,multi_passage,semantic,ndcg_at_10,3,3,0.4052103491437285,0.1815417925373527,0.6182885020492787,Exploratory percentile cluster bootstrap
+en,category,multi_passage,semantic,recall_at_10,3,3,0.5777777777777777,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,hybrid,precision_at_5,3,3,0.26666666666666666,0.20000000000000004,0.4000000000000001,Exploratory percentile cluster bootstrap
+en,category,multi_passage,hybrid,recall_at_5,3,3,0.39999999999999997,0.20000000000000004,0.6666666666666666,Exploratory percentile cluster bootstrap
+en,category,multi_passage,hybrid,hit_rate_at_5,3,3,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,hybrid,mrr_at_10,3,3,0.6111111111111112,0.3333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,hybrid,map_at_10,3,3,0.36913580246913574,0.1851851851851852,0.6984126984126983,Exploratory percentile cluster bootstrap
+en,category,multi_passage,hybrid,ndcg_at_10,3,3,0.5439777223975377,0.3759063358712073,0.8603443310417203,Exploratory percentile cluster bootstrap
+en,category,multi_passage,hybrid,recall_at_10,3,3,0.7555555555555555,0.6,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,rerank,precision_at_5,3,3,0.6666666666666666,0.6,0.8000000000000002,Exploratory percentile cluster bootstrap
+en,category,multi_passage,rerank,recall_at_5,3,3,0.9333333333333333,0.8000000000000002,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,rerank,hit_rate_at_5,3,3,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,rerank,mrr_at_10,3,3,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,rerank,map_at_10,3,3,0.975,0.9250000000000002,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,rerank,ndcg_at_10,3,3,0.9970519146991629,0.9911557440974889,1.0,Exploratory percentile cluster bootstrap
+en,category,multi_passage,rerank,recall_at_10,3,3,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,bm25,precision_at_5,5,5,0.12000000000000001,0.04,0.2,Exploratory percentile cluster bootstrap
+en,category,natural_language,bm25,recall_at_5,5,5,0.36666666666666664,0.06666666666666667,0.7,Exploratory percentile cluster bootstrap
+en,category,natural_language,bm25,hit_rate_at_5,5,5,0.6,0.2,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,bm25,mrr_at_10,5,5,0.5583333333333333,0.21666666666666665,0.9,Exploratory percentile cluster bootstrap
+en,category,natural_language,bm25,map_at_10,5,5,0.42777777777777776,0.15555555555555556,0.7388888888888889,Exploratory percentile cluster bootstrap
+en,category,natural_language,bm25,ndcg_at_10,5,5,0.620560677163607,0.3647508733634484,0.8763704809637656,Exploratory percentile cluster bootstrap
+en,category,natural_language,bm25,recall_at_10,5,5,0.9,0.7,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,semantic,precision_at_5,5,5,0.12000000000000001,0.04,0.2,Exploratory percentile cluster bootstrap
+en,category,natural_language,semantic,recall_at_5,5,5,0.36666666666666664,0.06666666666666667,0.7,Exploratory percentile cluster bootstrap
+en,category,natural_language,semantic,hit_rate_at_5,5,5,0.6,0.2,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,semantic,mrr_at_10,5,5,0.3288888888888889,0.08444444444444445,0.6799999999999999,Exploratory percentile cluster bootstrap
+en,category,natural_language,semantic,map_at_10,5,5,0.2507142857142857,0.08444444444444445,0.45499999999999996,Exploratory percentile cluster bootstrap
+en,category,natural_language,semantic,ndcg_at_10,5,5,0.40739734520638976,0.1645678803607375,0.6952737151851934,Exploratory percentile cluster bootstrap
+en,category,natural_language,semantic,recall_at_10,5,5,0.8,0.4,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,hybrid,precision_at_5,5,5,0.28,0.2,0.36000000000000004,Exploratory percentile cluster bootstrap
+en,category,natural_language,hybrid,recall_at_5,5,5,0.8333333333333334,0.6333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,hybrid,hit_rate_at_5,5,5,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,hybrid,mrr_at_10,5,5,0.6166666666666667,0.3333333333333333,0.9,Exploratory percentile cluster bootstrap
+en,category,natural_language,hybrid,map_at_10,5,5,0.5527777777777778,0.30277777777777776,0.8006249999999455,Exploratory percentile cluster bootstrap
+en,category,natural_language,hybrid,ndcg_at_10,5,5,0.6943721541655834,0.48461917499304086,0.9041251333381257,Exploratory percentile cluster bootstrap
+en,category,natural_language,hybrid,recall_at_10,5,5,0.9,0.7,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,rerank,precision_at_5,5,5,0.28,0.2,0.36000000000000004,Exploratory percentile cluster bootstrap
+en,category,natural_language,rerank,recall_at_5,5,5,0.8333333333333334,0.6333333333333333,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,rerank,hit_rate_at_5,5,5,1,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,rerank,mrr_at_10,5,5,1.0,1.0,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,rerank,map_at_10,5,5,0.8361111111111111,0.6361111111111111,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,rerank,ndcg_at_10,5,5,0.9499736203018426,0.8804674831532665,1.0,Exploratory percentile cluster bootstrap
+en,category,natural_language,rerank,recall_at_10,5,5,0.9,0.7,1.0,Exploratory percentile cluster bootstrap
+en,category,version_comparison,bm25,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+en,category,version_comparison,bm25,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,bm25,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+en,category,version_comparison,bm25,mrr_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,bm25,map_at_10,1,1,0.8333333333333333,,,Not estimable: fewer than two query families
+en,category,version_comparison,bm25,ndcg_at_10,1,1,0.9197207891481876,,,Not estimable: fewer than two query families
+en,category,version_comparison,bm25,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,semantic,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+en,category,version_comparison,semantic,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,semantic,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+en,category,version_comparison,semantic,mrr_at_10,1,1,0.25,,,Not estimable: fewer than two query families
+en,category,version_comparison,semantic,map_at_10,1,1,0.325,,,Not estimable: fewer than two query families
+en,category,version_comparison,semantic,ndcg_at_10,1,1,0.5012658353418872,,,Not estimable: fewer than two query families
+en,category,version_comparison,semantic,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,hybrid,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+en,category,version_comparison,hybrid,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,hybrid,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+en,category,version_comparison,hybrid,mrr_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,hybrid,map_at_10,1,1,0.8333333333333333,,,Not estimable: fewer than two query families
+en,category,version_comparison,hybrid,ndcg_at_10,1,1,0.9197207891481876,,,Not estimable: fewer than two query families
+en,category,version_comparison,hybrid,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,rerank,precision_at_5,1,1,0.4,,,Not estimable: fewer than two query families
+en,category,version_comparison,rerank,recall_at_5,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,rerank,hit_rate_at_5,1,1,1,,,Not estimable: fewer than two query families
+en,category,version_comparison,rerank,mrr_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,rerank,map_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,rerank,ndcg_at_10,1,1,1.0,,,Not estimable: fewer than two query families
+en,category,version_comparison,rerank,recall_at_10,1,1,1.0,,,Not estimable: fewer than two query families

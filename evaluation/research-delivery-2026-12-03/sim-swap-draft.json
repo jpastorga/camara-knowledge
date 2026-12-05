@@ -1,0 +1,263 @@
+{
+  "questions": [
+    {
+      "question_es": "En SIM Swap 2.2.0, ¿qué descripción se proporciona para el campo x-correlator en POST /check?",
+      "question_en": "In SIM Swap 2.2.0, what description is provided for the x-correlator field in POST /check?",
+      "category": "point_fact",
+      "family": "field_description",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "The x-correlator field is described as a correlation id for the different services.",
+      "source_ids": [
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+      ],
+      "source_reason": "This chunk provides the description for the x-correlator field.",
+      "source_handles": [
+        "v2.2.0-C009"
+      ]
+    },
+    {
+      "question_es": "¿Qué tipo de respuesta se espera al realizar una solicitud válida a POST /check en SIM Swap 2.2.0?",
+      "question_en": "What type of response is expected when making a valid request to POST /check in SIM Swap 2.2.0?",
+      "category": "point_fact",
+      "family": "response_type",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "A successful response with a status code of 200 is expected.",
+      "source_ids": [
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "source_reason": "This chunk outlines the expected response for a valid request.",
+      "source_handles": [
+        "v2.2.0-C031"
+      ]
+    },
+    {
+      "question_es": "¿Cuál es el valor máximo permitido para el campo maxAge en POST /check en SIM Swap 2.2.0?",
+      "question_en": "What is the maximum allowed value for the maxAge field in POST /check in SIM Swap 2.2.0?",
+      "category": "point_fact",
+      "family": "field_limit",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "The maximum allowed value for maxAge is 2400.",
+      "source_ids": [
+        "99607aae-df50-58f4-b975-5265b3a8e6a0"
+      ],
+      "source_reason": "This chunk specifies the limits for the maxAge field.",
+      "source_handles": [
+        "v2.2.0-C021"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se estructura la respuesta de POST /retrieve-date en SIM Swap 2.2.0?",
+      "question_en": "How is the response structured for POST /retrieve-date in SIM Swap 2.2.0?",
+      "category": "schema_structure",
+      "family": "response_structure",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "The response includes fields for latestSimChange and monitoredPeriod.",
+      "source_ids": [
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff"
+      ],
+      "source_reason": "This chunk describes the structure of the response for the retrieve-date operation.",
+      "source_handles": [
+        "v2.2.0-C001"
+      ]
+    },
+    {
+      "question_es": "¿Qué parámetros se requieren en la solicitud de POST /check en SIM Swap 2.2.0?",
+      "question_en": "What parameters are required in the request for POST /check in SIM Swap 2.2.0?",
+      "category": "schema_structure",
+      "family": "request_parameters",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "The required parameters are phoneNumber and maxAge.",
+      "source_ids": [
+        "99607aae-df50-58f4-b975-5265b3a8e6a0"
+      ],
+      "source_reason": "This chunk outlines the required parameters for the check operation.",
+      "source_handles": [
+        "v2.2.0-C021"
+      ]
+    },
+    {
+      "question_es": "¿Qué tipo de contenido se espera en la respuesta de POST /retrieve-date en SIM Swap 2.2.0?",
+      "question_en": "What type of content is expected in the response for POST /retrieve-date in SIM Swap 2.2.0?",
+      "category": "schema_structure",
+      "family": "response_content",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "The response content is expected to be in JSON format.",
+      "source_ids": [
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff"
+      ],
+      "source_reason": "This chunk specifies the expected content type for the response.",
+      "source_handles": [
+        "v2.2.0-C001"
+      ]
+    },
+    {
+      "question_es": "¿Cuáles son las diferencias en la respuesta de POST /check entre las versiones 2.1.0 y 2.2.0?",
+      "question_en": "What are the differences in the response of POST /check between versions 2.1.0 and 2.2.0?",
+      "category": "version_comparison",
+      "family": "response_differences",
+      "target_versions": [
+        "2.1.0",
+        "2.2.0"
+      ],
+      "expected_answer_draft": "In version 2.2.0, the response includes a more detailed description for the x-correlator field.",
+      "source_ids": [
+        "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "source_reason": "These chunks provide the response details for both versions.",
+      "source_handles": [
+        "v2.1.0-C033",
+        "v2.2.0-C031"
+      ]
+    },
+    {
+      "question_es": "¿Se mantuvo sin cambios la descripción del campo x-correlator entre las versiones 2.1.0 y 2.2.0?",
+      "question_en": "Did the description of the x-correlator field remain unchanged between versions 2.1.0 and 2.2.0?",
+      "category": "version_comparison",
+      "family": "field_description_change",
+      "target_versions": [
+        "2.1.0",
+        "2.2.0"
+      ],
+      "expected_answer_draft": "Yes, the description remained unchanged.",
+      "source_ids": [
+        "032bd081-8921-5d02-a219-9adb18368c0d",
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb"
+      ],
+      "source_reason": "These chunks provide the description for the x-correlator field in both versions.",
+      "source_handles": [
+        "v2.1.0-C009",
+        "v2.2.0-C009"
+      ],
+      "anchor_repairs": [
+        {
+          "original_handle": "v2.1.0-C009",
+          "resolved_handle": "v2.1.0-C002",
+          "reason": "Unique same-operation, kind and section_path counterpart in the explicitly requested version; semantic review remains pending."
+        }
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en la estructura de la respuesta de POST /retrieve-date entre las versiones 2.1.0 y 2.2.0?",
+      "question_en": "What changes were made to the response structure of POST /retrieve-date between versions 2.1.0 and 2.2.0?",
+      "category": "version_comparison",
+      "family": "response_structure_change",
+      "target_versions": [
+        "2.1.0",
+        "2.2.0"
+      ],
+      "expected_answer_draft": "The response structure was updated to include a maxLength for latestSimChange.",
+      "source_ids": [
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff"
+      ],
+      "source_reason": "These chunks detail the response structure for both versions.",
+      "source_handles": [
+        "v2.1.0-C008",
+        "v2.2.0-C001"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se puede verificar si un número de teléfono ha cambiado de SIM en SIM Swap?",
+      "question_en": "How can one verify if a phone number has changed SIM in SIM Swap?",
+      "category": "multi_step",
+      "family": "process",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "First, make a POST request to /check with the phone number and maxAge. Then, check the response for the swapped field.",
+      "source_ids": [
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "source_reason": "These chunks provide the steps for checking a SIM swap.",
+      "source_handles": [
+        "v2.2.0-C021",
+        "v2.2.0-C031"
+      ]
+    },
+    {
+      "question_es": "¿Qué pasos se deben seguir para recuperar la fecha del último cambio de SIM?",
+      "question_en": "What steps should be followed to retrieve the date of the last SIM change?",
+      "category": "multi_step",
+      "family": "process",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "Make a POST request to /retrieve-date with the phone number. Then, check the response for latestSimChange.",
+      "source_ids": [
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff"
+      ],
+      "source_reason": "These chunks outline the process for retrieving the last SIM change date.",
+      "source_handles": [
+        "v2.2.0-C010",
+        "v2.2.0-C001"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se necesita para realizar una solicitud a POST /check?",
+      "question_en": "What information is needed to make a request to POST /check?",
+      "category": "multi_step",
+      "family": "request_information",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "expected_answer_draft": "You need to provide the phone number and maxAge in the request body.",
+      "source_ids": [
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "source_reason": "These chunks specify the required information for the request.",
+      "source_handles": [
+        "v2.2.0-C021",
+        "v2.2.0-C031"
+      ]
+    },
+    {
+      "question_es": "¿Qué errores se pueden encontrar al usar el API de SIM Swap?",
+      "question_en": "What errors can be encountered when using the SIM Swap API?",
+      "category": "out_of_scope",
+      "family": "error_handling",
+      "target_versions": [],
+      "expected_answer_draft": "Error handling information is not provided in the current documentation.",
+      "source_ids": [],
+      "source_reason": "The documentation does not specify error handling details.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Cómo se autentica un usuario en el API de SIM Swap?",
+      "question_en": "How does a user authenticate in the SIM Swap API?",
+      "category": "out_of_scope",
+      "family": "authentication",
+      "target_versions": [],
+      "expected_answer_draft": "Authentication details are not included in the current documentation.",
+      "source_ids": [],
+      "source_reason": "The documentation does not cover authentication methods.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué límites de uso existen para el API de SIM Swap?",
+      "question_en": "What usage limits exist for the SIM Swap API?",
+      "category": "out_of_scope",
+      "family": "usage_limits",
+      "target_versions": [],
+      "expected_answer_draft": "Usage limits are not specified in the current documentation.",
+      "source_ids": [],
+      "source_reason": "The documentation does not provide information on usage limits.",
+      "source_handles": []
+    }
+  ]
+}

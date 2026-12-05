@@ -1,0 +1,42 @@
+[
+  {
+    "row": 19,
+    "intent_id": "aligned-v2-kyc-fill-in-schema_structure-01",
+    "reason": "Original component/reference names absent from indexed text: KycFillinResponse"
+  },
+  {
+    "row": 20,
+    "intent_id": "aligned-v2-kyc-fill-in-schema_structure-02",
+    "reason": "Scope names indexed, but the proposed set-all/phoneNumber exception is in omitted info.description; complete support not found."
+  },
+  {
+    "row": 24,
+    "intent_id": "aligned-v2-kyc-fill-in-version_comparison-03",
+    "reason": "Original component/reference names absent from indexed text: KycFillinResponse, KYC_FillinResponse"
+  },
+  {
+    "row": 34,
+    "intent_id": "aligned-v2-kyc-match-schema_structure-01",
+    "reason": "Original component/reference names absent from indexed text: KycMatchResponse"
+  },
+  {
+    "row": 37,
+    "intent_id": "aligned-v2-kyc-match-version_comparison-01",
+    "reason": "Original component/reference names absent from indexed text: KycMatchResponse, KYC_MatchResponse"
+  },
+  {
+    "row": 98,
+    "intent_id": "aligned-v2-number-verification-version_comparison-02",
+    "reason": "Original component/reference names absent from indexed text: Generic401, Unauthenticated401"
+  },
+  {
+    "row": 99,
+    "intent_id": "aligned-v2-number-verification-version_comparison-03",
+    "reason": "Original component/reference names absent from indexed text: Generic400, BadRequest400"
+  },
+  {
+    "row": 111,
+    "intent_id": "aligned-v2-sim-swap-schema_structure-03",
+    "reason": "Original component/reference names absent from indexed text: SimSwapInfo"
+  }
+]

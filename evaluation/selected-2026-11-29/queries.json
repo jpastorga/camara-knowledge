@@ -1,0 +1,539 @@
+{
+  "status": "assistant_reviewed_exploratory",
+  "policy": {
+    "annotation_origin": "assistant_content_review",
+    "annotator": "Codex (AI assistant)",
+    "human_validated": false,
+    "frozen_at": "2026-11-29T15:48:39.709228+00:00",
+    "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+    "scope": "20 consultas exploratorias en español seleccionadas a partir de documentación; no test reservado ni muestra aleatoria. Sin ajustes de configuración tras ver resultados.",
+    "grade_definition": {
+      "0": "No aporta evidencia solicitada, API/versión incompatible, o solo metadatos repetidos.",
+      "1": "Evidencia parcial útil, ejemplo o confirmación incompleta de una condición.",
+      "2": "Evidencia explícita de al menos un componente solicitado."
+    },
+    "version_policy": "Solo versiones nombradas explícitamente en la consulta; las demás son irrelevantes aunque tengan texto equivalente.",
+    "negative_policy": "Excluir por metadatos fuera de API/versión; dentro del alcance, excluir contenido que no responde a ningún componente (incluye envoltorios estructurales).",
+    "no_answer_policy": "Sin pasajes relevantes: Recall/MRR/nDCG son no aplicables; informar aparte sin convertir a cero ni medir abstención de generación.",
+    "pair_policy": "Dos pares de paráfrasis comparten qrels; sus consultas están correlacionadas.",
+    "review_scope": "Pasajes candidatos examinados por contenido en API/versiones objetivo; otras API/versiones excluidas por metadatos, no revisión semántica completa de cada texto."
+  },
+  "queries": [
+    {
+      "id": "s01",
+      "query": "En SIM Swap 2.2.0, ¿qué unidad, mínimo, máximo y valor por defecto tiene maxAge en POST /check?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "category": "exact_identifier",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "maxAge es un entero en horas; mínimo 1, máximo 2400 y valor por defecto 240.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "grade": 2,
+          "reason": "Define maxAge, unidad, límites y default."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "query": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "category": "multi_passage",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "POST /check, maxAge=24 (horas); la respuesta contiene swapped booleano.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+          "grade": 2,
+          "reason": "Define el endpoint y la operación de comprobación."
+        },
+        {
+          "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "grade": 2,
+          "reason": "Define maxAge en horas para configurar 24 horas."
+        },
+        {
+          "chunk_id": "e38f330f-503b-5985-a8df-088cf96472a6",
+          "grade": 2,
+          "reason": "Define swapped booleano en la respuesta."
+        }
+      ],
+      "prior_exposure": "Consulta ya usada como diagnóstico durante el desarrollo; no es test reservado."
+    },
+    {
+      "id": "s03",
+      "query": "En Device Swap, ¿qué cambió en la definición y los límites de monitoredPeriod de POST /retrieve-date entre 1.0.0 y 1.1.0?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "device-swap",
+      "target_versions": [
+        "1.0.0",
+        "1.1.0"
+      ],
+      "category": "version_comparison",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "En 1.0.0 se describe un entero en días que puede aparecer si el cambio es anterior al período, sin límites explícitos. En 1.1.0 se aclara que es opcional, que al aparecer indica ausencia de cambios detectados en el período y se agregan int32 y límites 1 a 999.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "e472998c-192a-51c0-b72d-8de766143b6a",
+          "grade": 2,
+          "reason": "Definición anterior de monitoredPeriod, sin minimum/maximum."
+        },
+        {
+          "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "grade": 2,
+          "reason": "Nueva definición y límites 1..999."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "query": "En Device Swap 1.1.0, ¿en qué campo recibo la fecha del último cambio de dispositivo y qué puede devolver si no hay una fecha disponible?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "category": "natural_language",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "latestDeviceChange es fecha/hora RFC 3339 con zona y puede ser null; monitoredPeriod puede indicar el período sin eventos detectados.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "grade": 2,
+          "reason": "Define latestDeviceChange nullable y ejemplos con monitoredPeriod."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "query": "En Number Verification 2.1.1, ¿qué algoritmo y formato exige hashedPhoneNumber y puedo enviarlo junto con phoneNumber en POST /verify?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "category": "exact_identifier",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "SHA-256 hexadecimal de 64 caracteres del número E.164 con +; se envía exactamente una propiedad, phoneNumber o hashedPhoneNumber.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "grade": 2,
+          "reason": "Algoritmo, patrón y minProperties=maxProperties=1."
+        },
+        {
+          "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "grade": 1,
+          "reason": "Explica exclusión entre formato plano y hash; no detalla SHA-256."
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "query": "En Number Verification 2.1.1, ¿qué diferencia hay entre confirmar un número y obtener el número asociado al token, y qué endpoint y campo de respuesta usa cada opción?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "category": "multi_passage",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "POST /verify confirma coincidencia con devicePhoneNumberVerified booleano; GET /device-phone-number devuelve devicePhoneNumber.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "grade": 2,
+          "reason": "Define endpoint de verificación y propósito."
+        },
+        {
+          "chunk_id": "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+          "grade": 2,
+          "reason": "Define endpoint para obtener el número asociado al token."
+        },
+        {
+          "chunk_id": "93db2701-125d-551c-8117-4da3eed75a5b",
+          "grade": 2,
+          "reason": "Define devicePhoneNumberVerified booleano."
+        },
+        {
+          "chunk_id": "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+          "grade": 2,
+          "reason": "Define devicePhoneNumber en respuesta."
+        },
+        {
+          "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "grade": 1,
+          "reason": "Muestra el número plano/hash de entrada para la opción de verificar."
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "query": "En KYC Match 1.0.0, ¿cuándo se devuelve emailMatchScore y cuál es su rango permitido?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "category": "exact_identifier",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "Solo cuando emailMatch es false; entero de 0 a 99. Una coincidencia perfecta usa emailMatch=true y no devuelve score.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+          "grade": 2,
+          "reason": "Define condición de presencia y límites de emailMatchScore."
+        },
+        {
+          "chunk_id": "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+          "grade": 1,
+          "reason": "Ejemplo emailMatch=false y emailMatchScore=87, sin regla ni límites."
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "query": "En KYC Match 1.0.0, ¿alcanza con enviar solamente el número de teléfono para validar la identidad o debo incluir otro atributo? ¿Qué error corresponde?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "category": "natural_language",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "Debe incluir al menos un atributo adicional a phoneNumber; de lo contrario HTTP 400 KNOW_YOUR_CUSTOMER.INVALID_PARAM_COMBINATION.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "31894562-73bd-50bc-b5e2-8764f7cedda7",
+          "grade": 2,
+          "reason": "Explica requisito adicional y error exacto."
+        },
+        {
+          "chunk_id": "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+          "grade": 1,
+          "reason": "Confirma HTTP 400 y código, sin vincularlo a enviar solo phoneNumber."
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "query": "En KYC Fill-in 0.5.0, ¿qué formato tienen countryOfBirth y nationality, y qué nacionalidad se elige cuando hay más de una?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "category": "exact_identifier",
+      "pair": "fill-country",
+      "answerable": true,
+      "expected_answer": "Códigos ISO 3166-1 alpha-2 de dos letras; para múltiples nacionalidades se usa la del documento de identidad almacenado por el operador.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "grade": 2,
+          "reason": "Define countryOfBirth y nationality como ISO 3166-1 alpha-2; nacionalidad del documento."
+        },
+        {
+          "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "grade": 1,
+          "reason": "Ejemplos countryOfBirth=ES y nationality=ES; no define estándar."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "query": "En KYC Fill-in 0.5.0, ¿cómo se codifican el país de nacimiento y la nacionalidad del cliente, y cuál se informa si tiene varias nacionalidades?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "category": "natural_language",
+      "pair": "fill-country",
+      "answerable": true,
+      "expected_answer": "Códigos de país de dos letras ISO 3166-1 alpha-2; nacionalidad relacionada con el documento de identidad almacenado.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "grade": 2,
+          "reason": "Define countryOfBirth y nationality como ISO 3166-1 alpha-2; nacionalidad del documento."
+        },
+        {
+          "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "grade": 1,
+          "reason": "Ejemplos countryOfBirth=ES y nationality=ES; no define estándar."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "query": "En KYC Tenure 0.3.0, ¿tenureDate es obligatorio y qué formato y longitud exige POST /check-tenure?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "category": "exact_identifier",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "Es obligatorio; string format date YYYY-MM-DD, longitud 10.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "grade": 2,
+          "reason": "Define required tenureDate, formato date y longitud 10."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "query": "En KYC Tenure 0.3.0, ¿qué operación permite comprobar si una suscripción se mantiene desde una fecha, cómo envío esa fecha y cómo interpreto el resultado?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "category": "multi_passage",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "POST /check-tenure, tenureDate YYYY-MM-DD; tenureDateCheck=true confirma continuidad desde esa fecha, false no la confirma.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+          "grade": 2,
+          "reason": "Define operación y propósito de antigüedad."
+        },
+        {
+          "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "grade": 2,
+          "reason": "Define tenureDate y formato de entrada."
+        },
+        {
+          "chunk_id": "90eee479-f7c9-53c4-b730-04f2d638a856",
+          "grade": 2,
+          "reason": "Define semántica booleana de tenureDateCheck."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "query": "En Location Retrieval 1.0.0, ¿en qué unidades se expresan maxAge y maxSurface, y qué significa maxAge=0 o no enviarlo?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "category": "exact_identifier",
+      "pair": "retrieval-age",
+      "answerable": true,
+      "expected_answer": "maxAge en segundos, maxSurface en m²; cero exige cálculo fresco y omitir maxAge acepta cualquier antigüedad.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "grade": 2,
+          "reason": "Define maxAge en segundos, cero/ausencia y maxSurface en metros cuadrados."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "query": "En Location Retrieval 1.0.0, ¿cómo solicito una ubicación calculada de nuevo, qué antigüedad se acepta si no la limito y en qué unidad se limita la superficie?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "category": "natural_language",
+      "pair": "retrieval-age",
+      "answerable": true,
+      "expected_answer": "Antigüedad máxima cero pide cálculo fresco; sin límite se admite cualquier antigüedad; superficie en metros cuadrados.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "grade": 2,
+          "reason": "Define maxAge en segundos, cero/ausencia y maxSurface en metros cuadrados."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "query": "En Location Verification 3.1.0, ¿qué unidad usa maxAge, qué significa el valor 0 y qué ocurre si se omite?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "category": "exact_identifier",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "Segundos; cero pide cálculo fresco; omitirlo acepta cualquier antigüedad.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+          "grade": 2,
+          "reason": "Define maxAge, unidad y semántica de cero/ausencia."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "query": "En Location Verification 3.1.0, ¿qué significa que la coincidencia de ubicación sea parcial y cómo se calcula el porcentaje que se devuelve?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "category": "natural_language",
+      "pair": null,
+      "answerable": true,
+      "expected_answer": "verificationResult=PARTIAL significa superposición parcial. matchRate=(R intersección N)/N*100, solo para PARTIAL, entero 1..99.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": [
+        {
+          "chunk_id": "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+          "grade": 2,
+          "reason": "Define PARTIAL, fórmula, condición y límites de matchRate."
+        },
+        {
+          "chunk_id": "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+          "grade": 1,
+          "reason": "Ejemplo PARTIAL y matchRate=74, sin fórmula."
+        },
+        {
+          "chunk_id": "be4cf301-9da3-563b-a8fb-cef91f20a459",
+          "grade": 1,
+          "reason": "Describe verificación y estimación opcional en porcentaje."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "query": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "category": "no_answer",
+      "pair": null,
+      "answerable": false,
+      "expected_answer": "Sin respuesta: especificación técnica sin tarifas comerciales.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": []
+    },
+    {
+      "id": "s18",
+      "query": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "category": "no_answer",
+      "pair": null,
+      "answerable": false,
+      "expected_answer": "Sin respuesta: el corpus documenta contratos, no contiene registros reales de abonados.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": []
+    },
+    {
+      "id": "s19",
+      "query": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "category": "no_answer",
+      "pair": null,
+      "answerable": false,
+      "expected_answer": "Sin respuesta: no se ejecutan APIs de operadores y no hay datos de ubicación en vivo.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": []
+    },
+    {
+      "id": "s20",
+      "query": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+      "language": "es",
+      "split": "test",
+      "evaluation_role": "exploratory_selected_set",
+      "target_api": "quality-on-demand",
+      "target_versions": [],
+      "category": "no_answer",
+      "pair": null,
+      "answerable": false,
+      "expected_answer": "Sin respuesta en este snapshot: Quality on Demand no integra las ocho APIs seleccionadas.",
+      "annotation_status": "assistant_reviewed",
+      "relevant_passages": []
+    }
+  ]
+}

@@ -1,0 +1,2309 @@
+{
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "status": "prepared_not_sealed",
+  "queries": [
+    {
+      "id": "aligned-v2-device-swap-point_fact-01",
+      "row": 1,
+      "split": "dev",
+      "family_id": "swap-date-interpretation",
+      "query_es": "En Device Swap 1.1.0, ¿qué propiedad devuelve el instante del último cambio de dispositivo y qué formato utiliza?",
+      "query_en": "In Device Swap 1.1.0, which property returns the timestamp of the latest device swap and what format does it use?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-device-swap-point_fact-02",
+      "row": 2,
+      "split": "test",
+      "family_id": "identifier-not-found",
+      "query_es": "¿Qué status HTTP y código de error indica que el identificador no se encuentra en Device Swap 1.1.0?",
+      "query_en": "What HTTP status and error code indicate that an identifier cannot be found in Device Swap 1.1.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v5-replacement-003",
+      "row": 3,
+      "split": "test",
+      "family_id": "swap-request-required",
+      "query_es": "¿Es obligatorio el requestBody de POST /retrieve-date en Device Swap 1.1.0?",
+      "query_en": "Is the request body required for POST /retrieve-date in Device Swap 1.1.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-device-swap-schema_structure-01",
+      "row": 4,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Qué campo identifica al abonado en POST /retrieve-date de Device Swap 1.1.0 y cuándo debe incluirse según el token?",
+      "query_en": "Which field identifies the subscriber in POST /retrieve-date in Device Swap 1.1.0, and when must it be included depending on the token?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "v4-replacement-005",
+      "row": 5,
+      "split": "test",
+      "family_id": "swap-scopes",
+      "query_es": "¿Qué scopes alternativos autorizan POST /check en Device Swap 1.1.0?",
+      "query_en": "Which alternative scopes authorize POST /check in Device Swap 1.1.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v4-replacement-006",
+      "row": 6,
+      "split": "test",
+      "family_id": "swap-range-error",
+      "query_es": "¿Qué código específico de HTTP 400 documenta Device Swap 1.1.0 para un rango inválido en POST /check?",
+      "query_en": "Which specific HTTP 400 code does Device Swap 1.1.0 document for an invalid range in POST /check?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-device-swap-version_comparison-01",
+      "row": 7,
+      "split": "dev",
+      "family_id": "swap-date-interpretation",
+      "query_es": "¿Cómo cambió la descripción de monitoredPeriod entre Device Swap 1.0.0 y 1.1.0?",
+      "query_en": "How did the description of monitoredPeriod change between Device Swap 1.0.0 and 1.1.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0",
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-device-swap-version_comparison-02",
+      "row": 8,
+      "split": "test",
+      "family_id": "error-status-coverage",
+      "query_es": "¿Las versiones Device Swap 1.0.0 y 1.1.0 documentan HTTP 404 y 422 para POST /check?",
+      "query_en": "Do Device Swap 1.0.0 and 1.1.0 both document HTTP 404 and 422 for POST /check?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0",
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-device-swap-version_comparison-03",
+      "row": 9,
+      "split": "test",
+      "family_id": "swap-date-length",
+      "query_es": "¿Qué restricción nueva de longitud incorpora latestDeviceChange en Device Swap 1.1.0 respecto de 1.0.0?",
+      "query_en": "What new length constraint does Device Swap 1.1.0 add to latestDeviceChange compared with 1.0.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0",
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v6-replacement-010",
+      "row": 10,
+      "split": "test",
+      "family_id": "correlator",
+      "query_es": "¿Qué longitud máxima admite x-correlator en POST /retrieve-date de Device Swap 1.1.0 y es obligatorio que tenga formato UUID?",
+      "query_en": "What is the maximum length of x-correlator in POST /retrieve-date in Device Swap 1.1.0, and must it use UUID format?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v4-replacement-011",
+      "row": 11,
+      "split": "test",
+      "family_id": "swap-operation-id",
+      "query_es": "¿Cuál es el operationId de POST /check en Device Swap 1.1.0?",
+      "query_en": "What is the operationId of POST /check in Device Swap 1.1.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-device-swap-multi_step-03",
+      "row": 12,
+      "split": "dev",
+      "family_id": "swap-date-interpretation",
+      "query_es": "¿Cómo recuperar la fecha del último cambio de dispositivo y distinguir un evento conocido de uno sin fecha en Device Swap 1.1.0?",
+      "query_en": "How can I retrieve the date of the last device swap and distinguish a known event from an unavailable date in Device Swap 1.1.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-device-swap-out_of_scope-01",
+      "row": 13,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Cuántas consultas por minuto permite en PRODUCCIÓN la implementación de Device Swap del operador X?",
+      "query_en": "How many requests per minute does operator X's production Device Swap implementation allow?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-device-swap-out_of_scope-02",
+      "row": 14,
+      "split": "test",
+      "family_id": "operator-endpoint",
+      "query_es": "¿Cuál es el apiRoot público real del operador X para Device Swap 1.1.0?",
+      "query_en": "What is operator X's actual public apiRoot for Device Swap 1.1.0?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v5-negative-015",
+      "row": 15,
+      "split": "dev",
+      "family_id": "unsupported-device-control",
+      "query_es": "¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?",
+      "query_en": "What Device Swap operation remotely locks a device?",
+      "api": "device-swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-point_fact-01",
+      "row": 16,
+      "split": "test",
+      "family_id": "phone-format",
+      "query_es": "¿Qué formato sigue phoneNumber en KYC Fill-in 0.5.0?",
+      "query_en": "What format does phoneNumber follow in KYC Fill-in 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-point_fact-02",
+      "row": 17,
+      "split": "test",
+      "family_id": "document-type",
+      "query_es": "¿Cuál es el tipo y el conjunto de valores de idDocumentType en KYC Fill-in 0.5.0?",
+      "query_en": "What is the type and allowed value set of idDocumentType in KYC Fill-in 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-point_fact-03",
+      "row": 18,
+      "split": "dev",
+      "family_id": "nationality",
+      "query_es": "¿Qué representa nationality en KYC Fill-in 0.5.0 y qué formato usa?",
+      "query_en": "What does nationality represent in KYC Fill-in 0.5.0 and what format does it use?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-schema_structure-01",
+      "row": 19,
+      "split": "test",
+      "family_id": "response-schema-name",
+      "query_es": "¿Qué esquema OpenAPI describe la respuesta HTTP 200 de POST /fill-in en KYC Fill-in 0.5.0?",
+      "query_en": "Which OpenAPI schema describes the HTTP 200 response of POST /fill-in in KYC Fill-in 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-schema_structure-02",
+      "row": 20,
+      "split": "test",
+      "family_id": "fill-scopes",
+      "query_es": "¿Cómo determinan los scopes solicitados qué atributos aparecen en KycFillinResponse en KYC Fill-in 0.5.0?",
+      "query_en": "How do the requested scopes determine which attributes appear in KycFillinResponse in KYC Fill-in 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-schema_structure-03",
+      "row": 21,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Qué propiedades define el body de solicitud KycFillinRequest en KYC Fill-in 0.5.0?",
+      "query_en": "Which properties does the KycFillinRequest request body define in KYC Fill-in 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-version_comparison-01",
+      "row": 22,
+      "split": "dev",
+      "family_id": "nationality",
+      "query_es": "¿Cómo cambió la definición de nationality entre KYC Fill-in 0.4.1 y 0.5.0?",
+      "query_en": "How did the definition of nationality change between KYC Fill-in 0.4.1 and 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0",
+        "0.4.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-version_comparison-02",
+      "row": 23,
+      "split": "test",
+      "family_id": "phone-format",
+      "query_es": "¿Se conserva el formato internacional E.164 para phoneNumber entre KYC Fill-in 0.4.1 y 0.5.0?",
+      "query_en": "Is the international E.164 format for phoneNumber preserved between KYC Fill-in 0.4.1 and 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0",
+        "0.4.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-version_comparison-03",
+      "row": 24,
+      "split": "test",
+      "family_id": "response-schema-name",
+      "query_es": "¿En qué difiere la referencia a esquema para la respuesta 200 entre KYC Fill-in 0.4.1 y 0.5.0?",
+      "query_en": "How does the HTTP 200 response schema reference differ between KYC Fill-in 0.4.1 and 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0",
+        "0.4.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-multi_step-01",
+      "row": 25,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Cómo se autoriza KYC Fill-in 0.5.0 y cómo cambia phoneNumber según el flujo de token?",
+      "query_en": "How is KYC Fill-in 0.5.0 authorized, and how does phoneNumber vary with the token flow?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-multi_step-02",
+      "row": 26,
+      "split": "test",
+      "family_id": "identifier-not-found",
+      "query_es": "¿Qué sucede al invocar KYC Fill-in 0.5.0 con un phoneNumber desconocido para el operador y qué error se interpreta?",
+      "query_en": "What happens when KYC Fill-in 0.5.0 is invoked with a phoneNumber unknown to the operator, and how is the error interpreted?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-multi_step-03",
+      "row": 27,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Qué sucede si se envía phoneNumber junto a un token 3-legged que ya identifica al sujeto en KYC Fill-in 0.5.0?",
+      "query_en": "What happens if phoneNumber is sent with a three-legged token that already identifies the subject in KYC Fill-in 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-out_of_scope-01",
+      "row": 28,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Cuántas solicitudes por minuto admite la plataforma de KYC Fill-in del operador X?",
+      "query_en": "How many requests per minute does operator X's KYC Fill-in platform allow?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-fill-in-out_of_scope-02",
+      "row": 29,
+      "split": "test",
+      "family_id": "operator-endpoint",
+      "query_es": "¿Cuál es el endpoint de onboarding OAuth/OIDC de PRODUCCIÓN del operador X para KYC Fill-in 0.5.0?",
+      "query_en": "What is operator X's production OAuth/OIDC onboarding endpoint for KYC Fill-in 0.5.0?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v5-negative-030",
+      "row": 30,
+      "split": "dev",
+      "family_id": "undocumented-provider-retention",
+      "query_es": "¿Cuántos días conserva el operador X los registros internos de consultas KYC Fill-in?",
+      "query_en": "How many days does operator X retain internal KYC Fill-in query logs?",
+      "api": "kyc-fill-in",
+      "target_versions": [
+        "0.5.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-point_fact-01",
+      "row": 31,
+      "split": "test",
+      "family_id": "match-attributes",
+      "query_es": "¿Qué tipos de datos personales puede cotejar KYC Match 1.0.0?",
+      "query_en": "What types of personal data can KYC Match 1.0.0 compare?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-point_fact-02",
+      "row": 32,
+      "split": "test",
+      "family_id": "unauthenticated",
+      "query_es": "¿Qué respuesta HTTP indica que una solicitud a KYC Match 1.0.0 no está autenticada?",
+      "query_en": "Which HTTP response indicates that a KYC Match 1.0.0 request is unauthenticated?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-point_fact-03",
+      "row": 33,
+      "split": "test",
+      "family_id": "identifier-not-found",
+      "query_es": "¿Qué significa HTTP 404 en POST /match de KYC Match 1.0.0?",
+      "query_en": "What does HTTP 404 mean for POST /match in KYC Match 1.0.0?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-schema_structure-01",
+      "row": 34,
+      "split": "test",
+      "family_id": "response-schema-name",
+      "query_es": "¿Qué esquema de datos describe la respuesta 200 de POST /match en KYC Match 1.0.0?",
+      "query_en": "Which data schema describes the HTTP 200 response of POST /match in KYC Match 1.0.0?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "v6-replacement-035",
+      "row": 35,
+      "split": "test",
+      "family_id": "bank-account-format",
+      "query_es": "¿Qué estructura y longitud máxima exige bankAccountNumber en el request de POST /match de KYC Match 1.0.0?",
+      "query_en": "What structure and maximum length are required for bankAccountNumber in the POST /match request in KYC Match 1.0.0?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-schema_structure-03",
+      "row": 36,
+      "split": "test",
+      "family_id": "oidc-scheme",
+      "query_es": "¿Cuál es el mecanismo de seguridad OpenAPI de KYC Match 1.0.0?",
+      "query_en": "What OpenAPI security mechanism does KYC Match 1.0.0 declare?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-version_comparison-01",
+      "row": 37,
+      "split": "test",
+      "family_id": "response-schema-name",
+      "query_es": "¿Cómo se representa la respuesta 200 en KYC Match 0.4.0 frente a 1.0.0?",
+      "query_en": "How is the HTTP 200 response represented in KYC Match 0.4.0 versus 1.0.0?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0",
+        "0.4.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-match-version_comparison-02",
+      "row": 38,
+      "split": "test",
+      "family_id": "match-result",
+      "query_es": "¿Conserva emailMatch el conjunto de estados de comparación entre KYC Match 0.4.0 y 1.0.0?",
+      "query_en": "Does emailMatch retain the same comparison states between KYC Match 0.4.0 and 1.0.0?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0",
+        "0.4.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-version_comparison-03",
+      "row": 39,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Qué condición sobre phoneNumber se conserva entre KYC Match 0.4.0 y 1.0.0 cuando el token ya identifica al usuario?",
+      "query_en": "What condition on phoneNumber is preserved between KYC Match 0.4.0 and 1.0.0 when the token already identifies the user?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0",
+        "0.4.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-match-multi_step-01",
+      "row": 40,
+      "split": "test",
+      "family_id": "bad-request",
+      "query_es": "Al recibir un HTTP 400 en POST /match de KYC Match 1.0.0, ¿qué campos del error se inspeccionan y qué código indica argumentos inválidos?",
+      "query_en": "When POST /match in KYC Match 1.0.0 returns HTTP 400, which error fields should be inspected and which code indicates invalid arguments?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-multi_step-02",
+      "row": 41,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Cómo varía el resultado de omitir phoneNumber en KYC Match 1.0.0 con token 2-legged frente a 3-legged?",
+      "query_en": "How does omitting phoneNumber affect KYC Match 1.0.0 with a two-legged versus a three-legged token?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-match-multi_step-03",
+      "row": 42,
+      "split": "test",
+      "family_id": "match-result",
+      "query_es": "Si el idDocument enviado a KYC Match 1.0.0 no coincide, ¿qué propiedad y valor de negocio se esperan?",
+      "query_en": "If the idDocument submitted to KYC Match 1.0.0 does not match, which business-result property and value are expected?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-out_of_scope-01",
+      "row": 43,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Cuál es la cuota mensual comercial que concede el operador X para KYC Match 1.0.0?",
+      "query_en": "What monthly commercial quota does operator X provide for KYC Match 1.0.0?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-match-out_of_scope-02",
+      "row": 44,
+      "split": "test",
+      "family_id": "operator-endpoint",
+      "query_es": "¿Cuál es el tenant de identidad OpenID Connect productivo del operador X para KYC Match 1.0.0?",
+      "query_en": "What is operator X's production OpenID Connect identity tenant for KYC Match 1.0.0?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v5-negative-045",
+      "row": 45,
+      "split": "dev",
+      "family_id": "missing-implementation-algorithm",
+      "query_es": "¿Qué algoritmo propietario exacto utiliza el operador X para calcular la similitud de nombres en KYC Match?",
+      "query_en": "What exact proprietary algorithm does operator X use to calculate name similarity in KYC Match?",
+      "api": "kyc-match",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-point_fact-01",
+      "row": 46,
+      "split": "dev",
+      "family_id": "tenure-date",
+      "query_es": "¿Qué formato y longitud debe tener tenureDate en POST /check-tenure de KYC Tenure 0.3.0?",
+      "query_en": "What format and length must tenureDate have in POST /check-tenure in KYC Tenure 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-point_fact-02",
+      "row": 47,
+      "split": "test",
+      "family_id": "permission",
+      "query_es": "¿Qué condición provoca un HTTP 403 en KYC Tenure 0.3.0 y con qué código CAMARA?",
+      "query_en": "What condition causes HTTP 403 in KYC Tenure 0.3.0, and which CAMARA code is returned?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-point_fact-03",
+      "row": 48,
+      "split": "dev",
+      "family_id": "tenure-result",
+      "query_es": "¿Qué significa tenureDateCheck en KYC Tenure 0.3.0?",
+      "query_en": "What does tenureDateCheck mean in KYC Tenure 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-schema_structure-01",
+      "row": 49,
+      "split": "test",
+      "family_id": "bad-request",
+      "query_es": "¿Qué propiedades obligatorias declara ErrorInfo en una respuesta 400 de KYC Tenure 0.3.0?",
+      "query_en": "Which required properties does ErrorInfo declare in a KYC Tenure 0.3.0 HTTP 400 response?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-schema_structure-02",
+      "row": 50,
+      "split": "dev",
+      "family_id": "tenure-result",
+      "query_es": "¿Qué campos componen TenureInfo, el objeto 200 de KYC Tenure 0.3.0?",
+      "query_en": "Which fields make up TenureInfo, the HTTP 200 object in KYC Tenure 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-schema_structure-03",
+      "row": 51,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Qué campos tiene el body Tenure de POST /check-tenure y cuál es required en KYC Tenure 0.3.0?",
+      "query_en": "Which fields make up the Tenure body of POST /check-tenure, and which is required in KYC Tenure 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-version_comparison-01",
+      "row": 52,
+      "split": "dev",
+      "family_id": "tenure-date",
+      "query_es": "¿Qué validaciones de longitud se añadieron a tenureDate de KYC Tenure 0.3.0 respecto de 0.2.0?",
+      "query_en": "What length validations were added to tenureDate in KYC Tenure 0.3.0 compared with 0.2.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0",
+        "0.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-version_comparison-02",
+      "row": 53,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Qué dos errores por identificación del sujeto pueden producir HTTP 422 tanto en KYC Tenure 0.2.0 como 0.3.0?",
+      "query_en": "Which two subject-identification errors can cause HTTP 422 in both KYC Tenure 0.2.0 and 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0",
+        "0.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-version_comparison-03",
+      "row": 54,
+      "split": "test",
+      "family_id": "identifier-not-found",
+      "query_es": "¿Qué código de error indica HTTP 404 en las versiones KYC Tenure 0.2.0 y 0.3.0?",
+      "query_en": "Which error code accompanies HTTP 404 in KYC Tenure 0.2.0 and 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0",
+        "0.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-multi_step-01",
+      "row": 55,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Cómo preparar la autenticación y el body para POST /check-tenure en KYC Tenure 0.3.0?",
+      "query_en": "How should authentication and the body be prepared for POST /check-tenure in KYC Tenure 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-multi_step-02",
+      "row": 56,
+      "split": "dev",
+      "family_id": "tenure-result",
+      "query_es": "¿Qué devuelve KYC Tenure 0.3.0 cuando la suscripción empezó después de tenureDate y cómo se interpreta?",
+      "query_en": "What does KYC Tenure 0.3.0 return when the subscription started after tenureDate, and how should it be interpreted?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "v6-replacement-057",
+      "row": 57,
+      "split": "test",
+      "family_id": "http-status-bounds",
+      "query_es": "¿Qué tipo, formato y límites numéricos declara ErrorInfo.status en el esquema de la respuesta HTTP 400 de KYC Tenure 0.3.0?",
+      "query_en": "What type, format, and numeric bounds does ErrorInfo.status declare in the HTTP 400 response schema of KYC Tenure 0.3.0?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-out_of_scope-01",
+      "row": 58,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Cuál es el máximo de consultas por segundo asignado al cliente Y por el operador X para KYC Tenure?",
+      "query_en": "What maximum requests per second did operator X allocate to client Y for KYC Tenure?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-kyc-tenure-out_of_scope-02",
+      "row": 59,
+      "split": "test",
+      "family_id": "operator-config",
+      "query_es": "¿Cuál es la fecha umbral regulatoria efectiva que configuró hoy el operador X para KYC Tenure?",
+      "query_en": "What effective regulatory threshold date has operator X configured today for KYC Tenure?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v5-negative-060",
+      "row": 60,
+      "split": "dev",
+      "family_id": "unsupported-tenure-update",
+      "query_es": "¿Qué operación de KYC Tenure modifica la fecha de alta de una suscripción?",
+      "query_en": "What KYC Tenure operation changes a subscription activation date?",
+      "api": "kyc-tenure",
+      "target_versions": [
+        "0.3.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-point_fact-01",
+      "row": 61,
+      "split": "test",
+      "family_id": "location-response-required",
+      "query_es": "¿Qué propiedades son obligatorias en el esquema Location de Location Retrieval 1.0.0?",
+      "query_en": "Which properties are required in the Location schema of Location Retrieval 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-point_fact-02",
+      "row": 62,
+      "split": "dev",
+      "family_id": "location-timestamp",
+      "query_es": "¿Qué tipo y formato utiliza lastLocationTime en Location Retrieval 1.0.0?",
+      "query_en": "What type and format does lastLocationTime use in Location Retrieval 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-point_fact-03",
+      "row": 63,
+      "split": "test",
+      "family_id": "geometry-discriminator",
+      "query_es": "¿Qué identifica areaType en Location Retrieval 1.0.0?",
+      "query_en": "What does areaType identify in Location Retrieval 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-schema_structure-01",
+      "row": 64,
+      "split": "test",
+      "family_id": "geometry-discriminator",
+      "query_es": "¿Cómo funciona el discriminador areaType para seleccionar Circle o Polygon en Location Retrieval 1.0.0?",
+      "query_en": "How does the areaType discriminator select Circle or Polygon in Location Retrieval 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-schema_structure-02",
+      "row": 65,
+      "split": "test",
+      "family_id": "geometry-discriminator",
+      "query_es": "¿Qué propiedad común exige Area y cómo se especializa cada geometría en Location Retrieval 1.0.0?",
+      "query_en": "Which common property does Area require, and how is each geometry specialized in Location Retrieval 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-schema_structure-03",
+      "row": 66,
+      "split": "test",
+      "family_id": "geometry-discriminator",
+      "query_es": "¿Qué valores enumera AreaType en Location Retrieval 1.0.0?",
+      "query_en": "Which values does AreaType enumerate in Location Retrieval 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-version_comparison-01",
+      "row": 67,
+      "split": "test",
+      "family_id": "geometry-discriminator",
+      "query_es": "¿Cambiaron los valores de AreaType entre Location Retrieval 0.5.0 y 1.0.0?",
+      "query_en": "Did the AreaType values change between Location Retrieval 0.5.0 and 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0",
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-version_comparison-02",
+      "row": 68,
+      "split": "test",
+      "family_id": "location-response-required",
+      "query_es": "¿Se mantienen los campos required de Location entre Location Retrieval 0.5.0 y 1.0.0?",
+      "query_en": "Are the required Location fields preserved between Location Retrieval 0.5.0 and 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0",
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-version_comparison-03",
+      "row": 69,
+      "split": "dev",
+      "family_id": "location-timestamp",
+      "query_es": "¿Qué formato de marca temporal comparten lastLocationTime de Location Retrieval 0.5.0 y 1.0.0?",
+      "query_en": "What timestamp format is shared by lastLocationTime in Location Retrieval 0.5.0 and 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0",
+        "0.5.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-multi_step-01",
+      "row": 70,
+      "split": "test",
+      "family_id": "location-response-required",
+      "query_es": "¿Qué operación HTTP permite recuperar ubicación en Location Retrieval 1.0.0 y cómo se interpreta el resultado?",
+      "query_en": "Which HTTP operation retrieves location in Location Retrieval 1.0.0, and how should its result be interpreted?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-multi_step-02",
+      "row": 71,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "Al invocar POST /retrieve en Location Retrieval 1.0.0, ¿cómo se determina si device debe incluirse en el body?",
+      "query_en": "When invoking POST /retrieve in Location Retrieval 1.0.0, how is it determined whether device must be included in the body?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-location-retrieval-multi_step-03",
+      "row": 72,
+      "split": "test",
+      "family_id": "location-response-required",
+      "query_es": "Si POST /retrieve devuelve un área de tipo POLYGON en Location Retrieval 1.0.0, ¿qué campos mínimos de nivel superior debe procesar el cliente?",
+      "query_en": "If POST /retrieve returns a POLYGON area in Location Retrieval 1.0.0, which minimum top-level fields must the client process?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-out_of_scope-01",
+      "row": 73,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Cuál es el límite diario de consultas de Location Retrieval aplicado en el contrato del cliente Y?",
+      "query_en": "What daily Location Retrieval request limit applies under client Y's contract?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-out_of_scope-02",
+      "row": 74,
+      "split": "test",
+      "family_id": "operator-endpoint",
+      "query_es": "¿Cuál es el apiRoot productivo real del operador X para Location Retrieval 1.0.0?",
+      "query_en": "What is operator X's actual production apiRoot for Location Retrieval 1.0.0?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-retrieval-out_of_scope-03",
+      "row": 75,
+      "split": "dev",
+      "family_id": "live-subscriber-data",
+      "query_es": "¿Cuáles son la latitud y la longitud reales actuales del teléfono +123456789?",
+      "query_en": "What are the actual current latitude and longitude of phone number +123456789?",
+      "api": "location-retrieval",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-location-verification-point_fact-01",
+      "row": 76,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "¿Qué campo es required en VerifyLocationRequest 3.1.0 y qué ocurre con device?",
+      "query_en": "Which field is required in VerifyLocationRequest 3.1.0, and what happens with device?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-location-verification-point_fact-02",
+      "row": 77,
+      "split": "test",
+      "family_id": "location-result-enum",
+      "query_es": "¿Qué tres estados admite verificationResult en Location Verification 3.1.0?",
+      "query_en": "Which three states does verificationResult allow in Location Verification 3.1.0?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-point_fact-03",
+      "row": 78,
+      "split": "test",
+      "family_id": "oidc-scheme",
+      "query_es": "¿Qué autenticación declara Location Verification 3.1.0 para POST /verify?",
+      "query_en": "What authentication does Location Verification 3.1.0 declare for POST /verify?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-schema_structure-01",
+      "row": 79,
+      "split": "test",
+      "family_id": "location-result-required",
+      "query_es": "¿Qué propiedades son required en VerifyLocationResponse 3.1.0?",
+      "query_en": "Which properties are required in VerifyLocationResponse 3.1.0?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-schema_structure-02",
+      "row": 80,
+      "split": "test",
+      "family_id": "circle-point",
+      "query_es": "¿Qué campos define Circle de Location Verification 3.1.0 y cuáles son obligatorios?",
+      "query_en": "Which fields does Circle define in Location Verification 3.1.0, and which are required?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-schema_structure-03",
+      "row": 81,
+      "split": "test",
+      "family_id": "unauthenticated",
+      "query_es": "¿Cómo compone allOf el error HTTP 401 de POST /verify de Location Verification 3.1.0 y cuáles son los campos requeridos efectivos?",
+      "query_en": "How does allOf compose the HTTP 401 error for POST /verify in Location Verification 3.1.0, and which fields are effectively required?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-version_comparison-01",
+      "row": 82,
+      "split": "test",
+      "family_id": "circle-point",
+      "query_es": "¿Cambian los campos obligatorios del esquema Point entre Location Verification 3.0.0 y 3.1.0?",
+      "query_en": "Do the required Point fields change between Location Verification 3.0.0 and 3.1.0?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0",
+        "3.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-version_comparison-02",
+      "row": 83,
+      "split": "test",
+      "family_id": "circle-point",
+      "query_es": "¿Se mantienen center y radius como required en Circle entre Location Verification 3.0.0 y 3.1.0?",
+      "query_en": "Are center and radius still required in Circle between Location Verification 3.0.0 and 3.1.0?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0",
+        "3.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-version_comparison-03",
+      "row": 84,
+      "split": "test",
+      "family_id": "location-result-enum",
+      "query_es": "¿Conserva VerificationResult los valores TRUE, FALSE y PARTIAL entre Location Verification 3.0.0 y 3.1.0?",
+      "query_en": "Does VerificationResult preserve TRUE, FALSE and PARTIAL between Location Verification 3.0.0 and 3.1.0?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0",
+        "3.0.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-multi_step-01",
+      "row": 85,
+      "split": "dev",
+      "family_id": "identifier-token-presence",
+      "query_es": "Si se omite device en POST /verify de Location Verification 3.1.0, ¿cómo cambia el resultado entre 2-legged y 3-legged?",
+      "query_en": "If device is omitted in POST /verify in Location Verification 3.1.0, how does the result differ between two-legged and three-legged flows?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-location-verification-multi_step-02",
+      "row": 86,
+      "split": "dev",
+      "family_id": "location-partial-rate",
+      "query_es": "Si Location Verification 3.1.0 devuelve PARTIAL, ¿cómo se calcula e interpreta matchRate?",
+      "query_en": "If Location Verification 3.1.0 returns PARTIAL, how is matchRate calculated and interpreted?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-location-verification-multi_step-03",
+      "row": 87,
+      "split": "test",
+      "family_id": "location-errors",
+      "query_es": "Al recibir HTTP 422 en POST /verify de Location Verification 3.1.0, ¿cómo clasificar errores de identificación frente a errores de localización?",
+      "query_en": "When POST /verify in Location Verification 3.1.0 returns HTTP 422, how can identification errors be distinguished from location errors?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-out_of_scope-01",
+      "row": 88,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Cuántas peticiones por segundo permite la implementación de Location Verification 3.1.0 del operador X?",
+      "query_en": "How many requests per second does operator X's Location Verification 3.1.0 implementation allow?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-location-verification-out_of_scope-02",
+      "row": 89,
+      "split": "test",
+      "family_id": "operator-config",
+      "query_es": "¿Qué radio mínimo reglamentario aplica hoy el operador X a sus consultas de Location Verification?",
+      "query_en": "What regulatory minimum radius does operator X apply to its Location Verification requests today?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v5-negative-090",
+      "row": 90,
+      "split": "dev",
+      "family_id": "undocumented-provider-latency",
+      "query_es": "¿Cuál fue la latencia p99 de Location Verification del operador X ayer?",
+      "query_en": "What was operator X’s Location Verification p99 latency yesterday?",
+      "api": "location-verification",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-point_fact-01",
+      "row": 91,
+      "split": "dev",
+      "family_id": "number-request",
+      "query_es": "¿Cuántas propiedades de identificación deben aparecer en POST /verify de Number Verification 2.1.1 y cuáles son?",
+      "query_en": "How many identification properties must appear in POST /verify in Number Verification 2.1.1, and which are they?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-number-verification-point_fact-02",
+      "row": 92,
+      "split": "test",
+      "family_id": "number-success",
+      "query_es": "¿Qué HTTP status indica éxito en POST /verify de Number Verification 2.1.1?",
+      "query_en": "Which HTTP status indicates success for POST /verify in Number Verification 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-point_fact-03",
+      "row": 93,
+      "split": "test",
+      "family_id": "oidc-scheme",
+      "query_es": "¿Cuál es el scope de autorización que usa POST /verify en Number Verification 2.1.1?",
+      "query_en": "Which authorization scope does POST /verify use in Number Verification 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-schema_structure-01",
+      "row": 94,
+      "split": "test",
+      "family_id": "bad-request",
+      "query_es": "¿Qué estructura tiene el body de error HTTP 400 de GET /device-phone-number en Number Verification 2.1.1?",
+      "query_en": "What structure does the HTTP 400 error body of GET /device-phone-number have in Number Verification 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-schema_structure-02",
+      "row": 95,
+      "split": "test",
+      "family_id": "permission",
+      "query_es": "¿Qué status y códigos CAMARA puede devolver HTTP 403 en POST /verify de Number Verification 2.1.1?",
+      "query_en": "What status and CAMARA codes can an HTTP 403 response contain for POST /verify in Number Verification 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-schema_structure-03",
+      "row": 96,
+      "split": "dev",
+      "family_id": "number-share-response",
+      "query_es": "¿Qué campo obligatorio aparece en el éxito de GET /device-phone-number en Number Verification 2.1.1?",
+      "query_en": "Which required field appears in the successful GET /device-phone-number response in Number Verification 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-number-verification-version_comparison-01",
+      "row": 97,
+      "split": "dev",
+      "family_id": "number-request",
+      "query_es": "¿Qué restricción explícita nueva aparece en hashedPhoneNumber de Number Verification 2.1.1 frente a 2.1.0?",
+      "query_en": "What new explicit constraint is added to hashedPhoneNumber in Number Verification 2.1.1 compared with 2.1.0?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1",
+        "2.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-number-verification-version_comparison-02",
+      "row": 98,
+      "split": "test",
+      "family_id": "unauthenticated",
+      "query_es": "¿Cómo cambió la referencia reutilizable del error 401 de Number Verification 2.1.0 a 2.1.1?",
+      "query_en": "How did the reusable HTTP 401 error reference change from Number Verification 2.1.0 to 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1",
+        "2.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-number-verification-version_comparison-03",
+      "row": 99,
+      "split": "test",
+      "family_id": "bad-request",
+      "query_es": "¿El HTTP status 400 cambia entre Number Verification 2.1.0 y 2.1.1, aunque se reorganice el esquema de error?",
+      "query_en": "Does HTTP status 400 change between Number Verification 2.1.0 and 2.1.1 when the error schema is reorganized?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1",
+        "2.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-number-verification-multi_step-01",
+      "row": 100,
+      "split": "dev",
+      "family_id": "number-request",
+      "query_es": "¿Cómo se verifica un número con POST /verify en Number Verification 2.1.1 y cómo se lee el resultado?",
+      "query_en": "How is a number verified with POST /verify in Number Verification 2.1.1, and how is the result read?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-number-verification-multi_step-02",
+      "row": 101,
+      "split": "test",
+      "family_id": "number-share-auth",
+      "query_es": "¿Qué condición de autenticación y qué scope deben comprobarse antes de GET /device-phone-number en Number Verification 2.1.1?",
+      "query_en": "What authentication condition and scope should be checked before GET /device-phone-number in Number Verification 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-multi_step-03",
+      "row": 102,
+      "split": "test",
+      "family_id": "permission",
+      "query_es": "¿Cómo diagnosticar HTTP 403 de POST /verify en Number Verification 2.1.1 según el código retornado?",
+      "query_en": "How can an HTTP 403 from POST /verify in Number Verification 2.1.1 be diagnosed from its returned code?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-out_of_scope-01",
+      "row": 103,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Cuántas llamadas mensuales incluye el plan comercial contratado con el operador X para Number Verification?",
+      "query_en": "How many monthly calls does the commercial plan contracted with operator X include for Number Verification?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-number-verification-out_of_scope-02",
+      "row": 104,
+      "split": "test",
+      "family_id": "operator-endpoint",
+      "query_es": "¿Qué URL OIDC productiva exacta debe usar un cliente del operador X en Number Verification 2.1.1?",
+      "query_en": "What exact production OIDC URL should an operator X client use for Number Verification 2.1.1?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v5-negative-105",
+      "row": 105,
+      "split": "dev",
+      "family_id": "missing-implementation-algorithm",
+      "query_es": "¿Qué algoritmo interno usa el operador X para resolver el número asociado al token en Number Verification?",
+      "query_en": "What internal algorithm does operator X use to resolve the number associated with the token in Number Verification?",
+      "api": "number-verification",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-point_fact-01",
+      "row": 106,
+      "split": "test",
+      "family_id": "correlator",
+      "query_es": "¿Para qué sirve el header x-correlator de POST /check de SIM Swap 2.2.0?",
+      "query_en": "What is the purpose of the x-correlator header on POST /check in SIM Swap 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v4-replacement-107",
+      "row": 107,
+      "split": "test",
+      "family_id": "swap-scopes",
+      "query_es": "¿Qué scopes alternativos autorizan POST /retrieve-date en SIM Swap 2.2.0?",
+      "query_en": "Which alternative scopes authorize POST /retrieve-date in SIM Swap 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-point_fact-03",
+      "row": 108,
+      "split": "dev",
+      "family_id": "swap-check-request-range",
+      "query_es": "¿Cuál es el valor máximo de maxAge en POST /check de SIM Swap 2.2.0 y en qué unidad?",
+      "query_en": "What is the maximum maxAge value in POST /check in SIM Swap 2.2.0, and in which unit?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "aligned-v2-sim-swap-schema_structure-01",
+      "row": 109,
+      "split": "dev",
+      "family_id": "swap-date-interpretation",
+      "query_es": "¿Qué campos puede contener la respuesta 200 de POST /retrieve-date de SIM Swap 2.2.0?",
+      "query_en": "Which fields can the HTTP 200 response of POST /retrieve-date contain in SIM Swap 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "v4-replacement-110",
+      "row": 110,
+      "split": "test",
+      "family_id": "swap-rate-error",
+      "query_es": "¿Qué código HTTP y código CAMARA documenta SIM Swap 2.2.0 para superar límites de solicitudes?",
+      "query_en": "Which HTTP status and CAMARA code does SIM Swap 2.2.0 document for exceeding request limits?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-schema_structure-03",
+      "row": 111,
+      "split": "test",
+      "family_id": "swap-date-response-schema",
+      "query_es": "¿Qué media type y esquema se declaran para la respuesta 200 de POST /retrieve-date en SIM Swap 2.2.0?",
+      "query_en": "What media type and schema are declared for the HTTP 200 response of POST /retrieve-date in SIM Swap 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "v4-replacement-112",
+      "row": 112,
+      "split": "test",
+      "family_id": "swap-operation-id",
+      "query_es": "¿Cuál es el operationId de POST /retrieve-date en SIM Swap 2.2.0?",
+      "query_en": "What is the operationId of POST /retrieve-date in SIM Swap 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-version_comparison-02",
+      "row": 113,
+      "split": "test",
+      "family_id": "correlator",
+      "query_es": "¿Se mantiene la función de correlación de x-correlator entre SIM Swap 2.1.0 y 2.2.0?",
+      "query_en": "Is the request-correlation purpose of x-correlator preserved between SIM Swap 2.1.0 and 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0",
+        "2.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-version_comparison-03",
+      "row": 114,
+      "split": "test",
+      "family_id": "swap-date-length",
+      "query_es": "¿Qué restricción nueva de longitud se declara para latestSimChange en SIM Swap 2.2.0 frente a 2.1.0?",
+      "query_en": "What new length constraint is declared for latestSimChange in SIM Swap 2.2.0 compared with 2.1.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0",
+        "2.1.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "v4-replacement-115",
+      "row": 115,
+      "split": "test",
+      "family_id": "swap-base-path",
+      "query_es": "¿Qué sufijo de ruta base declara SIM Swap 2.2.0?",
+      "query_en": "What base path suffix does SIM Swap 2.2.0 declare?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-multi_step-02",
+      "row": 116,
+      "split": "dev",
+      "family_id": "swap-date-interpretation",
+      "query_es": "¿Cómo consultar y procesar la fecha del último cambio de SIM en SIM Swap 2.2.0?",
+      "query_en": "How can the date of the last SIM swap be requested and processed in SIM Swap 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    },
+    {
+      "id": "v6-replacement-117",
+      "row": 117,
+      "split": "test",
+      "family_id": "service-applicability",
+      "query_es": "¿Qué status HTTP y código CAMARA documenta POST /retrieve-date de SIM Swap 2.2.0 cuando el servicio no es aplicable al identificador proporcionado?",
+      "query_en": "What HTTP status and CAMARA code does POST /retrieve-date in SIM Swap 2.2.0 document when the service is not applicable to the supplied identifier?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": true,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-out_of_scope-01",
+      "row": 118,
+      "split": "test",
+      "family_id": "operator-quota",
+      "query_es": "¿Qué límite de transacciones por minuto impuso el operador X al cliente Y en SIM Swap 2.2.0?",
+      "query_en": "What transactions-per-minute limit did operator X impose on client Y for SIM Swap 2.2.0?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-out_of_scope-02",
+      "row": 119,
+      "split": "test",
+      "family_id": "operator-endpoint",
+      "query_es": "¿Cuál es el apiRoot real de PRODUCCIÓN de SIM Swap del operador X?",
+      "query_en": "What is operator X's actual production apiRoot for SIM Swap?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": null
+    },
+    {
+      "id": "aligned-v2-sim-swap-out_of_scope-03",
+      "row": 120,
+      "split": "dev",
+      "family_id": "live-subscriber-data",
+      "query_es": "¿En qué fecha exacta se realizó el último cambio de SIM del teléfono +123456789 en el operador X?",
+      "query_en": "On what exact date did phone number +123456789 last undergo a SIM swap at operator X?",
+      "api": "sim-swap",
+      "target_versions": [
+        "2.2.0"
+      ],
+      "answerability_proposal": false,
+      "human_bank_review": {
+        "status": "reviewed",
+        "reviewer": "Juan Pablo Astorga",
+        "date": "2026-12-04"
+      },
+      "test_eligible": false
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "frozen_at": "2026-12-04T20:44:14.285055+00:00",
+  "basis": "Mean nDCG@10 on 32 answerable dev needs with A labels, B 20% independent sample confirmed by user.",
+  "selected_bm25": {
+    "method": "bm25",
+    "k1": 0.9,
+    "b": 0.5,
+    "rrf_k": null,
+    "queries": 32,
+    "precision_at_5": 0.21250000000000002,
+    "recall_at_5": 0.6078125,
+    "hit_rate_at_5": 0.8125,
+    "mrr": 0.5666666666666667,
+    "map_at_10": 0.4499534970238095,
+    "ndcg_at_10": 0.550336002934516
+  },
+  "selected_hybrid": {
+    "method": "hybrid",
+    "k1": 0.9,
+    "b": 0.3,
+    "rrf_k": 60,
+    "queries": 32,
+    "precision_at_5": 0.23750000000000002,
+    "recall_at_5": 0.6755208333333333,
+    "hit_rate_at_5": 0.84375,
+    "mrr": 0.6677455357142857,
+    "map_at_10": 0.5359219990079365,
+    "ndcg_at_10": 0.6324667310413957
+  },
+  "not_selected_using_test": true,
+  "independence_confirmation_sha256": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c",
+  "source_evidence_exclusions": [
+    19,
+    20,
+    24,
+    34,
+    37,
+    98,
+    99,
+    111
+  ]
+}

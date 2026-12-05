@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "question_es": "En Location Retrieval 1.0.0, ¿cuáles son las propiedades requeridas en la respuesta de localización?",
+      "question_en": "In Location Retrieval 1.0.0, what are the required properties in the location retrieval response?",
+      "category": "point_fact",
+      "family": "response_properties",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The required properties in the location retrieval response are lastLocationTime and area.",
+      "source_ids": [
+        "2bac0634-a687-5f0e-8e05-165430fe62fe"
+      ],
+      "source_reason": "This chunk defines the required properties in the response schema.",
+      "source_handles": [
+        "v1.0.0-C003"
+      ]
+    },
+    {
+      "question_es": "¿Qué tipo de datos se espera para el campo lastLocationTime en la respuesta de localización en 1.0.0?",
+      "question_en": "What data type is expected for the lastLocationTime field in the location retrieval response in 1.0.0?",
+      "category": "point_fact",
+      "family": "response_data_type",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The lastLocationTime field is expected to be a string formatted as date-time.",
+      "source_ids": [
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3"
+      ],
+      "source_reason": "This chunk specifies the data type and format for lastLocationTime.",
+      "source_handles": [
+        "v1.0.0-C036"
+      ]
+    },
+    {
+      "question_es": "¿Qué significa el valor de areaType en la respuesta de localización en 1.0.0?",
+      "question_en": "What does the areaType value mean in the location retrieval response in 1.0.0?",
+      "category": "point_fact",
+      "family": "area_type_definition",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The areaType value indicates the type of area defined, which can be either CIRCLE or POLYGON.",
+      "source_ids": [
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3"
+      ],
+      "source_reason": "This chunk describes the areaType and its possible values.",
+      "source_handles": [
+        "v1.0.0-C036"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se estructura el esquema de respuesta para la localización en 1.0.0?",
+      "question_en": "How is the response schema structured for location retrieval in 1.0.0?",
+      "category": "schema_structure",
+      "family": "response_schema_structure",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The response schema includes properties like lastLocationTime and area, which are required.",
+      "source_ids": [
+        "2bac0634-a687-5f0e-8e05-165430fe62fe"
+      ],
+      "source_reason": "This chunk outlines the structure of the response schema.",
+      "source_handles": [
+        "v1.0.0-C003"
+      ]
+    },
+    {
+      "question_es": "¿Qué propiedades se incluyen en el esquema de área en la respuesta de localización en 1.0.0?",
+      "question_en": "What properties are included in the area schema in the location retrieval response in 1.0.0?",
+      "category": "schema_structure",
+      "family": "area_schema_properties",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The area schema includes properties like areaType, center, and radius for circles, and boundary for polygons.",
+      "source_ids": [
+        "3d78aa71-a6b4-564e-ae38-3256104a1ede"
+      ],
+      "source_reason": "This chunk describes the properties of the area schema.",
+      "source_handles": [
+        "v1.0.0-C006"
+      ]
+    },
+    {
+      "question_es": "¿Cuáles son los tipos de área definidos en el esquema de localización en 1.0.0?",
+      "question_en": "What area types are defined in the location schema in 1.0.0?",
+      "category": "schema_structure",
+      "family": "area_types",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The area types defined are CIRCLE and POLYGON.",
+      "source_ids": [
+        "3d78aa71-a6b4-564e-ae38-3256104a1ede"
+      ],
+      "source_reason": "This chunk specifies the area types available in the schema.",
+      "source_handles": [
+        "v1.0.0-C006"
+      ]
+    },
+    {
+      "question_es": "¿Cómo ha cambiado la definición de areaType entre las versiones 0.5.0 y 1.0.0?",
+      "question_en": "How has the definition of areaType changed between versions 0.5.0 and 1.0.0?",
+      "category": "version_comparison",
+      "family": "areaType_definition_change",
+      "target_versions": [
+        "0.5.0",
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The definition of areaType has remained unchanged between versions 0.5.0 and 1.0.0.",
+      "source_ids": [
+        "afbfd97d-37fd-5807-b3f8-1e9841d99765",
+        "3d78aa71-a6b4-564e-ae38-3256104a1ede"
+      ],
+      "source_reason": "Both chunks provide the definition of areaType in their respective versions.",
+      "source_handles": [
+        "v0.5.0-C023",
+        "v1.0.0-C006"
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se han realizado en el esquema de respuesta entre las versiones 0.5.0 y 1.0.0?",
+      "question_en": "What changes have been made to the response schema between versions 0.5.0 and 1.0.0?",
+      "category": "version_comparison",
+      "family": "response_schema_changes",
+      "target_versions": [
+        "0.5.0",
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The response schema has been updated to include additional properties and stricter data types.",
+      "source_ids": [
+        "471a974f-7c6b-5e8a-8cce-f698e3e1daef",
+        "2bac0634-a687-5f0e-8e05-165430fe62fe"
+      ],
+      "source_reason": "These chunks detail the response schema in both versions.",
+      "source_handles": [
+        "v0.5.0-C009",
+        "v1.0.0-C003"
+      ]
+    },
+    {
+      "question_es": "¿Se ha mantenido sin cambios la definición de lastLocationTime entre las versiones 0.5.0 y 1.0.0?",
+      "question_en": "Has the definition of lastLocationTime remained unchanged between versions 0.5.0 and 1.0.0?",
+      "category": "version_comparison",
+      "family": "lastLocationTime_definition_change",
+      "target_versions": [
+        "0.5.0",
+        "1.0.0"
+      ],
+      "expected_answer_draft": "Yes, the definition of lastLocationTime has remained unchanged.",
+      "source_ids": [
+        "471a974f-7c6b-5e8a-8cce-f698e3e1daef",
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3"
+      ],
+      "source_reason": "Both chunks provide the definition of lastLocationTime in their respective versions.",
+      "source_handles": [
+        "v0.5.0-C009",
+        "v1.0.0-C036"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se realiza la recuperación de ubicación en 1.0.0?",
+      "question_en": "How is location retrieval performed in 1.0.0?",
+      "category": "multi_step",
+      "family": "location_retrieval_process",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "Location retrieval is performed by sending a POST request to /retrieve with the necessary parameters.",
+      "source_ids": [
+        "393aaff1-a844-57c8-8376-8a93b3ff59ca",
+        "fded48a5-5116-5f76-9224-84768bc52b83"
+      ],
+      "source_reason": "These chunks describe the request method and overview of the location retrieval process.",
+      "source_handles": [
+        "v1.0.0-C005",
+        "v1.0.0-C040"
+      ]
+    },
+    {
+      "question_es": "¿Qué parámetros se requieren para la solicitud de recuperación de ubicación en 1.0.0?",
+      "question_en": "What parameters are required for the location retrieval request in 1.0.0?",
+      "category": "multi_step",
+      "family": "request_parameters",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The request requires parameters such as device identifiers and optional maxAge and maxSurface.",
+      "source_ids": [
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "fc43d576-4d08-5764-8382-6056650e8741"
+      ],
+      "source_reason": "These chunks detail the required parameters for the request.",
+      "source_handles": [
+        "v1.0.0-C018",
+        "v1.0.0-C039"
+      ]
+    },
+    {
+      "question_es": "¿Qué tipo de respuesta se espera al realizar una recuperación de ubicación en 1.0.0?",
+      "question_en": "What type of response is expected when performing location retrieval in 1.0.0?",
+      "category": "multi_step",
+      "family": "response_type",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The expected response is a JSON object containing lastLocationTime and area.",
+      "source_ids": [
+        "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08"
+      ],
+      "source_reason": "These chunks describe the expected response format and content.",
+      "source_handles": [
+        "v1.0.0-C007",
+        "v1.0.0-C028"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se requiere para autenticar una solicitud en 1.0.0?",
+      "question_en": "What information is required to authenticate a request in 1.0.0?",
+      "category": "out_of_scope",
+      "family": "authentication_information",
+      "target_versions": [],
+      "expected_answer_draft": "Authentication information is not specified in the provided chunks.",
+      "source_ids": [],
+      "source_reason": "The provided chunks do not contain details about authentication requirements.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué errores se pueden encontrar al realizar una solicitud de recuperación de ubicación en 1.0.0?",
+      "question_en": "What errors can be encountered when making a location retrieval request in 1.0.0?",
+      "category": "out_of_scope",
+      "family": "error_responses",
+      "target_versions": [],
+      "expected_answer_draft": "Error responses are not detailed in the provided chunks.",
+      "source_ids": [],
+      "source_reason": "The provided chunks do not include specific error response information.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué límites de uso se aplican a la API de recuperación de ubicación en 1.0.0?",
+      "question_en": "What usage limits apply to the location retrieval API in 1.0.0?",
+      "category": "out_of_scope",
+      "family": "usage_limits",
+      "target_versions": [],
+      "expected_answer_draft": "Usage limits are not mentioned in the provided chunks.",
+      "source_ids": [],
+      "source_reason": "The provided chunks do not specify any usage limits for the API.",
+      "source_handles": []
+    }
+  ]
+}

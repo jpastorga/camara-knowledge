@@ -1,0 +1,18 @@
+{
+  "es": {
+    "query_chunk_pairs": 399,
+    "known_positive_in_pool": 28,
+    "known_positive_total": 32,
+    "formally_missing_labels": 0,
+    "negative_human_review_pending": 371
+  },
+  "en": {
+    "query_chunk_pairs": 388,
+    "known_positive_in_pool": 30,
+    "known_positive_total": 32,
+    "formally_missing_labels": 0,
+    "negative_human_review_pending": 358
+  },
+  "provenance": "Reconstruction after original annotation, not evidence of a prospectively pooled original experiment.",
+  "source_sha256": "73429a7a4b0de2d1bd66df99a24aa3d02e54646f1e282341cba50749023a7683"
+}

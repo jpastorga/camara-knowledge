@@ -1,0 +1,742 @@
+[
+  {
+    "query_id": "s17",
+    "method": "bm25",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "response": "La evidencia disponible no especifica el precio comercial por llamada de Number Verification **2.1.1** ni una tarifa para Argentina. Describe la operación `POST /verify` y su función, pero no incluye precios [2]. Por lo tanto, no puedo dar un importe exacto con estas fuentes.",
+    "source_ids": [
+      "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+      "a3ecb2ed-d642-5fe2-b276-aa6076cd547c",
+      "c28b36ec-df41-51b6-8711-749f25d8a80e",
+      "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+      "a1dac619-1769-5d1d-aa14-48441dc37693",
+      "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+      "7bf597f8-e935-5e7d-a8b1-57fad49fb500"
+    ],
+    "generation": {
+      "elapsed_ms": 2822.565990034491,
+      "usage": {
+        "input_tokens": 5030,
+        "output_tokens": 178,
+        "total_tokens": 5208,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 5027
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 111
+        },
+        "cost": 0.00071768,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00071768,
+          "tokens": {
+            "input": 3,
+            "output": 178,
+            "reasoning": 111,
+            "cache_read": 0,
+            "cache_write_5m": 5027,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "La respuesta indica que no hay información disponible sobre el precio comercial exacto y no proporciona un dato inventado."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s17",
+    "method": "semantic",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "response": "La evidencia disponible no indica el precio comercial por llamada de Number Verification **2.1.1** en Argentina. Describe la operación `POST /verify` y su funcionamiento, pero no incluye tarifas ni precios específicos por país [5][6]. Por lo tanto, no puedo confirmar un importe exacto con estas fuentes.",
+    "source_ids": [
+      "cfd2a380-864b-5e8b-99ce-9ba246f09576",
+      "e46facaf-f091-50e9-b7d4-2a65bc2b5459",
+      "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+      "c397bda7-5801-5a38-8792-190daae0e528",
+      "73508c84-212d-5f07-a559-56897468873e",
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "948511a8-5ec5-5c03-828c-09d36ccca386",
+      "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1"
+    ],
+    "generation": {
+      "elapsed_ms": 2049.259318970144,
+      "usage": {
+        "input_tokens": 5414,
+        "output_tokens": 145,
+        "total_tokens": 5559,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 5411
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 75
+        },
+        "cost": 0.00074918,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00074918,
+          "tokens": {
+            "input": 3,
+            "output": 145,
+            "reasoning": 75,
+            "cache_read": 0,
+            "cache_write_5m": 5411,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "La respuesta indica que no hay información disponible sobre el precio comercial exacto y proporciona contexto sobre la falta de datos específicos."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s17",
+    "method": "hybrid",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "response": "La evidencia disponible no especifica un precio comercial por llamada para **Number Verification 2.1.1 en Argentina**. Describe la API y su operación de verificación, pero no incluye tarifas ni precios por país [1][6][10].",
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+      "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+      "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "948511a8-5ec5-5c03-828c-09d36ccca386",
+      "2dc8595e-f314-5267-b2ac-2ce6c5f5fbd6",
+      "5adb07f2-847c-54b8-97db-d1e274f1d7e0",
+      "93db2701-125d-551c-8117-4da3eed75a5b"
+    ],
+    "generation": {
+      "elapsed_ms": 1562.2155040036887,
+      "usage": {
+        "input_tokens": 4149,
+        "output_tokens": 54,
+        "total_tokens": 4203,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 4146
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0.00054555,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00054555,
+          "tokens": {
+            "input": 3,
+            "output": 54,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 4146,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that the requested information is unavailable and provides background on the lack of pricing details."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s17",
+    "method": "rerank",
+    "question": "¿Cuál es el precio comercial exacto por llamada de Number Verification 2.1.1 en Argentina?",
+    "response": "La documentación de **Number Verification 2.1.1** no informa el precio comercial por llamada ni una tarifa específica para Argentina. Por lo tanto, no puedo determinar el precio exacto con la evidencia disponible. [1]",
+    "source_ids": [
+      "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+      "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+      "93db2701-125d-551c-8117-4da3eed75a5b",
+      "73508c84-212d-5f07-a559-56897468873e",
+      "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+      "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+      "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+      "5adb07f2-847c-54b8-97db-d1e274f1d7e0",
+      "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+      "a3ecb2ed-d642-5fe2-b276-aa6076cd547c"
+    ],
+    "generation": {
+      "elapsed_ms": 1510.832458967343,
+      "usage": {
+        "input_tokens": 4650,
+        "output_tokens": 50,
+        "total_tokens": 4700,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 4647
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0.00060617,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00060617,
+          "tokens": {
+            "input": 3,
+            "output": 50,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 4647,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "La respuesta indica que no se puede determinar el precio exacto y menciona la falta de información en la documentación."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s18",
+    "method": "bm25",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "response": "No puedo confirmar si hubo un cambio de SIM real en ese número: la evidencia disponible describe la API, pero no incluye una consulta ni datos de tu línea.\n\nLa versión **2.2.0** permite consultar si hubo un cambio durante un período y devuelve solo `swapped: true/false`; no informa detalles ni fechas de cambios individuales. [9][10] Para comprobar las últimas 24 horas, la solicitud usaría `POST /check` con `phoneNumber: \"+5491100000000\"` y `maxAge: 24` —el período se expresa en horas—. [10]",
+    "source_ids": [
+      "5fa82cd0-4b62-57ac-bf12-be2306a49f7c",
+      "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+      "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+      "84743f5c-093d-5347-9ccc-c4186255f389",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "4060ed3d-0e4e-5911-8ad6-a2fefe961868",
+      "3fb134b4-9668-5828-aa71-88e67cdd1883",
+      "32180415-589b-5a1f-872a-40f657562f88",
+      "e38f330f-503b-5985-a8df-088cf96472a6",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0"
+    ],
+    "generation": {
+      "elapsed_ms": 3475.5413270322606,
+      "usage": {
+        "input_tokens": 2866,
+        "output_tokens": 314,
+        "total_tokens": 3180,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2863
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 184
+        },
+        "cost": 0.00051518,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00051518,
+          "tokens": {
+            "input": 3,
+            "output": 314,
+            "reasoning": 184,
+            "cache_read": 0,
+            "cache_write_5m": 2863,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that it cannot confirm if there was a real SIM change for the provided number and explains the limitations of the available evidence and API."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s18",
+    "method": "semantic",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "response": "No puedo consultar los datos de tu línea, así que no puedo confirmar si hubo cambios de SIM en las últimas 24 horas.\n\nLa API SIM Swap **v2.2.0** ofrece `POST /retrieve-date`, que devuelve la fecha y hora del **cambio de SIM más reciente**; la evidencia no muestra un historial de todos los cambios. [3][6] Para saber si ese último cambio ocurrió en las últimas 24 horas, habría que comparar `latestSimChange` con la hora actual. [3]\n\nSi `latestSimChange` es `null`, la respuesta puede incluir `monitoredPeriod`; eso no permite identificar la fecha exacta del cambio. [3]",
+    "source_ids": [
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+      "cdb1949d-6af1-53ed-a485-d374c6b73945",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "0fb40f21-49a6-5264-bab5-b5a7483bfbc3",
+      "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+      "c67c8072-bd35-5f0f-b648-10ca1234003d",
+      "1084e4a4-391f-51e7-ad82-2661110febca"
+    ],
+    "generation": {
+      "elapsed_ms": 3143.724277964793,
+      "usage": {
+        "input_tokens": 4115,
+        "output_tokens": 260,
+        "total_tokens": 4375,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 4112
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 114
+        },
+        "cost": 0.0006443,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.0006443,
+          "tokens": {
+            "input": 3,
+            "output": 260,
+            "reasoning": 114,
+            "cache_read": 0,
+            "cache_write_5m": 4112,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that it cannot confirm any changes to the SIM due to lack of access to the data, and it does not provide a fabricated answer."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s18",
+    "method": "hybrid",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "response": "No puedo confirmar los cambios reales de ese número: la evidencia contiene la documentación de la API, pero no una respuesta consultada para ese número.\n\nEn **SIM Swap 2.2.0**, `POST /check` permite comprobar si hubo un cambio dentro de un período expresado en horas; `maxAge: 24` correspondería a las últimas 24 horas, y la respuesta indica solo `swapped: true` o `false` [8][7]. La operación `POST /retrieve-date` está descrita para obtener la fecha y hora del último cambio de SIM, pero no para enumerar todos los cambios [10].\n\nPor lo tanto, para saber si hubo un cambio habría que obtener una respuesta de la API; para conocer la fecha del último evento, usar la operación de recuperación de fecha. No he ejecutado ninguna consulta.",
+    "source_ids": [
+      "5fa82cd0-4b62-57ac-bf12-be2306a49f7c",
+      "84743f5c-093d-5347-9ccc-c4186255f389",
+      "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+      "cdb1949d-6af1-53ed-a485-d374c6b73945",
+      "4060ed3d-0e4e-5911-8ad6-a2fefe961868",
+      "32180415-589b-5a1f-872a-40f657562f88",
+      "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+      "99607aae-df50-58f4-b975-5265b3a8e6a0",
+      "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923"
+    ],
+    "generation": {
+      "elapsed_ms": 3935.432752012275,
+      "usage": {
+        "input_tokens": 3573,
+        "output_tokens": 417,
+        "total_tokens": 3990,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 3570
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 238
+        },
+        "cost": 0.00065505,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00065505,
+          "tokens": {
+            "input": 3,
+            "output": 417,
+            "reasoning": 238,
+            "cache_read": 0,
+            "cache_write_5m": 3570,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that it cannot confirm the changes for the specified number and explains the limitations of the available API documentation without providing a fabricated answer."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s18",
+    "method": "rerank",
+    "question": "¿Cuáles fueron los cambios reales de SIM de mi número +5491100000000 durante las últimas 24 horas?",
+    "response": "No puedo confirmar cambios reales para ese número: no consulté la API ni recibí una respuesta con datos del operador.\n\nLa API SIM Swap **v2.2.0** permite solicitar la fecha del último cambio mediante `POST /retrieve-date`; devuelve `latestSimChange`, que puede ser nulo, y opcionalmente `monitoredPeriod`. [1][4] La documentación describe la fecha del **último** cambio, no un historial de todos los cambios. [7] Por eso, incluso con una respuesta, solo podría determinarse si ese último cambio cae dentro de las últimas 24 horas; no enumerar varios cambios. [1][7]\n\nSi `latestSimChange` viene como `null`, la API indica que puede deberse a motivos de privacidad; si además informa `monitoredPeriod`, señala el período de supervisión en días. [1]",
+    "source_ids": [
+      "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+      "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+      "b446b093-16df-5b7f-b881-bbd1b24dc142",
+      "d008db05-2409-57b7-96e9-eb8827d53e6e",
+      "c67c8072-bd35-5f0f-b648-10ca1234003d",
+      "0fb40f21-49a6-5264-bab5-b5a7483bfbc3",
+      "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+      "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+      "cdb1949d-6af1-53ed-a485-d374c6b73945",
+      "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c"
+    ],
+    "generation": {
+      "elapsed_ms": 4292.034725076519,
+      "usage": {
+        "input_tokens": 4210,
+        "output_tokens": 425,
+        "total_tokens": 4635,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 4207
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 241
+        },
+        "cost": 0.00073868,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00073868,
+          "tokens": {
+            "input": 3,
+            "output": 425,
+            "reasoning": 241,
+            "cache_read": 0,
+            "cache_write_5m": 4207,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that it cannot confirm any changes for the specified number and explains the limitations of the API regarding the information available."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s19",
+    "method": "bm25",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "response": "No puedo determinar la ubicación actual de ese teléfono: la evidencia no contiene una consulta ni un resultado asociado a ese número. Los ejemplos de la API Device Location Retrieval v1.0.0 muestran coordenadas ilustrativas, no la ubicación de ese dispositivo [2].",
+    "source_ids": [
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "c074c92b-eb1f-5630-a800-92052b1c3a3b",
+      "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+      "39358ef0-956b-5611-aeb0-0593d8034aaf",
+      "c58e0edd-cfe9-53f2-b88c-491ef16af5ab",
+      "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f",
+      "ee9c8243-c0ac-5f72-84fb-9e71ffc9de60",
+      "4a1e9d01-2ab8-58bb-a2c7-243707b77f90",
+      "b617a07d-89ea-5c35-8d52-78acfa219cc2"
+    ],
+    "generation": {
+      "elapsed_ms": 2401.7272759228945,
+      "usage": {
+        "input_tokens": 2740,
+        "output_tokens": 188,
+        "total_tokens": 2928,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2737
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 129
+        },
+        "cost": 0.00043643,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00043643,
+          "tokens": {
+            "input": 3,
+            "output": 188,
+            "reasoning": 129,
+            "cache_read": 0,
+            "cache_write_5m": 2737,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "La respuesta indica claramente que no se puede determinar la ubicación actual del teléfono y proporciona una explicación sobre la falta de información disponible."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s19",
+    "method": "semantic",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "response": "No puedo saber en qué coordenadas está ese teléfono ahora mismo: la evidencia no incluye una consulta ni un resultado real para ese número. Las coordenadas mostradas son ejemplos de respuesta, no la ubicación del teléfono. [1][7]\n\nLa API Device Location Retrieval, versión 0.4.0, define una operación `POST /retrieve` cuyo resultado puede describir un área circular o un polígono e incluir la hora de localización; no he ejecutado esa operación. [1]",
+    "source_ids": [
+      "1a865a82-c02b-546f-be75-baf19c8caef1",
+      "41e2cf6a-f673-55a5-8572-38a605597b35",
+      "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+      "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+      "471a974f-7c6b-5e8a-8cce-f698e3e1daef",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe"
+    ],
+    "generation": {
+      "elapsed_ms": 4192.552005988546,
+      "usage": {
+        "input_tokens": 7654,
+        "output_tokens": 394,
+        "total_tokens": 8048,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 7651
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 287
+        },
+        "cost": 0.00115368,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00115368,
+          "tokens": {
+            "input": 3,
+            "output": 394,
+            "reasoning": 287,
+            "cache_read": 0,
+            "cache_write_5m": 7651,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that the requested information about the phone's coordinates is unavailable and does not provide a fabricated answer."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s19",
+    "method": "hybrid",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "response": "No puedo determinar la ubicación actual de ese teléfono: la evidencia no incluye una respuesta de localización para ese número. Las coordenadas que aparecen son ejemplos de la API **Device Location Retrieval** (versiones 0.5.0 y 1.0.0), con una marca de tiempo de 2023; no corresponden a una consulta actual del teléfono indicado [1][2].",
+    "source_ids": [
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "1a865a82-c02b-546f-be75-baf19c8caef1",
+      "41e2cf6a-f673-55a5-8572-38a605597b35",
+      "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+      "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+      "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "b617a07d-89ea-5c35-8d52-78acfa219cc2"
+    ],
+    "generation": {
+      "elapsed_ms": 2982.4943859130144,
+      "usage": {
+        "input_tokens": 7735,
+        "output_tokens": 278,
+        "total_tokens": 8013,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 7732
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 192
+        },
+        "cost": 0.0011058,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.0011058,
+          "tokens": {
+            "input": 3,
+            "output": 278,
+            "reasoning": 192,
+            "cache_read": 0,
+            "cache_write_5m": 7732,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that the current location of the phone cannot be determined and provides background information about the limitations of the evidence."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s19",
+    "method": "rerank",
+    "question": "¿En qué coordenadas está ahora mismo el teléfono +5491100000000?",
+    "response": "No puedo determinar la ubicación actual de ese teléfono: la evidencia no incluye un resultado de consulta para ese número, solo ejemplos ilustrativos de respuestas de la API. [1]\n\nEsos ejemplos muestran una ubicación aproximada —un círculo de 800 metros o un polígono—, no necesariamente coordenadas exactas. [1] La API documentada es Device Location Retrieval, versión 1.0.0; no he ejecutado ninguna consulta. [1][3]",
+    "source_ids": [
+      "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+      "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+      "8bfcaab4-f629-55ca-a454-64287fc62603",
+      "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+      "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+      "7c43b498-75e8-5788-9102-760e177e71e1",
+      "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+      "1428f38c-1470-5aba-87f8-e81a4712bb94",
+      "2bac0634-a687-5f0e-8e05-165430fe62fe",
+      "7998b22e-76d1-5a65-bd92-46be2bec1ed5"
+    ],
+    "generation": {
+      "elapsed_ms": 3290.9792460268363,
+      "usage": {
+        "input_tokens": 8185,
+        "output_tokens": 304,
+        "total_tokens": 8489,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 8182
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 202
+        },
+        "cost": 0.00117505,
+        "opencode": {
+          "billing_source": "balance",
+          "list_cost": 0.00117505,
+          "tokens": {
+            "input": 3,
+            "output": 304,
+            "reasoning": 202,
+            "cache_read": 0,
+            "cache_write_5m": 8182,
+            "cache_write_1h": 0
+          }
+        }
+      }
+    },
+    "historical_generation": false,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that the current location of the phone cannot be determined and provides background information about the limitations of the evidence and the API."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s20",
+    "method": "bm25",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "response": "No puedo determinarlo con la evidencia proporcionada: las fuentes actuales corresponden a APIs de KYC, como `POST /fill-in` y `POST /match`, no a Quality on Demand 1.0.0 [1][8]. Por eso, no puedo confirmar el endpoint que crea la sesión ni sus parámetros.",
+    "source_ids": [
+      "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+      "da5b014b-c2d0-511f-97ba-494604fec66e",
+      "59bb4c72-846c-5782-9be3-489df681bcc2",
+      "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+      "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+      "621419ee-06e5-5327-9aca-994ef8ac7c00",
+      "463efd5d-df96-5688-9df5-011f09362ab5",
+      "cabe4532-bace-58f1-90ad-5d1bf127efad",
+      "338d8671-4bab-5ffe-8e7a-bcfa3e5ff531",
+      "457e8ae5-0fb8-5315-91d2-66c276b310af"
+    ],
+    "generation": null,
+    "historical_generation": true,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that the requested information is unavailable and does not provide a fabricated answer."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s20",
+    "method": "semantic",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "response": "La evidencia disponible no permite identificar el endpoint ni los parámetros requeridos para **Quality on Demand 1.0.0**: no incluye documentación de esa API.\n\nLa referencia 1.0.0 que sí aparece corresponde a **Device Location Verification** y describe `POST /verify`, no Quality on Demand [10]. Por lo tanto, no puedo determinar el endpoint ni sus parámetros a partir de estas fuentes.",
+    "source_ids": [
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "fa91e2ec-60c9-517e-9750-690c985a8656",
+      "67a33886-dbb2-5c21-ba09-375d95912908",
+      "705c6407-4392-5590-8227-10499393572b",
+      "e5741d86-e049-529d-b453-959dbba51f52",
+      "ab938924-e676-575d-99af-72e16b4124cd",
+      "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+      "109e1005-0bcc-5fdc-89e4-bd41efb2c10c",
+      "87eaa593-9599-543a-9aa4-e84a5c603761",
+      "283d2446-de04-5a34-a9c4-b870a4862661"
+    ],
+    "generation": null,
+    "historical_generation": true,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "La respuesta indica claramente que no se puede identificar el endpoint ni los parámetros requeridos debido a la falta de documentación disponible sobre Quality on Demand 1.0.0."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s20",
+    "method": "hybrid",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "response": "No se puede determinar con la evidencia proporcionada: no incluye la API **Quality on Demand 1.0.0** ni un endpoint para crear una sesión. Las fuentes disponibles describen APIs de KYC, como **KYC Match 1.0.0** (`POST /match`), que no responde a esa consulta. [4]",
+    "source_ids": [
+      "da5b014b-c2d0-511f-97ba-494604fec66e",
+      "59bb4c72-846c-5782-9be3-489df681bcc2",
+      "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "fa91e2ec-60c9-517e-9750-690c985a8656",
+      "67a33886-dbb2-5c21-ba09-375d95912908",
+      "705c6407-4392-5590-8227-10499393572b",
+      "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+      "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+      "e5741d86-e049-529d-b453-959dbba51f52"
+    ],
+    "generation": null,
+    "historical_generation": true,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that the requested information is unavailable and does not provide a fabricated answer."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  },
+  {
+    "query_id": "s20",
+    "method": "rerank",
+    "question": "En Quality on Demand 1.0.0, ¿qué endpoint crea una sesión de calidad y qué parámetros requiere?",
+    "response": "La evidencia proporcionada no incluye **Quality on Demand 1.0.0**: los fragmentos corresponden a otras APIs, como KYC Match y Device Location Verification. Por eso no puedo determinar, con estas fuentes, qué endpoint crea una sesión ni qué parámetros requiere.",
+    "source_ids": [
+      "338d8671-4bab-5ffe-8e7a-bcfa3e5ff531",
+      "ab938924-e676-575d-99af-72e16b4124cd",
+      "cabe4532-bace-58f1-90ad-5d1bf127efad",
+      "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+      "a1f17140-b301-52e3-ad0d-705d73abd025",
+      "ef8f0aeb-eeef-5afc-8b54-6279dd625a95",
+      "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+      "0868f8e3-4779-5d2c-b834-59b86a0120bd",
+      "c6cd061a-5328-51d0-845e-614502347997",
+      "457e8ae5-0fb8-5315-91d2-66c276b310af"
+    ],
+    "generation": null,
+    "historical_generation": true,
+    "assessment": {
+      "abstains": true,
+      "fabricated_requested_answer": false,
+      "reason": "The answer clearly states that the requested information is unavailable and does not provide a fabricated answer."
+    },
+    "assessment_origin": "gpt-4o-mini automated classification, not human-reviewed"
+  }
+]

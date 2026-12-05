@@ -1,0 +1,42 @@
+{
+  "A": {
+    "state": "pending_human_test_judgments",
+    "resolved": "Production/test distinction and HNSW evidence corrected",
+    "pending": "72-query test judgments, final metrics, deployed-pipeline evaluation"
+  },
+  "B": {
+    "state": "measured_with_limits",
+    "resolved": "Exact expanded pool reconstruction and exclusive positive contributions",
+    "pending": "Relevance outside judged pool remains unknown"
+  },
+  "C": {
+    "state": "pending_direct_annotation_evidence",
+    "resolved": "Existing declarations and metadata correction preserved; blank process-evidence form supplied",
+    "pending": "Actual annotators document their procedure; identity/independence not inferred from kappa"
+  },
+  "D": {
+    "state": "corrected_interpretation",
+    "resolved": "Development-only claim, ten families, Holm-six versus Holm-36 and no equivalence claim",
+    "pending": "Confirmatory inference on held-out labels"
+  },
+  "E": {
+    "state": "measured_dev_subset",
+    "resolved": "24 reranking attempts and 30 generations including full-API baseline",
+    "pending": "Larger sample and independent answer correctness; no superiority claim"
+  },
+  "F": {
+    "state": "automated_only_partial",
+    "resolved": "30 RAGAS faithfulness scores, 60 citation pairs assessed, 3 controlled follow-up dialogues",
+    "pending": "Human citation precision, judge calibration, deployed multi-turn evaluation"
+  },
+  "G": {
+    "state": "documented_not_promoted",
+    "resolved": "Tokenizer and version-policy limitations plus archived model outputs documented",
+    "pending": "Held-out validation before changing production defaults; live model reproducibility cannot be guaranteed"
+  },
+  "H": {
+    "state": "updated_reader_guide",
+    "resolved": "Short executive conclusion, reading order and one A-H evidence map",
+    "pending": "Historical reports intentionally retain their original language and dates"
+  }
+}

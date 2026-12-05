@@ -1,0 +1,12 @@
+{
+  "frozen_at": "2026-12-04T20:44:14.285055+00:00",
+  "status": "sealed_before_test_collection",
+  "frozen_files": {
+    "selected-config.json": "d6a0bca75d7d4e875e10daa3380f7328aa6c1480f28facb66d0b08c868cba72c",
+    "test-queries.json": "46ceb600c449d6d4bc4191d9c73cdd9cad39fa916543f26b13cf7b9d945fb303",
+    "embedding-cache-sha256.json": "5e4c7680155b712b91f0d7d0ebe9289244994dfc800ea150c85de85e8e583103",
+    "selection-record.json": "3d85d44b39e2c46b3bb433aad4bbcacf2171991fcda743a2cc683cdc6366699c"
+  },
+  "test_runs_existed_at_freeze": false,
+  "test_query_embeddings_existed_at_freeze": false
+}

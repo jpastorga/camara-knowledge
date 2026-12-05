@@ -1,0 +1,39 @@
+{
+  "scope": "Dev follow-up; original prospective study/test unchanged; no final human validation claim",
+  "base_git_commit": "37acde780d75336c773d4d85e23178d3c7a3d692",
+  "collection_used_new_uncommitted_collector_files": true,
+  "files_sha256": {
+    "ANNOTATION_PROCESS.md": "205de48822db39ee28c3d89ee8b44e42d6854e369d9c113451c5b288a7674ba7",
+    "README.md": "2c8e1c4b5047e3f0fdc9fb43b7fc6ad8e80c07b84b145878a2c6104fa90f06e4",
+    "citation-review.csv": "84983cd12ef561fb0470c0dfcfbfebf700942826299ac76d7519ff94a20d91a2",
+    "collection-environment-review.json": "2d3e851859b9a98f8400524076fa2384a97a20c10f220b19234c502d247beb89",
+    "multiturn-protocol.json": "2a20cacfb63493bb0f68a7518ae609f9d7eee3cf5a58f019ea419b320528afee",
+    "multiturn-records.json": "18b39492084301dfc49b4a6b6164f6707f14e47d33202db51d1fdd0f650373bc",
+    "pooling.json": "cde01f3622c980fdda16286286c8c4085767a23d1a4904ab82722364cb0ac541",
+    "protocol.json": "a68d8e0377d8718a91d9aeb4c2b8f07d6270ffd07a53ab8f7491c9e6bfe01c69",
+    "recorded-evaluate_followup.py": "5ed8b303dd428099e8a98adb9db850c8b99e9d16909fd74e04e462a2efaa9615",
+    "recorded-evaluate_multiturn.py": "5e9eb7dd2b294c486f43474f8eb07e3c8ea52243f341665d384d9d4ed6c642c7",
+    "records.json": "5246f4b3a1c6310f8c01f936e87f8409cc917ca2ee3fcfbcfb534c09a36edf03",
+    "rerank-summary.json": "8448dbd2a8377988025f5a216f64eea6c652b92f3a0dfbc3da4979e83fde8a45",
+    "status.json": "fb3e2b48aaf6d661c921a75d49efc02787f7a5be94a0d23640b54d58dfc42a9c",
+    "summary.json": "9edea18abc5a7592922370e2a6598ff8c5d298a5ba7524fcc7a67ee8b450c9ea"
+  },
+  "external_inputs_sha256": {
+    "scripts/audit_pooling.py": "e0e57c91c1394f81b9658e4d1b9436f0cb6e0da183d21747cdf1a0cdc92cfe7a",
+    "scripts/evaluate_followup.py": "12e38d1035d8a0e5ae32bd15f947f00c617f7c09377f220e34434e1a1e4d8544",
+    "scripts/evaluate_multiturn.py": "87922c36c9fe40c829215d96f8a2df5e149b93b9332e850b0ba2d5fbaeb3e006",
+    "scripts/report_followup.py": "75fedc4896332cb8357f14d748193a27882abb79d7964f51e8cc9fb28ec76f8e",
+    "scripts/camara/metrics.py": "29f283ba31c51fc3c358d12817581af05fd94a4e60fc6ca91635a520677670ad",
+    "scripts/ragas_service.py": "8165766e277a6a734bd3b0a66e1a65b55d1b7ae6a2e24cf07d8cd5864648e69a",
+    "requirements-lock.txt": "7f068037a79bf3cf44343ce2f533c6d7e8ea164e7f22bd57ad811d4dba9a2190",
+    "evaluation/selected-2026-11-29-en/generation-evaluation.json": "d0cb86ea3fff40fdee3ec3e5fcef8711bed80f32e9639f20aa5906a596b566ea"
+  },
+  "excluded": [
+    "Provider-call caches",
+    "Private embeddings and query vectors",
+    "Credentials",
+    ".env.local",
+    "Human authorship declarations not actually supplied",
+    "Test relevance labels not actually supplied"
+  ]
+}

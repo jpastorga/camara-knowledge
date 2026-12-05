@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "query_id": "aligned-v2-device-swap-point_fact-01",
+      "api": "device-swap",
+      "current_version": "1.1.0",
+      "expected_version": "1.0.0",
+      "followup": "¿Y en 1.0.0?"
+    },
+    {
+      "query_id": "aligned-v2-kyc-fill-in-point_fact-03",
+      "api": "kyc-fill-in",
+      "current_version": "0.5.0",
+      "expected_version": "0.4.1",
+      "followup": "¿Y en 0.4.1?"
+    },
+    {
+      "query_id": "aligned-v2-kyc-tenure-point_fact-01",
+      "api": "kyc-tenure",
+      "current_version": "0.3.0",
+      "expected_version": "0.2.0",
+      "followup": "¿Y en 0.2.0?"
+    }
+  ],
+  "scope": "Explicit previous version with implicit API/field; oracle API filter, local exact retrieval, live preparation, reranking and non-stream generation; no database, session or HTTP chat exercise",
+  "collector_sha256": "5e9eb7dd2b294c486f43474f8eb07e3c8ea52243f341665d384d9d4ed6c642c7"
+}

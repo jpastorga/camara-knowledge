@@ -1,0 +1,667 @@
+@media (min-width: 1600px) {
+  .main-content {
+    padding-top: 50px;
+  }
+  .welcome-area {
+    padding-top: 50px;
+  }
+  .welcome-area h3 {
+    font-size: 2.1rem;
+  }
+  .suggestions {
+    margin-top: 40px;
+  }
+  .chat-layout {
+    grid-template-columns: minmax(0, 1fr) 265px;
+    gap: 36px;
+  }
+  .retrieval-sidebar {
+    padding: 23px;
+  }
+  .sidebar {
+    padding-top: 40px;
+  }
+  .app-shell {
+    grid-template-columns: 265px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1250px) {
+  .app-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding-inline: 17px;
+  }
+  .main-content {
+    padding: 32px 28px 0;
+  }
+  .topbar {
+    padding-inline: 28px;
+  }
+  .chat-layout {
+    grid-template-columns: minmax(0, 1fr) 205px;
+    gap: 18px;
+  }
+  .retrieval-sidebar {
+    padding: 17px 12px;
+  }
+  .welcome-area h3 {
+    font-size: 1.55rem;
+  }
+  .suggestions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 23px;
+  }
+  .suggestion {
+    display: grid;
+    grid-template-columns: 1fr 22px;
+    gap: 6px;
+    min-height: 80px;
+    padding: 12px;
+  }
+  .suggestion-category {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .suggestion > span:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .suggestion > svg {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+  }
+  .welcome-area {
+    padding: 24px 0;
+  }
+  .welcome-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+  }
+  .welcome-mark svg {
+    width: 27px;
+  }
+  .lab-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .api-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .login-story {
+    padding-inline: 40px;
+  }
+  .login-story-copy {
+    margin-top: 65px;
+  }
+  .login-story h1 {
+    font-size: 3rem;
+  }
+  .login-story-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+@media (max-width: 950px) {
+  .app-shell {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding-inline: 13px;
+  }
+  .brand {
+    font-size: 0.98rem;
+    gap: 8px;
+  }
+  .brand-symbol {
+    width: 35px;
+    height: 35px;
+  }
+  .brand-subtitle {
+    font-size: 0.48rem;
+    letter-spacing: 3px;
+  }
+  .sidebar-label {
+    font-size: 0.49rem;
+  }
+  .nav-item {
+    font-size: 0.75rem;
+    gap: 9px;
+    padding-inline: 10px;
+  }
+  .history .sidebar-label {
+    font-size: 0.46rem;
+  }
+  .account > div > span {
+    max-width: 85px;
+  }
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+  .retrieval-sidebar {
+    display: grid;
+    grid-template-columns: 1fr;
+    order: 0;
+  }
+  .method-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .retrieval-sidebar .pipeline-note {
+    display: none;
+  }
+  .retrieval-sidebar > .small {
+    margin-block: 10px;
+  }
+  .retrieval-sidebar .latest-retrieval {
+    margin-top: 14px;
+  }
+  .welcome-area {
+    padding-block: 28px;
+  }
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+  .main-content {
+    padding: 30px 23px 0;
+  }
+  .topbar {
+    padding-inline: 23px;
+  }
+  .topbar-badge {
+    font-size: 0.46rem;
+    letter-spacing: 0.7px;
+  }
+  .page-heading h1 {
+    font-size: 2rem;
+    letter-spacing: -1.2px;
+  }
+  .heading-icon {
+    display: none;
+  }
+  .page-heading p {
+    font-size: 0.78rem;
+  }
+  .filter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-grid .field:first-child {
+    grid-column: 1/-1;
+  }
+  .page-heading .eyebrow {
+    font-size: 0.52rem;
+  }
+  .section-title .pill {
+    font-size: 0.5rem;
+  }
+  .lab-intro p {
+    font-size: 0.72rem;
+  }
+  .lab-form-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lab-form-bottom .primary-button {
+    width: 100%;
+  }
+  .workspace-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .login-page {
+    grid-template-columns: 0.9fr 1fr;
+  }
+  .login-story {
+    padding: 35px 30px 25px;
+  }
+  .login-story h1 {
+    font-size: 2.6rem;
+  }
+  .login-story-copy > p {
+    font-size: 0.78rem;
+  }
+  .orbit-art {
+    height: 240px;
+    left: -5px;
+  }
+  .orbit-three {
+    width: 300px;
+    height: 300px;
+  }
+  .orbit-two {
+    width: 235px;
+    height: 235px;
+  }
+  .orbit-one {
+    width: 155px;
+    height: 155px;
+  }
+  .login-panel {
+    padding-inline: 30px;
+  }
+  .login-form-wrap h2 {
+    font-size: 1.7rem;
+  }
+}
+@media (max-width: 700px) {
+  .app-shell {
+    display: block;
+  }
+  .sidebar {
+    position: relative;
+    height: auto;
+    padding: 18px 20px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px 12px;
+  }
+  .sidebar > .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .history {
+    grid-column: 1/-1;
+    grid-row: 4;
+    min-width: 0;
+    margin: 0;
+    padding-block: 8px 12px;
+    border-top: 1px solid #355042;
+  }
+  .history .sidebar-label {
+    display: block;
+    margin-block-end: 8px;
+  }
+  .history ul {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .history li {
+    flex: 0 0 min(240px, 75vw);
+  }
+  .history-item {
+    min-height: 48px;
+  }
+
+  .sidebar > .sidebar-label,
+  .sidebar-bottom .external-project {
+    display: none;
+  }
+  .main-nav {
+    grid-column: 1/-1;
+    grid-row: 3;
+    display: flex;
+    margin-inline: -4px;
+    border-top: 1px solid #355042;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 3px;
+  }
+  .nav-item {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.68rem;
+    padding: 0 6px;
+    gap: 7px;
+    min-height: 44px;
+  }
+  .nav-item svg {
+    width: 16px;
+  }
+  .nav-indicator {
+    display: none;
+  }
+  .new-chat {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 0.65rem;
+    min-height: 42px;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .sidebar-bottom {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+  }
+  .account {
+    padding: 0;
+    border: 0;
+    gap: 7px;
+  }
+  .account .avatar {
+    width: 21px;
+    height: 21px;
+    font-size: 0.55rem;
+  }
+  .account > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .account strong {
+    font-size: 0.55rem;
+    color: #c0d0be;
+  }
+  .account > div > span {
+    font-size: 0.55rem;
+    max-width: 180px;
+    margin: 0;
+  }
+  .account .icon-button {
+    min-height: 30px;
+    padding: 3px 0;
+  }
+  .account .icon-button svg {
+    width: 16px;
+  }
+  .topbar {
+    height: 51px;
+    padding-inline: 22px;
+  }
+  .topbar-badge {
+    font-size: 0.4rem;
+    letter-spacing: 0.5px;
+  }
+  .breadcrumb {
+    font-size: 0.62rem;
+    gap: 7px;
+  }
+  .main-content {
+    padding: 28px 20px 0;
+  }
+  .page-heading {
+    margin-bottom: 24px;
+  }
+  .page-heading .eyebrow {
+    font-size: 0.48rem;
+    letter-spacing: 1.3px;
+    margin-bottom: 13px;
+  }
+  .page-heading h1 {
+    font-size: 1.95rem;
+    margin-bottom: 11px;
+    letter-spacing: -1.1px;
+  }
+  .page-heading p {
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+  .corpus-panel {
+    padding: 15px;
+    margin-bottom: 23px;
+  }
+  .section-overline {
+    font-size: 0.48rem;
+    letter-spacing: 0.75px;
+  }
+  .section-overline svg {
+    width: 13px;
+  }
+  .corpus-count {
+    font-size: 0.55rem;
+  }
+  .filter-grid {
+    gap: 12px;
+  }
+  .filter-grid select {
+    min-height: 48px;
+    font-size: 0.8rem;
+  }
+  .section-title h2 {
+    font-size: 0.9rem;
+  }
+  .section-title .pill {
+    font-size: 0.47rem;
+    padding: 5px;
+  }
+  .welcome-area h3 {
+    font-size: 1.65rem;
+  }
+  .welcome-area > p {
+    font-size: 0.78rem;
+  }
+  .suggestions {
+    margin-top: 25px;
+  }
+  .suggestion {
+    padding: 14px;
+    min-height: 88px;
+  }
+  .suggestion-category {
+    font-size: 0.48rem;
+  }
+  .suggestion > span:nth-child(2) {
+    font-size: 0.76rem;
+  }
+  .composer {
+    padding: 15px 14px 11px;
+  }
+  .composer textarea {
+    font-size: 1rem;
+  }
+  .composer-bottom > span {
+    font-size: 0.5rem;
+    max-width: 155px;
+  }
+  .send-button {
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 0.7rem;
+    gap: 9px;
+  }
+  .disclaimer {
+    font-size: 0.56rem;
+    margin-inline: 0;
+  }
+  .retrieval-sidebar {
+    padding: 18px;
+    margin-top: 5px;
+  }
+  .method-option {
+    padding: 9px 7px;
+    min-height: 69px;
+  }
+  .method-option label {
+    font-size: 0.72rem;
+  }
+  .method-option label span {
+    font-size: 0.58rem;
+  }
+  .method-option input {
+    width: 16px;
+    height: 16px;
+  }
+  .retrieval-sidebar .section-title h2 {
+    font-size: 0.9rem;
+  }
+  .api-grid {
+    grid-template-columns: 1fr;
+  }
+  .api-card {
+    padding: 20px;
+    min-height: 250px;
+  }
+  .catalog-view > .section-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .lab-results {
+    grid-template-columns: 1fr;
+  }
+  .method-column {
+    padding: 17px 13px;
+  }
+  .method-column-heading h3 {
+    font-size: 0.85rem;
+  }
+  .method-column .source-card h3 {
+    font-size: 0.75rem;
+  }
+  .method-column .source-api {
+    font-size: 0.6rem;
+  }
+  .method-column .source-scores {
+    font-size: 0.57rem;
+  }
+  .lab-intro {
+    gap: 12px;
+    padding-bottom: 19px;
+  }
+  .lab-intro h2 {
+    font-size: 1.07rem;
+  }
+  .lab-intro p {
+    font-size: 0.72rem;
+  }
+  .lab-intro .small-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+  }
+  .lab-intro .small-icon svg {
+    width: 19px;
+  }
+  .lab-form {
+    padding: 16px;
+  }
+  .lab-form textarea {
+    font-size: 1rem;
+  }
+  .lab-form-bottom p {
+    font-size: 0.62rem;
+  }
+  .messages {
+    max-height: 600px;
+  }
+  .message-content {
+    font-size: 0.87rem;
+  }
+  .model-label {
+    font-size: 0.37rem;
+    letter-spacing: 0.5px;
+  }
+  .message-label {
+    font-size: 0.65rem;
+  }
+  .workspace-footer {
+    margin-top: 30px;
+    padding-block: 20px;
+  }
+  .workspace-footer > span:last-child {
+    font-size: 0.51rem;
+    line-height: 1.7;
+  }
+  .login-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .login-story {
+    padding: 25px 25px 23px;
+  }
+  .login-brand {
+    font-size: 1rem;
+  }
+  .login-story-copy {
+    margin: 27px 0 0;
+  }
+  .login-story h1 {
+    font-size: 2.5rem;
+    margin: 14px 0 0;
+    letter-spacing: -1.8px;
+  }
+  .login-story h1 br {
+    display: none;
+  }
+  .login-story-copy > .eyebrow {
+    font-size: 0.48rem;
+  }
+  .login-story-copy > p,
+  .orbit-art,
+  .login-story-footer {
+    display: none;
+  }
+  .login-panel {
+    padding: 32px 25px 45px;
+    align-items: flex-start;
+    flex: 1;
+  }
+  .login-form-wrap {
+    max-width: 420px;
+  }
+  .login-form-wrap > .small-icon {
+    display: none;
+  }
+  .login-form-wrap h2 {
+    font-size: 1.75rem;
+  }
+  .login-form-wrap > .eyebrow {
+    font-size: 0.48rem;
+    margin-bottom: 12px;
+  }
+  .login-form-wrap > .muted {
+    font-size: 0.77rem;
+    max-width: none;
+    margin-bottom: 25px;
+  }
+  .login-form-wrap label {
+    font-size: 0.77rem;
+  }
+  .login-form-wrap input {
+    font-size: 1rem;
+    min-height: 52px;
+  }
+  .login-submit {
+    min-height: 52px;
+  }
+  .password-toggle {
+    height: 48px;
+    min-height: 48px;
+  }
+  .login-footnote {
+    margin-top: 22px;
+  }
+  .help-button {
+    font-size: 0.68rem;
+    line-height: 1.6;
+  }
+  .notice {
+    font-size: 0.73rem;
+  }
+  .source-card details summary {
+    min-height: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .brand-symbol,
+  .nav-item,
+  .method-option.chosen,
+  .pill,
+  .source-number {
+    border: 1px solid CanvasText;
+  }
+  .nav-item.active {
+    outline: 1px solid Highlight;
+  }
+  .status-dot,
+  .nav-indicator {
+    background: CanvasText;
+  }
+}

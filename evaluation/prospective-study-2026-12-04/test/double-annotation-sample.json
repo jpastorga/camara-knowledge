@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-12-04T20:48:11.705952+00:00",
+  "seed": 20261204,
+  "query_ids": [
+    "aligned-v2-device-swap-out_of_scope-02",
+    "aligned-v2-device-swap-point_fact-02",
+    "aligned-v2-kyc-fill-in-point_fact-02",
+    "aligned-v2-kyc-fill-in-multi_step-02",
+    "aligned-v2-kyc-match-out_of_scope-01",
+    "aligned-v2-kyc-match-point_fact-01",
+    "aligned-v2-kyc-tenure-point_fact-02",
+    "aligned-v2-kyc-tenure-version_comparison-03",
+    "aligned-v2-location-retrieval-out_of_scope-01",
+    "aligned-v2-location-retrieval-schema_structure-02",
+    "aligned-v2-location-verification-point_fact-03",
+    "aligned-v2-location-verification-schema_structure-03",
+    "aligned-v2-number-verification-out_of_scope-01",
+    "aligned-v2-number-verification-point_fact-02",
+    "aligned-v2-sim-swap-version_comparison-02",
+    "v4-replacement-110"
+  ],
+  "questions": 16,
+  "fraction_of_test": 0.2222222222222222,
+  "proposed_answerable": 12,
+  "proposed_negative": 4,
+  "sampling": "Two needs per API, labels and retrieval quality unused; selected before annotations."
+}

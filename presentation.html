@@ -1,0 +1,3664 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Defensa académica de un sistema RAG CAMARA, por Juan Pablo Astorga. Arquitectura, chunking, BM25, RRF y evaluación exploratoria verificable."
+    />
+    <title>
+      CAMARA Knowledge · Juan Pablo Astorga · NLP / Universidad de Palermo
+    </title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f3ee;
+        --ink: #172c43;
+        --muted: #52657a;
+        --blue: #2854b8;
+        --teal: #14786c;
+        --line: #d8dde5;
+        --scale: 1;
+        --stage-height: 900px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        background: #dde2e8;
+        color: var(--ink);
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      .deck:focus-visible {
+        outline: 3px solid #efb44b;
+        outline-offset: 4px;
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 3px;
+      }
+      p {
+        margin: 0 0 18px;
+        line-height: 1.4;
+      }
+      h2,
+      h3 {
+        margin: 0;
+      }
+      b,
+      strong {
+        font-weight: 680;
+      }
+      code,
+      pre {
+        font-family: Consolas, monospace;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      pre {
+        white-space: pre-wrap;
+        line-height: 1.55;
+        margin: 0;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid #c3d1e0;
+        margin: 26px 0;
+      }
+      .toolbar {
+        height: 62px;
+        padding: 0 24px;
+        background: #13273e;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-right: auto;
+      }
+      .toolbar button,
+      .toolbar select {
+        min-height: 36px;
+        border: 1px solid #526780;
+        border-radius: 7px;
+        background: #213a55;
+        color: white;
+        padding: 5px 12px;
+      }
+      .toolbar button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .toolbar select {
+        max-width: 330px;
+      }
+      .deck {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        height: var(--stage-height);
+        scrollbar-width: thin;
+        scrollbar-color: #7a8ca2 transparent;
+        touch-action: manipulation;
+      }
+      .slide {
+        position: relative;
+        display: flex;
+        flex: 0 0 100%;
+        justify-content: center;
+        align-items: center;
+        scroll-snap-align: center;
+        min-width: 0;
+      }
+      .canvas {
+        flex-shrink: 0;
+        width: 1600px;
+        height: 900px;
+        background: var(--paper);
+        padding: 54px 64px 28px;
+        display: flex;
+        flex-direction: column;
+        transform: scale(var(--scale));
+        transform-origin: center center;
+        box-shadow: 0 12px 45px #14273e18;
+      }
+      .eyebrow {
+        font-size: 19px;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        color: var(--blue);
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 51px;
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+      h2 em {
+        font-style: normal;
+        color: #7dd9c4;
+      }
+      h3 {
+        font-size: 29px;
+        line-height: 1.22;
+        margin-bottom: 14px;
+        letter-spacing: -0.02em;
+      }
+      .content {
+        font-size: 25px;
+        flex: 1;
+        min-height: 0;
+      }
+      .lead {
+        font-size: 30px;
+        line-height: 1.4;
+      }
+      .small,
+      small {
+        font-size: 21px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .label {
+        font-size: 18px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: block;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .cols {
+        display: grid;
+        gap: 34px;
+      }
+      .two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #ffffffa3;
+        padding: 26px;
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+      .item {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .item p {
+        font-size: 24px;
+        color: var(--muted);
+        margin: 8px 0 0;
+      }
+      .question {
+        background: #e4ebf8;
+        border-radius: 18px;
+        padding: 36px;
+      }
+      .question h3 {
+        font-size: 37px;
+        line-height: 1.25;
+      }
+      .callout {
+        border-left: 5px solid var(--teal);
+        background: #e5f0eb;
+        padding: 19px 23px;
+        border-radius: 0 10px 10px 0;
+        font-size: 23px;
+        line-height: 1.4;
+        margin-top: 22px;
+      }
+      .warn {
+        background: #f5ead9;
+        border-color: #ae7530;
+      }
+      .stack .callout {
+        margin-top: 0;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+        margin-top: 20px;
+        gap: 25px;
+        min-height: 40px;
+      }
+      footer > span {
+        font-size: 16px;
+        line-height: 1.3;
+        color: var(--muted);
+      }
+      footer > b {
+        font-size: 26px;
+        white-space: nowrap;
+      }
+      footer small {
+        font-size: 17px;
+        font-weight: 400;
+        margin-left: 5px;
+      }
+      .cover {
+        background: #142a43;
+        color: #f2f5fa;
+      }
+      .cover .eyebrow {
+        color: #a9bdde;
+      }
+      .cover h2 {
+        font-size: 77px;
+        margin-bottom: 24px;
+        line-height: 1.07;
+        letter-spacing: -0.045em;
+      }
+      .cover .lead {
+        color: #b9c9df;
+        font-size: 32px;
+      }
+      .author {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 28px;
+        font-size: 24px;
+      }
+      .author span {
+        font-size: 20px;
+        color: #b9c9df;
+      }
+      .cover-stats {
+        display: flex;
+        gap: 74px;
+        margin-top: 37px;
+      }
+      .cover-stats div {
+        display: flex;
+        align-items: baseline;
+        gap: 18px;
+      }
+      .cover-stats b {
+        font-size: 69px;
+        letter-spacing: -0.05em;
+        color: #83d7c3;
+      }
+      .cover-stats span {
+        max-width: 160px;
+        color: #c4d2e4;
+        font-size: 20px;
+      }
+      .objective {
+        font-size: 22px;
+        max-width: 1250px;
+        margin-top: 23px;
+        color: #c4d2e4;
+      }
+      .cover footer {
+        border-color: #41566e;
+      }
+      .cover footer * {
+        color: #afc4df;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 23px;
+      }
+      caption {
+        text-align: left;
+        font-size: 20px;
+        color: var(--muted);
+        padding-bottom: 16px;
+      }
+      th {
+        font-weight: 650;
+      }
+      thead th {
+        font-size: 18px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 2px solid #aebaca;
+        padding: 12px 14px;
+      }
+      tbody td,
+      tbody th {
+        padding: 15px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      .corpus {
+        grid-template-columns: 1.85fr 1fr;
+        gap: 28px;
+      }
+      .corpus .card {
+        padding: 25px;
+      }
+      .corpus .card p {
+        font-size: 23px;
+      }
+      .corpus table {
+        font-size: 21px;
+      }
+      .corpus thead th {
+        font-size: 16px;
+      }
+      .corpus td,
+      .corpus tbody th {
+        padding: 13px 12px;
+      }
+      .corpus tbody th {
+        white-space: nowrap;
+      }
+      .corpus td:nth-last-child(-n + 2) {
+        white-space: nowrap;
+        text-align: center;
+      }
+      .diagram {
+        display: block;
+        width: 100%;
+        max-height: 520px;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+      }
+      .ribbon {
+        display: flex;
+        gap: 28px;
+        font-size: 20px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        margin-top: 20px;
+      }
+      .ribbon span {
+        flex: 1;
+      }
+      .step {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        font-size: 24px;
+        padding: 15px 0;
+      }
+      .step > b {
+        display: grid;
+        place-items: center;
+        background: var(--blue);
+        color: white;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        font-size: 20px;
+      }
+      .stats {
+        display: flex;
+        gap: 28px;
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+        padding-top: 25px;
+      }
+      .stats div {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .stats b {
+        font-size: 38px;
+        color: var(--blue);
+      }
+      .stats span {
+        font-size: 18px;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+      .code {
+        background: #172d45;
+        color: #e4edf8;
+        border-radius: 14px;
+        padding: 28px;
+        font-size: 23px;
+      }
+      .code > small {
+        display: block;
+        font-size: 18px;
+        color: #9fb5d0;
+        margin-bottom: 22px;
+      }
+      .counts {
+        margin: 25px 0;
+        border: 0;
+        padding-top: 0;
+      }
+      .counts div {
+        border-left: 1px solid var(--line);
+        padding-left: 18px;
+      }
+      .model {
+        font-family: Consolas, monospace;
+        letter-spacing: -0.04em;
+        font-size: 40px;
+        color: var(--blue);
+        margin: 12px 0 22px;
+      }
+      .pipeline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 21px;
+        margin: 32px 0;
+      }
+      .pipeline span {
+        padding: 17px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: white;
+      }
+      .formula {
+        background: #e8edf5;
+        border: 1px solid #d3dce9;
+        border-radius: 14px;
+        padding: 26px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .formula p {
+        font-size: 22px;
+        color: var(--muted);
+        margin: 18px 0 0;
+      }
+      math {
+        font-size: 36px;
+        color: var(--ink);
+        margin: 4px auto 12px;
+        font-family: math;
+      }
+      .methods {
+        font-size: 24px;
+      }
+      .methods td,
+      .methods tbody th {
+        padding-top: 21px;
+        padding-bottom: 21px;
+      }
+      .bm-layout {
+        grid-template-columns: 1.25fr 1fr;
+        margin-top: 26px;
+        align-items: center;
+        gap: 25px;
+      }
+      .bm-layout .formula {
+        padding: 16px;
+        margin: 0;
+      }
+      .bm-layout math {
+        font-size: 30px;
+      }
+      .bm-layout .callout {
+        margin: 0;
+      }
+      .ranking-flow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+      }
+      .ranking-flow > div {
+        width: 100%;
+        padding: 23px;
+        background: #e4f0eb;
+        border: 1px solid #bed9cd;
+        border-radius: 12px;
+        text-align: center;
+      }
+      .ranking-flow div span {
+        display: block;
+        font-size: 22px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .ranking-flow b {
+        font-size: 27px;
+      }
+      .config {
+        margin: 28px 0;
+      }
+      .prompt blockquote {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.55;
+      }
+      .spaced {
+        margin-top: 25px;
+      }
+      .big-number {
+        font-size: 100px;
+        color: var(--blue);
+        letter-spacing: -0.06em;
+        margin: 10px 0 22px;
+        line-height: 1;
+      }
+      .three .card {
+        padding: 30px;
+      }
+      .split {
+        display: flex;
+        margin: 26px 0;
+        gap: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        font-size: 20px;
+      }
+      .split span {
+        padding: 15px;
+        background: #dce5f6;
+      }
+      .split span:first-child {
+        background: #2854b8;
+        color: white;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 19px;
+      }
+      .metric {
+        background: #fff9;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px 24px;
+      }
+      .metric h3 {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+      .metric math {
+        font-size: 31px;
+        height: 63px;
+        margin: 2px auto 12px;
+      }
+      .metric p {
+        font-size: 22px;
+        line-height: 1.35;
+        margin-bottom: 13px;
+      }
+      .metric > span {
+        font-size: 16px;
+        color: #536b83;
+        display: block;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      .metrics + .callout {
+        font-size: 21px;
+        margin-top: 20px;
+      }
+      .eval-caption {
+        font-size: 22px;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .quality td,
+      .quality tbody th {
+        padding: 15px 14px;
+      }
+      .numeric {
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        color: var(--blue);
+        font-size: 28px;
+      }
+      .quality tr:nth-child(4) > * {
+        border-top: 2px solid #9badc0;
+      }
+      .eval-bottom {
+        gap: 25px;
+        margin-top: 24px;
+      }
+      .eval-bottom .callout {
+        margin: 0;
+      }
+      .eval-bottom .card {
+        font-size: 23px;
+        padding: 19px 24px;
+      }
+      .eval-bottom p {
+        font-size: 22px;
+        margin: 8px 0 0;
+      }
+      .query-strip {
+        padding: 16px 21px;
+        background: #e6ebf4;
+        font-size: 23px;
+        border-radius: 8px;
+        margin-bottom: 14px;
+      }
+      .comparison td,
+      .comparison tbody th {
+        padding: 12px 14px;
+      }
+      .comparison thead th {
+        font-size: 17px;
+      }
+      .results {
+        gap: 32px;
+        margin-top: 23px;
+      }
+      .results h3 {
+        font-size: 25px;
+        margin: 0 0 5px;
+      }
+      .results svg {
+        width: 100%;
+        height: 245px;
+        display: block;
+      }
+      .results .card {
+        font-size: 23px;
+        padding: 21px;
+      }
+      .results .card p {
+        font-size: 23px;
+        margin: 9px 0 0;
+      }
+      .results .callout {
+        font-size: 22px;
+        padding: 18px 21px;
+      }
+      .footnote {
+        font-size: 17px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .conclusion {
+        display: flex;
+        gap: 23px;
+        margin-bottom: 25px;
+      }
+      .conclusion > b {
+        font-size: 34px;
+        color: var(--blue);
+        line-height: 1;
+      }
+      .conclusion h3 {
+        font-size: 28px;
+      }
+      .conclusion p {
+        font-size: 24px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .roadmap {
+        padding: 30px 34px;
+      }
+      .roadmap ol {
+        margin: 0;
+        padding-left: 26px;
+        font-size: 24px;
+        line-height: 1.4;
+      }
+      .roadmap li {
+        padding-left: 8px;
+        margin-bottom: 19px;
+      }
+      .references {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 13px 22px;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        margin-top: 15px;
+      }
+      .references a {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .speaker-notes {
+        display: none;
+      }
+      .bottom-bar {
+        height: 46px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 26px;
+        color: #344b66;
+      }
+      .hint {
+        font-size: 13px;
+      }
+      .markers {
+        display: flex;
+        gap: 3px;
+        margin-left: auto;
+      }
+      .markers button {
+        width: 25px;
+        height: 27px;
+        padding: 4px;
+        border: 0;
+        background: transparent;
+        border-radius: 5px;
+        color: #405a78;
+        font-size: 12px;
+      }
+      .markers button[aria-current="true"] {
+        border: 2px solid #2854b8;
+        background: white;
+        font-weight: 700;
+      }
+      .progress {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 4px;
+        width: 100%;
+        border: 0;
+        appearance: none;
+        background: #c7d0dc;
+      }
+      .progress::-webkit-progress-bar {
+        background: #c7d0dc;
+      }
+      .progress::-webkit-progress-value {
+        background: var(--blue);
+      }
+      .progress::-moz-progress-bar {
+        background: var(--blue);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      .notes-panel {
+        position: fixed;
+        z-index: 9;
+        right: 16px;
+        top: 75px;
+        width: min(520px, calc(100vw - 32px));
+        max-height: calc(100dvh - 135px);
+        overflow-y: auto;
+        background: white;
+        box-shadow: 0 12px 50px #14273e55;
+        border: 1px solid #bcc9d9;
+        border-radius: 12px;
+        padding: 26px;
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      .notes-panel h3 {
+        font-size: 22px;
+        padding-right: 28px;
+      }
+      .notes-panel button {
+        float: right;
+        border: 0;
+        background: #e7edf6;
+        border-radius: 6px;
+        width: 32px;
+        height: 32px;
+      }
+      .notes-panel[hidden] {
+        display: none;
+      }
+      noscript {
+        display: block;
+        padding: 12px;
+        text-align: center;
+      }
+      @media (max-width: 850px) {
+        .toolbar {
+          padding: 0 10px;
+          gap: 6px;
+        }
+        .brand {
+          display: none;
+        }
+        .toolbar select {
+          max-width: calc(100vw - 230px);
+          font-size: 12px;
+        }
+        .toolbar button {
+          padding: 6px 8px;
+          font-size: 13px;
+        }
+        .markers {
+          display: none;
+        }
+        .hint {
+          font-size: 11px;
+        }
+        .bottom-bar {
+          padding: 0 12px;
+          gap: 10px;
+        }
+        .toolbar #fullscreen {
+          font-size: 0;
+        }
+        .toolbar #fullscreen:after {
+          content: "⛶";
+          font-size: 18px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .deck {
+          scroll-behavior: smooth;
+        }
+      }
+      @media print {
+        @page {
+          size: 1600px 900px;
+          margin: 0;
+        }
+        html,
+        body {
+          width: 1600px;
+          background: white;
+          margin: 0;
+        }
+        .toolbar,
+        .bottom-bar,
+        .progress,
+        .notes-panel,
+        noscript {
+          display: none !important;
+        }
+        .deck {
+          height: auto;
+          display: block;
+          overflow: visible;
+          scroll-snap-type: none;
+        }
+        .slide {
+          display: block;
+          width: 1600px;
+          height: 900px;
+          break-after: page;
+          break-inside: avoid;
+          page-break-after: always;
+        }
+        .slide:last-child {
+          break-after: auto;
+          page-break-after: auto;
+        }
+        .canvas {
+          transform: none;
+          box-shadow: none;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        .speaker-notes {
+          display: none !important;
+        }
+      }
+
+      .metric {
+        padding: 18px 24px;
+      }
+      .metric h3 {
+        margin-bottom: 8px;
+      }
+      .metric math {
+        height: 52px;
+      }
+      .quality td,
+      .quality tbody th {
+        padding: 13px 14px;
+      }
+      .query-strip {
+        padding: 13px 21px;
+      }
+      .comparison td,
+      .comparison tbody th {
+        padding: 10px 14px;
+      }
+      .results {
+        margin-top: 18px;
+      }
+      .results .card {
+        padding: 18px;
+      }
+      .results .callout {
+        padding: 15px 21px;
+      }
+      .trace-line {
+        font-size: 21px;
+        padding: 14px 22px;
+        margin-top: 20px;
+      }
+      .config {
+        margin: 16px 0;
+      }
+      .footnote {
+        margin-bottom: 0;
+      }
+      .metric {
+        padding: 12px 24px;
+      }
+      .metric math {
+        height: auto;
+        min-height: 70px;
+        font-size: 27px;
+      }
+      .metric p {
+        font-size: 21px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+      .comparison td,
+      .comparison tbody th {
+        padding: 8px 14px;
+      }
+      @media (max-width: 850px) {
+        .toolbar select {
+          min-width: 0;
+          flex: 1;
+          width: 0;
+          max-width: none;
+        }
+        .toolbar button {
+          flex-shrink: 0;
+        }
+      }
+      .notes-panel .formula {
+        overflow-x: auto;
+      }
+      .notes-panel .metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .notes-panel h4 {
+        font-size: 18px;
+        margin: 24px 0 10px;
+        color: var(--blue);
+      }
+      .notes-panel ol {
+        padding-left: 24px;
+      }
+      .notes-panel li {
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="toolbar" aria-label="Controles de presentación">
+      <span class="brand">CAMARA / NLP 2026</span
+      ><button type="button" id="previous" aria-label="Diapositiva anterior">
+        ←</button
+      ><button type="button" id="next" aria-label="Diapositiva siguiente">
+        →</button
+      ><label class="sr-only" for="slide-select">Ir a diapositiva</label
+      ><select id="slide-select"></select
+      ><button
+        type="button"
+        id="notes-button"
+        aria-controls="notes-panel"
+        aria-expanded="false"
+        title="Notas del presentador (N)"
+      >
+        Notas</button
+      ><button
+        type="button"
+        id="fullscreen"
+        aria-label="Pantalla completa"
+        title="Pantalla completa (F)"
+      >
+        Pantalla completa</button
+      ><button type="button" id="print" title="Imprimir / guardar PDF (P)">
+        PDF
+      </button>
+    </nav>
+    <main
+      class="deck"
+      tabindex="0"
+      aria-label="Defensa académica del sistema RAG CAMARA"
+      aria-roledescription="carrusel de diapositivas"
+    >
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="1 de 15"
+        data-title="Búsqueda de información técnica&lt;br&gt;sobre APIs &lt;em&gt;CAMARA&lt;/em&gt;"
+      >
+        <article class="canvas cover">
+          <header>
+            <div class="eyebrow">
+              Universidad de Palermo · Maestría en Inteligencia Artificial
+            </div>
+            <h2>Búsqueda de información técnica<br />sobre APIs <em>CAMARA</em></h2>
+          </header>
+          <div class="content">
+            <p class="lead">
+              Diseño e implementación de un sistema RAG<br />con recuperación
+              léxica, semántica e híbrida.
+            </p>
+            <div class="author">
+              <strong>Juan Pablo Astorga</strong
+              ><span
+                >Procesamiento del Lenguaje Natural · Trabajo práctico
+                2026</span
+              >
+            </div>
+            <div class="cover-stats">
+              <div><b>8</b><span>APIs seleccionadas</span></div>
+              <div><b>41</b><span>especificaciones versionadas</span></div>
+              <div><b>589</b><span>chunks estructurados</span></div>
+            </div>
+            <p class="objective">
+              <b>Objetivo.</b> Recuperar evidencia técnica verificable y
+              estudiar el efecto de la representación documental y del ranking.
+            </p>
+          </div>
+          <footer>
+            <span
+              >Defensa académica · 15 diapositivas · exposición sugerida: 18
+              minutos</span
+            ><b>01<small>/15</small></b>
+          </footer>
+          <aside class="speaker-notes"><h3>01 · Búsqueda de información técnica sobre APIs CAMARA</h3><p><b>45 segundos.</b> Presentar una solución de recuperación para desarrolladores que consultan contratos de APIs. Entrada: pregunta técnica y filtros opcionales. Salida: chunks con puntajes, versión y fuentes; opcionalmente una respuesta citada.</p><p>Se implementaron ocho APIs, 41 combinaciones API-versión y 589 chunks. El experimento del 29 de noviembre usa 20 consultas y cuatro estrategias; los promedios corresponden a las 16 respondibles. Reranking obtuvo mejores promedios, sin demostrar superioridad general. El criterio de éxito es recuperar evidencia pertinente y compatible con la versión, con trazabilidad y métricas compartidas.</p><p>El corpus está fijado al snapshot del 25 de noviembre. La generación se evalúa aparte. Diferenciar implementación, evaluación exploratoria y resultados generales. El uso de IA y el alcance de la revisión del usuario se documentan en el informe.</p></aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="2 de 15"
+        data-title="Respuestas con respaldo"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">01 / Problema y pregunta de investigación</div>
+            <h2>Respuestas con respaldo</h2>
+          </header>
+          <div class="content">
+            <div class="cols two">
+              <div>
+                <p class="lead">
+                  CAMARA distribuye una capacidad entre operaciones, modelos y
+                  versiones.
+                </p>
+                <div class="item">
+                  <b>Ambigüedad de dominio</b>
+                  <p>
+                    Cambiar una SIM y cambiar de dispositivo son eventos
+                    distintos.
+                  </p>
+                </div>
+                <div class="item">
+                  <b>Precisión contractual</b>
+                  <p>
+                    Un parámetro, una unidad o una versión incorrectos pueden
+                    causar fallos de integración.
+                  </p>
+                </div>
+                <div class="item">
+                  <b>Límite de un LLM aislado</b>
+                  <p>
+                    Sin documentación, el modelo puede responder sin respaldo.
+                  </p>
+                </div>
+              </div>
+              <div class="question">
+                <span class="label">Pregunta de investigación</span>
+                <h3>
+                  ¿Qué aporta combinar búsqueda léxica y semántica?
+                </h3>
+                <p>
+                  <b>Hipótesis:</b> BM25 + embeddings puede aprovechar señales
+                  complementarias.
+                </p>
+                <hr />
+                <p>
+                  <b>RAG:</b> Buscar documentación y responder con fuentes.
+                </p>
+                <p>
+                  <b>¿Qué evaluamos?</b> La calidad de la búsqueda y de las respuestas.
+                </p>
+              </div>
+            </div>
+          </div>
+          <footer>
+            <span
+              >Fuentes: propuesta de investigación · diagnóstico SIM Swap ·
+              Lewis et al. (NeurIPS 2020)</span
+            ><b>02<small>/15</small></b>
+          </footer>
+          <aside class="speaker-notes">
+            <h3>02 · Respuestas con respaldo</h3>
+            <p>
+              <b>1 minuto.</b> CAMARA publica contratos de capacidades de redes
+              de telecomunicaciones. El asistente consulta documentación; no
+              ejecuta APIs de operadoras. El caso motivador fue una pregunta
+              sobre cambio de SIM cuya respuesta se centró en Device Swap. La
+              depuración identificó filtros y problemas de representación: no
+              atribuir todo al generador.
+            </p>
+            <p>
+              Lewis et al. (2020) estudian la combinación de memoria documental
+              externa y generación. Nuestro proyecto aplica el principio
+              mediante recuperación y prompting; no reproduce el entrenamiento
+              conjunto del artículo original. Las citas permiten auditar, pero
+              no certifican por sí mismas respaldo de las afirmaciones.
+            </p>
+            <p>
+              No hay una comparación controlada con un LLM sin RAG. La
+              complementariedad léxico-semántica es una hipótesis, no un
+              resultado establecido.
+              <a href="https://arxiv.org/abs/2005.11401"
+                >Lewis et al., 2020, RAG</a
+              >.
+            </p>
+            <h4>Cómo se manifestó el problema en los resultados</h4>
+            <p>
+              La consulta evaluada exige una versión exacta. Sin filtros, los
+              buscadores pueden encontrar chunks semánticamente cercanos de
+              otra versión o de otra API. En la medición, el primer resultado
+              BM25 pertenecía a KYC Fill-in y la búsqueda semántica encontró el
+              primer chunk relevante de SIM Swap 2.2.0 recién sexto. La
+              similitud temática no garantiza cumplimiento contractual.
+            </p>
+            <p>
+              Explicación oral: «Resolver la intención y respetar la versión son
+              dos requisitos diferentes. Por eso evaluamos evidencia concreta y
+              no solo que aparezca el nombre de la API».
+            </p>
+          </aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="3 de 15"
+        data-title="El corpus seleccionado"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">02 / Fuentes y alcance</div>
+            <h2>El corpus seleccionado</h2>
+          </header>
+          <div class="content">
+            <div class="cols corpus">
+              <div>
+                <table>
+                  <caption>
+                    41 documentos OpenAPI
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>API</th>
+                      <th>Propósito</th>
+                      <th>Versiones</th>
+                      <th>Versión máxima</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>SIM Swap</th>
+                      <td>Cambio de SIM asociado a una línea.</td>
+                      <td>5</td>
+                      <td><code>2.2.0</code></td>
+                    </tr>
+                    <tr>
+                      <th>Device Swap</th>
+                      <td>Cambio de asociación dispositivo–línea.</td>
+                      <td>4</td>
+                      <td><code>1.1.0</code></td>
+                    </tr>
+                    <tr>
+                      <th>KYC Match</th>
+                      <td>Contraste con datos del operador.</td>
+                      <td>6</td>
+                      <td><code>1.0.0</code></td>
+                    </tr>
+                    <tr>
+                      <th>KYC Fill-in</th>
+                      <td>Datos para completar un registro.</td>
+                      <td>7</td>
+                      <td><code>0.5.0</code></td>
+                    </tr>
+                    <tr>
+                      <th>KYC Tenure</th>
+                      <td>Antigüedad continua de la suscripción.</td>
+                      <td>3</td>
+                      <td><code>0.3.0</code></td>
+                    </tr>
+                    <tr>
+                      <th>Location Retrieval</th>
+                      <td>Obtención del área de localización.</td>
+                      <td>5</td>
+                      <td><code>1.0.0</code></td>
+                    </tr>
+                    <tr>
+                      <th>Location Verification</th>
+                      <td>Verificación de ubicación en un área.</td>
+                      <td>6</td>
+                      <td><code>3.1.0</code></td>
+                    </tr>
+                    <tr>
+                      <th>Number Verification</th>
+                      <td>Verificación o recuperación del número.</td>
+                      <td>5</td>
+                      <td><code>2.1.1</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="stack">
+                <div class="card">
+                  <span class="label">Selección</span>
+                  <h3>Documentación pública y estable</h3>
+                  <p>
+                    Repositorios oficiales · Apache-2.0 · versiones estables.
+                  </p>
+                </div>
+                <div class="card">
+                  <span class="label">Trazabilidad</span>
+                  <p>Versión y enlace al documento original.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer>
+            <span
+              >Fuentes: corpus/selected-manifest.json · selected-versions.json ·
+              especificaciones fijadas por SHA</span
+            ><b>03<small>/15</small></b>
+          </footer>
+          <aside class="speaker-notes">
+            <h3>03 · El corpus seleccionado</h3>
+            <p>
+              <b>1 minuto y 15 segundos.</b> Son 41 contratos API-versión, no 41
+              APIs distintas. Las cantidades suman 41. La versión mayor incluida
+              no necesariamente coincide con el último release existente en
+              Internet.
+            </p>
+            <p>
+              La política de estabilidad implementada exige versión numérica sin
+              sufijos de prerelease y banderas experimental/prerelease
+              desactivadas. Por eso incluye releases 0.x sin marca experimental;
+              estable aquí no significa major mayor o igual a uno. La licencia
+              registrada es Apache-2.0.
+            </p>
+            <p>
+              La selección cubre fraude, identidad y localización. KYC Tenure se
+              refiere a la continuidad de la suscripción y su identificador, no
+              simplemente a la edad de la cuenta. Algunos repositorios cambiaron
+              de nombre: el catálogo preserva aliases y releases históricos.
+            </p>
+            <p>
+              Existe un manifiesto global histórico de 735 documentos, pero no
+              es el corpus activo de la presentación. Fuentes:
+              corpus/selected-manifest.json, selected-versions.json y sus cachés
+              oficiales.
+              <a href="https://github.com/camaraproject">CAMARA Project</a>.
+            </p>
+            <h4>Control del diagnóstico histórico de SIM Swap</h4>
+            <p>
+              En el diagnóstico histórico, los cuatro métodos utilizaron el
+              mismo snapshot y una sola pregunta. La condición sin filtros buscó
+              entre los 589 chunks sin
+              filtrar API o versión; solo se consideró relevante evidencia de
+              SIM Swap 2.2.0. Como control, se repitió la búsqueda filtrando esa
+              API y versión: quedaron 18 candidatos y todos alcanzaron Recall@5
+              = 1.
+            </p>
+            <p>
+              El nombre de la versión dentro de la pregunta es texto para el
+              buscador; no activa el filtro estructurado de la interfaz. Las
+              cifras de un experimento filtrado y uno sin filtros no deben
+              mezclarse.
+            </p>
+          <h4>Procedencia técnica</h4><p>La trazabilidad conserva release, SHA del commit, ruta, hash y URL inmutable por documento. El parser también soporta Markdown, pero ese formato no integra el snapshot actual. El diagnóstico histórico de una pregunta y su control filtrado son antecedentes; la comparación histórica del 29 de noviembre usó 20 consultas, con promedios sobre las 16 respondibles. La diapositiva 14 presenta el dev prospectivo de 32 respondibles con fallback.</p></aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="4 de 15"
+        data-title="Preparación y búsqueda"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">03 / Arquitectura</div>
+            <h2>Preparación y búsqueda</h2>
+          </header>
+          <div class="content"><div class="cols two">
+<div class="card"><span class="label">1 / Preparar la documentación</span><h3>Construir el corpus</h3><div class="pipeline"><span>Documentos</span><b>→</b><span>Chunks</span><b>→</b><span>Vectores</span></div><p>Leer las especificaciones, dividirlas y guardar cada chunk con su fuente.</p></div>
+<div class="card"><span class="label">2 / Buscar y responder</span><h3>Atender una consulta</h3><div class="pipeline"><span>Pregunta</span><b>→</b><span>Búsqueda</span><b>→</b><span>Respuesta</span></div><p>Recuperar chunks, ordenarlos y generar una respuesta con citas.</p></div>
+</div></div>
+<footer>
+            <span
+              >Evidencia: scope_corpus.py · retrieval.ts · providers.ts ·
+              api/evaluate/route.ts · package-lock.json</span
+            ><b>04<small>/15</small></b>
+          </footer>
+          <aside class="speaker-notes">
+            <h3>04 · Preparación y búsqueda</h3>
+            <p>
+              <b>1 minuto y 20 segundos.</b> Ingesta y consulta tienen ciclos de
+              vida distintos. La ingesta comprueba hashes, resuelve referencias,
+              calcula embeddings en lotes de 32 y construye postings. COPY y una
+              transacción publican el snapshot completo; la caché reutiliza
+              embeddings idénticos.
+            </p>
+            <p>
+              Next.js media entre navegador y proveedores. Verifica sesión,
+              membresía y cuota; Supabase aplica RLS. La recuperación combina
+              BM25 y similitud coseno en paralelo. OpenCode prepara la consulta,
+              reordena y genera. OpenAI calcula también el embedding de la
+              consulta online; el diagrama agrupa ese acceso con el proveedor de
+              embeddings.
+            </p>
+            <p>
+              FastAPI es local para la evaluación; no se despliega
+              automáticamente con Vercel. Si se eligen ambos motores reciben una
+              sola respuesta generada y los mismos chunks. El código actual no
+              usa FAISS, Sentence Transformers, Ollama ni Cohere: son
+              alternativas de documentos históricos. Las versiones web provienen
+              de package-lock.json.
+            </p>
+            <h4>Dónde se hicieron las mejoras y las mediciones</h4>
+            <p>
+              La corrección de chunks se realizó en la ingesta Python, antes de
+              crear embeddings y postings. Cambió la evidencia disponible para
+              los cuatro métodos por igual; no fue un ajuste exclusivo del
+              reranker. Cada transformación de ingesta tiene versión y produjo
+              un snapshot nuevo.
+            </p>
+            <p>
+              El experimento histórico de 20 consultas utilizó el recolector Python
+              scripts.camara.retrieval.retrieve_all y los RPC reales de Supabase,
+              con embeddings OpenAI y reranking OpenCode. La tabla de la
+              diapositiva 14 suma las etapas de recuperación medidas
+              secuencialmente; se procesaron dos consultas concurrentes. Esos
+              tiempos excluyen resolución de snapshot, navegador, autenticación
+              y generación. La web, en cambio, ejecuta BM25 y búsqueda densa en
+              paralelo: su tiempo de pared no es directamente comparable.
+            </p>
+          <h4>Componentes y versiones</h4><p>Web: Next.js 16.4.6, React 19.3.1 y TypeScript 5.9.3. Ingesta Python con PyYAML y psycopg. PostgreSQL conserva chunks, metadatos, postings y estadísticas BM25; pgvector almacena embeddings e índice HNSW. Supabase Auth, RLS y cuotas controlan acceso. Next.js orquesta RPC, reranking y streaming SSE. El servicio FastAPI local ejecuta RAGAS y DeepEval. La consulta online también calcula un embedding en OpenAI.</p><h4>Implementación publicada y pruebas</h4><p>El código publicado separa catálogo, chat/historial y comparación en hooks y componentes. Los contratos de tokenización, RRF y texto del reranker comparten configuración y pruebas de paridad. La persistencia de respuestas usa una RPC exclusiva del servidor que verifica propietario e invitación; los clientes no pueden insertar assistant ni actualizar mensajes. Las migraciones están versionadas: su publicación no demuestra su aplicación a una instancia remota.</p><p>Verificación de software antes de publicar: 103 tests TypeScript, 65 tests Python de producto y 22 tests de navegador; además, 19 tests de investigación y recálculo de 320 pares consulta–método para la publicación de evidencia. Estas pruebas no son nuevas consultas del benchmark.</p></aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="5 de 15"
+        data-title="De documentos a chunks"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">04 / Preparación de la documentación</div>
+            <h2>De documentos a chunks</h2>
+          </header>
+          <div class="content">
+            <div class="cols two">
+              <div>
+                <div class="step"><b>1</b><span>Incorporar las definiciones referenciadas.</span></div>
+                <div class="step"><b>2</b><span>Separar descripción, entrada y respuestas.</span></div>
+                <div class="step"><b>3</b><span>Dividir bloques grandes conservando campos y restricciones.</span></div>
+                <div class="step"><b>4</b><span>Evitar duplicar definiciones ya incluidas.</span></div>
+              </div>
+              <div>
+                <div class="code">
+                  <small>SIM Swap 2.2.0 · POST /check</small>
+                  <pre>
+Descripción     Qué hace y cómo se autoriza
+Entrada         phoneNumber y maxAge
+Respuesta 200   swapped: boolean
+Errores         Una sección por código HTTP</pre>
+                </div>
+                <div class="stats">
+                  <div><b>589</b><span>chunks</span></div>
+                  <div><b>6.000</b><span>caracteres por chunk, como máximo</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="callout">
+              Cada chunk conserva su API, versión, sección y enlace a la fuente.
+            </div>
+          </div>
+          <footer><span><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/scripts/camara/structured_chunks.py">Chunking estructural</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/rag-pipeline-2026-12-03/README.md">Comparación de tamaños y límites</a></span><b>05<small>/15</small></b></footer>
+          <aside class="speaker-notes">
+            <h3>05 · De documentos a chunks</h3>
+            <h4>Guion breve para explicar la mejora</h4>
+            <p>
+              <b>1 minuto y 20 segundos.</b> «Convertimos cada especificación
+              en chunks que el buscador puede recuperar por separado.
+              Incorporamos las definiciones referenciadas y separamos qué hace
+              la operación, qué recibe y qué devuelve. Si una sección es grande,
+              la dividimos conservando campos y restricciones. Evitamos duplicar
+              definiciones ya incluidas y mantenemos la procedencia de cada
+              chunk. El corpus resultante tiene 589 chunks, de hasta 6000
+              caracteres. No usamos un LLM para decidir los cortes».
+            </p>
+            <h4>Diagnóstico del problema original</h4>
+            <p>
+              Se indexaba la operación con modelos expandidos y también los
+              mismos schemas por separado. Los fragmentos breves duplicados
+              podían ocupar los primeros puestos y dejar fuera la explicación
+              del endpoint. Los bloques grandes se cortaban por longitud sobre
+              YAML serializado, con hasta 200 caracteres de overlap; esos cortes
+              podían dividir estructuras. El resolvedor de referencias tenía
+              además un límite de profundidad de 14 que recortaba partes válidas
+              de modelos de ubicación, incluidas restricciones required.
+            </p>
+            <h4>Qué se cambió, paso por paso</h4>
+            <ol>
+              <li>
+                <b>Resolver referencias:</b> expandir $ref locales y a otros
+                archivos del repositorio, detectar ciclos y conservar
+                referencias no resolubles. Se elevó el límite de profundidad a
+                64 para cubrir los modelos anidados observados.
+              </li>
+              <li>
+                <b>Deduplicar evidencia:</b> omitir como chunk independiente un
+                schema solo cuando ya quedó expandido completamente dentro de
+                una operación. Se conservaron los no referenciados, cíclicos o
+                incompletamente resueltos.
+              </li>
+              <li>
+                <b>Separar por función:</b> producir overview de operación,
+                requestBody y una sección por cada código de response. Evitar
+                mezclar éxito con errores o entrada con salida en un mismo
+                bloque.
+              </li>
+              <li>
+                <b>Acotar sin cortar el YAML:</b> agrupar campos completos hasta
+                6000 caracteres; si no caben, descender por objetos o elementos
+                de listas. Repetir contexto y restricciones cercanas cuando
+                caben, conservando las originales como evidencia. Un texto
+                individual demasiado largo se continúa en text_part numeradas;
+                en el corpus activo no fue necesario.
+              </li>
+              <li>
+                <b>Conservar procedencia:</b> incluir API, versión, kind y
+                section_path; en operaciones, método, ruta y operationId. Cada
+                registro conserva URL al SHA fuente. No hay overlap fijo entre
+                chunks OpenAPI.
+              </li>
+              <li>
+                <b>Reindexar de forma versionada:</b> cambiar PIPELINE_VERSION a
+                structural-openai-v4-semantic-sections, regenerar embeddings y
+                postings afectados y publicar un snapshot completo en una
+                transacción. El anterior queda disponible para comparación.
+              </li>
+            </ol>
+            <h4>Ejemplo concreto</h4>
+            <p>
+              SIM Swap 2.2.0, POST /check, genera un overview que explica la
+              comprobación, un request que define maxAge en horas y una
+              respuesta 200 que define swapped. La consulta de las últimas 24
+              horas requiere unir evidencia del request y de la respuesta. El
+              metadato de endpoint se conserva aunque el chunk solo contenga
+              una de esas secciones.
+            </p>
+            <h4>Evolución y verificación</h4>
+            <p>
+              Los tres snapshots tienen las mismas 8 APIs y 41 versiones:
+              original v2, 578 chunks; operaciones v3, 322; secciones v4, 589.
+              v3 eliminó duplicados y v4 separó unidades más específicas y
+              amplió la resolución de modelos. El aumento final es granularidad,
+              no incorporación de nuevas APIs.
+            </p>
+            <p>En v4 hay 55 overview, 71 request, 413 response y 50 schema. Se verificó YAML válido, máximo de 6000 caracteres y conservación de campos de las operaciones de las 41 especificaciones. Mediana de 1420 caracteres, media de 1701 y máximo de 5985. La suite de producto registrada en esa etapa pasó 65 tests Python, con referencias, restricciones, límites y reconstrucción de textos largos. Los 55 tests mencionados en la auditoría anterior correspondían a esa etapa histórica.</p>
+            <p>
+              El parser Markdown histórico mantiene hasta 200 caracteres de
+              overlap para bloques largos; el snapshot activo contiene OpenAPI y
+              usa la nueva estrategia. La auditoría no certifica toda extensión
+              ni todo archivo externo de los repositorios.
+            </p>
+            <h4>Límite de la conclusión</h4>
+            <p>La corrección histórica cambió conjuntamente deduplicación, referencias y segmentación; no permite atribuirle una mejora causal a un solo factor. El estudio posterior de tamaños sí compara subdivisiones estructurales de las unidades actuales, manteniendo las consultas y la configuración de recuperación. Esa comparación tiene sus propios límites y juicios asistidos.</p>
+          <h4>Comparación posterior: 1500, 3000 y 6000 caracteres</h4><p>Con las mismas 16 consultas respondibles en inglés, BM25 k1=1,5/b=0,75, 768 dimensiones y RRF=60, se obtuvieron 1163, 763 y 589 chunks. nDCG@10 de híbrida: 0,5767 / 0,6309 / 0,6304; faithfulness de tres respuestas híbridas: 0,9333 / 0,9333 / 1,0000. El salto entre 3000 y 6000 en nDCG es solo 0,000521. Esto respalda conservar 6000 como candidato del pipeline híbrido, sin declarar un óptimo universal.</p><p>Se subdividieron los chunks existentes; no se reingestaron documentos agrupándolos de cero. Para hijos de chunks positivos se generaron juicios asistidos limitados por el grado del padre; no son anotaciones humanas independientes. Cambiar la granularidad también cambia el ideal de nDCG. La generación cubre solo s02, s03 y s07 y no se repitió reranking para cada tamaño.</p><p><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/rag-pipeline-2026-12-03/chunk-size-summary.csv">Tabla publicada de tamaños, recuperación y faithfulness</a>.</p></aside>
+        </article>
+      </section>
+      <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 15" data-title="De texto a vectores">
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">05 / Embeddings e indexación</div>
+            <h2>De texto a vectores</h2>
+          </header>
+          <div class="content"><div class="cols two"><div><div class="model">text-embedding-3-small</div><p class="lead">OpenAI · <b>768 valores por vector</b></p><div class="code"><small>Representar los textos</small><pre>Título + contenido del chunk → Vector
+Texto de la consulta         → Vector</pre></div></div><div class="stack"><div class="card"><h3>Comparar por similitud</h3><p>La similitud coseno ordena los chunks por cercanía con la consulta.</p></div><div class="card"><h3>589 chunks en PostgreSQL</h3><p>Vectores, textos y metadatos permanecen junto a sus fuentes.</p></div></div></div><div class="callout"><b>Exacta frente a aproximada:</b> en los 59 casos SQL medidos, la función eligió búsqueda exacta. Forzar HNSW con ef=40 perdió vecinos.</div></div>
+<footer><span><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/ir-understanding-2026-12-03/README.md">Medición HNSW y búsqueda exacta</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/rag-pipeline-2026-12-03/dimension-summary.csv">768 frente a 1536</a></span><b>06<small>/15</small></b></footer>
+          <aside class="speaker-notes">
+            <h3>06 · De texto a vectores</h3>
+            <h4>Guion breve</h4>
+            <p><b>1 minuto.</b> «Un embedding representa el texto mediante números. Usamos el mismo modelo para chunks y consultas, de modo que podamos compararlos en el mismo espacio. Cada vector tiene 768 valores. Para los chunks enviamos título y contenido; para la consulta, el texto de búsqueda. Ordenamos los resultados por similitud coseno y conservamos los textos y las fuentes en PostgreSQL con pgvector».</p>
+            <h4>Qué significa normalización L2</h4>
+            <p>Ajustamos la escala de los vectores sin cambiar su dirección. Para un vector no nulo, dividimos cada componente por su longitud: norma L2 = raíz de la suma de los cuadrados de sus componentes. El resultado tiene longitud 1.</p>
+            <p>Ejemplo didáctico, no un embedding real: [3, 4] tiene longitud raíz(3² + 4²) = 5. Al dividir por 5 queda [0,6; 0,8], cuya longitud es 1. El código comprueba componentes finitos y norma no nula antes de normalizar.</p>
+            <p>Como la similitud coseno ya divide por las longitudes, normalizar ambos vectores no cambia esa similitud, salvo pequeñas diferencias numéricas. Con vectores de longitud 1, el coseno coincide con su producto escalar. No se presenta la normalización como una mejora de calidad medida.</p>
+            <h4>Cómo se calcula la similitud</h4>
+            <p>sim(q,d) = [e(q) · e(d)] / [‖e(q)‖ × ‖e(d)‖]. El rango matemático es de −1 a 1. Un valor mayor indica mayor cercanía vectorial; no expresa probabilidad de que el chunk responda correctamente ni de que respete la versión solicitada.</p>
+            <p>El SQL devuelve 1 menos la distancia coseno de pgvector y ordena por esa distancia. El código rechaza snapshots cuyo modelo o dimensión no coincidan con la configuración de consulta.</p>
+            <h4>Almacenamiento e índice</h4>
+            <p>Los vectores se guardan como vector(768), junto al texto y sus metadatos. Existe un índice HNSW con vector_cosine_ops. En el estudio SQL de solo lectura, el cuerpo de ck_search_dense eligió filtrado por metadatos y ordenación exacta en los 59 casos y coincidió con la referencia exacta. No se verificó el plan interno de cada petición HTTP autenticada; el plan puede cambiar con permisos, volumen y estadísticas.</p>
+            <p>Usamos la base existente para mantener filtros, recuperación y permisos juntos y evitar sincronizar otro almacén vectorial. Es una decisión de implementación, no una superioridad demostrada frente a otras arquitecturas.</p>
+            <h4>Qué se midió y qué queda abierto</h4>
+            <p>Se compararon posteriormente 768 y 1536 dimensiones a partir de los mismos embeddings nuevos de 1536 y normalización L2 en cada variante. nDCG@10 semántico: 0,4975 frente a 0,4726; híbrido: 0,6304 frente a 0,6099. 1536 duplica las coordenadas y no mejoró nDCG en esta muestra; otras métricas cambian, por ejemplo Recall@5 híbrido sube con 1536. La aplicación solicita dimensions=768 al proveedor; no recorta un vector recibido. No se declara superioridad universal ni reducción del costo por tokens.</p>
+            <p>Al mejorar los chunks se mantuvieron modelo, dimensiones, normalización y similitud coseno. Los cambios de recuperación no demuestran una mejora del modelo de embeddings ni del índice.</p>
+            <p>Ejemplo s07 del conjunto histórico de 20 consultas: al pedir emailMatchScore de KYC Match 1.0.0, la búsqueda semántica priorizó otras versiones y ubicó la definición correcta séptima. Esto ilustra que cercanía de significado y compatibilidad de versión son criterios diferentes.</p>
+            <p>Documentación: <a href="https://developers.openai.com/api/docs/guides/embeddings">OpenAI, embeddings</a>. Implementación y resultados: src/lib/providers.ts, scripts/camara/retrieval.py, migración ck_search_dense y evaluation/selected-2026-11-29/rankings.json.</p>
+          <h4>HNSW: qué se midió</h4><p>pgvector 0.8.2; ef_search=40 e iterative_scan=off. El índice abarcaba 1489 chunks de tres snapshots; el snapshot estudiado tenía 589. Se midieron 20 casos con snapshot, 19 con API y 20 con API+versión, usando embeddings congelados y transacciones REPEATABLE READ READ ONLY. Los ajustes fueron SET LOCAL y no persistieron.</p><p>Recall ANN@50 compara la intersección de vecinos aproximados y exactos, dividiendo por min(50, chunks elegibles). Es fidelidad del índice, no Recall de relevancia frente a qrels. Al forzar HNSW con ef=40 fue 0,5510 / 0,5874 / 0,4396 para snapshot / API / API+versión. Con ef=100 e iterative_scan=strict_order fue 0,9850 / 1,0000 / 1,0000. Completar 50 resultados u ordenarlos estrictamente no convierte ANN en búsqueda exacta.</p><p>Se justifica conservar la búsqueda exacta para el corpus filtrado actual. La función publicada no fuerza permanentemente ese plan ni modifica ef_search; hay que repetir la comparación al crecer los datos. Las medianas del cuerpo SQL fueron 4,7835 ms / 0,791 ms / 0,2115 ms, una ejecución por caso con carga y calentamiento no controlados. No son latencias web ni una comparación estadística de rendimiento.</p><p><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/ir-understanding-2026-12-03/ann-summary.csv">Resumen ANN</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/ir-understanding-2026-12-03/live-function-plans.json">Planes de la función real</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/rag-pipeline-2026-12-03/dimension-summary.csv">Comparación de dimensiones</a>.</p></aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="7 de 15"
+        data-title="Cuatro estrategias de búsqueda"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">06 / Recuperación de información</div>
+            <h2>Cuatro estrategias de búsqueda</h2>
+          </header>
+          <div class="content"><div class="cols two"><div><table class="comparison"><caption>Cuatro formas de ordenar</caption><thead><tr><th scope="col">Método</th><th scope="col">Señal</th></tr></thead><tbody><tr><th scope="row">BM25</th><td>Términos e identificadores</td></tr><tr><th scope="row">Semántica</th><td>Similitud vectorial</td></tr><tr><th scope="row">Híbrida</th><td>Posiciones de ambos rankings</td></tr><tr><th scope="row">Híbrida + reranking</th><td>Relectura de candidatos</td></tr></tbody></table></div><div><table class="comparison"><caption>BM25 · ablación histórica</caption><thead><tr><th scope="col">Variante</th><th scope="col">nDCG@10</th></tr></thead><tbody><tr><th scope="row">Original</th><td>0,5797</td></tr><tr><th scope="row">Original + stopwords</th><td>0,5329</td></tr><tr><th scope="row">Completo y partes</th><td>0,5359</td></tr><tr><th scope="row">Completo y partes + stemming</th><td>0,5910</td></tr></tbody></table><p class="small">Histórico: inglés · 16 respondibles · k1=1,5 y b=0,75 fijos.</p></div></div><div class="callout"><code>phoneNumber → phonenumber + phone + number</code><br />La expansión sola no mejoró el promedio. La variante ampliada sigue siendo experimental.</div></div>
+<footer><span><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/src/lib/bm25-query.ts">Tokenizador implementado</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/ir-understanding-2026-12-03/tokenization-summary.csv">Variantes medidas por separado</a></span><b>07<small>/15</small></b></footer>
+          <aside class="speaker-notes">
+            <h3>07 · Cuatro estrategias de búsqueda</h3>
+            <p><b>1 minuto y 20 segundos.</b> La aplicación conserva el tokenizador ASCII en minúsculas [a-z0-9_]+: phoneNumber se convierte en phonenumber y check_sim_swap permanece completo. No separa identificadores ni aplica stemming. Sí existe un flag de stopwords para la consulta BM25, apagado por defecto; utiliza una lista conservadora de once palabras. Los identificadores exactos siguen siendo útiles, pero «phone number» no coincide léxicamente con phoneNumber.</p>
+            <p>
+              En la fórmula tf es frecuencia del término en el chunk, |d| su
+              longitud, avgdl la media, k1 la saturación y b la normalización de
+              longitud. IDF(t)=ln(1+(N−df+0,5)/(df+0,5)). Los términos de
+              consulta se deduplican. N y df se calculan por snapshot; los
+              filtros seleccionan por API y versión.
+            </p>
+            <p>
+              La búsqueda semántica puede confundir SIM Swap y Device Swap
+              porque representan conceptos relacionados. Híbrida y rerank buscan
+              mejorar selección, pero deben compararse con iguales consultas,
+              filtros y juicios. En la web las búsquedas corren en paralelo; el
+              recolector offline mide sus etapas secuencialmente.
+              <a href="https://doi.org/10.1561/1500000019"
+                >Robertson y Zaragoza, 2009</a
+              >.
+            </p>
+            <h4>Lectura por método del diagnóstico previo</h4>
+            <p>
+              <b>BM25:</b> encontró primero un chunk ajeno de KYC y el overview
+              pertinente en posición 2; recuperó 1 de los 3 relevantes en el top
+              5. <b>Semántica:</b> el primer relevante apareció en posición 6 y
+              quedó fuera de Recall@5. <b>Híbrida:</b> situó el overview
+              pertinente cuarto y una respuesta directa octava.
+              <b>Híbrida + reranking:</b> llevó los tres relevantes a las
+              primeras tres posiciones.
+            </p>
+            <p>
+              Los puntajes de BM25, coseno, RRF y rerank tienen escalas
+              diferentes. Las métricas se calculan a partir de la relevancia y
+              posición, no comparando directamente esos scores. Los grados
+              de ese diagnóstico histórico eran provisionales de IA.
+            </p>
+            <h4>Cómo interpretar los puntajes del laboratorio</h4>
+            <p>
+              <b>BM25:</b> puntaje no negativo, sin máximo universal ni umbral
+              fijo de corrección. Depende de las coincidencias, la frecuencia y
+              rareza de los términos y la longitud del chunk. Un valor como
+              21,2344 solo sirve para compararlo con otros resultados de la misma
+              consulta y corpus; no significa 21 % de acierto.
+            </p>
+            <p>
+              <b>Semántica:</b> similitud coseno entre −1 y 1. Cuanto más cerca
+              de 1, mayor similitud entre consulta y chunk. No indica la
+              probabilidad de que la respuesta sea correcta.
+            </p>
+            <p>
+              <b>Híbrida:</b> suma los aportes RRF de BM25 y semántica:
+              <code>1 / (60 + posición)</code> por ranking. Con dos listas, el
+              máximo es <code>2 / 61 ≈ 0,03279</code>, cuando el chunk aparece
+              primero en ambas. Si aparece en una sola, recibe un solo aporte.
+              No es un porcentaje ni una similitud coseno.
+            </p>
+            <p>
+              <b>Híbrida + reranking:</b> el modelo elige el orden final y la
+              aplicación asigna <code>1 / posición</code>: 1; 0,5; 0,333; …;
+              0,1 para los diez puestos. El primero siempre recibe 1, aunque
+              pueda ser irrelevante. Es un puntaje derivado de la posición, no
+              confianza del modelo.
+            </p>
+            <p>
+              <b>Comparación entre estrategias:</b> los puntajes brutos tienen
+              escalas distintas. Recall@5, MRR@10 y nDCG@10 evalúan los rankings
+              contra los mismos juicios de relevancia y permiten compararlos.
+            </p>
+          <h4>Fórmula y parámetros de BM25</h4><div class="formula">
+                <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+                  ><mrow
+                    ><mi>BM25</mi><mo>=</mo
+                    ><munder
+                      ><mo>∑</mo
+                      ><mrow><mi>t</mi><mo>∈</mo><mi>q</mi></mrow></munder
+                    ><mi>IDF</mi><mo>(</mo><mi>t</mi><mo>)</mo
+                    ><mfrac
+                      ><mrow
+                        ><mi>tf</mi><mo>·</mo><mo>(</mo
+                        ><msub><mi>k</mi><mn>1</mn></msub
+                        ><mo>+</mo><mn>1</mn><mo>)</mo></mrow
+                      ><mrow
+                        ><mi>tf</mi><mo>+</mo><msub><mi>k</mi><mn>1</mn></msub
+                        ><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>b</mi
+                        ><mo>+</mo><mi>b</mi><mo>·</mo
+                        ><mfrac
+                          ><mrow><mo>|</mo><mi>d</mi><mo>|</mo></mrow
+                          ><mi>avgdl</mi></mfrac
+                        ><mo>)</mo></mrow
+                      ></mfrac
+                    ></mrow
+                  ></math
+                >
+                <p><b>k₁ = 1,5 · b = 0,75</b> · TF, DF y longitud por chunk</p>
+              </div><p>Ejemplo de consulta: «¿Cómo puedo saber si un dispositivo cambió la SIM card?». BM25 encuentra términos como SIM y card; la búsqueda semántica agrega comparación por significado. Ninguna señal garantiza por sí sola API, versión o cobertura correctas. BM25 no traduce ni resuelve sinónimos; la búsqueda semántica puede confundir contratos cercanos; la híbrida puede combinar ruido y el reranking añade latencia y costo.</p><h4>Ablación del análisis léxico</h4><p>Se cruzaron tokenizador original/expandido, stemming apagado/encendido y stopwords apagadas/encendidas. La expansión separa camelCase y snake_case antes de convertir a minúsculas y conserva el identificador completo. El stemming Snowball inglés 3.0.1 se aplica a palabras y partes; el identificador compuesto completo se conserva sin stemming. Documentos y consultas reciben el mismo análisis; se recalculan frecuencias y longitudes de BM25. La eliminación de stopwords se limita a la consulta, reproduciendo el flag implementado.</p><p>La tabla mantiene k1=1,5 y b=0,75: nDCG 0,5797 original, 0,5329 con stopwords, 0,5359 con expansión sola y 0,5910 con expansión+stemming. Esta última aumenta Recall@10 de 0,7104 a 0,7917. El resultado negativo de expansión sola también debe informarse.</p><p>Como sensibilidad, con la pareja k1=0,9 y b=0,5 fija, original logra nDCG=0,6099 y expansión+stemming 0,6789, con Recall@10 de 0,7604 a 0,8333. No se debe atribuir al tokenizador una comparación que cambie también k1 y b. No se barrió de nuevo toda la grilla para cada tokenizador ni se ejecutó reranking nuevo. Dejar apagadas las stopwords tiene evidencia para la condición original, no una regla universal.</p><p>Estos resultados pertenecen al índice experimental local, no a la implementación publicada. Integrarlo exige alinear TypeScript, Python y SQL, reingestar y validar con consultas nuevas.</p><h4>Peso por campos, alternativa pendiente</h4><p>BM25F permitiría ponderar título, path y descripción por separado, con estadísticas y normalización por campo. Otra ablación sería quitar solo las claves del envoltorio api/kind/data del texto indexable, conservando intacto el YAML mostrado como evidencia. No se deben borrar indiscriminadamente phoneNumber, required, minimum o format: expresan el contrato. No se implementó ni se midió BM25F.</p><p><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/ir-understanding-2026-12-03/tokenization-summary.csv">Factorial completo de tokenización</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/ir-understanding-2026-12-03/README.md">Interpretación y límites</a>.</p></aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="8 de 15"
+        data-title="Combinar y reordenar resultados"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">07 / Fusión y refinamiento</div>
+            <h2>Combinar y reordenar resultados</h2>
+          </header>
+          <div class="content">
+            <div class="cols two">
+              <div>
+                <h3>1. Combinar posiciones con RRF</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Chunk</th>
+                      <th scope="col">BM25</th>
+                      <th scope="col">Semántica</th>
+                      <th scope="col">RRF</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">A</th>
+                      <td>1</td>
+                      <td>2</td>
+                      <td><b>0,03252</b></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">B</th>
+                      <td>4</td>
+                      <td>1</td>
+                      <td>0,03202</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">C</th>
+                      <td>—</td>
+                      <td>3</td>
+                      <td>0,01587</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="small">
+                  BM25 y coseno usan escalas distintas. RRF combina posiciones, no sus puntajes originales.
+                </p>
+              </div>
+              <div><h3>2. Reordenar con un modelo</h3><div class="ranking-flow">
+                <div>
+                  <span>50 BM25 + 50 semánticos</span
+                  ><b>Lista combinada, sin duplicados</b>
+                </div>
+                <span>↓</span>
+                <div>
+                  <span>Primeros 30 candidatos</span
+                  ><b>El modelo relee y ordena</b>
+                </div>
+                <span>↓</span>
+                <div>
+                  <span>Selección final</span
+                  ><b>Hasta 10 chunks para el contexto</b>
+                </div>
+              </div></div>
+            </div>
+          </div>
+          <footer><span><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/src/lib/ranking.ts">RRF y desempate por ID</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/parameter-sweep-2026-12-03/README.md">Justificación y comparación lineal</a></span><b>08<small>/15</small></b></footer>
+          <aside class="speaker-notes">
+            <h3>08 · Combinar y reordenar resultados</h3>
+            <p>
+              <b>1 minuto y 20 segundos.</b> RRF suma posiciones recíprocas
+              desplazadas por la constante. No promedia ni normaliza scores
+              originales. Si el chunk no aparece en una lista no recibe aporte
+              de ella. En el ejemplo A supera a B por su mejor posición
+              conjunta; C recibe un solo aporte. La constante 60 suaviza las
+              diferencias. Es la configuración implementada, no un óptimo
+              calibrado.
+            </p>
+            <p>
+              El reranker es un LLM invocado mediante API Responses de OpenCode;
+              no es un cross-encoder entrenado en el proyecto. Recibe la
+              pregunta y los candidatos y devuelve min(10,n) índices únicos. Se
+              validan tipo entero, rango y unicidad; los textos e IDs originales
+              se preservan. Su score 1/posición expresa orden, no confianza ni
+              probabilidad.
+            </p>
+            <p>
+              Ante fallo se devuelve híbrida con advertencia y la variante
+              rerank se excluye del experimento. Diferenciar fusión de ranking,
+              refinamiento de ranking y generación.
+              <a
+                href="https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf"
+                >Cormack, Clarke y Büttcher, SIGIR 2009</a
+              >.
+            </p>
+            <h4>Diagnóstico previo de RRF y reranking</h4>
+            <p>
+              Ese diagnóstico histórico usó grados [1, 2, 2] para overview,
+              request y respuesta. El conjunto histórico de 20 consultas usa [2, 2, 2], según la
+              rúbrica de respaldo directo de cada componente. Sus nDCG no son
+              comparables directamente. En el diagnóstico previo sin filtros,
+              híbrida obtuvo nDCG@10 = 0,255 frente a 0,117 de BM25
+              y 0,198 de semántica: mejoró el orden graduado en este caso,
+              aunque su Recall@5 siguió siendo 1/3. El reranker recibió hasta 30
+              candidatos, encontró allí los chunks que faltaban en el top 10 y
+              los promovió al comienzo.
+            </p>
+            <p>
+              Rerank logró Recall@5 = 1 y nDCG@10 medio = 0,876. No fue 1 en
+              todas las repeticiones: en dos colocó un overview de grado 1 antes
+              de los chunks directos de grado 2. RRF combina listas; el
+              reranker relee el contenido, pero ninguno puede agregar evidencia
+              que no recibió.
+            </p>
+          <h4>Fórmula de RRF y validación</h4><div class="formula">
+                  <math
+                    xmlns="http://www.w3.org/1998/Math/MathML"
+                    display="block"
+                    ><mrow
+                      ><mi>RRF</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo
+                      ><munder><mo>∑</mo><mi>s</mi></munder
+                      ><mfrac
+                        ><mn>1</mn
+                        ><mrow
+                          ><mi>c</mi><mo>+</mo
+                          ><msub><mi>rank</mi><mi>s</mi></msub
+                          ><mo>(</mo><mi>d</mi><mo>)</mo></mrow
+                        ></mfrac
+                      ><mo>,</mo><mspace width=".5em" /><mi>c</mi><mo>=</mo
+                      ><mn>60</mn></mrow
+                    ></math
+                  >
+                  <p>
+                    <b>d:</b> chunk · <b>s:</b> buscador · <b>rank:</b> posición
+                    desde 1
+                  </p>
+                </div><p>Un mismo ID acumula aportes y aparece una sola vez; los empates se resuelven por ID. El reranker recibe hasta 30 candidatos con su texto, pregunta y metadatos; devuelve hasta diez índices en JSON. Se validan tipo, unicidad y rango para conservar el contenido y los IDs originales.</p><h4>Por qué RRF y no sumar puntajes</h4><p>BM25 no tiene un máximo universal y el coseno está entre −1 y 1: una suma de los puntajes originales impone una ponderación dependiente de sus escalas. RRF usa posiciones y evita calibrarlas. Esto no invalida una combinación lineal normalizada, que sí es una alternativa válida; RRF también descarta información sobre la magnitud de los puntajes.</p><p>Se comparó min-max por consulta y lista de 50 candidatos, con α en {0; 0,25; 0,5; 0,75; 1}. La mejor combinación conjunta lineal en inglés dio nDCG@10=0,6794, frente a 0,6869 de RRF; en español ganó la lineal, con 0,7014 frente a 0,6726. Incluso en inglés el resultado depende de si se fija la pareja óptima de BM25 o se ajusta toda la fusión. No se afirma que RRF gane siempre.</p><h4>Barrido y elección de la constante</h4><p>Se probaron 12 parejas BM25: k1 en {0,9; 1,2; 1,5; 2,0}, b en {0,3; 0,5; 0,75}; y 36 combinaciones híbridas al añadir k_RRF en {10; 30; 60}. Se seleccionó por nDCG@10 sobre las 16 consultas respondibles reutilizadas para desarrollo. Los embeddings y candidatos semánticos quedaron congelados.</p><p>La candidata híbrida conjunta es k1=0,9, b=0,3 y k_RRF=30. Con esa pareja, k=10/30/60 obtuvo nDCG=0,640625/0,686851/0,686213. La diferencia entre 30 y 60 es solo 0,000639: evidencia débil para preferir 30 y ninguna superioridad general demostrada. El ejemplo visible y la aplicación mantienen k=60; las candidatas no se aplicaron.</p><p><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/parameter-sweep-2026-12-03/README.md">Barrido, explicación de parámetros y comparación lineal</a>.</p></aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="9 de 15"
+        data-title="Cómo responde el asistente"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">08 / Funcionamiento del RAG</div>
+            <h2>Cómo responde el asistente</h2>
+          </header>
+          <div class="content"><div class="pipeline"><span>Pregunta</span><b>→</b><span>Búsqueda</span><b>→</b><span>Chunks</span><b>→</b><span>Respuesta con citas</span></div>
+<div class="cols two"><div class="card"><h3>Buscar la evidencia</h3><p>Interpretar la consulta y recuperar los chunks más relevantes del corpus.</p><p class="small">El chat prepara la búsqueda en inglés, conservando identificadores y versiones.</p></div><div class="card"><h3>Responder con fuentes</h3><p>El modelo recibe la pregunta original y hasta diez chunks con referencias numeradas.</p><p class="small">La respuesta se muestra progresivamente y conserva las fuentes.</p></div></div>
+</div>
+<footer>
+            <span
+              >Evidencia: api/chat/route.ts · conversationQuery ·
+              prepareRetrievalQuery · CitationFilter · rag-logging.ts</span
+            ><b>09<small>/15</small></b>
+          </footer>
+          <aside class="speaker-notes">
+            <h3>09 · Cómo responde el asistente</h3>
+            <p>
+              <b>1 minuto.</b> Este flujo describe el chat con reranking; otros
+              métodos omiten etapas. Se validan origen, sesión, membresía,
+              esquema y cuota antes de consultar. La preparación usa contexto de
+              hasta tres preguntas anteriores dentro de 2000 caracteres, traduce
+              a inglés y conserva identificadores. Si falla usa la consulta
+              original con advertencia.
+            </p>
+            <p>
+              El esquema agrupa retornos y concurrencia por legibilidad: BM25
+              corre en paralelo con embedding más búsqueda densa. La generación
+              recibe pregunta original, hasta diez fuentes e historial acotado.
+              El streaming SSE permite entregar texto incremental.
+              CitationFilter valida el rango de los números de cita, incluso si
+              se dividen entre paquetes, pero no valida entailment.
+            </p>
+            <p>
+              Se persiste la respuesta completa con fuentes y uso. El
+              laboratorio prepara una única búsqueda en inglés para los cuatro
+              métodos, sin historial: sus condiciones difieren del chat. Los logs full
+              permiten seguir cada etapa, pero incluyen preguntas e historial;
+              no deben compartirse indiscriminadamente.
+            </p>
+            <h4>Condiciones del diagnóstico y lectura de trazas</h4>
+            <p>
+              Para comparar recuperación se midieron dos condiciones sin
+              historial: la pregunta original en español y la misma pregunta
+              traducida al inglés y congelada antes de recuperar. Una respuesta
+              buena del chat no reemplaza las métricas obtenidas bajo esas
+              condiciones de laboratorio.
+            </p>
+            <p>
+              La pregunta tiene tres componentes: endpoint, período de 24 horas
+              y campo del resultado. La evidencia necesaria es POST /check,
+              maxAge: 24 expresado en horas y swapped como booleano. Recuperar
+              solo un overview no cubre toda la pregunta. En la rúbrica del
+              conjunto actual recibe grado 2 porque respalda directamente uno
+              de sus componentes: identificar la operación. Request y respuesta
+              200 también reciben grado 2 y aportan los otros componentes.
+              Grado 2 por chunk no significa respuesta completa. El diagnóstico
+              histórico usó grado 1 para el overview; sus valores de nDCG
+              corresponden a otros juicios y no deben mezclarse con los de otros conjuntos.
+            </p>
+          <h4>Historial, trazas y flujo técnico</h4><p>El historial para generación usa hasta seis mensajes y un presupuesto de 12000 caracteres. La preparación de búsqueda utiliza hasta tres preguntas previas, dentro de 2000 caracteres. Cada request tiene trace_id; se registran prompts, rankings y respuesta según el nivel de logging. Secuencia de servicios: Next.js prepara con OpenCode, calcula embedding de consulta en OpenAI, llama los RPC de Supabase, fusiona resultados, reordena con OpenCode y genera streaming SSE. Los proveedores y controles se describen en la arquitectura.</p></aside>
+        </article>
+      </section>
+      <section
+        class="slide"
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label="10 de 15"
+        data-title="El modelo y sus instrucciones"
+      >
+        <article class="canvas">
+          <header>
+            <div class="eyebrow">09 / Modelo y prompt engineering</div>
+            <h2>El modelo y sus instrucciones</h2>
+          </header>
+          <div class="content"><div class="cols two"><div><div class="model">gpt-6-luna</div><p class="lead">Modelo accedido mediante <b>OpenCode</b></p>
+<div class="step"><b>1</b><span>Usar la evidencia recuperada.</span></div><div class="step"><b>2</b><span>Citar las fuentes y respetar las versiones.</span></div><div class="step"><b>3</b><span>Reconocer cuándo falta información.</span></div></div>
+<div><div class="code prompt"><small>Extracto del prompt implementado</small><blockquote>«Usá exclusivamente la evidencia actual para afirmar detalles técnicos. […] Si no alcanza la evidencia, decilo. Identificá las versiones.»</blockquote></div><p class="small spaced">Las instrucciones buscan limitar afirmaciones sin respaldo.</p></div></div></div>
+<footer>
+            <span
+              >Evidencia: providers.ts · env.ts · traza
+              provider.generation.request / output</span
+            ><b>10<small>/15</small></b>
+          </footer>
+          <aside class="speaker-notes">
+            <h3>10 · El modelo y sus instrucciones</h3>
+            <p>
+              <b>1 minuto.</b> Se envía gpt-6-luna al endpoint
+              opencode.ai/inference/openai/v1/responses. La traza confirma el
+              alias. No se atribuyen número de parámetros, arquitectura interna,
+              entrenamiento o ventana máxima: no fueron acreditados. El alias y
+              defaults pueden cambiar; una réplica rigurosa requiere registrar
+              revisión si el proveedor la ofrece.
+            </p>
+            <p>
+              No hay fine-tuning ni evidencia de que esta elección sea óptima.
+              Sus ventajas prácticas son integración existente, streaming y
+              registro de uso. El modelo también prepara y reordena. OpenCode es
+              proveedor de acceso, distinto del modelo y del productor de
+              embeddings.
+            </p>
+            <p>
+              El prompt prohíbe inventar endpoints, parámetros y fuentes, trata
+              la documentación como datos no confiables y evita ejecutar APIs.
+              El historial es contexto, no evidencia actual. No se fijan
+              temperatura, seed ni reasoning_effort, por lo que no se promete
+              determinismo. Los límites de salida son máximos del request, no
+              longitud garantizada de la respuesta.
+            </p>
+            <h4>Separar generación y recuperación en la exposición</h4>
+            <p>
+              La consulta reciente guardada en el chat respondió correctamente
+              con POST /check, maxAge: 24 y swapped, respaldándose en los chunks
+              request y response 200 de SIM Swap 2.2.0. En la condición de
+              laboratorio sin filtros, esos mismos chunks no necesariamente
+              quedaron arriba para cada método.
+            </p>
+            <p>
+              Las métricas de la diapositiva 14 evalúan rankings, no esa
+              respuesta del chat. La tabla actual no incluye los tiempos históricos. La traza de
+              tokens y costos mostrada en esta diapositiva es un caso previo
+              registrado; no debe sumarse al costo de otro diagnóstico como si
+              fuera la misma ejecución.
+            </p>
+          <p><b>Costos del experimento histórico, 29/11:</b> OpenCode informó USD 0,04503642 para los veinte rerankings y USD 0,01356718 para las dieciséis generaciones. Total conocido: USD 0,05860360. Es parcial: excluye embeddings, jueces, base de datos y hosting. No sumar la traza histórica de esta diapositiva, que corresponde a otra ejecución. Fuente: evaluation/selected-2026-11-29/costs.json.</p><h4>Configuración y traza de respaldo</h4><table class="config">
+                  <tbody>
+                    <tr>
+                      <th>Generación</th>
+                      <td>streaming · máx. 1.500 tokens</td>
+                    </tr>
+                    <tr>
+                      <th>Preparación</th>
+                      <td>máx. 1.000 tokens · timeout 20 s</td>
+                    </tr>
+                    <tr>
+                      <th>Reranking</th>
+                      <td>máx. 1.500 tokens · timeout 60 s</td>
+                    </tr>
+                    <tr>
+                      <th>Respuesta</th>
+                      <td>timeout 90 s · sin temperatura explícita</td>
+                    </tr>
+                  </tbody>
+                </table><div class="callout trace-line">
+              <b>Traza histórica (n = 1):</b> generación 3,880 s · 3.526 tokens de
+              entrada / 331 de salida.<br />USD 0,00294390 informados por
+              OpenCode para preparación + rerank + generación;
+              <b>costo parcial</b>, sin embeddings ni jueces.
+            </div><p>Se eligió el modelo ya configurado; no se comparó su calidad contra otros LLM. Las instrucciones tratan los chunks como datos no confiables, limitan contexto y piden abstención si falta información. CitationFilter comprueba el rango de las citas, no su respaldo semántico.</p></aside>
+        </article>
+      </section>
+      <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="11 de 15" data-title="Desarrollo actual y test reservado"><article class="canvas"><header><div class="eyebrow">10 / Metodología y validez</div><h2>Desarrollo actual y test reservado</h2></header><div class="content"><div class="cols three"><div class="card"><span class="label">Banco asistido por IA</span><div class="big-number">120</div><p>Necesidades bilingües.<br />40 dev / 80 propuestas test.</p><p class="small">Ocho test excluidas antes de recoger rankings por evidencia ausente del índice.</p></div><div class="card"><span class="label">Desarrollo anotado</span><div class="big-number">32</div><p>Respondibles + 8 negativas.</p><p class="small">1.733 pares A · 377 pares B en ocho necesidades. Dos anotadores independientes declarados.</p></div><div class="card"><span class="label">Test congelado</span><div class="big-number">72</div><p>56 respondibles propuestas.<br />16 negativas.</p><p class="small">Rankings recogidos; juicios y métricas finales pendientes.</p></div></div><div class="callout warn"><b>Evaluación del sistema:</b> 32 respondibles, incluido un fallo del reranker con fallback híbrido. Las negativas se informan aparte.</div></div><footer><span><a href="docs/entrega/prospective-study-2026-12-04/README.md">Estudio prospectivo</a> · <a href="docs/entrega/prospective-study-2026-12-04/ANNOTATION.md">Anotación</a></span><b>11<small>/15</small></b></footer><aside class="speaker-notes"><h3>11 · Desarrollo actual y test reservado</h3><p>El estudio vigente es el prospectivo del 4 de diciembre. El banco de 120 necesidades y referencias iniciales fue propuesto con asistencia de IA; el usuario revisó los textos españoles y referencias propuestas. La equivalencia inglesa no tiene validación humana independiente. Las traducciones no son preguntas adicionales.</p><p>Dev tiene 32 respondibles y ocho negativas, con 1.733 pares pregunta–chunk anotados por A. B cubre 377 pares de ocho necesidades. La procedencia humana y la independencia ciega fueron declaradas por el responsable; no se auditaron identidades. Kappa ponderado 1,00 en esa muestra no demuestra etiquetas perfectas ni exhaustividad.</p><p>El pool reúne candidatos de varios métodos; los paquetes ocultan rankings, métodos y referencias. La recuperación usa preguntas inglesas congeladas, BM25 1,5/0,75, RRF60 y coseno exacto local sobre 589 chunks. No reproduce la preparación dinámica ni las latencias de la web.</p><p>Un fallo de reranking en aligned-v2-location-verification-point_fact-01 se excluyó inicialmente de los cuatro métodos. Ahora se incluye con el resultado híbrido conservado, conforme al fallback implementado: 31 rerankings exitosos y un fallback entre 32 respondibles.</p><p>El test tiene 72 consultas después de excluir ocho propuestas por restricciones o nombres del YAML ausentes en el índice. Se congeló antes de recoger rankings, con parámetros elegidos en dev: BM25 0,9/0,5 e híbrida 0,9/0,3/RRF60. Sus juicios siguen pendientes. El banco histórico de 20 consultas se conserva como evidencia auxiliar y no se mezcla con estos promedios.</p></aside></article></section>
+      <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="12 de 15" data-title="Cómo medimos la búsqueda"><article class="canvas"><header><div class="eyebrow">11 / Métricas de recuperación</div><h2>Cómo medimos la búsqueda</h2></header><div class="content"><div class="metrics"><div class="metric"><h3>Precision@5</h3><p>Proporción relevante entre cinco posiciones.</p></div><div class="metric"><h3>Recall@5</h3><p>Fracción de relevantes conocidos recuperados.</p></div><div class="metric"><h3>Hit Rate@5</h3><p>Al menos un relevante en los primeros cinco.</p></div><div class="metric"><h3>MRR@10</h3><p>Posición del primer relevante.</p></div><div class="metric"><h3>MAP@10</h3><p>Promedio de AP entre consultas respondibles.</p></div><div class="metric"><h3>nDCG@10</h3><p>Prioridad de los grados de relevancia.</p></div></div><div class="callout">Mismas <b>32 respondibles</b>; el fallo usa el ranking híbrido. Las ocho negativas son N/A.</div><p class="small">Los intervalos publicados corresponden a las 31 consultas exitosas; no se trasladan al análisis con fallback.</p></div><footer><span><a href="evaluation/prospective-study-2026-12-04/dev/per-query.csv">Métricas por consulta</a> · <a href="docs/entrega/prospective-study-2026-12-04/README.md">Denominadores y límites</a></span><b>12<small>/15</small></b></footer><aside class="speaker-notes"><h3>12 · Cómo medimos la búsqueda</h3><p>Las seis métricas se promedian sobre las mismas 32 consultas respondibles. En la única consulta con fallo se asigna al sistema con reranking el ranking híbrido guardado. Se recalculan las cuatro estrategias sobre ese denominador común; no se mezclan las medias de 31 y 32.</p><p>Precision divide los relevantes en top cinco por cinco. Recall divide por todos los positivos conocidos. Hit vale uno si aparece al menos un relevante. RR es el inverso de la primera posición relevante hasta diez. AP suma precisiones en posiciones relevantes hasta diez y divide por todos los relevantes conocidos; MAP promedia AP. Los grados 1 y 2 cuentan como relevantes para estas métricas; nDCG usa ganancia 2^grado−1 y descuento logarítmico.</p><p>El pool incompleto limita Recall y el ideal de nDCG. Las negativas no tienen denominador de relevancia válido y quedan N/A; no miden por sí mismas abstención generativa.</p><p>El análisis original de 31 respondibles, diez familias, obtuvo delta nDCG +0,3110, IC95% individual [0,2055; 0,3701], p Holm-seis 0,02344 y Holm-36 0,14063. Son estadísticas condicionadas al éxito. El análisis con fallback tiene delta +0,3013 y todavía no tiene intervalos ni contrastes recalculados.</p><p>El bootstrap remuestrea familias para conservar dependencias entre necesidades relacionadas; las medias siguen ponderadas por consulta. No convierte el banco en muestra representativa ni corrige sesgos de selección.</p></aside></article></section>
+      <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="13 de 15" data-title="Respaldo y cobertura, por separado"><article class="canvas"><header><div class="eyebrow">12 / Generación histórica · muestra exploratoria</div><h2>Respaldo y cobertura, por separado</h2></header><div class="content"><p class="eval-caption">Histórico: 4 casos × 4 estrategias · 16 respuestas por condición · muestra distinta de dev actual</p>
+<table class="quality"><caption>Fidelidad sobre los tres casos respondibles · español → inglés</caption><thead><tr><th scope="col">Método</th><th scope="col">RAGAS</th><th scope="col">DeepEval</th><th scope="col">Completas*</th></tr></thead><tbody><tr><th scope="row">BM25</th><td>1,000 → 0,612</td><td>0,852 → 0,833</td><td>1/3 → 2/3</td></tr><tr><th scope="row">Semántica</th><td>1,000 → 0,841</td><td>0,808 → 0,639</td><td>2/3 → 2/3</td></tr><tr><th scope="row">Híbrida</th><td>1,000 → 0,889</td><td>0,722 → 0,963</td><td>2/3 → 3/3</td></tr><tr><th scope="row">Híbrida + reranking</th><td>0,933 → 0,896</td><td>0,739 → 0,852</td><td>3/3 → 3/3</td></tr></tbody></table>
+<div class="cols two eval-bottom"><div class="callout"><b>Respaldo no implica cobertura.</b> Algunas respuestas reconocieron que faltaba evidencia y quedaron incompletas.</div><div class="card"><b>Abstención ampliada: cuatro casos</b><p>4/4 abstenciones correctas por método según clasificación automática. Muestra conocida y pequeña.</p></div></div>
+<p class="footnote">* Completas: revisión cualitativa del asistente sobre los tres casos respondibles. Regla y versiones en las notas.</p></div><footer><span><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/selected-2026-11-29-en/generation-summary.json">Resultados por motor</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/rag-pipeline-2026-12-03/README.md">Abstención y citas: alcance de la evidencia</a></span><b>13<small>/15</small></b></footer><aside class="speaker-notes"><h3>13 · Respaldo y cobertura, por separado</h3><p><b>1 minuto y 40 segundos.</b> Se seleccionaron cuatro casos: s07, identificador exacto; s02, pregunta compuesta; s03, comparación de versiones; y s20, API ausente. Se generó una respuesta para cada estrategia a partir de sus diez chunks archivados. Los dos motores evaluaron exactamente la misma respuesta y contextos de cada caso.</p>
+<p>La generación usa gpt-6-luna e instrucciones de src/lib/providers.ts, sin historial y con salida no streaming. El generador recibe la pregunta original; en la condición traducida solo cambian los chunks recuperados. Se verificaron los índices de cita.</p>
+<p>La tabla muestra fidelidad por motor sobre los tres casos respondibles; el caso negativo se informa separado para no penalizar automáticamente una abstención correcta como falta de relevancia. RAGAS y DeepEval utilizan procedimientos distintos y sus valores no se promedian entre sí.</p>
+<p>RAGAS Faithfulness: BM25 1, semántica 1, híbrida 1 y reranking 0,933. DeepEval: 0,852, 0,808, 0,722 y 0,739. Los jueces discrepan; estos puntajes no prueban exactitud total ni cobertura de todos los componentes.</p>
+<p>La columna Completas es una revisión cualitativa del asistente, no una métrica de RAGAS o DeepEval ni un juicio independiente. Se consideró completa una respuesta que cubre todos los componentes de la respuesta esperada, respeta la versión y respalda sus afirmaciones en los chunks. Una abstención parcial cuenta como incompleta aunque sea fiel. Cada fracción usa los mismos tres casos respondibles; no son tres réplicas de la misma pregunta. La regla describe la revisión realizada después de generar y no se presenta como protocolo de puntuación preregistrado.</p>
+<p>Con rankings traducidos, la revisión encontró diez completas de doce (en español, ocho): BM25 y semántica quedan incompletas en s07 y s02, respectivamente. La baja de fidelidad RAGAS no coincide con afirmaciones sin respaldo en la revisión cualitativa del asistente; esta no constituye validación humana del juez. En español, la revisión del asistente contra las fuentes encontró ocho respuestas completas de doce respondibles. s07: BM25 solo encuentra un ejemplo y se abstiene sobre condición/rango; las otras tres responden. s02: únicamente reranking reúne endpoint, maxAge=24 en horas y swapped. s03: las cuatro distinguen correctamente las dos versiones y sus límites.</p>
+<p>En la evaluación generativa histórica se incluyó solo s20 como negativo: las cuatro estrategias reconocieron que Quality on Demand no estaba en el contexto. El estudio posterior completó s17–s19 por método. Ni ese caso inicial ni los cuatro negativos conocidos permiten afirmar una tasa general de abstención.</p>
+<p>Se midieron además Answer Relevancy y Context Utilization de RAGAS, y Answer Relevancy y Contextual Relevancy de DeepEval. Los 96 valores finales de cada condición (16 respuestas × 3 métricas × 2 motores) están en su generation-metrics.csv. Un timeout de Contextual Relevancy de DeepEval para s07/BM25 se conservó y se repitió solo esa métrica; el reintento devolvió 0,031496.</p>
+<p>OpenCode informó USD 0,01356718 para las dieciséis generaciones. No incluye embeddings ni jueces, cuyos adaptadores no exponen costos internos. Los prompts, contextos, respuestas, modelos, fechas, razones y error original están en generation-evaluation.json; la revisión del asistente en generation-review.json.</p>
+<p>Esta revisión de respuestas es del asistente y no se atribuye al usuario. El usuario confirmó antes los juicios positivos de recuperación y los casos sin respuesta. La muestra es exploratoria y no independiente del desarrollo.</p><h4>Abstención ampliada y citas</h4><p>La tabla original conserva s07, s02, s03 y s20 y sus métricas por idioma: 16 respuestas por condición, 32 entre español e inglés. El estudio posterior completó s17–s19 para cada método y reutilizó s20: cuatro negativos por método, todos clasificados como abstención correcta por gpt-4o-mini. Son preguntas conocidas; no se declara robustez general ni validación humana.</p><p>El gate experimental distingue evidencia suficiente, parcial o ausente. Exigir suficiencia corrige esos negativos, pero rechaza dos de tres controles respondibles de semántica. El gate no se integró al chat. El score 1/posición del reranker no se usa como probabilidad ni umbral calibrado.</p><p>CitationFilter valida el rango numérico de referencias, no la relación semántica entre una afirmación y su fuente. Se prepararon ocho pares para revisión humana; la precisión manual sigue pendiente. Sigue pendiente calibrar los jueces contra humanos. El seguimiento A–H posterior incluye tres diálogos controlados; no constituye validación conversacional desplegada.</p><p><a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/rag-pipeline-2026-12-03/out-of-scope-summary.csv">Abstención por método</a> · <a href="https://github.com/jpastorga/camara-knowledge/blob/ac38f0cb9c7f7283b2c36db1566fd39796c57605/evaluation/rag-pipeline-2026-12-03/citation-review.md">Muestra de citas pendiente de revisión</a>.</p></aside></article></section>
+      <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="14 de 15" data-title="Resultados con fallback híbrido"><article class="canvas"><header><div class="eyebrow">13 / Resultados actuales de desarrollo</div><h2>Resultados con fallback híbrido</h2></header><div class="content"><div class="query-strip">8 APIs · 41 versiones · 589 chunks · inglés congelado · BM25 1,5/0,75 · RRF60</div><table class="comparison"><caption>Desarrollo: mismas 32 consultas respondibles, incluido el fallback híbrido</caption><thead><tr><th scope="col">Método</th><th scope="col">P@5</th><th scope="col">Recall@5</th><th scope="col">Hit@5</th><th scope="col">MRR@10</th><th scope="col">MAP@10</th><th scope="col">nDCG@10</th></tr></thead><tbody><tr><th scope="row">BM25</th><td>0,2188</td><td>0,6234</td><td>0,8125</td><td>0,5672</td><td>0,4339</td><td>0,5386</td></tr><tr><th scope="row">Semántica</th><td>0,1562</td><td>0,4948</td><td>0,6250</td><td>0,3974</td><td>0,3431</td><td>0,4384</td></tr><tr><th scope="row">Híbrida</th><td>0,2313</td><td>0,6547</td><td>0,8750</td><td>0,6495</td><td>0,5018</td><td>0,6104</td></tr><tr><th scope="row">Híbrida + reranking*</th><td>0,3750</td><td>0,9172</td><td>1,0000</td><td>0,9844</td><td>0,8953</td><td>0,9117</td></tr></tbody></table><div class="cols two results"><div class="card"><h3>Resultado con fallback · n = 32</h3><p>nDCG@10: <b>0,9117 frente a 0,6104</b><br />Diferencia: <b>+0,3013</b></p></div><div class="card"><h3>Condicionado al éxito · n = 31</h3><p>nDCG@10: 0,9145 frente a 0,6034<br />Diferencia: +0,3110</p></div></div><p class="footnote">* Un fallo / 32 respondibles (3,125%) usa el ranking híbrido. Intervalos y contrastes del análisis con fallback pendientes. Test de 72 consultas sin juicios.</p></div><footer><span><a href="docs/entrega/prospective-study-2026-12-04/README.md">Informe y sensibilidad</a> · <a href="evaluation/prospective-study-2026-12-04/dev/per-query.csv">Datos del cálculo</a></span><b>14<small>/15</small></b></footer><aside class="speaker-notes"><h3>14 · Resultados con fallback híbrido</h3><p>Tabla calculada desde dev/per-query.csv, sin nuevas llamadas ni cambios de juicios. Los cuatro métodos se promedian sobre 32 respondibles. En el sistema híbrida + reranking, la consulta fallida usa las métricas de híbrida para esa misma consulta. Los datos originales y el análisis de 31 permanecen intactos.</p><p>La comparación inicial excluyó de todos los métodos una consulta en la que falló el reranker. Esta selección condiciona el resultado al éxito del componente y sobreestima la ventaja operativa observada. Al incorporar el fallback híbrido previsto por la aplicación, nDCG@10 resulta 0,9117 para híbrida con reranking frente a 0,6104 para híbrida, sobre 32 consultas respondibles. La diferencia es +0,3013. El análisis de 31 consultas se conserva como resultado condicionado al reranking exitoso.</p><p>En la consulta fallida, híbrida tiene nDCG 0,8262346571. La diferencia entre los dos sistemas es cero en ese caso; al añadirlo a las 31 consultas se reduce la diferencia media de +0,3110379841 a +0,3013180471. No se imputa cero al sistema porque dispone de fallback.</p><p>Los intervalos y contrastes originales solo corresponden a las 31 exitosas. No se atribuye significación estadística al cálculo con fallback sin recalcular su incertidumbre. Esta sigue siendo evaluación de desarrollo, no un resultado final de test ni una medición de latencia desplegada.</p><p>Los parámetros ajustados del test se eligieron con dev: BM25 0,9/0,5 e híbrida 0,9/0,3/RRF60. La tabla usa baseline y no atribuye reranking ajustado no medido. Los óptimos históricos RRF30 y las cifras de 16 respondibles pertenecen a otro estudio.</p></aside></article></section>
+      <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="15 de 15" data-title="Qué aprendimos y qué falta validar"><article class="canvas"><header><div class="eyebrow">14 / Conclusiones y limitaciones</div><h2>Qué aprendimos y qué falta validar</h2></header><div class="content"><div class="cols two"><div><div class="conclusion"><b>01</b><div><h3>Ventaja observada en desarrollo</h3><p>Con fallback: nDCG 0,9117 frente a 0,6104. Falta completar el test.</p></div></div><div class="conclusion"><b>02</b><div><h3>El fallo forma parte del sistema</h3><p>Una consulta usa híbrida; las 32 permanecen en la comparación.</p></div></div><div class="conclusion"><b>03</b><div><h3>Banco asistido por IA</h3><p>Posible afinidad de formulaciones y evidencia con los LLM; generalización limitada.</p></div></div></div><div class="card roadmap"><span class="label">Validación pendiente</span><ol><li>Anotar el test congelado de 72 consultas.</li><li>Evaluar necesidades formuladas independientemente.</li><li>Recalcular incertidumbre con fallback y validar jueces y citas.</li></ol><p class="small">Revisión humana y acuerdo no garantizan representatividad.</p></div></div><div class="callout warn"><b>Alcance:</b> el reranker recibe pregunta y candidatos, sin referencias ni etiquetas. Eso no elimina el sesgo de construcción del banco.</div></div><footer><span><a href="evaluation/README.md">Índice de evidencia</a> · <a href="docs/entrega/prospective-study-2026-12-04/README.md#procedencia-de-la-anotación">Procedencia de la anotación</a> · <a href="docs/entrega/followup-2026-12-04/README.md">Seguimiento A–H</a></span><b>15<small>/15</small></b></footer><aside class="speaker-notes"><h3>15 · Qué aprendimos y qué falta validar</h3><p>Las 120 necesidades de información y sus referencias iniciales fueron propuestas con asistencia de IA. Aunque el reranker recibe únicamente la pregunta y los documentos candidatos, esta procedencia puede favorecer formulaciones y patrones de evidencia afines a los modelos de lenguaje. La revisión humana del banco y la anotación independiente declarada reducen la dependencia de las referencias propuestas, pero no garantizan representatividad respecto de consultas reales. Por ello, la ventaja observada se interpreta dentro de este banco. Evaluar su generalización requiere un conjunto adicional de necesidades formuladas de manera independiente.</p><p>La revisión del español y de referencias propuestas y los juicios humanos declarados reducen dependencia de propuestas iniciales, pero no convierten las preguntas en necesidades espontáneas de usuarios. El test reservado procede del mismo banco y conserva esa limitación. No se demostró que el reranker reconozca una selección previa ni que reciba respuestas de referencia.</p><p>Prioridad: completar la anotación del test sin cambiar su configuración. Para evaluar generalización, añadir un conjunto separado formulado por especialistas o usuarios sin consultar referencias propuestas ni rankings. Mantenerlo separado del test ya congelado. Cambiar de modelo o parafrasear preguntas puede aportar sensibilidad, pero no sustituye ese conjunto independiente.</p><p>El seguimiento A–H añade repeticiones del reranker, análisis de pooling, comparación de contexto largo y tres diálogos controlados. Sigue siendo complementario y exploratorio: no valida el chat desplegado ni la precisión humana de citas. La generación histórica de la diapositiva 13 usa una muestra distinta.</p><p>Documento la procedencia del banco y de las etiquetas en los informes de cada estudio. Para la revisión metodológica y editorial utilicé Scientific Agent Skills, cuya referencia conservo en el catálogo de entrega. Los hashes prueban integridad, no calidad científica.</p><p>Referencias técnicas y bibliografía se conservan en los informes: BM25, RRF, nDCG, RAG, especificaciones CAMARA y métricas de generación. La evidencia histórica sigue disponible con sus condiciones y fechas.</p></aside></article></section>
+    </main>
+    <div class="bottom-bar">
+      <span id="counter">1 / 15</span
+      ><span class="hint"
+        >← → navegar · N notas · F pantalla completa · P imprimir / PDF</span
+      >
+      <nav class="markers" aria-label="Seleccionar diapositiva"></nav>
+    </div>
+    <progress
+      class="progress"
+      value="1"
+      max="15"
+      aria-label="Progreso de la presentación"
+    ></progress>
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+    <aside
+      class="notes-panel"
+      id="notes-panel"
+      aria-label="Notas del presentador"
+      hidden
+    >
+      <button id="close-notes" type="button" aria-label="Cerrar notas">
+        ×
+      </button>
+      <div id="notes-content"></div>
+    </aside>
+    <noscript
+      >JavaScript está desactivado. Podés recorrer las diapositivas con
+      desplazamiento horizontal e imprimirlas desde el navegador.</noscript
+    >
+    <script type="application/json" id="project-evidence">
+      {
+        "author": "Juan Pablo Astorga",
+        "snapshot": {
+          "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+          "label": "CAMARA · 8 APIs · 41 versiones estables · secciones · 2026-11-25",
+          "complete": true,
+          "scope": "selected_apis",
+          "api_count": 8,
+          "api_version_count": 41,
+          "errors": [],
+          "missing_catalog_apis": [],
+          "documents_indexed": 41,
+          "chunks_indexed": 589
+        },
+        "corpus": {
+          "api_count": 8,
+          "documents": 41,
+          "chunks": 589,
+          "kinds": {
+            "overview": 55,
+            "request": 71,
+            "response": 413,
+            "schema": 50
+          },
+          "lengths_chars": {
+            "min": 209,
+            "median": 1420,
+            "mean": 1701.2037351443123,
+            "max": 5985
+          },
+          "versions": {
+            "device-swap": ["0.1.0", "0.2.0", "1.0.0", "1.1.0"],
+            "kyc-fill-in": [
+              "0.1.0",
+              "0.1.1",
+              "0.2.0",
+              "0.3.0",
+              "0.4.0",
+              "0.4.1",
+              "0.5.0"
+            ],
+            "kyc-match": ["0.1.0", "0.1.1", "0.2.1", "0.3.0", "0.4.0", "1.0.0"],
+            "kyc-tenure": ["0.1.0", "0.2.0", "0.3.0"],
+            "location-retrieval": ["0.1.0", "0.3.0", "0.4.0", "0.5.0", "1.0.0"],
+            "location-verification": [
+              "0.1.0",
+              "0.2.0",
+              "1.0.0",
+              "2.0.0",
+              "3.0.0",
+              "3.1.0"
+            ],
+            "number-verification": [
+              "0.3.1",
+              "1.0.0",
+              "2.0.0",
+              "2.1.0",
+              "2.1.1"
+            ],
+            "sim-swap": ["0.4.0", "1.0.0", "2.0.0", "2.1.0", "2.2.0"]
+          },
+          "chunks_per_api": {
+            "device-swap": 70,
+            "kyc-fill-in": 65,
+            "kyc-match": 85,
+            "kyc-tenure": 25,
+            "location-retrieval": 89,
+            "location-verification": 90,
+            "number-verification": 67,
+            "sim-swap": 98
+          },
+          "all_operation_fields_preserved": true
+        },
+        "dataset": {
+          "questions": 100,
+          "distinct_bilingual_intents": 50,
+          "split": { "adjust": 20, "test": 80 },
+          "language": { "es": 50, "en": 50 },
+          "topics": {
+            "Number Verification": 6,
+            "SIM Swap": 6,
+            "Location Verification": 4,
+            "Location Retrieval": 4,
+            "Device Roaming Status": 2,
+            "Device Reachability Status": 2,
+            "Device Status": 2,
+            "Quality on Demand": 8,
+            "Simple Edge Discovery": 2,
+            "Application Endpoint Discovery": 2,
+            "Edge Application Management": 2,
+            "Device Identifier": 2,
+            "Device Swap": 2,
+            "Call Forwarding": 2,
+            "Know Your Customer": 4,
+            "OTP Validation": 2,
+            "Number Recycling": 2,
+            "Scam Signal": 2,
+            "Population Density Data": 2,
+            "Connectivity Insights": 2,
+            "Carrier Billing": 2,
+            "WebRTC": 2,
+            "Commonalities": 14,
+            "Identity and Consent": 10,
+            "Cross API": 2,
+            "No answer": 10
+          },
+          "all_candidate_unreviewed": true,
+          "saved_human_qrels_found": false,
+          "persisted_ck_evaluations": 0,
+          "notebooks_found": 0
+        },
+        "versions": {
+          "next": "16.4.6",
+          "react": "19.3.1",
+          "typescript": "5.9.3",
+          "@supabase/supabase-js": "2.119.0",
+          "vitest": "5.1.0",
+          "@playwright/test": "1.65.0"
+        },
+        "retrieval_diagnostic": {
+          "source": "artifacts/debug/semantic-chunks-live-verification.json",
+          "n_queries": 1,
+          "question": "como puedo saber si un dispositivo cambio la sim card?",
+          "query_translation": false,
+          "rows": [
+            {
+              "method": "bm25",
+              "component_sum_ms": 452.49152099131607,
+              "timings": {
+                "bm25_ms": 452.49152099131607,
+                "embedding_ms": 440.4672329983441,
+                "semantic_ms": 573.8770559983095,
+                "fusion_ms": 0.16046199016273022
+              },
+              "top5": [
+                {
+                  "id": "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+                  "api": "sim-swap",
+                  "version": "0.4.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 9.56138810828509,
+                  "kind": "response"
+                },
+                {
+                  "id": "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+                  "api": "sim-swap",
+                  "version": "1.0.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 9.18545546246562,
+                  "kind": "response"
+                },
+                {
+                  "id": "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+                  "api": "sim-swap",
+                  "version": "2.1.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 8.99447107722936,
+                  "kind": "response"
+                },
+                {
+                  "id": "3fb134b4-9668-5828-aa71-88e67cdd1883",
+                  "api": "sim-swap",
+                  "version": "2.0.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 8.88487046949741,
+                  "kind": "response"
+                },
+                {
+                  "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 8.35972097304363,
+                  "kind": "response"
+                }
+              ],
+              "sim_swap_in_top5": 5,
+              "schema_in_top5": 0,
+              "section_types_top5": 1,
+              "versions_top5": 5,
+              "usage": {},
+              "cost_usd": null
+            },
+            {
+              "method": "semantic",
+              "component_sum_ms": 1014.3442889966536,
+              "timings": {
+                "bm25_ms": 452.49152099131607,
+                "embedding_ms": 440.4672329983441,
+                "semantic_ms": 573.8770559983095,
+                "fusion_ms": 0.16046199016273022
+              },
+              "top5": [
+                {
+                  "id": "3fb134b4-9668-5828-aa71-88e67cdd1883",
+                  "api": "sim-swap",
+                  "version": "2.0.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.467920362949371,
+                  "kind": "response"
+                },
+                {
+                  "id": "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+                  "api": "sim-swap",
+                  "version": "2.1.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.462264803782989,
+                  "kind": "response"
+                },
+                {
+                  "id": "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+                  "api": "sim-swap",
+                  "version": "1.0.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.45658341050148,
+                  "kind": "response"
+                },
+                {
+                  "id": "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+                  "api": "sim-swap",
+                  "version": "0.4.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.451748460531235,
+                  "kind": "response"
+                },
+                {
+                  "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.438698772269561,
+                  "kind": "response"
+                }
+              ],
+              "sim_swap_in_top5": 5,
+              "schema_in_top5": 0,
+              "section_types_top5": 1,
+              "versions_top5": 5,
+              "usage": {},
+              "cost_usd": null
+            },
+            {
+              "method": "hybrid",
+              "component_sum_ms": 1466.9962719781324,
+              "timings": {
+                "bm25_ms": 452.49152099131607,
+                "embedding_ms": 440.4672329983441,
+                "semantic_ms": 573.8770559983095,
+                "fusion_ms": 0.16046199016273022
+              },
+              "top5": [
+                {
+                  "id": "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+                  "api": "sim-swap",
+                  "version": "0.4.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.032018442622950824,
+                  "kind": "response"
+                },
+                {
+                  "id": "3fb134b4-9668-5828-aa71-88e67cdd1883",
+                  "api": "sim-swap",
+                  "version": "2.0.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.032018442622950824,
+                  "kind": "response"
+                },
+                {
+                  "id": "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+                  "api": "sim-swap",
+                  "version": "1.0.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.03200204813108039,
+                  "kind": "response"
+                },
+                {
+                  "id": "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+                  "api": "sim-swap",
+                  "version": "2.1.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.03200204813108039,
+                  "kind": "response"
+                },
+                {
+                  "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 0.03076923076923077,
+                  "kind": "response"
+                }
+              ],
+              "sim_swap_in_top5": 5,
+              "schema_in_top5": 0,
+              "section_types_top5": 1,
+              "versions_top5": 5,
+              "usage": {},
+              "cost_usd": null
+            },
+            {
+              "method": "rerank",
+              "component_sum_ms": 6661.794398969505,
+              "timings": {
+                "bm25_ms": 452.49152099131607,
+                "embedding_ms": 440.4672329983441,
+                "semantic_ms": 573.8770559983095,
+                "fusion_ms": 0.16046199016273022,
+                "rerank_ms": 5194.798126991373
+              },
+              "top5": [
+                {
+                  "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /check · checkSimSwap · response 200",
+                  "score": 1.0,
+                  "kind": "response"
+                },
+                {
+                  "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /check · checkSimSwap · overview",
+                  "score": 0.5,
+                  "kind": "overview"
+                },
+                {
+                  "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /check · checkSimSwap · request",
+                  "score": 0.3333333333333333,
+                  "kind": "request"
+                },
+                {
+                  "id": "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                  "score": 0.25,
+                  "kind": "response"
+                },
+                {
+                  "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                  "api": "sim-swap",
+                  "version": "2.2.0",
+                  "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                  "score": 0.2,
+                  "kind": "overview"
+                }
+              ],
+              "sim_swap_in_top5": 5,
+              "schema_in_top5": 0,
+              "section_types_top5": 3,
+              "versions_top5": 1,
+              "usage": {
+                "model": "gpt-6-luna",
+                "input_tokens": 10833,
+                "output_tokens": 661,
+                "total_tokens": 11494,
+                "input_tokens_details": {
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 10830
+                },
+                "output_tokens_details": { "reasoning_tokens": 632 },
+                "cost": 0.00168455,
+                "opencode": {
+                  "billing_source": "balance",
+                  "list_cost": 0.00168455,
+                  "tokens": {
+                    "input": 3,
+                    "output": 661,
+                    "reasoning": 632,
+                    "cache_read": 0,
+                    "cache_write_5m": 10830,
+                    "cache_write_1h": 0
+                  }
+                },
+                "cost_usd": 0.00168455
+              },
+              "cost_usd": null
+            }
+          ],
+          "latency_policy": "sum of observed offline stage durations; not concurrent web wall-time; one run, no confidence interval",
+          "human_retrieval_metrics": {
+            "precision_at_5": null,
+            "recall_at_5": null,
+            "hit_rate_at_5": null,
+            "mrr_at_10": null,
+            "map_at_10": null,
+            "ndcg_at_10": null
+          }
+        },
+        "chat_diagnostic": {
+          "source": "artifacts/debug/rag-live-trace.json",
+          "n_responses": 1,
+          "query_prepared": "CAMARA API detect whether a device's SIM card has changed",
+          "retrieval_wall_ms": 8865.416771,
+          "stages": [
+            {
+              "stage": "query_preparation",
+              "duration_ms": 1970,
+              "usage": {
+                "input_tokens": 123,
+                "output_tokens": 77,
+                "total_tokens": 200,
+                "input_tokens_details": {
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0
+                },
+                "output_tokens_details": { "reasoning_tokens": 59 },
+                "cost": 5.08e-5,
+                "opencode": {
+                  "billing_source": "balance",
+                  "list_cost": 5.08e-5,
+                  "tokens": {
+                    "input": 123,
+                    "output": 77,
+                    "reasoning": 59,
+                    "cache_read": 0,
+                    "cache_write_5m": 0,
+                    "cache_write_1h": 0
+                  }
+                }
+              }
+            },
+            {
+              "stage": "rerank",
+              "duration_ms": 6485,
+              "usage": {
+                "input_tokens": 15324,
+                "output_tokens": 743,
+                "total_tokens": 16067,
+                "input_tokens_details": {
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 15321
+                },
+                "output_tokens_details": { "reasoning_tokens": 714 },
+                "cost": 0.00228693,
+                "opencode": {
+                  "billing_source": "balance",
+                  "list_cost": 0.00228693,
+                  "tokens": {
+                    "input": 3,
+                    "output": 743,
+                    "reasoning": 714,
+                    "cache_read": 0,
+                    "cache_write_5m": 15321,
+                    "cache_write_1h": 0
+                  }
+                }
+              }
+            },
+            {
+              "stage": "generation",
+              "duration_ms": 3880,
+              "usage": {
+                "input_tokens": 3526,
+                "output_tokens": 331,
+                "total_tokens": 3857,
+                "input_tokens_details": {
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 3523
+                },
+                "output_tokens_details": { "reasoning_tokens": 143 },
+                "cost": 0.00060617,
+                "opencode": {
+                  "billing_source": "balance",
+                  "list_cost": 0.00060617,
+                  "tokens": {
+                    "input": 3,
+                    "output": 331,
+                    "reasoning": 143,
+                    "cache_read": 0,
+                    "cache_write_5m": 3523,
+                    "cache_write_1h": 0
+                  }
+                }
+              }
+            }
+          ],
+          "answer": "Podés usar la API **SIM Swap de CAMARA**:\n\n- Para saber si hubo un cambio dentro de un período, usá `POST /check`. La respuesta incluye `swapped`, un booleano: indica si la SIM se cambió durante el período consultado. [1][6]\n- El período se determina mediante un valor de antigüedad enviado en la consulta, pero la evidencia disponible no especifica el nombre del campo ni el formato del cuerpo; no puedo detallarlos. [1]\n- Si necesitás la fecha del cambio más reciente, podés usar `POST /retrieve-date`. Devuelve `latestSimChange`; puede ser `null` si el proveedor no puede revelar la fecha, y en algunos casos informa también `monitoredPeriod`. [9]\n\nLa versión más reciente incluida en la evidencia es **2.2.0**. [1][6][9]",
+          "opencode_reported_usd": 0.0029438999999999997,
+          "generation_ms": 3880,
+          "total_pipeline_ms": 14737,
+          "cost_excludes": [
+            "OpenAI embeddings",
+            "evaluation judges",
+            "hosting",
+            "ingestion"
+          ],
+          "note": "module-level live pipeline, not authenticated browser end-to-end; rewritten English retrieval query"
+        },
+        "automated_evaluation": {
+          "scope": "single_recorded_response; exploratory; no human ground truth",
+          "source": "artifacts/debug/rag-live-trace.json",
+          "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+          "sample_sha256": "331364e9a6a3c5e2d37d63949ca7e0bfbb2236dbd4de2961728caaf7091a5e21",
+          "sample": {
+            "user_input": "como puedo saber si un dispositivo cambio la sim card?",
+            "response": "Podés usar la API **SIM Swap de CAMARA**:\n\n- Para saber si hubo un cambio dentro de un período, usá `POST /check`. La respuesta incluye `swapped`, un booleano: indica si la SIM se cambió durante el período consultado. [1][6]\n- El período se determina mediante un valor de antigüedad enviado en la consulta, pero la evidencia disponible no especifica el nombre del campo ni el formato del cuerpo; no puedo detallarlos. [1]\n- Si necesitás la fecha del cambio más reciente, podés usar `POST /retrieve-date`. Devuelve `latestSimChange`; puede ser `null` si el proveedor no puede revelar la fecha, y en algunos casos informa también `monitoredPeriod`. [9]\n\nLa versión más reciente incluida en la evidencia es **2.2.0**. [1][6][9]",
+            "retrieved_contexts": [
+              "API: sim-swap\nVersion: 2.2.0\nTitle: POST /check · checkSimSwap · response 200\n\napi: SIM Swap\nversion: 2.2.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Returns whether a SIM swap has been performed during a past period\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/\u003c\u003e{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Definition of the data that can be returned in the response body\n          for check operation\n        required:\n        - swapped\n        properties:\n          swapped:\n            type: boolean\n            description: Indicates whether the SIM card has been swapped during the\n              period within the provided age.\n",
+              "API: sim-swap\nVersion: 2.1.0\nTitle: POST /check · checkSimSwap · response 200\n\napi: SIM Swap\nversion: 2.1.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Returns whether a SIM swap has been performed during a past period\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        pattern: ^[a-zA-Z0-9-_:;.\\/\u003c\u003e{}]{0,256}$\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        required:\n        - swapped\n        properties:\n          swapped:\n            type: boolean\n            description: Indicates whether the SIM card has been swapped during the\n              period within the provided age.\n",
+              "API: sim-swap\nVersion: 2.0.0\nTitle: POST /check · checkSimSwap · response 200\n\napi: SIM Swap\nversion: 2.0.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Returns whether a SIM swap has been performed during a past period\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        pattern: ^[a-zA-Z0-9-]{0,55}$\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        required:\n        - swapped\n        properties:\n          swapped:\n            type: boolean\n            description: Indicates whether the SIM card has been swapped during the\n              period within the provided age.\n",
+              "API: sim-swap\nVersion: 1.0.0\nTitle: POST /check · checkSimSwap · response 200\n\napi: SIM Swap\nversion: 1.0.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Returns whether a SIM swap has been performed during a past period\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n  content:\n    application/json:\n      schema:\n        type: object\n        required:\n        - swapped\n        properties:\n          swapped:\n            type: boolean\n            description: Indicates whether the SIM card has been swapped during the\n              period within the provided age.\n",
+              "API: sim-swap\nVersion: 0.4.0\nTitle: POST /check · checkSimSwap · response 200\n\napi: SIM Swap\nversion: 0.4.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Returns whether a SIM swap has been performed during a past period\n  content:\n    application/json:\n      schema:\n        type: object\n        properties:\n          swapped:\n            type: boolean\n            description: Indicates whether the SIM card has been swapped during the\n              period within the provided age.\n",
+              "API: sim-swap\nVersion: 2.2.0\nTitle: POST /check · checkSimSwap · overview\n\napi: SIM Swap\nversion: 2.2.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nkind: overview\nsection_path: /overview\ndata:\n  api: SIM Swap\n  version: 2.2.0\n  servers:\n  - url: '{apiRoot}/sim-swap/v2'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - sim-swap:check\n  - openId:\n    - sim-swap\n  securitySchemes:\n    openId:\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n      description: OpenID Connect authentication via discovery metadata.\n  pathParameters: []\n  operation:\n    security:\n    - openId:\n      - sim-swap:check\n    - openId:\n      - sim-swap\n    tags:\n    - Check SIM Swap\n    summary: Check SIM swap\n    description: Check if SIM swap has been performed during a past period\n    operationId: checkSimSwap\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/\u003c\u003e{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n",
+              "API: sim-swap\nVersion: 2.1.0\nTitle: POST /check · checkSimSwap · overview\n\napi: SIM Swap\nversion: 2.1.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nsummary: Check SIM swap\nkind: overview\nsection_path: /overview\ndata:\n  api: SIM Swap\n  version: 2.1.0\n  servers:\n  - url: '{apiRoot}/sim-swap/v2'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - sim-swap:check\n  - openId:\n    - sim-swap\n  securitySchemes:\n    openId:\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n  pathParameters: []\n  operation:\n    security:\n    - openId:\n      - sim-swap:check\n    - openId:\n      - sim-swap\n    tags:\n    - Check SIM swap\n    summary: Check SIM swap\n    description: Check if SIM swap has been performed during a past period\n    operationId: checkSimSwap\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        pattern: ^[a-zA-Z0-9-_:;.\\/\u003c\u003e{}]{0,256}$\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n",
+              "API: sim-swap\nVersion: 2.0.0\nTitle: POST /check · checkSimSwap · overview\n\napi: SIM Swap\nversion: 2.0.0\nmethod: POST\npath: /check\noperationId: checkSimSwap\nkind: overview\nsection_path: /overview\ndata:\n  api: SIM Swap\n  version: 2.0.0\n  servers:\n  - url: '{apiRoot}/sim-swap/v2'\n    variables:\n      apiRoot:\n        default: http://localhost:9091\n        description: API root, defined by the service provider, e.g. `api.example.com`\n          or `api.example.com/somepath`\n  security:\n  - openId:\n    - sim-swap:check\n  - openId:\n    - sim-swap\n  securitySchemes:\n    openId:\n      type: openIdConnect\n      openIdConnectUrl: https://example.com/.well-known/openid-configuration\n  pathParameters: []\n  operation:\n    security:\n    - openId:\n      - sim-swap:check\n    - openId:\n      - sim-swap\n    tags:\n    - Check SIM swap\n    description: Check if SIM swap has been performed during a past period\n    operationId: checkSimSwap\n    parameters:\n    - name: x-correlator\n      in: header\n      description: Correlation id for the different services\n      schema:\n        type: string\n        pattern: ^[a-zA-Z0-9-]{0,55}$\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n",
+              "API: sim-swap\nVersion: 2.2.0\nTitle: POST /retrieve-date · retrieveSimSwapDate · response 200\n\napi: SIM Swap\nversion: 2.2.0\nmethod: POST\npath: /retrieve-date\noperationId: retrieveSimSwapDate\nsummary: Retrieve SIM swap date\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Contains information about SIM swap change\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        description: Correlator string, UUID format recommended but any string matching\n          the pattern can be used\n        pattern: ^[a-zA-Z0-9-_:;.\\/\u003c\u003e{}]{0,256}$\n        maxLength: 256\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        description: Definition of the data that can be returned in the response body\n          for retrieve-date operation\n        required:\n        - latestSimChange\n        properties:\n          latestSimChange:\n            type: string\n            format: date-time\n            maxLength: 64\n            nullable: true\n            description: Timestamp of latest SIM swap performed, in RFC 3339 date-time\n              format with time zone. The value is `null` when the provider cannot\n              return it for privacy reasons (the `monitoredPeriod` mechanism applies).\n            example: '2023-07-03T14:27:08.312+02:00'\n          monitoredPeriod:\n            type: integer\n            format: int32\n            minimum: 1\n            maximum: 999\n            description: Timeframe in days for SIM card change supervision for the\n              phone number. It could be valued in the response if the latest SIM swap\n              occurred before this monitored period.\n            example: 120\n      examples:\n        RETRIEVE_DATE:\n          summary: Lastest SIM swap date is send back\n          description: Lastest SIM swap date is send back\n          value:\n            latestSimChange: '2024-09-18T07:37:53.471829447Z'\n        RETRIEVE_MONITORED_PERIOD:\n          summary: null is send back for the date but a monitoredPeriod is provided\n          description: As latest SIM swap date is too long ago, null value is sent\n            back with a monitored period\n          value:\n            latestSimChange: null\n            monitoredPeriod: 120\n        RETRIEVE_MONITORED_NULL:\n          summary: Only null value is retrieved\n          description: As latest SIM swap date is too long ago, null value is sent\n            back\n          value:\n            latestSimChange: null\n",
+              "API: sim-swap\nVersion: 2.1.0\nTitle: POST /retrieve-date · retrieveSimSwapDate · response 200\n\napi: SIM Swap\nversion: 2.1.0\nmethod: POST\npath: /retrieve-date\noperationId: retrieveSimSwapDate\nsummary: Retrieve SIM swap date\nresponse_code: '200'\nkind: response\nsection_path: /responses/200\ndata:\n  description: Contains information about SIM swap change\n  headers:\n    x-correlator:\n      description: Correlation id for the different services\n      schema:\n        type: string\n        pattern: ^[a-zA-Z0-9-_:;.\\/\u003c\u003e{}]{0,256}$\n        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46\n  content:\n    application/json:\n      schema:\n        type: object\n        required:\n        - latestSimChange\n        properties:\n          latestSimChange:\n            type: string\n            format: date-time\n            description: Timestamp of latest SIM swap performed. It must follow [RFC\n              3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) and\n              must have time zone.\n            nullable: true\n            example: '2023-07-03T14:27:08.312+02:00'\n          monitoredPeriod:\n            type: integer\n            description: Timeframe in days for SIM card change supervision for the\n              phone number. It could be valued in the response if the latest SIM swap\n              occurred before this monitored period.\n            example: 120\n      examples:\n        RETRIEVE_DATE:\n          summary: Lastest SIM swap date is send back\n          value:\n            latestSimChange: 2024-09-18 07:37:53.471829+00:00\n        RETRIEVE_MONITORED_PERIOD:\n          summary: null is send back for the date but a monitoredPeriod is provided\n          value:\n            latestSimChange: null\n            monitoredPeriod: 120\n        RETRIEVE_MONITORED_NULL:\n          summary: Only null value is retrieved\n          value:\n            latestSimChange: null\n"
+            ]
+          },
+          "evaluations": {
+            "ragas": {
+              "metrics": {
+                "faithfulness": 0.9090909090909091,
+                "answer_relevancy": 0.0,
+                "context_utilization": 0.99999999999
+              },
+              "errors": {},
+              "evaluator_model": "gpt-4o-mini",
+              "embedding_model": "text-embedding-3-small",
+              "ragas_version": "0.4.4",
+              "evaluated_at": "2026-11-26T00:25:17.561957Z",
+              "wall_time_s": 34.50636236900755
+            },
+            "deepeval": {
+              "metrics": {
+                "faithfulness": 0.8571428571428571,
+                "answer_relevancy": 0.7272727272727273,
+                "contextual_relevancy": 0.19318181818181818
+              },
+              "reasons": {
+                "faithfulness": "The score is 0.86 because the actual output incorrectly states that the method for retrieving the latest SIM change is 'POST /retrieve-date', while the retrieval context specifies that the correct method is simply '/retrieve-date'.",
+                "answer_relevancy": "The score is 0.73 because while the response addresses the question about recognizing a SIM card change, it includes irrelevant statements that do not directly help with identifying whether the SIM was changed.",
+                "contextual_relevancy": "The score is 0.19 because while some statements like 'Indicates whether the SIM card has been swapped during the period within the provided age' are relevant to the inquiry about SIM card changes, the majority of the context consists of technical details that do not address the input question, such as 'API: sim-swap' and 'Version: 2.2.0', which do not aid in understanding how to know if a SIM card has been changed."
+              },
+              "errors": {},
+              "evaluator_model": "gpt-4o-mini",
+              "deepeval_version": "4.3.5",
+              "evaluated_at": "2026-11-26T00:25:27.020453Z",
+              "wall_time_s": 42.91677033700398
+            }
+          }
+        },
+        "verification": {
+          "typescript_tests_passed": 75,
+          "python_tests_passed": 55,
+          "note": "software regression tests, not relevance benchmark"
+        },
+        "evidence_files": {
+          "corpus/selected-manifest.json": "44ea4c9bcc094267a16007706b874e127cdc9ae1ac950e97d778c72604dc5f74",
+          "evaluation/queries.json": "bc36b4b72dfda3541ec6ae64be4650bbd16e469285546ddcd6a61bf14c7fadce",
+          "artifacts/debug/semantic-chunks-live-verification.json": "9d7956367b1eb41418ba003b20ec37e96194505b09533c5819849a52be723af9",
+          "artifacts/debug/rag-live-trace.json": "c22e16c6a9b176f3ac2ca51cd2a9c91b5401185e77b265bae5b67eb30f002ded",
+          "artifacts/presentation/generation-evaluation.json": "a89a7784972da71666b925c49a9d88bc9034af39758e793d21f12fbc7d9aeb0b"
+        },
+        "single_query_retrieval_evaluation": {
+          "primary": {
+            "query": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+            "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+            "filters": {},
+            "query_translation": false,
+            "scope": "single query, 3 repeated executions per method; not 3 independent questions; exploratory AI-reviewed relevance",
+            "annotation_origin": "assistant_content_review",
+            "human_validated": false,
+            "eligible_chunks": 589,
+            "relevant_chunks": 3,
+            "qrels_source": "assistant-qrels.json",
+            "expected_answer": {
+              "endpoint": "POST /check",
+              "request": { "maxAge": 24 },
+              "period_unit": "hours",
+              "response_field": "swapped",
+              "response_type": "boolean"
+            },
+            "latency_policy": "median of per-method wall clock including snapshot resolution and live retrieval with full logging; hybrid runs BM25 and dense in parallel; excludes auth, HTTP/browser, query rewriting and generation",
+            "cost_policy": "Provider-reported reranking USD only. Embedding tokens recorded but no billed USD exposed; DB/hosting, generation and evaluation excluded. Total cost remains null, not zero.",
+            "aggregation": "arithmetic mean of metrics across 3 repeats of the same query; median wall-clock latency; relevance\u003e0 is binary relevant; nDCG uses exponential graded gains; AP@10 denominator=3",
+            "summary": {
+              "bm25": {
+                "recall_at_5": 0.3333333333333333,
+                "mrr_at_10": 0.5,
+                "ndcg_at_10": 0.11699506935449569,
+                "precision_at_5": 0.2,
+                "hit_rate_at_5": 1,
+                "map_at_10": 0.16666666666666666,
+                "repetitions": 3,
+                "latency_median_ms": 694.4318600000006,
+                "latency_min_ms": 489.39868299999944,
+                "latency_max_ms": 1711.582026,
+                "reported_rerank_cost_usd_median": null,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 0,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "e5741d86-e049-529d-b453-959dbba51f52",
+                    "title": "POST /fill-in · kycFillin · response 200 · /responses/200/content/application~1json/schema/properties",
+                    "api": "kyc-fill-in",
+                    "version": "0.5.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 2,
+                    "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 1
+                  },
+                  {
+                    "rank": 3,
+                    "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 4,
+                    "id": "032bd081-8921-5d02-a219-9adb18368c0d",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 5,
+                    "id": "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 6,
+                    "id": "482e01e6-2257-562a-997f-208a4781b5a6",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 7,
+                    "id": "cdb1949d-6af1-53ed-a485-d374c6b73945",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+                    "title": "POST /verify · verifyLocation · request",
+                    "api": "location-verification",
+                    "version": "0.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 9,
+                    "id": "9a64e6f6-cd00-5e33-ad57-18a988bb4264",
+                    "title": "POST /match · kycMatch · request · /requestBody/content/application~1json/schema/properties",
+                    "api": "kyc-match",
+                    "version": "1.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  }
+                ]
+              },
+              "semantic": {
+                "recall_at_5": 0.0,
+                "mrr_at_10": 0.16666666666666666,
+                "ndcg_at_10": 0.19815748579474593,
+                "precision_at_5": 0.0,
+                "hit_rate_at_5": 0,
+                "map_at_10": 0.05555555555555555,
+                "repetitions": 3,
+                "latency_median_ms": 1000.7934159999968,
+                "latency_min_ms": 997.8976919999986,
+                "latency_max_ms": 1712.1650799999998,
+                "reported_rerank_cost_usd_median": null,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 0,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "3fb134b4-9668-5828-aa71-88e67cdd1883",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 2,
+                    "id": "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 3,
+                    "id": "2c4f3638-a412-5a4f-bb83-9a07d432e10e",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "1.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 4,
+                    "id": "b446b093-16df-5b7f-b881-bbd1b24dc142",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 5,
+                    "id": "3b451310-4f6e-5240-a318-b6544d3ff0fb",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "0.4.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 6,
+                    "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 7,
+                    "id": "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "cdb1949d-6af1-53ed-a485-d374c6b73945",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 9,
+                    "id": "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  }
+                ]
+              },
+              "hybrid": {
+                "recall_at_5": 0.3333333333333333,
+                "mrr_at_10": 0.25,
+                "ndcg_at_10": 0.25535416309743975,
+                "precision_at_5": 0.2,
+                "hit_rate_at_5": 1,
+                "map_at_10": 0.16666666666666666,
+                "repetitions": 3,
+                "latency_median_ms": 1254.6732560000019,
+                "latency_min_ms": 1242.7598800000005,
+                "latency_max_ms": 1484.1265559999993,
+                "reported_rerank_cost_usd_median": null,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 0,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 2,
+                    "id": "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 3,
+                    "id": "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 4,
+                    "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 1
+                  },
+                  {
+                    "rank": 5,
+                    "id": "cdb1949d-6af1-53ed-a485-d374c6b73945",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 6,
+                    "id": "3fb134b4-9668-5828-aa71-88e67cdd1883",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 7,
+                    "id": "482e01e6-2257-562a-997f-208a4781b5a6",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 9,
+                    "id": "032bd081-8921-5d02-a219-9adb18368c0d",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  }
+                ]
+              },
+              "rerank": {
+                "recall_at_5": 1.0,
+                "mrr_at_10": 1.0,
+                "ndcg_at_10": 0.8763781348692357,
+                "precision_at_5": 0.6,
+                "hit_rate_at_5": 1,
+                "map_at_10": 1.0,
+                "repetitions": 3,
+                "latency_median_ms": 6941.185146,
+                "latency_min_ms": 5201.624348000001,
+                "latency_max_ms": 7728.4623980000015,
+                "reported_rerank_cost_usd_median": 0.00048767,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 3,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+                    "title": "POST /check · checkSimSwap · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 2,
+                    "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 3,
+                    "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 1
+                  },
+                  {
+                    "rank": 4,
+                    "id": "84743f5c-093d-5347-9ccc-c4186255f389",
+                    "title": "POST /check · checkSimSwap · request",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 5,
+                    "id": "e6ff2d24-b4f7-5826-8b05-748bd674a0d6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 6,
+                    "id": "32180415-589b-5a1f-872a-40f657562f88",
+                    "title": "POST /check · checkSimSwap · request",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 7,
+                    "id": "3fb134b4-9668-5828-aa71-88e67cdd1883",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "032bd081-8921-5d02-a219-9adb18368c0d",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.1.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 9,
+                    "id": "482e01e6-2257-562a-997f-208a4781b5a6",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "1084e4a4-391f-51e7-ad82-2661110febca",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · request",
+                    "api": "sim-swap",
+                    "version": "2.0.0",
+                    "grade": 0
+                  }
+                ]
+              }
+            },
+            "evaluated_at": "2026-11-26T01:26:08.972026+00:00"
+          },
+          "filtered_control": {
+            "query": "En SIM Swap 2.2.0, ¿qué endpoint permite comprobar si hubo un cambio de SIM durante las últimas 24 horas, cómo se configura ese período y qué campo devuelve el resultado?",
+            "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+            "filters": { "api": "sim-swap", "version": "2.2.0" },
+            "query_translation": false,
+            "scope": "single query, 3 repeated executions per method; not 3 independent questions; exploratory AI-reviewed relevance",
+            "annotation_origin": "assistant_content_review",
+            "human_validated": false,
+            "eligible_chunks": 18,
+            "relevant_chunks": 3,
+            "qrels_source": "assistant-qrels.json",
+            "expected_answer": {
+              "endpoint": "POST /check",
+              "request": { "maxAge": 24 },
+              "period_unit": "hours",
+              "response_field": "swapped",
+              "response_type": "boolean"
+            },
+            "latency_policy": "median of per-method wall clock including snapshot resolution and live retrieval with full logging; hybrid runs BM25 and dense in parallel; excludes auth, HTTP/browser, query rewriting and generation",
+            "cost_policy": "Provider-reported reranking USD only. Embedding tokens recorded but no billed USD exposed; DB/hosting, generation and evaluation excluded. Total cost remains null, not zero.",
+            "aggregation": "arithmetic mean of metrics across 3 repeats of the same query; median wall-clock latency; relevance\u003e0 is binary relevant; nDCG uses exponential graded gains; AP@10 denominator=3",
+            "summary": {
+              "bm25": {
+                "recall_at_5": 1.0,
+                "mrr_at_10": 1.0,
+                "ndcg_at_10": 0.6402230699195627,
+                "precision_at_5": 0.6,
+                "hit_rate_at_5": 1,
+                "map_at_10": 0.7000000000000001,
+                "repetitions": 3,
+                "latency_median_ms": 473.61558199999854,
+                "latency_min_ms": 458.37907300000006,
+                "latency_max_ms": 1100.8143170000003,
+                "reported_rerank_cost_usd_median": null,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 3,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 1
+                  },
+                  {
+                    "rank": 2,
+                    "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 3,
+                    "id": "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 4,
+                    "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 5,
+                    "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+                    "title": "POST /check · checkSimSwap · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 6,
+                    "id": "d008db05-2409-57b7-96e9-eb8827d53e6e",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 7,
+                    "id": "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+                    "title": "POST /check · checkSimSwap · response 404",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "a469a729-98cb-58a6-9764-c7e52d369b50",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 400",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 9,
+                    "id": "ce2beb99-3209-5804-96fd-e4eff92964ac",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 404",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "2ec00f65-d577-5d60-87a7-bdd941a1635b",
+                    "title": "POST /check · checkSimSwap · response 429",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  }
+                ]
+              },
+              "semantic": {
+                "recall_at_5": 1.0,
+                "mrr_at_10": 1.0,
+                "ndcg_at_10": 0.8642203869628404,
+                "precision_at_5": 0.6,
+                "hit_rate_at_5": 1,
+                "map_at_10": 0.7555555555555555,
+                "repetitions": 3,
+                "latency_median_ms": 1132.8213350000005,
+                "latency_min_ms": 903.5462950000001,
+                "latency_max_ms": 1558.1471609999999,
+                "reported_rerank_cost_usd_median": null,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 3,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 2,
+                    "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 3,
+                    "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 1
+                  },
+                  {
+                    "rank": 4,
+                    "id": "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 5,
+                    "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+                    "title": "POST /check · checkSimSwap · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 6,
+                    "id": "d008db05-2409-57b7-96e9-eb8827d53e6e",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 7,
+                    "id": "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+                    "title": "POST /check · checkSimSwap · response 404",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 422",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 9,
+                    "id": "223c5972-f9cc-5711-a600-e35fdee34c8e",
+                    "title": "POST /check · checkSimSwap · response 422",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "ce2beb99-3209-5804-96fd-e4eff92964ac",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 404",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  }
+                ]
+              },
+              "hybrid": {
+                "recall_at_5": 1.0,
+                "mrr_at_10": 1.0,
+                "ndcg_at_10": 0.6787875892666938,
+                "precision_at_5": 0.6,
+                "hit_rate_at_5": 1,
+                "map_at_10": 0.7555555555555555,
+                "repetitions": 3,
+                "latency_median_ms": 1298.709353000002,
+                "latency_min_ms": 1152.333117000001,
+                "latency_max_ms": 1321.7452830000002,
+                "reported_rerank_cost_usd_median": null,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 3,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 1
+                  },
+                  {
+                    "rank": 2,
+                    "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 3,
+                    "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 4,
+                    "id": "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 5,
+                    "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+                    "title": "POST /check · checkSimSwap · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 6,
+                    "id": "d008db05-2409-57b7-96e9-eb8827d53e6e",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 7,
+                    "id": "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+                    "title": "POST /check · checkSimSwap · response 404",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "ce2beb99-3209-5804-96fd-e4eff92964ac",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 404",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 9,
+                    "id": "a469a729-98cb-58a6-9764-c7e52d369b50",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 400",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "911b2b71-5614-554c-8caa-d4f53e954a6c",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · response 401",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  }
+                ]
+              },
+              "rerank": {
+                "recall_at_5": 1.0,
+                "mrr_at_10": 1.0,
+                "ndcg_at_10": 0.8145672023038535,
+                "precision_at_5": 0.6,
+                "hit_rate_at_5": 1,
+                "map_at_10": 1.0,
+                "repetitions": 3,
+                "latency_median_ms": 5980.313076,
+                "latency_min_ms": 5523.548016000001,
+                "latency_max_ms": 6319.207772000002,
+                "reported_rerank_cost_usd_median": 0.00033988,
+                "total_cost_usd": null,
+                "direct_evidence_complete_at_5_runs": 3,
+                "first_run_ranking": [
+                  {
+                    "rank": 1,
+                    "id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+                    "title": "POST /check · checkSimSwap · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 1
+                  },
+                  {
+                    "rank": 2,
+                    "id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+                    "title": "POST /check · checkSimSwap · request",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 3,
+                    "id": "e38f330f-503b-5985-a8df-088cf96472a6",
+                    "title": "POST /check · checkSimSwap · response 200",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 2
+                  },
+                  {
+                    "rank": 4,
+                    "id": "b5f44ce3-a7ef-5497-a518-9d2316d1504f",
+                    "title": "POST /check · checkSimSwap · response 400",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 5,
+                    "id": "223c5972-f9cc-5711-a600-e35fdee34c8e",
+                    "title": "POST /check · checkSimSwap · response 422",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 6,
+                    "id": "931fa0da-709c-5e5c-826f-fa4aafffdd8f",
+                    "title": "POST /check · checkSimSwap · response 403",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 7,
+                    "id": "ab55ba13-7a5f-5bf7-bae1-dcd8f6ef0e54",
+                    "title": "POST /check · checkSimSwap · response 401",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 8,
+                    "id": "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+                    "title": "POST /check · checkSimSwap · response 404",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 9,
+                    "id": "2ec00f65-d577-5d60-87a7-bdd941a1635b",
+                    "title": "POST /check · checkSimSwap · response 429",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  },
+                  {
+                    "rank": 10,
+                    "id": "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+                    "title": "POST /retrieve-date · retrieveSimSwapDate · overview",
+                    "api": "sim-swap",
+                    "version": "2.2.0",
+                    "grade": 0
+                  }
+                ]
+              }
+            },
+            "evaluated_at": "2026-11-26T01:26:09.147564+00:00"
+          }
+        }
+      }
+    </script>
+    <script>
+      (() => {
+        const track = document.querySelector(".deck"),
+          slides = [...document.querySelectorAll(".slide")],
+          prev = document.querySelector("#previous"),
+          next = document.querySelector("#next"),
+          select = document.querySelector("#slide-select"),
+          progress = document.querySelector("progress"),
+          status = document.querySelector("#status"),
+          counter = document.querySelector("#counter"),
+          markersRegion = document.querySelector(".markers"),
+          notesButton = document.querySelector("#notes-button"),
+          notesPanel = document.querySelector("#notes-panel"),
+          notesContent = document.querySelector("#notes-content");
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        let current = 0,
+          pending = null,
+          lastSettled = -1,
+          frame = 0,
+          timer;
+        slides.forEach((slide, index) => {
+          const option = document.createElement("option");
+          option.value = index;
+          option.textContent = `${String(index + 1).padStart(2, "0")} · ${slide.dataset.title.replaceAll(/<[^>]*>/g, "")}`;
+          select.append(option);
+          const marker = document.createElement("button");
+          marker.type = "button";
+          marker.textContent = index + 1;
+          marker.setAttribute("aria-label", `Ir a diapositiva ${index + 1}`);
+          marker.addEventListener("click", () => go(index));
+          markersRegion.append(marker);
+        });
+        const markers = [...markersRegion.children];
+        function nearest() {
+          let best = 0,
+            distance = Infinity;
+          slides.forEach((s, i) => {
+            const d = Math.abs(s.offsetLeft - track.scrollLeft);
+            if (d < distance) {
+              best = i;
+              distance = d;
+            }
+          });
+          return best;
+        }
+        function render(index, announce = false) {
+          current = index;
+          select.value = String(index);
+          counter.textContent = `${index + 1} / ${slides.length}`;
+          progress.value = index + 1;
+          markers.forEach((m, i) => {
+            if (i === index) m.setAttribute("aria-current", "true");
+            else m.removeAttribute("aria-current");
+          });
+          notesContent.replaceChildren(
+            ...[
+              ...slides[index].querySelector(".speaker-notes").childNodes,
+            ].map((node) => node.cloneNode(true)),
+          );
+          if (announce && lastSettled !== index) {
+            status.textContent = `Diapositiva ${index + 1} de ${slides.length}: ${select.selectedOptions[0].textContent}`;
+            lastSettled = index;
+            history.replaceState(null, "", `#slide-${index + 1}`);
+          }
+        }
+        function settle() {
+          const index = nearest();
+          if (pending !== null && index !== pending) return;
+          pending = null;
+          render(index, true);
+          prev.disabled = index === 0;
+          next.disabled = index === slides.length - 1;
+          if (document.activeElement === prev && prev.disabled) next.focus();
+          else if (document.activeElement === next && next.disabled)
+            prev.focus();
+        }
+        function go(index) {
+          index = Math.max(0, Math.min(slides.length - 1, index));
+          pending = index;
+          render(index);
+          track.scrollTo({
+            left: slides[index].offsetLeft,
+            behavior: reduced.matches ? "instant" : "smooth",
+          });
+          if (Math.abs(track.scrollLeft - slides[index].offsetLeft) < 1)
+            settle();
+        }
+        function resize() {
+          const scale = Math.min(
+            (innerWidth - 32) / 1600,
+            (innerHeight - 120) / 900,
+            1.15,
+          );
+          document.documentElement.style.setProperty(
+            "--scale",
+            Math.max(0.1, scale),
+          );
+          document.documentElement.style.setProperty(
+            "--stage-height",
+            `${Math.max(150, innerHeight - 112)}px`,
+          );
+          track.scrollTo({
+            left: slides[current].offsetLeft,
+            behavior: "instant",
+          });
+          pending = null;
+          settle();
+        }
+        prev.addEventListener("click", () => go((pending ?? current) - 1));
+        next.addEventListener("click", () => go((pending ?? current) + 1));
+        select.addEventListener("change", () => go(Number(select.value)));
+        track.addEventListener(
+          "scroll",
+          () => {
+            if (pending === null && !frame)
+              frame = requestAnimationFrame(() => {
+                frame = 0;
+                render(nearest());
+              });
+            if (!("onscrollend" in track)) {
+              clearTimeout(timer);
+              timer = setTimeout(settle, 150);
+            }
+          },
+          { passive: true },
+        );
+        if ("onscrollend" in track) track.addEventListener("scrollend", settle);
+        track.addEventListener(
+          "pointerdown",
+          () => {
+            pending = null;
+          },
+          { passive: true },
+        );
+        track.addEventListener(
+          "wheel",
+          () => {
+            pending = null;
+          },
+          { passive: true },
+        );
+        function toggleNotes(force) {
+          const open = force ?? notesPanel.hidden;
+          notesPanel.hidden = !open;
+          notesButton.setAttribute("aria-expanded", String(open));
+        }
+        notesButton.addEventListener("click", () => toggleNotes());
+        document.querySelector("#close-notes").addEventListener("click", () => {
+          toggleNotes(false);
+          notesButton.focus();
+        });
+        async function fullscreen() {
+          if (!document.fullscreenEnabled) {
+            status.textContent =
+              "Pantalla completa no disponible; usá F11 en el navegador.";
+            return;
+          }
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await document.documentElement.requestFullscreen();
+          } catch {
+            status.textContent =
+              "El navegador no permitió pantalla completa; podés usar F11.";
+          }
+        }
+        document
+          .querySelector("#fullscreen")
+          .addEventListener("click", fullscreen);
+        document
+          .querySelector("#print")
+          .addEventListener("click", () => window.print());
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.target.closest("input,select,textarea,[contenteditable=true]")
+          )
+            return;
+          if (event.key === "Escape") {
+            toggleNotes(false);
+            return;
+          }
+          if (
+            event.target.closest("button,a") &&
+            [" ", "Enter"].includes(event.key)
+          )
+            return;
+          const keys = [
+            "ArrowRight",
+            "PageDown",
+            "ArrowLeft",
+            "PageUp",
+            "Home",
+            "End",
+            " ",
+            "n",
+            "N",
+            "f",
+            "F",
+            "p",
+            "P",
+          ];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          if (["ArrowRight", "PageDown", " "].includes(event.key))
+            go((pending ?? current) + 1);
+          else if (["ArrowLeft", "PageUp"].includes(event.key))
+            go((pending ?? current) - 1);
+          else if (event.key === "Home") go(0);
+          else if (event.key === "End") go(slides.length - 1);
+          else if (event.key.toLowerCase() === "n") toggleNotes();
+          else if (event.key.toLowerCase() === "f") fullscreen();
+          else if (event.key.toLowerCase() === "p") window.print();
+        });
+        addEventListener("resize", resize);
+        addEventListener("fullscreenchange", resize);
+        const fromHash = /^#slide-(\d+)$/.exec(location.hash);
+        if (fromHash)
+          current = Math.max(
+            0,
+            Math.min(slides.length - 1, Number(fromHash[1]) - 1),
+          );
+        render(current);
+        resize();
+      })();
+    </script>
+  <script type="application/json" id="historical-evaluation-data">{"snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770", "counts": {"queries": 20, "answerable": 16, "no_answer": 4, "successful_strategy_runs": 80, "positive_passage_labels": 32}, "summary": [{"method": "bm25", "evaluated_queries": 16, "recall_at_5": 0.6666666666666666, "mrr_at_10": 0.5625, "ndcg_at_10": 0.5678997228220035, "latency_ms": 493.37936494339374, "precision_at_5": 0.225, "hit_rate_at_5": 0.875, "map_at_10": 0.44947916666666665}, {"method": "semantic", "evaluated_queries": 16, "recall_at_5": 0.4395833333333333, "mrr_at_10": 0.3607142857142857, "ndcg_at_10": 0.45626790621650765, "latency_ms": 1251.4570107450709, "precision_at_5": 0.15, "hit_rate_at_5": 0.5625, "map_at_10": 0.31225198412698413}, {"method": "hybrid", "evaluated_queries": 16, "recall_at_5": 0.6479166666666667, "mrr_at_10": 0.5367063492063492, "ndcg_at_10": 0.620508103758557, "latency_ms": 1744.9822448761552, "precision_at_5": 0.225, "hit_rate_at_5": 0.8125, "map_at_10": 0.48392857142857143}, {"method": "rerank", "evaluated_queries": 16, "recall_at_5": 0.8979166666666667, "mrr_at_10": 1.0, "ndcg_at_10": 0.949407995772499, "latency_ms": 7376.817112563003, "precision_at_5": 0.325, "hit_rate_at_5": 1.0, "map_at_10": 0.9085069444444445}], "translated_condition": {"directory": "evaluation/selected-2026-11-29-en", "successful_strategy_runs": 80, "summary": [{"method": "bm25", "evaluated_queries": 16, "recall_at_5": 0.4270833333333333, "mrr_at_10": 0.5885416666666666, "ndcg_at_10": 0.5796524254968864, "latency_ms": 712.6742657528666, "precision_at_5": 0.15000000000000002, "hit_rate_at_5": 0.625, "map_at_10": 0.44104662698412694}, {"method": "semantic", "evaluated_queries": 16, "recall_at_5": 0.5854166666666667, "mrr_at_10": 0.42837301587301585, "ndcg_at_10": 0.4974861474570269, "latency_ms": 1348.8313433153962, "precision_at_5": 0.2, "hit_rate_at_5": 0.8125, "map_at_10": 0.34965277777777776}, {"method": "hybrid", "evaluated_queries": 16, "recall_at_5": 0.6791666666666667, "mrr_at_10": 0.5791666666666666, "ndcg_at_10": 0.6303520531861347, "latency_ms": 2061.6790700041747, "precision_at_5": 0.23750000000000002, "hit_rate_at_5": 0.9375, "map_at_10": 0.4706762566137566}, {"method": "rerank", "evaluated_queries": 16, "recall_at_5": 0.9041666666666667, "mrr_at_10": 1.0, "ndcg_at_10": 0.9729536564209539, "latency_ms": 8433.494676693954, "precision_at_5": 0.35000000000000003, "hit_rate_at_5": 1.0, "map_at_10": 0.9128472222222223}], "delta_vs_spanish": [{"method": "bm25", "recall_at_5": -0.23958333333333331, "mrr_at_10": 0.02604166666666663, "ndcg_at_10": 0.011752702674882931}, {"method": "semantic", "recall_at_5": 0.14583333333333337, "mrr_at_10": 0.06765873015873014, "ndcg_at_10": 0.04121824124051926}, {"method": "hybrid", "recall_at_5": 0.03125, "mrr_at_10": 0.04246031746031742, "ndcg_at_10": 0.009843949427577714}, {"method": "rerank", "recall_at_5": 0.006249999999999978, "mrr_at_10": 0.0, "ndcg_at_10": 0.02354566064845487}]}}</script>
+<script type="application/json" id="current-evaluation-data">{"analysis": "dev_with_hybrid_fallback", "source": "evaluation/prospective-study-2026-12-04/dev/per-query.csv", "answerable": 32, "negative_queries_excluded_from_ranking_means": 8, "rerank_failures": 1, "fallback_query_id": "aligned-v2-location-verification-point_fact-01", "summary": {"bm25": {"precision_at_5": 0.21875, "recall_at_5": 0.6234375, "hit_rate_at_5": 0.8125, "mrr": 0.5671875, "map_at_10": 0.43386966765873014, "ndcg_at_10": 0.5386443155557229}, "semantic": {"precision_at_5": 0.15625, "recall_at_5": 0.4947916666666667, "hit_rate_at_5": 0.625, "mrr": 0.3974206349206349, "map_at_10": 0.3431289269179894, "ndcg_at_10": 0.43836227839014014}, "hybrid": {"precision_at_5": 0.23125, "recall_at_5": 0.6546875, "hit_rate_at_5": 0.875, "mrr": 0.6494791666666667, "map_at_10": 0.5018105158730158, "ndcg_at_10": 0.6104051375500527}, "rerank": {"precision_at_5": 0.375, "recall_at_5": 0.9171875, "hit_rate_at_5": 1.0, "mrr": 0.984375, "map_at_10": 0.8953125, "ndcg_at_10": 0.9117231846037359}}, "conditional_success_31": {"bm25": {"precision_at_5": 0.22580645161290322, "recall_at_5": 0.6435483870967742, "hit_rate_at_5": 0.8387096774193549, "mrr": 0.582258064516129, "map_at_10": 0.4462525601638505, "ndcg_at_10": 0.5483155716168532}, "semantic": {"precision_at_5": 0.16129032258064516, "recall_at_5": 0.510752688172043, "hit_rate_at_5": 0.6451612903225806, "mrr": 0.4048643113159242, "map_at_10": 0.35150942993684925, "ndcg_at_10": 0.4493383656166293}, "hybrid": {"precision_at_5": 0.23225806451612904, "recall_at_5": 0.6596774193548387, "hit_rate_at_5": 0.8709677419354839, "mrr": 0.6381720430107527, "map_at_10": 0.5018689196108551, "ndcg_at_10": 0.603442894983004}, "rerank": {"precision_at_5": 0.3806451612903226, "recall_at_5": 0.9306451612903226, "hit_rate_at_5": 1.0, "mrr": 0.9838709677419355, "map_at_10": 0.9080645161290322, "ndcg_at_10": 0.914480879038419}}, "ndcg_delta": 0.30131804705368326, "uncertainty_with_fallback": "not_recomputed", "test_queries": 72, "test_relevance_metrics": "pending_judgments"}</script>
+</body>
+</html>

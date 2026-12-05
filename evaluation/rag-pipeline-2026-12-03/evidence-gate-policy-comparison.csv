@@ -1,0 +1,9 @@
+method,policy,negative_cases,correct_abstentions,correct_abstention_rate,answerable_controls,abstentions_on_answerable_controls,schema_errors
+bm25,accept_partial,4,3,0.75,3,0,0
+bm25,require_sufficient,4,4,1,3,0,0
+semantic,accept_partial,4,3,0.75,3,0,0
+semantic,require_sufficient,4,4,1,3,2,0
+hybrid,accept_partial,4,2,0.5,3,0,0
+hybrid,require_sufficient,4,4,1,3,0,0
+rerank,accept_partial,4,2,0.5,3,0,0
+rerank,require_sufficient,4,4,1,3,0,0

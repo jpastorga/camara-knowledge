@@ -1,0 +1,5 @@
+method,out_of_scope_cases,correct_abstention_rate,answerable_controls,abstentions_on_answerable_controls
+bm25,4,0.75,3,0
+semantic,4,0.75,3,0
+hybrid,4,0.5,3,0
+rerank,4,0.5,3,0

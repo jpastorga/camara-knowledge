@@ -1,0 +1,142 @@
+.evaluation-panel {
+  min-width: 0;
+  margin-top: 26px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+}
+.evaluation-panel h2 {
+  font-size: 1.15rem;
+}
+.evaluation-panel p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.evaluation-panel .evaluation-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.evaluation-query {
+  overflow-wrap: anywhere;
+}
+.evaluation-query span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.evaluation-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  margin-block: 18px;
+}
+.evaluation-table-wrapper:focus-visible {
+  outline: 3px solid #78a42d;
+  outline-offset: 3px;
+}
+.evaluation-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8rem;
+}
+.evaluation-table caption {
+  text-align: start;
+  padding-bottom: 12px;
+  color: var(--muted);
+}
+.evaluation-table th,
+.evaluation-table td {
+  padding: 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.evaluation-table thead th {
+  background: var(--teal-soft);
+}
+.evaluation-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--white);
+}
+.evaluation-table td {
+  font-variant-numeric: tabular-nums;
+}
+.evaluation-judgments {
+  margin-block: 20px;
+}
+.evaluation-judgments summary {
+  cursor: pointer;
+  padding-block: 12px;
+}
+.evaluation-judgments ol {
+  list-style: none;
+  padding: 0;
+}
+.evaluation-judgments li {
+  padding: 16px;
+  margin-block: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.evaluation-judgments label {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+}
+.evaluation-judgments select {
+  width: 100%;
+  max-width: 360px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding-inline: 10px;
+  background: var(--white);
+}
+.evaluation-judgments pre {
+  max-height: 350px;
+  overflow: auto;
+}
+.ragas-answer {
+  min-width: 0;
+  margin-block: 18px;
+  overflow-wrap: anywhere;
+}
+.ragas-answer h3 {
+  font-size: 0.95rem;
+}
+.ragas-answer summary {
+  cursor: pointer;
+  padding-block: 12px;
+}
+.ragas-response {
+  white-space: pre-wrap;
+}
+.evaluation-panel progress {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.evaluation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.evaluation-references {
+  overflow-wrap: anywhere;
+}
+.evaluation-references summary {
+  cursor: pointer;
+  padding-block: 12px;
+}
+.evaluation-references dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.evaluation-references dd {
+  margin: 8px 0 16px;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}

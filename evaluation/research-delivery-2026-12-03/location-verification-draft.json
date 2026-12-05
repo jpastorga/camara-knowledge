@@ -1,0 +1,254 @@
+{
+  "questions": [
+    {
+      "question_es": "En Location Verification 3.1.0, ¿qué parámetros se requieren para la solicitud de verificación de ubicación?",
+      "question_en": "In Location Verification 3.1.0, what parameters are required for the location verification request?",
+      "category": "point_fact",
+      "family": "request_parameters",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "The required parameters for the location verification request include 'device' and 'area'.",
+      "source_ids": [
+        "87eaa593-9599-543a-9aa4-e84a5c603761"
+      ],
+      "source_reason": "This chunk provides the required parameters for the request.",
+      "source_handles": [
+        "v3.1.0-C022"
+      ]
+    },
+    {
+      "question_es": "¿Qué significa el valor de verificationResult en la respuesta de Location Verification 3.1.0?",
+      "question_en": "What does the value of verificationResult mean in the response of Location Verification 3.1.0?",
+      "category": "point_fact",
+      "family": "response_verification_result",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "The value of verificationResult indicates whether the device is located within the requested area, with possible values being 'TRUE', 'FALSE', or 'PARTIAL'.",
+      "source_ids": [
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f"
+      ],
+      "source_reason": "This chunk explains the meaning of the verificationResult value.",
+      "source_handles": [
+        "v3.1.0-C009"
+      ]
+    },
+    {
+      "question_es": "¿Qué tipo de autenticación se utiliza en Location Verification 3.1.0?",
+      "question_en": "What type of authentication is used in Location Verification 3.1.0?",
+      "category": "point_fact",
+      "family": "authentication_type",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "Location Verification 3.1.0 uses OpenID Connect authentication.",
+      "source_ids": [
+        "be4cf301-9da3-563b-a8fb-cef91f20a459"
+      ],
+      "source_reason": "This chunk describes the authentication method used.",
+      "source_handles": [
+        "v3.1.0-C031"
+      ]
+    },
+    {
+      "question_es": "¿Cuáles son los parámetros de respuesta para el código 200 en Location Verification 3.1.0?",
+      "question_en": "What are the response parameters for the 200 code in Location Verification 3.1.0?",
+      "category": "schema_structure",
+      "family": "response_schema",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "The response parameters for the 200 code include verificationResult, lastLocationTime, and optionally matchRate.",
+      "source_ids": [
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f"
+      ],
+      "source_reason": "This chunk outlines the response parameters for a successful request.",
+      "source_handles": [
+        "v3.1.0-C009"
+      ]
+    },
+    {
+      "question_es": "¿Qué propiedades tiene el esquema de Circle en Location Verification 3.1.0?",
+      "question_en": "What properties does the Circle schema have in Location Verification 3.1.0?",
+      "category": "schema_structure",
+      "family": "circle_schema",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "The Circle schema includes properties such as areaType, center (with latitude and longitude), and radius.",
+      "source_ids": [
+        "129408a1-5b17-5bc5-aa50-b5a8a606bb89"
+      ],
+      "source_reason": "This chunk describes the properties of the Circle schema.",
+      "source_handles": [
+        "v3.1.0-C002"
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en el esquema de Point entre las versiones 3.0.0 y 3.1.0?",
+      "question_en": "What changes were made to the Point schema between versions 3.0.0 and 3.1.0?",
+      "category": "version_comparison",
+      "family": "schema_changes",
+      "target_versions": [
+        "3.0.0",
+        "3.1.0"
+      ],
+      "expected_answer_draft": "In version 3.1.0, the Point schema remains unchanged from version 3.0.0.",
+      "source_ids": [
+        "b617a07d-89ea-5c35-8d52-78acfa219cc2",
+        "24cdfd02-7856-5b38-8c3b-7643c884b99a"
+      ],
+      "source_reason": "Both chunks provide the definitions of the Point schema for comparison.",
+      "source_handles": [
+        "v3.0.0-C029",
+        "v3.1.0-C006"
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en el esquema de Circle entre las versiones 3.0.0 y 3.1.0?",
+      "question_en": "What changes were made to the Circle schema between versions 3.0.0 and 3.1.0?",
+      "category": "version_comparison",
+      "family": "schema_changes",
+      "target_versions": [
+        "3.0.0",
+        "3.1.0"
+      ],
+      "expected_answer_draft": "The Circle schema in version 3.1.0 includes additional descriptions and properties compared to version 3.0.0.",
+      "source_ids": [
+        "8279086e-944a-58b5-acd6-d71590a03ce9",
+        "129408a1-5b17-5bc5-aa50-b5a8a606bb89"
+      ],
+      "source_reason": "These chunks provide the definitions of the Circle schema for comparison.",
+      "source_handles": [
+        "v3.0.0-C021",
+        "v3.1.0-C002"
+      ]
+    },
+    {
+      "question_es": "¿Se mantuvo sin cambios la definición de verificationResult entre las versiones 3.0.0 y 3.1.0?",
+      "question_en": "Did the definition of verificationResult remain unchanged between versions 3.0.0 and 3.1.0?",
+      "category": "version_comparison",
+      "family": "definition_changes",
+      "target_versions": [
+        "3.0.0",
+        "3.1.0"
+      ],
+      "expected_answer_draft": "Yes, the definition of verificationResult remained unchanged between versions 3.0.0 and 3.1.0.",
+      "source_ids": [
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f"
+      ],
+      "source_reason": "Both chunks provide the definition of verificationResult for comparison.",
+      "source_handles": [
+        "v3.0.0-C033",
+        "v3.1.0-C009"
+      ]
+    },
+    {
+      "question_es": "¿Qué ocurre si se omite el parámetro device en la solicitud de verificación de ubicación?",
+      "question_en": "What happens if the device parameter is omitted in the location verification request?",
+      "category": "multi_step",
+      "family": "request_behavior",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "If the device parameter is omitted, the device must be deduced from the access token, and the request will still be processed.",
+      "source_ids": [
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "66ff29a7-7aff-5c3d-9605-597de2939878"
+      ],
+      "source_reason": "These chunks explain the behavior when the device parameter is not provided.",
+      "source_handles": [
+        "v3.1.0-C022",
+        "v3.1.0-C017"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se calcula el matchRate en la respuesta de verificación de ubicación?",
+      "question_en": "How is the matchRate calculated in the location verification response?",
+      "category": "multi_step",
+      "family": "response_calculation",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "The matchRate is calculated as the percent value of the intersection of the requested area and the area where the network locates the device, divided by the network area.",
+      "source_ids": [
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185"
+      ],
+      "source_reason": "These chunks provide details on how matchRate is determined.",
+      "source_handles": [
+        "v3.1.0-C009",
+        "v3.1.0-C013"
+      ]
+    },
+    {
+      "question_es": "¿Qué se debe hacer si se recibe un código de error 422 en la respuesta?",
+      "question_en": "What should be done if a 422 error code is received in the response?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "expected_answer_draft": "If a 422 error code is received, the request should be reviewed for missing or unsupported identifiers as indicated in the error message.",
+      "source_ids": [
+        "66ff29a7-7aff-5c3d-9605-597de2939878",
+        "37c996ae-dc02-58ea-a1ae-3384ee754b24"
+      ],
+      "source_reason": "These chunks explain the handling of a 422 error response.",
+      "source_handles": [
+        "v3.1.0-C017",
+        "v3.1.0-C010"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se proporciona en la respuesta cuando se recibe un código de error 404?",
+      "question_en": "What information is provided in the response when a 404 error code is received?",
+      "category": "out_of_scope",
+      "family": "error_response_details",
+      "target_versions": [],
+      "expected_answer_draft": "The specific details of the 404 error response are not provided in the available documentation.",
+      "source_ids": [],
+      "source_reason": "The documentation does not specify the details of the 404 error response.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué parámetros se requieren para la autenticación en Location Verification?",
+      "question_en": "What parameters are required for authentication in Location Verification?",
+      "category": "out_of_scope",
+      "family": "authentication_parameters",
+      "target_versions": [],
+      "expected_answer_draft": "The specific parameters required for authentication are not detailed in the available documentation.",
+      "source_ids": [],
+      "source_reason": "The documentation does not provide specific authentication parameters.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué tipos de dispositivos son compatibles con la verificación de ubicación?",
+      "question_en": "What types of devices are supported by location verification?",
+      "category": "out_of_scope",
+      "family": "supported_devices",
+      "target_versions": [],
+      "expected_answer_draft": "The documentation does not specify the types of devices supported for location verification.",
+      "source_ids": [],
+      "source_reason": "The documentation does not provide information on supported device types.",
+      "source_handles": []
+    },
+    {
+      "category": "schema_structure",
+      "family": "location-verification/explicit-object//responses/401/content/application/json/schema/allOf/0",
+      "question_es": "En location-verification 3.1.0, ¿qué propiedades y qué lista required declara el objeto de POST /verify · verifyLocation · response 401 en /responses/401/content/application/json/schema/allOf/0?",
+      "question_en": "In location-verification 3.1.0, which properties and required list are declared by the object in POST /verify · verifyLocation · response 401 at /responses/401/content/application/json/schema/allOf/0?",
+      "target_versions": [
+        "3.1.0"
+      ],
+      "source_ids": [
+        "1e18ca05-47fe-5e1b-a907-9c5453cd6b04"
+      ],
+      "expected_answer_draft": "Propiedades: status, code, message; required: [\"status\", \"code\", \"message\"]",
+      "source_reason": "Explicit object properties and required declaration in the identified YAML subtree.",
+      "draft_generation_origin": "deterministic_structural_template_not_human_reviewed"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source_sha256": "662e78a806a008e4b82ffe15bed1fee61d1c5f710fc6dba237f17a542fd60784",
+  "protocol_sha256": "1f17ba6c2e20b3a4b42da9f49e91e3c5dee0e6205aa74bcef7a34abda27ecda3",
+  "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+  "dense_cache_sha256": "6cdd5d515c1566a637d7d3e3a734b4b6cb3e0b264eb4eec0a673bd2d1df931cd",
+  "snowballstemmer_version": "3.0.1",
+  "stemmer": "english (Snowball)",
+  "whole_identifiers": "Preserved without stemming in split mode; parts are stemmed.",
+  "length": "Number of emitted index tokens, including full identifiers and their added parts.",
+  "stopwords": {
+    "version": "english-conservative-v1",
+    "words": [
+      "a",
+      "an",
+      "the",
+      "of",
+      "is",
+      "are",
+      "was",
+      "were",
+      "be",
+      "been",
+      "being"
+    ]
+  },
+  "stopword_scope": "Query only, before expansion/stemming; document tokens unchanged.",
+  "retuning_per_variant": false,
+  "rerank_calls": 0,
+  "new_embedding_calls": 0,
+  "metrics": "Existing six definitions plus relevant top-10 / all known relevant for Recall@10.",
+  "limitation": "Exploratory, same previously used queries and incomplete judgments; no independent validation."
+}

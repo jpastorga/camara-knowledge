@@ -1,0 +1,11 @@
+{
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "frozen_at": "2026-11-29T15:48:39.709228+00:00",
+  "queries_sha256": "f1ba02f0a9018675db4d69dd939b05cbdd7247ca3655b138d32bf5d5b9d890de",
+  "qrels_sha256": "17e549c4aa48c204fed1411e120eb8061fb3a8110d6e6b5855207a16613d0570",
+  "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+  "queries": 20,
+  "answerable": 16,
+  "no_answer": 4,
+  "judgments": 11780
+}

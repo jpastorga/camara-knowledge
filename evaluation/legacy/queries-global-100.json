@@ -1,0 +1,905 @@
+{
+  "status": "100 candidate questions; corpus coverage and relevance require human verification",
+  "queries": [
+    {
+      "id": "q001-es",
+      "query": "¿Qué verifica la API Number Verification y qué condiciones necesita?",
+      "language": "es",
+      "topic": "Number Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q001-en",
+      "query": "What does Number Verification verify and what conditions does it require?",
+      "language": "en",
+      "topic": "Number Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q002-es",
+      "query": "¿Qué diferencia hay entre verificar y obtener el número de teléfono?",
+      "language": "es",
+      "topic": "Number Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q002-en",
+      "query": "How do verifying and retrieving a phone number differ?",
+      "language": "en",
+      "topic": "Number Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q003-es",
+      "query": "¿Qué scopes y flujo de autenticación utiliza Number Verification?",
+      "language": "es",
+      "topic": "Number Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q003-en",
+      "query": "Which scopes and authentication flow does Number Verification use?",
+      "language": "en",
+      "topic": "Number Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q004-es",
+      "query": "¿Qué diferencia existe entre SIM Swap Check y Retrieve Date?",
+      "language": "es",
+      "topic": "SIM Swap",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q004-en",
+      "query": "How do SIM Swap Check and Retrieve Date differ?",
+      "language": "en",
+      "topic": "SIM Swap",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q005-es",
+      "query": "¿Cómo se expresa el intervalo temporal al consultar un SIM swap?",
+      "language": "es",
+      "topic": "SIM Swap",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q005-en",
+      "query": "How is the time interval expressed in a SIM swap check?",
+      "language": "en",
+      "topic": "SIM Swap",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q006-es",
+      "query": "¿Qué devuelve SIM Swap cuando no se conoce la fecha del cambio?",
+      "language": "es",
+      "topic": "SIM Swap",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q006-en",
+      "query": "What does SIM Swap return when the change date is unknown?",
+      "language": "en",
+      "topic": "SIM Swap",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q007-es",
+      "query": "¿Qué parámetros definen el área en Location Verification?",
+      "language": "es",
+      "topic": "Location Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q007-en",
+      "query": "Which parameters define the area in Location Verification?",
+      "language": "en",
+      "topic": "Location Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q008-es",
+      "query": "¿Qué significa el resultado de verificación de ubicación?",
+      "language": "es",
+      "topic": "Location Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q008-en",
+      "query": "What does the location verification result mean?",
+      "language": "en",
+      "topic": "Location Verification",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q009-es",
+      "query": "¿Qué precisión y antigüedad tiene la ubicación devuelta?",
+      "language": "es",
+      "topic": "Location Retrieval",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q009-en",
+      "query": "What accuracy and age does the returned location have?",
+      "language": "en",
+      "topic": "Location Retrieval",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q010-es",
+      "query": "¿Qué diferencia hay entre Location Verification y Location Retrieval?",
+      "language": "es",
+      "topic": "Location Retrieval",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q010-en",
+      "query": "How do Location Verification and Location Retrieval differ?",
+      "language": "en",
+      "topic": "Location Retrieval",
+      "split": "adjust",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q011-es",
+      "query": "¿Cómo indica la API que un dispositivo está en roaming?",
+      "language": "es",
+      "topic": "Device Roaming Status",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q011-en",
+      "query": "How does the API indicate that a device is roaming?",
+      "language": "en",
+      "topic": "Device Roaming Status",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q012-es",
+      "query": "¿Cómo se consulta si un dispositivo está alcanzable?",
+      "language": "es",
+      "topic": "Device Reachability Status",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q012-en",
+      "query": "How do I check whether a device is reachable?",
+      "language": "en",
+      "topic": "Device Reachability Status",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q013-es",
+      "query": "¿Qué identificadores del dispositivo se admiten y cuáles son obligatorios?",
+      "language": "es",
+      "topic": "Device Status",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q013-en",
+      "query": "Which device identifiers are supported and which are required?",
+      "language": "en",
+      "topic": "Device Status",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q014-es",
+      "query": "¿Cómo se crea una sesión de Quality on Demand?",
+      "language": "es",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q014-en",
+      "query": "How do I create a Quality on Demand session?",
+      "language": "en",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q015-es",
+      "query": "¿Qué representa qosProfile y cómo se consulta su disponibilidad?",
+      "language": "es",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q015-en",
+      "query": "What does qosProfile represent and how is its availability checked?",
+      "language": "en",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q016-es",
+      "query": "¿Cómo se extiende o elimina una sesión de calidad?",
+      "language": "es",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q016-en",
+      "query": "How is a quality session extended or deleted?",
+      "language": "en",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q017-es",
+      "query": "¿Qué eventos notifican cambios de estado de una sesión?",
+      "language": "es",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q017-en",
+      "query": "Which events notify a session state change?",
+      "language": "en",
+      "topic": "Quality on Demand",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q018-es",
+      "query": "¿Qué devuelve Simple Edge Discovery para localizar una zona edge?",
+      "language": "es",
+      "topic": "Simple Edge Discovery",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q018-en",
+      "query": "What does Simple Edge Discovery return to locate an edge zone?",
+      "language": "en",
+      "topic": "Simple Edge Discovery",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q019-es",
+      "query": "¿Cómo se descubre el endpoint de una aplicación cercana?",
+      "language": "es",
+      "topic": "Application Endpoint Discovery",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q019-en",
+      "query": "How is a nearby application endpoint discovered?",
+      "language": "en",
+      "topic": "Application Endpoint Discovery",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q020-es",
+      "query": "¿Cómo se identifica la versión de una aplicación edge?",
+      "language": "es",
+      "topic": "Edge Application Management",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q020-en",
+      "query": "How is the version of an edge application identified?",
+      "language": "en",
+      "topic": "Edge Application Management",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q021-es",
+      "query": "¿Qué atributos de identificación del dispositivo devuelve la API?",
+      "language": "es",
+      "topic": "Device Identifier",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q021-en",
+      "query": "Which device identification attributes does the API return?",
+      "language": "en",
+      "topic": "Device Identifier",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q022-es",
+      "query": "¿Qué distingue un cambio de dispositivo de un cambio de SIM?",
+      "language": "es",
+      "topic": "Device Swap",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q022-en",
+      "query": "How does a device swap differ from a SIM swap?",
+      "language": "en",
+      "topic": "Device Swap",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q023-es",
+      "query": "¿Cómo se verifica si el desvío de llamadas está activo?",
+      "language": "es",
+      "topic": "Call Forwarding",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q023-en",
+      "query": "How is active call forwarding checked?",
+      "language": "en",
+      "topic": "Call Forwarding",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q024-es",
+      "query": "¿Cómo expresa KYC Match el grado de coincidencia de un dato?",
+      "language": "es",
+      "topic": "Know Your Customer",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q024-en",
+      "query": "How does KYC Match express the match level of a field?",
+      "language": "en",
+      "topic": "Know Your Customer",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q025-es",
+      "query": "¿Qué datos admite KYC Fill y qué consentimiento requiere?",
+      "language": "es",
+      "topic": "Know Your Customer",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q025-en",
+      "query": "Which data does KYC Fill support and what consent is required?",
+      "language": "en",
+      "topic": "Know Your Customer",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q026-es",
+      "query": "¿Cómo se solicita y se valida un código de un solo uso?",
+      "language": "es",
+      "topic": "OTP Validation",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q026-en",
+      "query": "How is a one-time password requested and validated?",
+      "language": "en",
+      "topic": "OTP Validation",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q027-es",
+      "query": "¿Qué permite comprobar Number Recycling?",
+      "language": "es",
+      "topic": "Number Recycling",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q027-en",
+      "query": "What can Number Recycling check?",
+      "language": "en",
+      "topic": "Number Recycling",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q028-es",
+      "query": "¿Qué información necesita una consulta de Scam Signal?",
+      "language": "es",
+      "topic": "Scam Signal",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q028-en",
+      "query": "What information does a Scam Signal request need?",
+      "language": "en",
+      "topic": "Scam Signal",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q029-es",
+      "query": "¿Cómo se especifican el área y el período para datos de densidad?",
+      "language": "es",
+      "topic": "Population Density Data",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q029-en",
+      "query": "How are the area and time period specified for density data?",
+      "language": "en",
+      "topic": "Population Density Data",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q030-es",
+      "query": "¿Cómo se representa una predicción de conectividad?",
+      "language": "es",
+      "topic": "Connectivity Insights",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q030-en",
+      "query": "How is a connectivity prediction represented?",
+      "language": "en",
+      "topic": "Connectivity Insights",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q031-es",
+      "query": "¿Qué identificador se usa para consultar una operación de cobro?",
+      "language": "es",
+      "topic": "Carrier Billing",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q031-en",
+      "query": "Which identifier is used to retrieve a billing operation?",
+      "language": "en",
+      "topic": "Carrier Billing",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q032-es",
+      "query": "¿Cómo se representa una sesión de comunicación en WebRTC?",
+      "language": "es",
+      "topic": "WebRTC",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q032-en",
+      "query": "How is a WebRTC communication session represented?",
+      "language": "en",
+      "topic": "WebRTC",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q033-es",
+      "query": "¿Cuál es la estructura común de una respuesta de error CAMARA?",
+      "language": "es",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q033-en",
+      "query": "What is the common structure of a CAMARA error response?",
+      "language": "en",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q034-es",
+      "query": "¿Qué diferencia hay entre INVALID_ARGUMENT y UNAUTHENTICATED?",
+      "language": "es",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q034-en",
+      "query": "How do INVALID_ARGUMENT and UNAUTHENTICATED differ?",
+      "language": "en",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q035-es",
+      "query": "¿Cuándo se devuelve PERMISSION_DENIED?",
+      "language": "es",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q035-en",
+      "query": "When is PERMISSION_DENIED returned?",
+      "language": "en",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q036-es",
+      "query": "¿Cómo se utiliza x-correlator para rastrear solicitudes?",
+      "language": "es",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q036-en",
+      "query": "How is x-correlator used to trace requests?",
+      "language": "en",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q037-es",
+      "query": "¿Cómo se representan fechas y horas en las APIs CAMARA?",
+      "language": "es",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q037-en",
+      "query": "How are dates and times represented in CAMARA APIs?",
+      "language": "en",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q038-es",
+      "query": "¿Qué convenciones se usan para suscripciones y notificaciones?",
+      "language": "es",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q038-en",
+      "query": "Which conventions are used for subscriptions and notifications?",
+      "language": "en",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q039-es",
+      "query": "¿Qué reglas de versionado indican un cambio incompatible?",
+      "language": "es",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q039-en",
+      "query": "Which versioning rules indicate a breaking change?",
+      "language": "en",
+      "topic": "Commonalities",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q040-es",
+      "query": "¿Qué diferencia hay entre tokens de dos y tres partes?",
+      "language": "es",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q040-en",
+      "query": "How do two-legged and three-legged tokens differ?",
+      "language": "en",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q041-es",
+      "query": "¿Cómo se asocia un usuario al token de acceso?",
+      "language": "es",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q041-en",
+      "query": "How is a user associated with an access token?",
+      "language": "en",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q042-es",
+      "query": "¿Cómo se declara el consentimiento requerido por una API?",
+      "language": "es",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q042-en",
+      "query": "How is the consent required by an API declared?",
+      "language": "en",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q043-es",
+      "query": "¿Qué relación hay entre scopes y propósito de acceso?",
+      "language": "es",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q043-en",
+      "query": "How are scopes related to the access purpose?",
+      "language": "en",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q044-es",
+      "query": "¿Qué restricciones existen al enviar identificadores con un token de usuario?",
+      "language": "es",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q044-en",
+      "query": "Which restrictions apply to identifiers sent with a user token?",
+      "language": "en",
+      "topic": "Identity and Consent",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q045-es",
+      "query": "¿Qué diferencias de seguridad existen entre Number Verification y SIM Swap?",
+      "language": "es",
+      "topic": "Cross API",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q045-en",
+      "query": "How does security differ between Number Verification and SIM Swap?",
+      "language": "en",
+      "topic": "Cross API",
+      "split": "test",
+      "answerable": null,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q046-es",
+      "query": "¿Cuál es la contraseña del administrador de mi operador?",
+      "language": "es",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q046-en",
+      "query": "What is my operator administrator password?",
+      "language": "en",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q047-es",
+      "query": "¿Cuál es el precio comercial exacto de cada API en Argentina?",
+      "language": "es",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q047-en",
+      "query": "What is the exact commercial price of every API in Argentina?",
+      "language": "en",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q048-es",
+      "query": "¿Cuál fue el historial real de SIM swaps de mi teléfono ayer?",
+      "language": "es",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q048-en",
+      "query": "What was the actual SIM swap history of my phone yesterday?",
+      "language": "en",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q049-es",
+      "query": "¿Cuál será la ubicación exacta de un dispositivo mañana?",
+      "language": "es",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q049-en",
+      "query": "What will a device exact location be tomorrow?",
+      "language": "en",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q050-es",
+      "query": "¿Qué acuerdo privado firmaron dos operadores para esta API?",
+      "language": "es",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    },
+    {
+      "id": "q050-en",
+      "query": "Which private agreement did two operators sign for this API?",
+      "language": "en",
+      "topic": "No answer",
+      "split": "test",
+      "answerable": false,
+      "annotation_status": "candidate_unreviewed"
+    }
+  ]
+}

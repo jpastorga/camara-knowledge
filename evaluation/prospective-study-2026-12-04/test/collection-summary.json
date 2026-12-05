@@ -1,0 +1,26 @@
+{
+  "status": "frozen_test_rankings_collected_awaiting_test_qrels",
+  "identity": {
+    "split": "test",
+    "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+    "config_sha256": "d6a0bca75d7d4e875e10daa3380f7328aa6c1480f28facb66d0b08c868cba72c",
+    "queries_sha256": "46ceb600c449d6d4bc4191d9c73cdd9cad39fa916543f26b13cf7b9d945fb303",
+    "freeze_sha256": "90aa6a4c4ea71507f2fbaa905906cdb17c4132b0dd05909eea97439019b0648f"
+  },
+  "collection_finished_at": "2026-12-04T20:47:32.167888+00:00",
+  "test_queries": 72,
+  "proposed_answerable": 56,
+  "proposed_negatives": 16,
+  "rerank_successes": 72,
+  "rerank_failures": 0,
+  "embedding_usage": {
+    "prompt_tokens": 1614,
+    "total_tokens": 1614
+  },
+  "provider_reported_rerank_cost_records": 72,
+  "provider_reported_rerank_cost_sum_usd": 0.20453177,
+  "total_cost_usd": null,
+  "test_metrics": null,
+  "parameter_search_on_test": false,
+  "timing_scope": "Local exact retrieval, two concurrent reranker requests; not Supabase deployment latency."
+}

@@ -1,0 +1,10 @@
+{
+  "translation_usd": 0.0013554,
+  "rerank_usd": 0.05421242,
+  "generation_usd": 0.01502231,
+  "embeddings_usd": null,
+  "judges_usd": null,
+  "database_usd": null,
+  "note": "Costos informados por OpenCode; embeddings, jueces, base de datos y hosting desconocidos (null, no cero).",
+  "known_total_usd": 0.07059013
+}

@@ -1,0 +1,261 @@
+{
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "review_type": "user_confirmation_of_presented_positive_judgments",
+  "original_annotation_origin": "assistant_content_review",
+  "original_experiment_unchanged": true,
+  "scope_note": "Confirma los 32 juicios positivos presentados y los cuatro casos sin respuesta. No certifica búsqueda exhaustiva ni revisión individual de todos los juicios de grado cero.",
+  "batches": [
+    {
+      "query_ids": [
+        "s01",
+        "s02",
+        "s03",
+        "s04"
+      ],
+      "recorded_at": "2026-11-29T17:23:06.377367+00:00",
+      "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+      "confirmation_text": "si",
+      "decision": "confirmed_without_changes",
+      "judgments": [
+        {
+          "query_id": "s01",
+          "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "grade": 2
+        },
+        {
+          "query_id": "s02",
+          "chunk_id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+          "grade": 2
+        },
+        {
+          "query_id": "s02",
+          "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+          "grade": 2
+        },
+        {
+          "query_id": "s02",
+          "chunk_id": "e38f330f-503b-5985-a8df-088cf96472a6",
+          "grade": 2
+        },
+        {
+          "query_id": "s03",
+          "chunk_id": "e472998c-192a-51c0-b72d-8de766143b6a",
+          "grade": 2
+        },
+        {
+          "query_id": "s03",
+          "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "grade": 2
+        },
+        {
+          "query_id": "s04",
+          "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "s05",
+        "s06",
+        "s07",
+        "s08"
+      ],
+      "recorded_at": "2026-11-29T17:24:37.599245+00:00",
+      "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+      "confirmation_text": "si",
+      "decision": "confirmed_without_changes",
+      "judgments": [
+        {
+          "query_id": "s05",
+          "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "grade": 2
+        },
+        {
+          "query_id": "s05",
+          "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "grade": 1
+        },
+        {
+          "query_id": "s06",
+          "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+          "grade": 2
+        },
+        {
+          "query_id": "s06",
+          "chunk_id": "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+          "grade": 2
+        },
+        {
+          "query_id": "s06",
+          "chunk_id": "93db2701-125d-551c-8117-4da3eed75a5b",
+          "grade": 2
+        },
+        {
+          "query_id": "s06",
+          "chunk_id": "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+          "grade": 2
+        },
+        {
+          "query_id": "s06",
+          "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+          "grade": 1
+        },
+        {
+          "query_id": "s07",
+          "chunk_id": "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+          "grade": 2
+        },
+        {
+          "query_id": "s07",
+          "chunk_id": "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+          "grade": 1
+        },
+        {
+          "query_id": "s08",
+          "chunk_id": "31894562-73bd-50bc-b5e2-8764f7cedda7",
+          "grade": 2
+        },
+        {
+          "query_id": "s08",
+          "chunk_id": "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "recorded_at": "2026-11-29T17:26:23.904466+00:00",
+      "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+      "confirmation_text": "si",
+      "decision": "confirmed_without_changes",
+      "judgments": [
+        {
+          "query_id": "s09",
+          "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "grade": 2
+        },
+        {
+          "query_id": "s09",
+          "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "grade": 1
+        },
+        {
+          "query_id": "s10",
+          "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+          "grade": 2
+        },
+        {
+          "query_id": "s10",
+          "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+          "grade": 1
+        },
+        {
+          "query_id": "s11",
+          "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "grade": 2
+        },
+        {
+          "query_id": "s12",
+          "chunk_id": "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+          "grade": 2
+        },
+        {
+          "query_id": "s12",
+          "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+          "grade": 2
+        },
+        {
+          "query_id": "s12",
+          "chunk_id": "90eee479-f7c9-53c4-b730-04f2d638a856",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "recorded_at": "2026-11-29T17:27:10.244371+00:00",
+      "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+      "confirmation_text": "si",
+      "decision": "confirmed_without_changes",
+      "judgments": [
+        {
+          "query_id": "s13",
+          "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "grade": 2
+        },
+        {
+          "query_id": "s14",
+          "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+          "grade": 2
+        },
+        {
+          "query_id": "s15",
+          "chunk_id": "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+          "grade": 2
+        },
+        {
+          "query_id": "s16",
+          "chunk_id": "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+          "grade": 2
+        },
+        {
+          "query_id": "s16",
+          "chunk_id": "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+          "grade": 1
+        },
+        {
+          "query_id": "s16",
+          "chunk_id": "be4cf301-9da3-563b-a8fb-cef91f20a459",
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "query_ids": [
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "recorded_at": "2026-11-29T17:29:14.640410+00:00",
+      "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+      "confirmation_text": "si",
+      "decision": "confirmed_no_answer_in_selected_corpus",
+      "judgments": [],
+      "no_answer_review": [
+        {
+          "query_id": "s17",
+          "confirmed": true,
+          "reason": "Sin respuesta: especificación técnica sin tarifas comerciales."
+        },
+        {
+          "query_id": "s18",
+          "confirmed": true,
+          "reason": "Sin respuesta: el corpus documenta contratos, no contiene registros reales de abonados."
+        },
+        {
+          "query_id": "s19",
+          "confirmed": true,
+          "reason": "Sin respuesta: no se ejecutan APIs de operadores y no hay datos de ubicación en vivo."
+        },
+        {
+          "query_id": "s20",
+          "confirmed": true,
+          "reason": "Sin respuesta en este snapshot: Quality on Demand no integra las ocho APIs seleccionadas."
+        }
+      ]
+    }
+  ],
+  "review_status": "all_presented_positive_judgments_and_no_answer_cases_confirmed"
+}
