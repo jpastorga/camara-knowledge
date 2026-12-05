@@ -159,10 +159,55 @@ En Vercel, alojar el servicio Python fuera del proceso Next.js y configurar
 Usar HTTPS para un servicio remoto y un token exclusivo. El launcher local no
 publica ese servicio ni lo instala en Vercel.
 
-Esta alternativa no añade resultados al estudio congelado. Las comparaciones
-nuevas deben guardarse aparte y registrar modelo, candidatos, fallos y truncamiento.
-Los pesos y la infraestructura tienen costos de almacenamiento y cómputo; no se
-presupone una mejora de calidad ni de latencia respecto del LLM.
+### Evaluación sobre el banco de desarrollo
+
+La [corrida de desarrollo](../estudio.md#cross-encoder-en-el-banco-de-desarrollo)
+completó 40 inferencias en una RTX 5080. Los siete juicios adicionales ya se completaron y hay métricas comparables para
+las 32 respondibles sobre el mismo pool ampliado. Los artefactos se verifican offline con el comando al final de esta sección.
+
+El evaluador offline reutiliza las 40 necesidades de desarrollo, sus consultas
+inglesas y los primeros 30 candidatos híbridos congelados. Calcula medias de
+ranking para las 32 respondibles; las ocho negativas permanecen separadas.
+Usa el BGE y la revisión indicados arriba, 8192 tokens y batch 2.
+El dispositivo por defecto es CPU; `collect --device cuda` ejecuta una corrida
+separada en GPU y registra el hardware y las versiones de CUDA y PyTorch.
+No necesita Supabase ni claves de OpenAI/OpenCode. La primera colección descarga
+los pesos de Hugging Face; conviene una caché local con espacio suficiente.
+
+Para una nueva corrida, elegir una salida nueva bajo `artifacts/`:
+
+```sh
+.venv-cross-encoder/bin/python -m scripts.evaluate_cross_encoder collect --output artifacts/cross-encoder-new
+.venv-cross-encoder/bin/python -m scripts.evaluate_cross_encoder report --output artifacts/cross-encoder-new
+```
+
+`collect --resume` continúa solo con el mismo protocolo, entradas, código y
+versiones del entorno y hardware. Para reanudar GPU, conservar también `--device cuda`.
+Cada consulta conserva ranking, logits, tiempo,
+truncamientos y estado de fallback. La carga del modelo se mide aparte; un fallo
+de carga interrumpe la colección. Los fallos de inferencia conservan el top10 híbrido.
+
+`report` compara los cinco métodos sobre el mismo subconjunto con top10
+completamente juzgado. Los pares desconocidos producen N/A y se exportan con
+grado, anotador y fecha vacíos en `annotation-packet/`. Entregar únicamente ese
+paquete a quienes anoten, sin el resto de la corrida. Tras añadir juicios de
+relevancia, deben recalcularse los cinco métodos sobre el pool ampliado.
+La corrida publicada conserva el análisis provisional y la ampliación juzgada
+por separado. Para verificar la comparación vigente de los cinco métodos:
+
+```sh
+.venv/bin/python -m scripts.analyze_cross_encoder_judgments --verify --output evaluation/cross-encoder-judged
+```
+
+La verificación posterior usa el entorno de investigación, sin cargar el modelo:
+
+```sh
+.venv/bin/python -m scripts.evaluate_cross_encoder verify --output evaluation/cross-encoder-dev
+```
+
+Los nuevos artefactos permanecen separados del estudio congelado. Los pesos y la
+infraestructura tienen costos de almacenamiento y cómputo; los tiempos locales
+no representan la latencia de la aplicación desplegada.
 
 ## Alcance y limitaciones
 

@@ -17,6 +17,8 @@ python3 -m venv .venv
 .venv/bin/python -m scripts.audit_pooling --verify evaluation/followup-2026-12-04/pooling.json
 .venv/bin/python -m scripts.evaluate_followup --output evaluation/followup-2026-12-04 --verify
 .venv/bin/python -m scripts.report_followup --directory evaluation/followup-2026-12-04
+.venv/bin/python -m scripts.evaluate_cross_encoder verify --output evaluation/cross-encoder-dev
+.venv/bin/python -m scripts.analyze_cross_encoder_judgments --verify --output evaluation/cross-encoder-judged
 .venv/bin/python -m unittest tests_python.test_parameter_sweep tests_python.test_ir_understanding tests_python.test_rag_pipeline_study tests_python.test_methodology_statistics tests_python.test_recompute_evaluation tests_python.test_stopword_evaluation
 ```
 

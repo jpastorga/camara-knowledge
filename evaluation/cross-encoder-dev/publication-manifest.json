@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "files_sha256": {
+    "annotation-packet/README.md": "fc708142eb14ef719b6e02977c7bdfba357fed556867ef9638b8413904e792e9",
+    "annotation-packet/chunks/29296499c3270af16f216bf38c89aa2fdb34ee992649ce6c033d15ee8f13424b.yaml": "298cfc5456ff4ba1e378ea73c1d2fcfefd2b2617fbabddb0d3637c444c64c2f9",
+    "annotation-packet/chunks/6dc9fc715865ffc1532f42eed1c68784b99b928bf249bef45653f829afb7693b.yaml": "74dd8ea0533063894bfc4a8fe3514bab91f391ec0571d1381a933f0a937d8b1e",
+    "annotation-packet/chunks/76e82ef3353224809d7abf40684faf50de2819e64f0a86fb5fc781346681aaab.yaml": "7b083b621e5ea26f3b83eb32661262bc1b503d1fa95ed3551217ef0f9bd603ee",
+    "annotation-packet/chunks/88925c32dcae7e0e5531cd5a418f30a45375c9a7bd37b8f76dfef5facbba109e.yaml": "2bfd679c280d3bf8088ad61bd5946b81f29c573ba730f2a4962e9d287bd1a7b3",
+    "annotation-packet/chunks/97a4fe1287b8d0d12d02e0695961eb89eeeea4f91842728c0fbf45ee5899e16e.yaml": "69fda44baeebb14a49da77e22e2371dfb12c0227005d0e622ee2da11a6f29d81",
+    "annotation-packet/chunks/befb1e36e0656956bde01f6daccd84550c6a046e904333fddb2b862650f9b759.yaml": "9194f3f1ebfd3c568ceac83c29b661363b73d35ccb6e6d7c70bb8eb8a4769d76",
+    "annotation-packet/chunks/cc36ef6e40057cb573d848ffa2c0aae4f8a72e660bd30616920ff98a468eb83b.yaml": "bd1278902e01a3858c8ada7dca303e16a98e592800088e643852a47c2c977e24",
+    "annotation-packet/judgments.csv": "7161b671503f4b6ca23c08d18837447e094f0e6a3c711ffb054c589568c1cda5",
+    "environment.json": "f06221544cdf560fa2bef60036e2245bbd2359fb1afa854a90120e584c476af1",
+    "per-query.csv": "5de0b2729857b5e11c69e1f66ee68f1ee6287fb1abde557e9e8c19caca7efbbd",
+    "protocol.json": "c03fb853263a4825493c434e74e68fbba567bf0de3c4993a4399077c9b44d8d4",
+    "records.json": "65be6c7a41b68527b449b0bddba91cd209f50ed89b978d38ae4a013207655375",
+    "summary.json": "1f22a6f5203d8cef4b9ecf2fed885c4def67b1292669e501c3748d15dbb1f0db"
+  }
+}

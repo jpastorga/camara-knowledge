@@ -19,19 +19,20 @@ registro de esa ejecución. Los manifiestos permiten comprobar su integridad.
 
 El [informe original de la corrida](prospective-study-2026-12-04/README.md)
 conserva la comparación inicial condicionada a 31 rerankings exitosos. La
-comparación principal incluye el fallback y se explica en el
+comparación principal incluye el fallback y siete juicios suplementarios; se explica en el
 [informe vigente](../docs/estudio.md#resultado-principal-32-consultas-con-fallback).
 
 ## Experimentos complementarios
 
-| Pregunta                                     | Evidencia                                                                                                                                                                   |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ¿Qué aporta cada método al pool?             | [Auditoría](followup-2026-12-04/pooling.json)                                                                                                                               |
-| ¿Cuánto varía el reranker?                   | [Resumen de repeticiones](followup-2026-12-04/rerank-summary.json), [salidas](followup-2026-12-04/records.json)                                                             |
-| ¿Qué ocurre con contexto largo y generación? | [Protocolo](followup-2026-12-04/protocol.json), [resumen](followup-2026-12-04/summary.json), [revisión del entorno](followup-2026-12-04/collection-environment-review.json) |
-| ¿Cómo revisar las citas?                     | [Planilla de 60 pares](followup-2026-12-04/citation-review.csv)                                                                                                             |
-| ¿Qué muestran los diálogos controlados?      | [Protocolo](followup-2026-12-04/multiturn-protocol.json), [transcripciones](followup-2026-12-04/multiturn-records.json)                                                     |
-| ¿Cómo se conserva la corrida?                | [Manifiesto](followup-2026-12-04/publication-manifest.json), [informe original A–H](followup-2026-12-04/README.md)                                                          |
+| Pregunta                                     | Evidencia                                                                                                                                                                                                                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ¿Cómo rinde el Cross-Encoder sobre el banco? | [Protocolo](cross-encoder-dev/protocol.json), [rankings](cross-encoder-dev/records.json), [comparación vigente sobre 32](cross-encoder-judged/summary.json), [juicios completados](cross-encoder-judged/judgments.csv), [análisis provisional de 28](cross-encoder-dev/summary.json) |
+| ¿Qué aporta cada método al pool?             | [Auditoría](followup-2026-12-04/pooling.json)                                                                                                                                                                                                                                        |
+| ¿Cuánto varía el reranker?                   | [Resumen de repeticiones](followup-2026-12-04/rerank-summary.json), [salidas](followup-2026-12-04/records.json)                                                                                                                                                                      |
+| ¿Qué ocurre con contexto largo y generación? | [Protocolo](followup-2026-12-04/protocol.json), [resumen](followup-2026-12-04/summary.json), [revisión del entorno](followup-2026-12-04/collection-environment-review.json)                                                                                                          |
+| ¿Cómo revisar las citas?                     | [Planilla de 60 pares](followup-2026-12-04/citation-review.csv)                                                                                                                                                                                                                      |
+| ¿Qué muestran los diálogos controlados?      | [Protocolo](followup-2026-12-04/multiturn-protocol.json), [transcripciones](followup-2026-12-04/multiturn-records.json)                                                                                                                                                              |
+| ¿Cómo se conserva la corrida?                | [Manifiesto](followup-2026-12-04/publication-manifest.json), [informe original A–H](followup-2026-12-04/README.md)                                                                                                                                                                   |
 
 ## Estudios anteriores
 

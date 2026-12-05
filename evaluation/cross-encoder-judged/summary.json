@@ -1,0 +1,170 @@
+{
+  "scope": "Exploratory development; existing incomplete relevance pool; no test metrics",
+  "answerable_queries": 32,
+  "negative_queries": 8,
+  "fully_judged_queries": 32,
+  "fully_judged_query_ids": [
+    "aligned-v2-device-swap-point_fact-01",
+    "aligned-v2-device-swap-schema_structure-01",
+    "aligned-v2-device-swap-version_comparison-01",
+    "aligned-v2-device-swap-multi_step-03",
+    "aligned-v2-kyc-fill-in-point_fact-03",
+    "aligned-v2-kyc-fill-in-schema_structure-03",
+    "aligned-v2-kyc-fill-in-version_comparison-01",
+    "aligned-v2-kyc-fill-in-multi_step-01",
+    "aligned-v2-kyc-fill-in-multi_step-03",
+    "aligned-v2-kyc-match-version_comparison-03",
+    "aligned-v2-kyc-match-multi_step-02",
+    "aligned-v2-kyc-tenure-point_fact-01",
+    "aligned-v2-kyc-tenure-point_fact-03",
+    "aligned-v2-kyc-tenure-schema_structure-02",
+    "aligned-v2-kyc-tenure-schema_structure-03",
+    "aligned-v2-kyc-tenure-version_comparison-01",
+    "aligned-v2-kyc-tenure-version_comparison-02",
+    "aligned-v2-kyc-tenure-multi_step-01",
+    "aligned-v2-kyc-tenure-multi_step-02",
+    "aligned-v2-location-retrieval-point_fact-02",
+    "aligned-v2-location-retrieval-version_comparison-03",
+    "aligned-v2-location-retrieval-multi_step-02",
+    "aligned-v2-location-verification-point_fact-01",
+    "aligned-v2-location-verification-multi_step-01",
+    "aligned-v2-location-verification-multi_step-02",
+    "aligned-v2-number-verification-point_fact-01",
+    "aligned-v2-number-verification-schema_structure-03",
+    "aligned-v2-number-verification-version_comparison-01",
+    "aligned-v2-number-verification-multi_step-01",
+    "aligned-v2-sim-swap-point_fact-03",
+    "aligned-v2-sim-swap-schema_structure-01",
+    "aligned-v2-sim-swap-multi_step-02"
+  ],
+  "full_sample_comparison_available": true,
+  "answerable_fallbacks": 0,
+  "all_dev_fallbacks": 0,
+  "missing_top10_pairs": 0,
+  "missing_top10_pairs_all_dev": 0,
+  "unjudged_top30_pairs_all_dev": 71,
+  "queries_with_truncation": 0,
+  "truncated_pairs": 0,
+  "successful_inference_latency_ms": {
+    "count": 40,
+    "p50": 961.385911796242,
+    "p95": 1688.644192134961
+  },
+  "comparison": [
+    {
+      "method": "bm25",
+      "queries": 32,
+      "precision_at_5": 0.21875,
+      "recall_at_5": 0.6234375,
+      "hit_rate_at_5": 0.8125,
+      "mrr": 0.5671875,
+      "map_at_10": 0.43386966765873014,
+      "ndcg_at_10": 0.5386443155557229
+    },
+    {
+      "method": "semantic",
+      "queries": 32,
+      "precision_at_5": 0.15625,
+      "recall_at_5": 0.4947916666666667,
+      "hit_rate_at_5": 0.625,
+      "mrr": 0.3974206349206349,
+      "map_at_10": 0.34290571263227515,
+      "ndcg_at_10": 0.4382508542974569
+    },
+    {
+      "method": "hybrid",
+      "queries": 32,
+      "precision_at_5": 0.23125,
+      "recall_at_5": 0.6546875,
+      "hit_rate_at_5": 0.875,
+      "mrr": 0.6494791666666667,
+      "map_at_10": 0.5018105158730158,
+      "ndcg_at_10": 0.6104051375500527
+    },
+    {
+      "method": "rerank",
+      "queries": 32,
+      "precision_at_5": 0.375,
+      "recall_at_5": 0.9140625,
+      "hit_rate_at_5": 1,
+      "mrr": 0.984375,
+      "map_at_10": 0.8921875,
+      "ndcg_at_10": 0.9100876607915398
+    },
+    {
+      "method": "cross_encoder",
+      "queries": 32,
+      "precision_at_5": 0.3,
+      "recall_at_5": 0.7671875,
+      "hit_rate_at_5": 0.9375,
+      "mrr": 0.8781622023809523,
+      "map_at_10": 0.7452039930555555,
+      "ndcg_at_10": 0.8304242443033595
+    }
+  ],
+  "interpretation": "Descriptive development comparison on all 32 answerable needs with the expanded known-relevance pool. Seven supplementary judgments were supplied by one user in conversation; no independent double annotation or new kappa. Initial frozen judgments/rankings are unchanged. Unknown documents outside the pool remain unjudged. No significance or generalization established; original 31-query intervals do not apply.",
+  "model": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "device": "cuda",
+    "max_length": 8192,
+    "batch_size": 2
+  },
+  "warmups": [
+    {
+      "loaded_at": "2026-12-05T21:05:26.060972+00:00",
+      "model_load_ms": 4200.296512804925
+    }
+  ],
+  "judged_pairs": 1740,
+  "positive_pairs": 70,
+  "supplementary_pairs": 7,
+  "supplementary_grade_counts": {
+    "0": 6,
+    "1": 1,
+    "2": 0
+  },
+  "annotation_process": {
+    "annotation_mode": "User judgments supplied step by step in conversation; excerpts and rubric presented without rankings or scores.",
+    "annotator_id": "usuario",
+    "independent_double_annotation": false,
+    "external_source_consultations_declared": [
+      {
+        "pair_number": 4,
+        "query_id": "aligned-v2-sim-swap-schema_structure-01",
+        "chunk_id": "f12804b1-7420-524a-8905-7276529297b4",
+        "source": "GitHub",
+        "basis": "External source consultation explicitly declared by user in supplied comment."
+      },
+      {
+        "pair_number": 5,
+        "query_id": "v5-negative-015",
+        "chunk_id": "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+        "source": "GitHub",
+        "basis": "External source consultation explicitly declared by user in supplied comment."
+      },
+      {
+        "pair_number": 6,
+        "query_id": "v5-negative-015",
+        "chunk_id": "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "source": "GitHub",
+        "basis": "External source consultation explicitly declared by user in supplied comment."
+      },
+      {
+        "pair_number": 7,
+        "query_id": "v5-negative-030",
+        "chunk_id": "463efd5d-df96-5688-9df5-011f09362ab5",
+        "source": "GitHub",
+        "basis": "External source consultation explicitly declared by user in supplied comment."
+      }
+    ],
+    "completed_pairs": 7,
+    "completed_at": "2026-12-05T21:28:07.053681+00:00",
+    "grade_counts": {
+      "0": 6,
+      "1": 1,
+      "2": 0
+    },
+    "reviewed_at_basis": "UTC timestamp when each user judgment was recorded from the conversation."
+  }
+}

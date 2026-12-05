@@ -430,3 +430,29 @@ test-results/
 
 # Optional isolated inference environment and model cache.
 .venv-cross-encoder/
+
+# Cross-Encoder development extension; model caches and working plans stay local.
+!/evaluation/cross-encoder-dev/
+/evaluation/cross-encoder-dev/*
+!/evaluation/cross-encoder-dev/protocol.json
+!/evaluation/cross-encoder-dev/records.json
+!/evaluation/cross-encoder-dev/summary.json
+!/evaluation/cross-encoder-dev/environment.json
+!/evaluation/cross-encoder-dev/per-query.csv
+!/evaluation/cross-encoder-dev/publication-manifest.json
+!/evaluation/cross-encoder-dev/annotation-packet/
+/evaluation/cross-encoder-dev/annotation-packet/*
+!/evaluation/cross-encoder-dev/annotation-packet/README.md
+!/evaluation/cross-encoder-dev/annotation-packet/judgments.csv
+!/evaluation/cross-encoder-dev/annotation-packet/chunks/
+/evaluation/cross-encoder-dev/annotation-packet/chunks/*
+!/evaluation/cross-encoder-dev/annotation-packet/chunks/*.yaml
+
+# Supplementary user judgments and recomputed five-method development comparison.
+!/evaluation/cross-encoder-judged/
+/evaluation/cross-encoder-judged/*
+!/evaluation/cross-encoder-judged/judgments.csv
+!/evaluation/cross-encoder-judged/annotation-process.json
+!/evaluation/cross-encoder-judged/summary.json
+!/evaluation/cross-encoder-judged/per-query.csv
+!/evaluation/cross-encoder-judged/publication-manifest.json

@@ -1,0 +1,50 @@
+query_id,question_es,chunk_id,source_title,source_url,chunk_file,grade,annotator,reviewed_at,comment
+aligned-v2-device-swap-version_comparison-01,¿Cómo cambió la descripción de monitoredPeriod entre Device Swap 1.0.0 y 1.1.0?,51b0ab82-3566-508e-8df1-57f7cac76813,POST /retrieve-date · retrieveDeviceSwapDate · response 422,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,chunks/76e82ef3353224809d7abf40684faf50de2819e64f0a86fb5fc781346681aaab.yaml,0,usuario,2026-12-05T21:20:39.421039+00:00,
+aligned-v2-kyc-tenure-version_comparison-01,¿Qué validaciones de longitud se añadieron a tenureDate de KYC Tenure 0.3.0 respecto de 0.2.0?,0808c6db-b1ab-5a13-83f2-591e17507996,POST /check-tenure · checkTenure · response 422,https://github.com/camaraproject/Tenure/blob/e00e6995acc59cb4d199ce1c8b490222f3031af5/code/API_definitions/kyc-tenure.yaml,chunks/97a4fe1287b8d0d12d02e0695961eb89eeeea4f91842728c0fbf45ee5899e16e.yaml,0,usuario,2026-12-05T21:21:41.297808+00:00,
+aligned-v2-location-retrieval-multi_step-02,"Al invocar POST /retrieve en Location Retrieval 1.0.0, ¿cómo se determina si device debe incluirse en el body?",e3d1c25f-4340-5eef-950e-152f61ceffec,POST /retrieve · retrieveLocation · response 400,https://github.com/camaraproject/DeviceLocation/blob/c8cb61f065767bdd6b23dbe383bd51ba35529744/code/API_definitions/location-retrieval.yaml,chunks/88925c32dcae7e0e5531cd5a418f30a45375c9a7bd37b8f76dfef5facbba109e.yaml,1,usuario,2026-12-05T21:23:08.549618+00:00,"El fragmento corresponde a Device Location Retrieval 1.0.0 y a la operación POST /retrieve.
+
+La respuesta HTTP 400 documenta el error INVALID_ARGUMENT, que puede producirse cuando el cuerpo de la solicitud contiene argumentos inválidos.
+
+Sin embargo, no menciona el campo device ni establece las condiciones que determinan cuándo debe incluirse en el body."
+aligned-v2-sim-swap-schema_structure-01,¿Qué campos puede contener la respuesta 200 de POST /retrieve-date de SIM Swap 2.2.0?,f12804b1-7420-524a-8905-7276529297b4,POST /retrieve-date · retrieveSimSwapDate · response 403,https://github.com/camaraproject/SimSwap/blob/b8bc48129250d9b425148a8be56f9d31506fb30f/code/API_definitions/sim-swap.yaml,chunks/befb1e36e0656956bde01f6daccd84550c6a046e904333fddb2b862650f9b759.yaml,0,usuario,2026-12-05T21:24:28.075941+00:00,"El fragmento corresponde a SIM Swap 2.2.0 y a la operación POST /retrieve-date, pero documenta exclusivamente la respuesta de error HTTP 403 Forbidden.
+
+Describe el error PERMISSION_DENIED y los campos de su estructura (status, code y message).
+
+No documenta la respuesta HTTP 200 ni los campos que puede contener una respuesta exitosa.
+
+Por lo tanto, aunque coincide con la API, versión y operación solicitadas, no aporta evidencia pertinente para responder la pregunta.
+
+Puntuación: 0.
+
+Verificación con GitHub: La respuesta 200 se define en otra sección del archivo e incluye latestSimChange y, opcionalmente, monitoredPeriod."
+v5-negative-015,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,56b1e344-d02a-5133-b7b9-522aaa0d2bca,POST /retrieve-date · retrieveDeviceSwapDate · response 403,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,chunks/6dc9fc715865ffc1532f42eed1c68784b99b928bf249bef45653f829afb7693b.yaml,0,usuario,2026-12-05T21:25:27.262114+00:00,"El fragmento pertenece a Device Swap 1.1.0, pero documenta la operación POST /retrieve-date, cuya función es consultar la fecha del último cambio de dispositivo.
+
+La respuesta HTTP 403 Forbidden describe el error PERMISSION_DENIED, relacionado con permisos insuficientes.
+
+No menciona ninguna operación para bloquear remotamente un dispositivo ni aporta evidencia sobre esa funcionalidad.
+
+Por lo tanto, la puntuación correcta es 0.
+
+Verificación con GitHub: En el archivo de la versión 1.1.0 aparecen las operaciones /retrieve-date y /check, pero ninguna destinada al bloqueo remoto."
+v5-negative-015,¿Qué operación de Device Swap permite bloquear remotamente un dispositivo?,bebb0445-35c6-55c1-bf26-93ea981b3f1a,POST /retrieve-date · retrieveDeviceSwapDate · response 401,https://github.com/camaraproject/DeviceSwap/blob/5194cabf747a42f354ca42fe89b20cc7163377de/code/API_definitions/device-swap.yaml,chunks/cc36ef6e40057cb573d848ffa2c0aae4f8a72e660bd30616920ff98a468eb83b.yaml,0,usuario,2026-12-05T21:26:24.480211+00:00,"El fragmento corresponde a Device Swap 1.1.0, pero documenta la respuesta HTTP 401 Unauthorized de POST /retrieve-date.
+
+Describe el error UNAUTHENTICATED, producido por credenciales ausentes, inválidas o vencidas.
+
+No menciona ninguna operación para bloquear remotamente un dispositivo. La operación identificada, retrieveDeviceSwapDate, se utiliza para consultar la fecha del último cambio de dispositivo, no para bloquearlo.
+
+Por lo tanto, no aporta evidencia pertinente para responder la pregunta.
+
+Puntuación: 0.
+
+Verificación en GitHub: El archivo de Device Swap 1.1.0 define las operaciones /retrieve-date y /check, pero ninguna permite el bloqueo remoto."
+v5-negative-030,¿Cuántos días conserva el operador X los registros internos de consultas KYC Fill-in?,463efd5d-df96-5688-9df5-011f09362ab5,POST /fill-in · kycFillin · response 200 · /responses/200/content/application~1json/schema/properties,https://github.com/camaraproject/KnowYourCustomerFill-in/blob/32cd7724f553231ee81b6149052bb77c67e91b98/code/API_definitions/kyc-fill-in.yaml,chunks/29296499c3270af16f216bf38c89aa2fdb34ee992649ce6c033d15ee8f13424b.yaml,0,usuario,2026-12-05T21:28:07.053232+00:00,"El fragmento corresponde a Know Your Customer Fill-in 0.5.0 y describe las propiedades de la respuesta HTTP 200 de POST /fill-in.
+
+Aunque enumera datos de clientes almacenados por el operador, no menciona registros internos de consultas, políticas de retención ni períodos de conservación expresados en días.
+
+Los valores maxLength establecen límites de longitud de los campos, no períodos de almacenamiento.
+
+Por lo tanto, no aporta evidencia pertinente para determinar cuántos días el operador X conserva los registros internos de consultas KYC Fill-in.
+
+Puntuación: 0.
+
+Verificación en GitHub: Consulté el archivo del commit indicado y no encontré disposiciones sobre retención de logs o cantidad de días de conservación."

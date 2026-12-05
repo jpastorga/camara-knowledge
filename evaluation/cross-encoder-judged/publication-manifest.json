@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "files_sha256": {
+    "annotation-process.json": "42ca601d12b7dcd73510a0554480d29d372342aadbbf41293a3a5acdff1ec192",
+    "judgments.csv": "48e550d1ab7dfd000d6c71e7c876b41b56883ddf530e788d1a18234f4a409380",
+    "per-query.csv": "8e676554e0aa18b99a56710cceef454df5c03731358b5b075f73df7c372cf33a",
+    "summary.json": "d9a29b9a677bbaf0640bd41d3e46fccd82d6c70fcbbffbf5e91cef461f7b67cb"
+  },
+  "input_sha256": {
+    "evaluation/prospective-study-2026-12-04/queries.json": "804ee40f43364148de01ac40f81d6ef0833e1b1bf26e118a0d887bb149505b2d",
+    "evaluation/prospective-study-2026-12-04/dev/runs.json.gz": "984239edbee02e1b8aec9815947d7d9b35ffa293fe62a6a8ee1b2d91cd34aa84",
+    "evaluation/prospective-study-2026-12-04/dev/labels-A.csv.gz": "389465ad02ca79ac90d08429d320ff4203039139a992b97a3a3b44bd2f92a92a",
+    "artifacts/evaluation/selected-2026-11-29/corpus.json": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+    "config/retrieval-contract.json": "a069eee0f7c4270eb495a5e8be6ca4409af36de5d6582e96a08e868a7f97b3d6",
+    "scripts/evaluate_cross_encoder.py": "b7b4d28e688dbe7a41d22632a85e5b05a59212ed6941abac64001e5e9a1b98b8",
+    "scripts/camara/cross_encoder.py": "820352b63ef3ef94a8e8b3ae093d3b68f0ef5fb247bd727f71d38ffbb4879e85",
+    "scripts/camara/metrics.py": "29f283ba31c51fc3c358d12817581af05fd94a4e60fc6ca91635a520677670ad",
+    "scripts/camara/retrieval.py": "697ebf2162a2e8afb3cc4d4f1b0968de2e00deb23d0275cbef7661cb1672eb45",
+    "evaluation/cross-encoder-dev/publication-manifest.json": "2239af57e0e18d5ef2b47e79937a8e4e4482cade491975bea2728344c5608b89",
+    "evaluation/cross-encoder-dev/records.json": "65be6c7a41b68527b449b0bddba91cd209f50ed89b978d38ae4a013207655375",
+    "evaluation/cross-encoder-dev/protocol.json": "c03fb853263a4825493c434e74e68fbba567bf0de3c4993a4399077c9b44d8d4",
+    "scripts/analyze_cross_encoder_judgments.py": "526b0a4e6110dd91de287b2378f22425b945daadf26a442d8b028c8f76526a38"
+  }
+}

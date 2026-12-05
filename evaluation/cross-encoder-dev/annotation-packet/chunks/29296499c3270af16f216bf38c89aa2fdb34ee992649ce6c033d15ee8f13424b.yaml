@@ -1,0 +1,160 @@
+api: Know Your Customer Fill-in
+version: 0.5.0
+method: POST
+path: /fill-in
+operationId: kycFillin
+summary: Providing information related to a customer identity stored in the account
+  data bound to the customer's phone number.
+response_code: '200'
+kind: response
+section_path: /responses/200/content/application~1json/schema/properties
+parent_constraints:
+  type: object
+data:
+  phoneNumber:
+    description: A public identifier addressing a telephone subscription. In mobile
+      networks it corresponds to the MSISDN (Mobile Station International Subscriber
+      Directory Number). In order to be globally unique it has to be formatted in
+      international format, according to E.164 standard, prefixed with '+'.
+    type: string
+    pattern: ^\+[1-9][0-9]{4,14}$
+    maxLength: 16
+    example: '+123456789'
+  idDocument:
+    type: string
+    maxLength: 50
+    description: Id number associated to the id_document of the customer stored on
+      the Operator's system.
+  idDocumentType:
+    type: string
+    maxLength: 50
+    enum:
+    - passport
+    - national_id_card
+    - residence_permit
+    - diplomatic_id
+    - driver_licence
+    - social_security_id
+    - other
+    description: Type of the official identity document provided.
+  idDocumentExpiryDate:
+    type: string
+    format: date
+    maxLength: 10
+    description: Expiration date of the identity document (ISO 8601).
+  bankAccountNumber:
+    type: string
+    maxLength: 50
+    pattern: ^[A-Z]+:[A-Za-z0-9]+$
+    description: The bank account number maintained by the API Provider (Telco operator)
+      to collect monthly subscription payments from the contract owner. The string
+      is formatted as `PREFIX:VALUE`. The uppercase prefix before the colon (':')
+      indicates the type of account number (e.g., IBAN, SWIFT), and the alphanumeric
+      string after the colon represents the actual bank account number.
+  name:
+    type: string
+    maxLength: 256
+    description: Complete name of the customer stored on the Operator's system.  It
+      is usually composed of first/given name and last/family/sur- name in a country.  Depending
+      on the country, the order of first/given name and last/family/sur- name varies,
+      and middle name could be included.  It can use givenName, middleNames, familyName
+      and/or familyNameAtBirth. For example, in ESP, name+familyName; in NLD, it can
+      be name+middleNames+familyName or name+middleNames+familyNameAtBirth, etc.
+  givenName:
+    type: string
+    maxLength: 100
+    description: First/given name or compound first/given name of the customer on
+      the Operator's system.
+  familyName:
+    type: string
+    maxLength: 150
+    description: Last name, family name, or surname of the customer stored on the
+      Operator's system.
+  nameKanaHankaku:
+    type: string
+    maxLength: 256
+    description: Complete name of the customer in Hankaku-Kana format (reading of
+      name) for Japan, stored on the Operator's system.
+  nameKanaZenkaku:
+    type: string
+    maxLength: 256
+    description: Complete name of the customer in Zenkaku-Kana format (reading of
+      name) for Japan, stored on the Operator's system.
+  middleNames:
+    type: string
+    maxLength: 100
+    description: Middle name/s of the customer stored on the Operator's system.
+  familyNameAtBirth:
+    type: string
+    maxLength: 150
+    description: Last/family/sur- name at birth of the customer stored on the Operator's
+      system.
+  address:
+    type: string
+    maxLength: 256
+    description: Complete address of the customer stored on the Operator's system.  For
+      some countries, it is built following the usual concatenation of parameters
+      in a country, but for other countries, this is not the case.  For some countries,
+      it can use streetName, streetNumber and/or houseNumberExtension. For example,
+      in ESP, streetName+streetNumber; in NLD, it can be streetName+streetNumber or
+      streetName+streetNumber+houseNumberExtension.
+  streetName:
+    type: string
+    maxLength: 150
+    description: Name of the street of the customer's address on the Operator's system.  It
+      should not include the type of the street.
+  streetNumber:
+    type: string
+    maxLength: 20
+    description: The street number of the customer's address on the Operator's system.  Number
+      identifying a specific property on the 'streetName'.
+  postalCode:
+    type: string
+    maxLength: 20
+    description: The postal code or Zip code of the customer's address, stored on
+      the Operator's system.
+  region:
+    type: string
+    maxLength: 100
+    description: Region/prefecture of the customer's address, stored on the Operator's
+      system.
+  locality:
+    type: string
+    maxLength: 100
+    description: Locality of the customer's address, stored on the Operator's system.
+  country:
+    description: Country of the customer's address. Format ISO 3166-1 alpha-2
+    allOf:
+    - type: string
+      format: iso3166-1-alpha-2
+      description: Two-letter ISO 3166-1 alpha-2 country code
+      pattern: ^[A-Za-z]{2}$
+      minLength: 2
+      maxLength: 2
+      example: DE
+  houseNumberExtension:
+    type: string
+    maxLength: 20
+    description: House number extension of the customer stored on the Operator's system.  Specific
+      identifier of the house needed depending on the property type. For example,
+      number of apartment in an apartment building.
+  birthdate:
+    type: string
+    format: date
+    maxLength: 10
+    description: Birthdate of the customer, in ISO 8601 calendar date format (YYYY-MM-DD),
+      stored on the Operator's system.
+  email:
+    type: string
+    format: email
+    maxLength: 254
+    description: Email address of the customer in the RFC specified format (local-part@domain),
+      stored on the Operator's system.
+  gender:
+    type: string
+    maxLength: 6
+    description: Gender of the customer stored on the Operator's system (Male/Female/Other).
+    enum:
+    - MALE
+    - FEMALE
+    - OTHER

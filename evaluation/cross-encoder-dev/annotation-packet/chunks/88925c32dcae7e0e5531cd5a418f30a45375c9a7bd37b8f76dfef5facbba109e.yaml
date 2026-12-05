@@ -1,0 +1,71 @@
+api: Device Location Retrieval
+version: 1.0.0
+method: POST
+path: /retrieve
+operationId: retrieveLocation
+summary: Execute location retrieval for a user device
+response_code: '400'
+kind: response
+section_path: /responses/400
+data:
+  description: Bad Request
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          description: A structured error response providing details about a failed
+            request, including the HTTP status code, an error code, and a human-readable
+            message
+          required:
+          - status
+          - code
+          - message
+          properties:
+            status:
+              type: integer
+              format: int32
+              minimum: 100
+              maximum: 599
+              description: HTTP response status code
+            code:
+              type: string
+              maxLength: 96
+              description: A human-readable code to describe the error
+            message:
+              type: string
+              maxLength: 512
+              description: A human-readable description of what the event represents
+        - type: object
+          properties:
+            status:
+              enum:
+              - 400
+            code:
+              enum:
+              - INVALID_ARGUMENT
+              - OUT_OF_RANGE
+      examples:
+        GENERIC_400_INVALID_ARGUMENT:
+          description: Invalid Argument. Generic Syntax Exception
+          value:
+            status: 400
+            code: INVALID_ARGUMENT
+            message: Client specified an invalid argument, request body or query param.
+        GENERIC_400_OUT_OF_RANGE:
+          description: Out of Range. Specific Syntax Exception used when a given field
+            has a pre-defined range or a invalid filter criteria combination is requested
+          value:
+            status: 400
+            code: OUT_OF_RANGE
+            message: Client specified an invalid range.

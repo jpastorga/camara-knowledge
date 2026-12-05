@@ -1,0 +1,43 @@
+{
+  "annotation_mode": "User judgments supplied step by step in conversation; excerpts and rubric presented without rankings or scores.",
+  "annotator_id": "usuario",
+  "independent_double_annotation": false,
+  "external_source_consultations_declared": [
+    {
+      "pair_number": 4,
+      "query_id": "aligned-v2-sim-swap-schema_structure-01",
+      "chunk_id": "f12804b1-7420-524a-8905-7276529297b4",
+      "source": "GitHub",
+      "basis": "External source consultation explicitly declared by user in supplied comment."
+    },
+    {
+      "pair_number": 5,
+      "query_id": "v5-negative-015",
+      "chunk_id": "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+      "source": "GitHub",
+      "basis": "External source consultation explicitly declared by user in supplied comment."
+    },
+    {
+      "pair_number": 6,
+      "query_id": "v5-negative-015",
+      "chunk_id": "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+      "source": "GitHub",
+      "basis": "External source consultation explicitly declared by user in supplied comment."
+    },
+    {
+      "pair_number": 7,
+      "query_id": "v5-negative-030",
+      "chunk_id": "463efd5d-df96-5688-9df5-011f09362ab5",
+      "source": "GitHub",
+      "basis": "External source consultation explicitly declared by user in supplied comment."
+    }
+  ],
+  "completed_pairs": 7,
+  "completed_at": "2026-12-05T21:28:07.053681+00:00",
+  "grade_counts": {
+    "0": 6,
+    "1": 1,
+    "2": 0
+  },
+  "reviewed_at_basis": "UTC timestamp when each user judgment was recorded from the conversation."
+}

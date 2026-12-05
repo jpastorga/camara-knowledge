@@ -1,9 +1,9 @@
 # CAMARA Knowledge
 
-CAMARA Knowledge compara cuatro métodos de recuperación sobre ocho APIs de
+CAMARA Knowledge estudia la recuperación de información sobre ocho APIs de
 telecomunicaciones. En **32 consultas respondibles de desarrollo**, la búsqueda
-híbrida con reranking LLM y fallback híbrido obtuvo **nDCG@10 de 0,9117**, frente a
-**0,6104** de la búsqueda híbrida (+0,3013). El test congelado de **72 consultas
+híbrida con reranking LLM y fallback híbrido obtuvo **nDCG@10 de 0,9101**, frente a
+**0,6104** de la búsqueda híbrida (+0,2997). El test congelado de **72 consultas
 sigue pendiente de anotación**.
 
 El proyecto incluye un asistente sobre especificaciones oficiales de
@@ -13,25 +13,27 @@ acceso por invitación y un laboratorio para comparar recuperadores.
 ## Resultado y estado vigente
 
 La comparación incluye un fallo del reranker, resuelto con el ranking híbrido.
+Los cinco métodos se comparan con el pool ampliado de 1.740 pares juzgados.
 Es un resultado exploratorio de recuperación en desarrollo; los intervalos y
 contrastes para las 32 consultas están pendientes de recálculo.
 
 | Método                               | nDCG@10 |
 | ------------------------------------ | ------: |
 | BM25                                 |  0,5386 |
-| Semántica                            |  0,4384 |
+| Semántica                            |  0,4383 |
 | Híbrida                              |  0,6104 |
-| Híbrida + reranking LLM con fallback |  0,9117 |
+| Híbrida + reranking LLM con fallback |  0,9101 |
+| Híbrida + Cross-Encoder              |  0,8304 |
 
 El [informe vigente](docs/estudio.md) reúne el método, las seis métricas,
 los experimentos complementarios y las limitaciones.
 
-| Material                                                                                     | Estado                                            |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| [Comparación de recuperación](docs/estudio.md#resultado-principal-32-consultas-con-fallback) | Resultados de desarrollo                          |
-| [Test de 72 consultas](docs/estudio.md#calibración-y-test-pendiente)                         | Congelado, pendiente de juicios                   |
-| [Experimentos complementarios](docs/estudio.md#experimentos-complementarios)                 | Pool, repeticiones, contexto largo y diálogos     |
-| [Cross-Encoder](docs/guias/laboratorio.md#cross-encoder-en-chat-y-laboratorio)               | Implementado; sin métricas comparativas del banco |
+| Material                                                                                     | Estado                                             |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| [Comparación de recuperación](docs/estudio.md#resultado-principal-32-consultas-con-fallback) | Resultados de desarrollo                           |
+| [Test de 72 consultas](docs/estudio.md#calibración-y-test-pendiente)                         | Congelado, pendiente de juicios                    |
+| [Experimentos complementarios](docs/estudio.md#experimentos-complementarios)                 | Pool, repeticiones, contexto largo y diálogos      |
+| [Cross-Encoder](docs/estudio.md#cross-encoder-en-el-banco-de-desarrollo)                     | Evaluado en las 32 respondibles, con pool ampliado |
 
 El corpus contiene **8 APIs, 41 combinaciones estables API–versión y 589 chunks**:
 SIM Swap, Device Swap, KYC Match, KYC Fill-in, KYC Tenure, Location Retrieval,

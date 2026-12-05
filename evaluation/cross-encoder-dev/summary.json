@@ -1,0 +1,115 @@
+{
+  "scope": "Exploratory development; existing incomplete relevance pool; no test metrics",
+  "answerable_queries": 32,
+  "negative_queries": 8,
+  "fully_judged_queries": 28,
+  "fully_judged_query_ids": [
+    "aligned-v2-device-swap-point_fact-01",
+    "aligned-v2-device-swap-schema_structure-01",
+    "aligned-v2-device-swap-multi_step-03",
+    "aligned-v2-kyc-fill-in-point_fact-03",
+    "aligned-v2-kyc-fill-in-schema_structure-03",
+    "aligned-v2-kyc-fill-in-version_comparison-01",
+    "aligned-v2-kyc-fill-in-multi_step-01",
+    "aligned-v2-kyc-fill-in-multi_step-03",
+    "aligned-v2-kyc-match-version_comparison-03",
+    "aligned-v2-kyc-match-multi_step-02",
+    "aligned-v2-kyc-tenure-point_fact-01",
+    "aligned-v2-kyc-tenure-point_fact-03",
+    "aligned-v2-kyc-tenure-schema_structure-02",
+    "aligned-v2-kyc-tenure-schema_structure-03",
+    "aligned-v2-kyc-tenure-version_comparison-02",
+    "aligned-v2-kyc-tenure-multi_step-01",
+    "aligned-v2-kyc-tenure-multi_step-02",
+    "aligned-v2-location-retrieval-point_fact-02",
+    "aligned-v2-location-retrieval-version_comparison-03",
+    "aligned-v2-location-verification-point_fact-01",
+    "aligned-v2-location-verification-multi_step-01",
+    "aligned-v2-location-verification-multi_step-02",
+    "aligned-v2-number-verification-point_fact-01",
+    "aligned-v2-number-verification-schema_structure-03",
+    "aligned-v2-number-verification-version_comparison-01",
+    "aligned-v2-number-verification-multi_step-01",
+    "aligned-v2-sim-swap-point_fact-03",
+    "aligned-v2-sim-swap-multi_step-02"
+  ],
+  "full_sample_comparison_available": false,
+  "answerable_fallbacks": 0,
+  "all_dev_fallbacks": 0,
+  "missing_top10_pairs": 4,
+  "missing_top10_pairs_all_dev": 7,
+  "unjudged_top30_pairs_all_dev": 78,
+  "queries_with_truncation": 0,
+  "truncated_pairs": 0,
+  "successful_inference_latency_ms": {
+    "count": 40,
+    "p50": 961.385911796242,
+    "p95": 1688.644192134961
+  },
+  "comparison": [
+    {
+      "method": "bm25",
+      "queries": 28,
+      "precision_at_5": 0.2142857142857143,
+      "recall_at_5": 0.6053571428571428,
+      "hit_rate_at_5": 0.8214285714285714,
+      "mrr": 0.5410714285714285,
+      "map_at_10": 0.39466057256235826,
+      "ndcg_at_10": 0.5113177610226767
+    },
+    {
+      "method": "semantic",
+      "queries": 28,
+      "precision_at_5": 0.14285714285714288,
+      "recall_at_5": 0.4583333333333333,
+      "hit_rate_at_5": 0.6071428571428571,
+      "mrr": 0.41218820861678,
+      "map_at_10": 0.3545623110355253,
+      "ndcg_at_10": 0.4434170924927622
+    },
+    {
+      "method": "hybrid",
+      "queries": 28,
+      "precision_at_5": 0.2285714285714286,
+      "recall_at_5": 0.6410714285714285,
+      "hit_rate_at_5": 0.8928571428571429,
+      "mrr": 0.6946428571428571,
+      "map_at_10": 0.5199263038548753,
+      "ndcg_at_10": 0.6302182712273979
+    },
+    {
+      "method": "rerank",
+      "queries": 28,
+      "precision_at_5": 0.37857142857142856,
+      "recall_at_5": 0.9232142857142858,
+      "hit_rate_at_5": 1,
+      "mrr": 0.9821428571428571,
+      "map_at_10": 0.8982142857142857,
+      "ndcg_at_10": 0.9048198856726779
+    },
+    {
+      "method": "cross_encoder",
+      "queries": 28,
+      "precision_at_5": 0.3,
+      "recall_at_5": 0.7732142857142857,
+      "hit_rate_at_5": 0.9285714285714286,
+      "mrr": 0.8607568027210885,
+      "map_at_10": 0.7434417517006803,
+      "ndcg_at_10": 0.8213420826380278
+    }
+  ],
+  "interpretation": "Common-subset scores are conditional on judged top10 and may be selected. Recall, MAP and nDCG use existing known positives; newly judged positives require recomputing all five methods. Local inference times exclude model load and are not HTTP/deployment latency. No significance or generalization established.",
+  "model": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "device": "cuda",
+    "max_length": 8192,
+    "batch_size": 2
+  },
+  "warmups": [
+    {
+      "loaded_at": "2026-12-05T21:05:26.060972+00:00",
+      "model_load_ms": 4200.296512804925
+    }
+  ]
+}

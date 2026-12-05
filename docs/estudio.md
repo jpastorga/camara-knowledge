@@ -1,17 +1,17 @@
 # Estudio de recuperación de CAMARA Knowledge
 
 En **32 consultas respondibles de desarrollo**, la búsqueda híbrida con
-reranking LLM y fallback híbrido obtuvo **nDCG@10 de 0,9117**, frente a **0,6104**
-de la búsqueda híbrida: una diferencia de **+0,3013**. El test congelado de
+reranking LLM y fallback híbrido obtuvo **nDCG@10 de 0,9101**, frente a **0,6104**
+de la búsqueda híbrida y **0,8304** del Cross-Encoder, con el pool de juicios ampliado. El test congelado de
 **72 consultas sigue pendiente de anotación**.
 
 [Inicio](../README.md) · [Evidencia y antecedentes](../evaluation/README.md) · [Verificación offline](../REVIEWING.md)
 
 ## Objetivo y método
 
-Comparé cuatro métodos de recuperación para localizar evidencia en especificaciones
+Comparé cinco métodos de recuperación para localizar evidencia en especificaciones
 OpenAPI: BM25, búsqueda semántica, fusión híbrida mediante RRF y búsqueda híbrida
-con reranking LLM. El corpus contiene **ocho APIs, 41 combinaciones estables
+con reranking LLM o Cross-Encoder. El corpus contiene **ocho APIs, 41 combinaciones estables
 API–versión y 589 chunks estructurales**. Cada chunk conserva API, versión,
 operación, sección y procedencia en un commit de la especificación.
 
@@ -30,7 +30,9 @@ evidencia no estaba presente en los chunks indexados.
 
 ### Anotación
 
-Los juicios de desarrollo cubren **1.733 pares pregunta–chunk y 69 positivos**.
+El pool inicial de desarrollo cubre **1.733 pares pregunta–chunk y 69 positivos**.
+La ampliación vigente añade siete juicios: seis grados 0 y un grado 1, para un
+total de **1.740 pares juzgados y 70 positivos conocidos**.
 La escala distingue irrelevante (0), evidencia parcial (1) y evidencia directa
 para al menos un componente solicitado (2). Los pares desconocidos no se
 convierten en ceros. AP divide por todos los relevantes conocidos; MAP promedia
@@ -54,30 +56,49 @@ registra las correcciones y redacciones de metadatos.
 
 ## Resultado principal: 32 consultas con fallback
 
-La tabla compara los cuatro métodos sobre las mismas 32 consultas respondibles.
-En la consulta donde falló el reranker, el sistema conserva el ranking híbrido,
-como prevé la aplicación. El fallo representa 1/32 consultas respondibles (3,125%).
+La tabla compara los cinco métodos sobre las mismas **32 consultas respondibles**
+y el mismo pool ampliado. En la consulta donde falló el reranker LLM, el sistema
+conserva el ranking híbrido; el fallo representa 1/32 (3,125%). Cross-Encoder
+completó las 40 inferencias de desarrollo sin fallos; las ocho consultas negativas
+quedan fuera de las medias de ranking.
 
 | Método                               |    P@5 |    R@5 |  Hit@5 | MRR@10 | MAP@10 | nDCG@10 |
 | ------------------------------------ | -----: | -----: | -----: | -----: | -----: | ------: |
 | BM25                                 | 0,2188 | 0,6234 | 0,8125 | 0,5672 | 0,4339 |  0,5386 |
-| Semántica                            | 0,1562 | 0,4948 | 0,6250 | 0,3974 | 0,3431 |  0,4384 |
+| Semántica                            | 0,1562 | 0,4948 | 0,6250 | 0,3974 | 0,3429 |  0,4383 |
 | Híbrida                              | 0,2313 | 0,6547 | 0,8750 | 0,6495 | 0,5018 |  0,6104 |
-| Híbrida + reranking LLM con fallback | 0,3750 | 0,9172 | 1,0000 | 0,9844 | 0,8953 |  0,9117 |
+| Híbrida + reranking LLM con fallback | 0,3750 | 0,9141 | 1,0000 | 0,9844 | 0,8922 |  0,9101 |
+| Híbrida + Cross-Encoder              | 0,3000 | 0,7672 | 0,9375 | 0,8782 | 0,7452 |  0,8304 |
 
-La diferencia de nDCG@10 es +0,3013, calculada antes del redondeo.
-Es una comparación descriptiva y exploratoria de desarrollo: **los intervalos y
-contrastes todavía no se recalcularon para estas 32 consultas**.
+La diferencia de nDCG@10 de LLM frente a híbrida es **+0,2997**. Cross-Encoder
+supera a híbrida por **+0,2200** y queda por debajo de LLM por **0,0797**.
+Los deltas se calculan antes del redondeo. Es una comparación descriptiva de
+desarrollo; **los intervalos y contrastes de este análisis ampliado están pendientes**.
 
-El cálculo reutiliza [las métricas por consulta](../evaluation/prospective-study-2026-12-04/dev/per-query.csv).
-Para `aligned-v2-location-verification-point_fact-01`, registrada en
-[los fallos originales](../evaluation/prospective-study-2026-12-04/dev/excluded-runs.csv),
-asigné al sistema con reranking las métricas del ranking híbrido conservado,
-conforme al [fallback de la aplicación](../src/lib/retrieval.ts).
-No se hicieron nuevas llamadas ni se alteraron rankings o juicios.
+El [resumen vigente](../evaluation/cross-encoder-judged/summary.json) y las
+[métricas por consulta](../evaluation/cross-encoder-judged/per-query.csv)
+recalculan los cinco métodos con los mismos juicios. Completé los
+[siete juicios adicionales](../evaluation/cross-encoder-judged/judgments.csv)
+en una revisión paso a paso de fragmentos con la rúbrica, sin rankings ni
+puntuaciones por par. Consulté GitHub en cuatro pares. Es una revisión de una
+persona, sin doble anotación independiente ni un
+nuevo cálculo de kappa. El [registro del proceso](../evaluation/cross-encoder-judged/annotation-process.json)
+conserva esa procedencia; las fechas registran la recepción de cada juicio.
+
+### Resultado anterior con el pool inicial
+
+Antes de ampliar los juicios, la comparación con fallback sobre 32 consultas dio
+nDCG@10 de **0,9117 para LLM** frente a **0,6104 para híbrida** (+0,3013).
+El nuevo positivo parcial modifica los denominadores y el ideal de algunas
+métricas; por eso recalculé todos los métodos. Los rankings y juicios originales
+se conservan intactos. Para
+`aligned-v2-location-verification-point_fact-01`, el fallback reutiliza el ranking
+híbrido original registrado en [los fallos](../evaluation/prospective-study-2026-12-04/dev/excluded-runs.csv).
+No se repitieron llamadas al LLM ni se cambió la selección de parámetros.
 
 ### Análisis secundario: 31 rerankings exitosos
 
+Este análisis conserva el pool inicial de 1.733 pares.
 La comparación inicial excluyó de los cuatro métodos la consulta fallida.
 Esa selección condiciona el resultado al éxito del reranker y amplía la ventaja
 observada respecto de la comparación con fallback.
@@ -104,7 +125,9 @@ Estos intervalos y contrastes no se trasladan a la comparación principal de 32 
 ## Calibración y test pendiente
 
 La [grilla de desarrollo](../evaluation/prospective-study-2026-12-04/dev/parameter-grid.csv)
-comparó 12 configuraciones BM25 y 36 híbridas sobre las 32 consultas respondibles.
+comparó 12 configuraciones BM25 y 36 híbridas sobre las 32 consultas respondibles
+con el pool inicial. La selección se conserva como registro de esa calibración;
+no se reajustaron parámetros con los siete juicios posteriores ni se modificó el test.
 
 | Sistema | Configuración elegida | nDCG@10 dev | Baseline en las mismas 32 |
 | ------- | --------------------- | ----------: | ------------------------: |
@@ -130,8 +153,9 @@ permiten verificar lo reservado antes de la anotación.
 
 ## Experimentos complementarios
 
-Estas mediciones usan muestras propias de desarrollo y no se agregan a las
-32 consultas del resultado principal. Los protocolos, salidas y resúmenes se
+Las repeticiones, las generaciones y los diálogos usan muestras propias de
+desarrollo y no se agregan a las 32 consultas del resultado principal. La
+ampliación con Cross-Encoder reutiliza esas 32 consultas y sus candidatos. Los protocolos, salidas y resúmenes se
 consultan en el [índice de evidencia](../evaluation/README.md#experimentos-complementarios).
 
 ### Cobertura del pool y repeticiones
@@ -187,15 +211,41 @@ Esta comprobación literal no mide corrección semántica ni valida la aplicaci�
 desplegada. Las [transcripciones](../evaluation/followup-2026-12-04/multiturn-records.json)
 conservan el caso KYC Tenure que cita dos versiones para revisar el contraste.
 
+### Cross-Encoder en el banco de desarrollo
+
+Evalué también `BAAI/bge-reranker-v2-m3`, revisión
+`953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e`, sobre las mismas consultas inglesas
+y los mismos 30 candidatos híbridos baseline del estudio. La corrida usó una
+NVIDIA GeForce RTX 5080, CUDA, float32, límite de 8192 tokens y batch 2.
+Completaron **40/40 inferencias**, sin fallos ni truncamientos. El
+[protocolo](../evaluation/cross-encoder-dev/protocol.json) registra configuración,
+hardware, versiones y hashes antes de la colección; los
+[rankings](../evaluation/cross-encoder-dev/records.json) conservan los logits.
+
+Los siete pares inicialmente sin juicio ya fueron revisados y la comparación
+completa de las 32 respondibles está en el resultado principal. La
+[comparación provisional de 28 consultas](../evaluation/cross-encoder-dev/summary.json)
+se conserva como antecedente de cobertura incompleta; no es la afirmación vigente.
+
+La suma de las 40 inferencias fue **42,66 segundos**, con p50 **0,96 s** y p95
+**1,69 s**; la carga del modelo tardó **4,20 s** y se registra aparte. Son tiempos
+del componente local en GPU, sin recuperación, red, generación ni ruta HTTP;
+no representan latencia desplegada. La ampliación de juicios reutiliza estos
+rankings y tiempos sin ejecutar de nuevo el modelo.
+
+El [paquete original en blanco](../evaluation/cross-encoder-dev/annotation-packet/README.md)
+y los juicios completados se conservan por separado. El pool ampliado completa
+los top10 de los cinco métodos; otros documentos del corpus siguen sin juzgar.
+
 ## Estado de la evaluación
 
-| Material                                      | Estado                                                                      |
-| --------------------------------------------- | --------------------------------------------------------------------------- |
-| Cuatro métodos de recuperación                | Comparados en desarrollo, incluyendo el fallback                            |
-| Test de 72 consultas                          | Congelado, pendiente de juicios                                             |
-| Pool, repeticiones, contexto largo y diálogos | Experimentos complementarios de desarrollo                                  |
-| Cross-Encoder                                 | Implementado en chat y laboratorio; sin métricas comparativas de este banco |
-| Estudios anteriores                           | Evidencia histórica sobre otras muestras                                    |
+| Material                                      | Estado                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------- |
+| Cinco métodos de recuperación                 | Comparados en desarrollo, incluyendo el fallback                        |
+| Test de 72 consultas                          | Congelado, pendiente de juicios                                         |
+| Pool, repeticiones, contexto largo y diálogos | Experimentos complementarios de desarrollo                              |
+| Cross-Encoder                                 | Corrida GPU completa; métricas en las 32 respondibles con pool ampliado |
+| Estudios anteriores                           | Evidencia histórica sobre otras muestras                                |
 
 La [guía de laboratorio](guias/laboratorio.md#cross-encoder-en-chat-y-laboratorio)
 describe la alternativa Cross-Encoder. La [guía de revisión](../REVIEWING.md)
@@ -218,9 +268,10 @@ comparación sobre las mismas preguntas que incluya fallos y fallback.
 
 **Muestra y juicios.** Las diez familias de desarrollo limitan la precisión y
 generalización. El pool no agota la relevancia del corpus. El acuerdo de anotación
-se concentra en ocho necesidades y predomina el grado cero; no prueba corrección,
+del pool inicial se concentra en ocho necesidades y predomina el grado cero; no prueba corrección,
 exhaustividad ni independencia de personas. La procedencia humana es declarada,
-sin auditoría independiente de identidades. La equivalencia de las traducciones
+sin auditoría independiente de identidades. Los siete juicios posteriores proceden
+de una sola revisión en conversación, sin doble anotación. La equivalencia de las traducciones
 requiere validación. El test pendiente tampoco establecería generalización a otras
 APIs o dominios.
 

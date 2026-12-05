@@ -1,0 +1,64 @@
+api: SIM Swap
+version: 2.2.0
+method: POST
+path: /retrieve-date
+operationId: retrieveSimSwapDate
+summary: Retrieve SIM swap date
+response_code: '403'
+kind: response
+section_path: /responses/403
+data:
+  description: Forbidden
+  headers:
+    x-correlator:
+      description: Correlation id for the different services
+      schema:
+        type: string
+        description: Correlator string, UUID format recommended but any string matching
+          the pattern can be used
+        pattern: ^[a-zA-Z0-9-_:;.\/<>{}]{0,256}$
+        maxLength: 256
+        example: b4333c46-49c0-4f62-80d7-f0ef930f1c46
+  content:
+    application/json:
+      schema:
+        allOf:
+        - type: object
+          description: A structured error response providing details about a failed
+            request, including the HTTP status code, an error code, and a human-readable
+            message
+          required:
+          - status
+          - code
+          - message
+          properties:
+            status:
+              type: integer
+              format: int32
+              minimum: 100
+              maximum: 599
+              description: HTTP response status code
+            code:
+              type: string
+              maxLength: 96
+              description: A human-readable code to describe the error
+            message:
+              type: string
+              maxLength: 512
+              description: A human-readable description of what the event represents
+        - type: object
+          properties:
+            status:
+              enum:
+              - 403
+            code:
+              enum:
+              - PERMISSION_DENIED
+      examples:
+        GENERIC_403_PERMISSION_DENIED:
+          description: Permission denied. OAuth2 token access does not have the required
+            scope or when the user fails operational security
+          value:
+            status: 403
+            code: PERMISSION_DENIED
+            message: Client does not have sufficient permissions to perform this action.

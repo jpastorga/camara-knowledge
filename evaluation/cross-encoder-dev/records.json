@@ -1,0 +1,4571 @@
+{
+  "protocol_sha256": "c03fb853263a4825493c434e74e68fbba567bf0de3c4993a4399077c9b44d8d4",
+  "warmups": [
+    {
+      "loaded_at": "2026-12-05T21:05:26.060972+00:00",
+      "model_load_ms": 4200.296512804925
+    }
+  ],
+  "records": {
+    "aligned-v2-device-swap-point_fact-01": {
+      "query_id": "aligned-v2-device-swap-point_fact-01",
+      "collected_at": "2026-12-05T21:05:27.742651+00:00",
+      "candidate_ids": [
+        "75077687-a9fb-5508-926a-710971d78b6c",
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "650d05a8-bb76-5df7-949a-b08cbdb018a6",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+        "9e4078ff-3f60-5702-ba87-29d14d82479f",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+        "20e28963-48b8-547e-a0a8-6c5aa9fdd64d",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "95886148-509f-52e1-839c-84be93f359b3",
+        "d81e63d8-c179-5303-8b11-a7799ea629ed",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+        "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f",
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+        "2fc7e34e-f60f-5d24-951f-63e82a5b269d",
+        "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+        "250b6b14-1697-51a4-9391-41abdc53559c",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "8e54d1ac-7977-51f9-af28-dca8fef27ebb"
+      ],
+      "ranking": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "75077687-a9fb-5508-926a-710971d78b6c",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "95886148-509f-52e1-839c-84be93f359b3",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "150c8182-6287-5572-81c2-211d7f126f2f"
+      ],
+      "scores": [
+        6.093669891357422,
+        4.3622541427612305,
+        4.318223476409912,
+        3.985738754272461,
+        3.6720123291015625,
+        3.086432933807373,
+        2.2003040313720703,
+        2.162252426147461,
+        2.1392595767974854,
+        2.131148338317871
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 2,
+            "relevance_score": 6.093669891357422
+          },
+          {
+            "index": 0,
+            "relevance_score": 4.3622541427612305
+          },
+          {
+            "index": 3,
+            "relevance_score": 4.318223476409912
+          },
+          {
+            "index": 1,
+            "relevance_score": 3.985738754272461
+          },
+          {
+            "index": 19,
+            "relevance_score": 3.6720123291015625
+          },
+          {
+            "index": 8,
+            "relevance_score": 3.086432933807373
+          },
+          {
+            "index": 23,
+            "relevance_score": 2.2003040313720703
+          },
+          {
+            "index": 18,
+            "relevance_score": 2.162252426147461
+          },
+          {
+            "index": 4,
+            "relevance_score": 2.1392595767974854
+          },
+          {
+            "index": 9,
+            "relevance_score": 2.131148338317871
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1681.3005600124598
+      },
+      "elapsed_ms": 1681.3728967681527
+    },
+    "aligned-v2-device-swap-schema_structure-01": {
+      "query_id": "aligned-v2-device-swap-schema_structure-01",
+      "collected_at": "2026-12-05T21:05:29.144129+00:00",
+      "candidate_ids": [
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "75077687-a9fb-5508-926a-710971d78b6c",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2",
+        "9923149a-2a86-5ebe-8688-97798ad51061",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "504e54a1-4c8c-5ff7-b140-9197ac575e6b",
+        "5976ace1-9e2f-5351-974a-5036b6100097",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "6ef05873-de26-5847-acd5-b074f106eaa7",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "c67c8072-bd35-5f0f-b648-10ca1234003d",
+        "9e4078ff-3f60-5702-ba87-29d14d82479f",
+        "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "333a99a0-fec4-5c1f-9f2a-bb88332d01c3",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "d81e63d8-c179-5303-8b11-a7799ea629ed",
+        "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+        "463efd5d-df96-5688-9df5-011f09362ab5"
+      ],
+      "ranking": [
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f",
+        "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "9923149a-2a86-5ebe-8688-97798ad51061"
+      ],
+      "scores": [
+        2.52687406539917,
+        1.701026201248169,
+        1.5750113725662231,
+        1.2501957416534424,
+        1.2376048564910889,
+        1.236371397972107,
+        1.1064164638519287,
+        1.0111335515975952,
+        0.7936343550682068,
+        0.754936695098877
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 2,
+            "relevance_score": 2.52687406539917
+          },
+          {
+            "index": 3,
+            "relevance_score": 1.701026201248169
+          },
+          {
+            "index": 26,
+            "relevance_score": 1.5750113725662231
+          },
+          {
+            "index": 4,
+            "relevance_score": 1.2501957416534424
+          },
+          {
+            "index": 18,
+            "relevance_score": 1.2376048564910889
+          },
+          {
+            "index": 25,
+            "relevance_score": 1.236371397972107
+          },
+          {
+            "index": 16,
+            "relevance_score": 1.1064164638519287
+          },
+          {
+            "index": 17,
+            "relevance_score": 1.0111335515975952
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.7936343550682068
+          },
+          {
+            "index": 5,
+            "relevance_score": 0.754936695098877
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1400.676236487925
+      },
+      "elapsed_ms": 1400.7638739421964
+    },
+    "aligned-v2-device-swap-version_comparison-01": {
+      "query_id": "aligned-v2-device-swap-version_comparison-01",
+      "collected_at": "2026-12-05T21:05:29.816268+00:00",
+      "candidate_ids": [
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "75077687-a9fb-5508-926a-710971d78b6c",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+        "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "73b4ef4a-dbc7-5b6f-8e12-b93ca2da6978",
+        "95886148-509f-52e1-839c-84be93f359b3",
+        "38cc2ab5-f23e-5f7d-913a-266506f8eec5",
+        "ec1355de-9de5-5db2-b607-2d33cc7ed909",
+        "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "21abe73d-ca94-5922-9458-041902277760",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "0d581dbf-5748-5ef7-9607-0b94b5ac52f1",
+        "f28faeff-8f10-5b29-bfcd-af304b5b8666",
+        "f2f223db-6483-5c06-b325-83c73123f246",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "db565279-f7df-5c1c-8518-919279ecbe26",
+        "20e28963-48b8-547e-a0a8-6c5aa9fdd64d",
+        "ad25aeba-49b5-5860-a0fa-61bf6186f6ad",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "9447322f-a022-5eaf-9a91-2dfb71d00ddf",
+        "650d05a8-bb76-5df7-949a-b08cbdb018a6",
+        "9e4078ff-3f60-5702-ba87-29d14d82479f"
+      ],
+      "ranking": [
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "0d581dbf-5748-5ef7-9607-0b94b5ac52f1",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "9d626967-d82e-541a-b294-76f5d606a0a3"
+      ],
+      "scores": [
+        2.869680404663086,
+        2.725438117980957,
+        1.434090256690979,
+        0.7138573527336121,
+        0.5055110454559326,
+        0.4614429473876953,
+        0.18879728019237518,
+        0.027855712920427322,
+        0.008825786411762238,
+        -0.014868799597024918
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 1,
+            "relevance_score": 2.869680404663086
+          },
+          {
+            "index": 2,
+            "relevance_score": 2.725438117980957
+          },
+          {
+            "index": 0,
+            "relevance_score": 1.434090256690979
+          },
+          {
+            "index": 4,
+            "relevance_score": 0.7138573527336121
+          },
+          {
+            "index": 8,
+            "relevance_score": 0.5055110454559326
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.4614429473876953
+          },
+          {
+            "index": 19,
+            "relevance_score": 0.18879728019237518
+          },
+          {
+            "index": 22,
+            "relevance_score": 0.027855712920427322
+          },
+          {
+            "index": 5,
+            "relevance_score": 0.008825786411762238
+          },
+          {
+            "index": 18,
+            "relevance_score": -0.014868799597024918
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 671.241438947618
+      },
+      "elapsed_ms": 671.2965527549386
+    },
+    "aligned-v2-device-swap-multi_step-03": {
+      "query_id": "aligned-v2-device-swap-multi_step-03",
+      "collected_at": "2026-12-05T21:05:30.525901+00:00",
+      "candidate_ids": [
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "9e4078ff-3f60-5702-ba87-29d14d82479f",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f",
+        "f28faeff-8f10-5b29-bfcd-af304b5b8666",
+        "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "75077687-a9fb-5508-926a-710971d78b6c",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "f2f223db-6483-5c06-b325-83c73123f246",
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "2fc7e34e-f60f-5d24-951f-63e82a5b269d",
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c",
+        "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+        "f91e7a3d-4563-5aa7-ba0d-06fb86a50cd2",
+        "250b6b14-1697-51a4-9391-41abdc53559c",
+        "0f768cc5-52c5-5b19-8d22-3141dae3a21a",
+        "cdb1949d-6af1-53ed-a485-d374c6b73945",
+        "f11aa9d6-0a64-5a99-94cb-e5b5a07f8f03",
+        "39db9779-f06a-5502-9599-549437036fa1",
+        "0d581dbf-5748-5ef7-9607-0b94b5ac52f1",
+        "38cc2ab5-f23e-5f7d-913a-266506f8eec5",
+        "ec1355de-9de5-5db2-b607-2d33cc7ed909"
+      ],
+      "ranking": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "f28faeff-8f10-5b29-bfcd-af304b5b8666",
+        "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "51b0ab82-3566-508e-8df1-57f7cac76813",
+        "f2f223db-6483-5c06-b325-83c73123f246",
+        "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f"
+      ],
+      "scores": [
+        5.9634199142456055,
+        5.576735496520996,
+        5.507659435272217,
+        5.470679759979248,
+        5.350094795227051,
+        5.290900230407715,
+        5.199119567871094,
+        4.945492744445801,
+        4.8338623046875,
+        4.755974769592285
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 3,
+            "relevance_score": 5.9634199142456055
+          },
+          {
+            "index": 7,
+            "relevance_score": 5.576735496520996
+          },
+          {
+            "index": 15,
+            "relevance_score": 5.507659435272217
+          },
+          {
+            "index": 0,
+            "relevance_score": 5.470679759979248
+          },
+          {
+            "index": 19,
+            "relevance_score": 5.350094795227051
+          },
+          {
+            "index": 5,
+            "relevance_score": 5.290900230407715
+          },
+          {
+            "index": 11,
+            "relevance_score": 5.199119567871094
+          },
+          {
+            "index": 8,
+            "relevance_score": 4.945492744445801
+          },
+          {
+            "index": 10,
+            "relevance_score": 4.8338623046875
+          },
+          {
+            "index": 6,
+            "relevance_score": 4.755974769592285
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 708.8458966463804
+      },
+      "elapsed_ms": 708.9101979508996
+    },
+    "v5-negative-015": {
+      "query_id": "v5-negative-015",
+      "collected_at": "2026-12-05T21:05:31.149151+00:00",
+      "candidate_ids": [
+        "73b4ef4a-dbc7-5b6f-8e12-b93ca2da6978",
+        "96bf9216-d0a3-50d3-95ec-13bdc1391655",
+        "30ce89b6-31d4-599b-b979-d8f4cffe4fbf",
+        "abd2c9eb-ce1d-5a6c-8294-72822eec885c",
+        "9e4078ff-3f60-5702-ba87-29d14d82479f",
+        "a84d977c-ba4b-58bb-826f-156de801c70b",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "95886148-509f-52e1-839c-84be93f359b3",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "63bf1c96-afe4-58c2-8794-fac00e4d9332",
+        "1fcc6f49-5d97-5c6e-9a21-9c4a69fc5e3d",
+        "250b6b14-1697-51a4-9391-41abdc53559c",
+        "20a1d567-8336-5abd-aa51-e48600f2b2c6",
+        "b9d0c8bb-3762-5b9c-8379-4ff8950ff115",
+        "db565279-f7df-5c1c-8518-919279ecbe26",
+        "38cc2ab5-f23e-5f7d-913a-266506f8eec5",
+        "ec1355de-9de5-5db2-b607-2d33cc7ed909",
+        "0f768cc5-52c5-5b19-8d22-3141dae3a21a",
+        "39db9779-f06a-5502-9599-549437036fa1",
+        "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+        "8af3a696-e6ea-5d2c-b644-23b66944fc8f",
+        "d3c6c10b-f770-5e40-8c31-be865d57d518",
+        "a8a058d8-b78c-558c-8eda-b41ea5f1c75a",
+        "84e6bca2-1017-53aa-bbf5-bd77c9c1874d",
+        "4f9fd6c8-f0b9-5214-bc28-2f5112524bfa",
+        "db605f53-b9c2-5431-8df6-0afbd60e64ac",
+        "9447322f-a022-5eaf-9a91-2dfb71d00ddf",
+        "ad25aeba-49b5-5860-a0fa-61bf6186f6ad"
+      ],
+      "ranking": [
+        "56b1e344-d02a-5133-b7b9-522aaa0d2bca",
+        "db565279-f7df-5c1c-8518-919279ecbe26",
+        "bebb0445-35c6-55c1-bf26-93ea981b3f1a",
+        "b9d0c8bb-3762-5b9c-8379-4ff8950ff115",
+        "9e4078ff-3f60-5702-ba87-29d14d82479f",
+        "ec1355de-9de5-5db2-b607-2d33cc7ed909",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "96bf9216-d0a3-50d3-95ec-13bdc1391655",
+        "63bf1c96-afe4-58c2-8794-fac00e4d9332",
+        "39db9779-f06a-5502-9599-549437036fa1"
+      ],
+      "scores": [
+        -1.3719708919525146,
+        -1.6058626174926758,
+        -1.6292448043823242,
+        -1.6453289985656738,
+        -1.684447169303894,
+        -1.7369447946548462,
+        -1.7440969944000244,
+        -1.75758695602417,
+        -1.7742784023284912,
+        -1.7779502868652344
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 21,
+            "relevance_score": -1.3719708919525146
+          },
+          {
+            "index": 15,
+            "relevance_score": -1.6058626174926758
+          },
+          {
+            "index": 20,
+            "relevance_score": -1.6292448043823242
+          },
+          {
+            "index": 14,
+            "relevance_score": -1.6453289985656738
+          },
+          {
+            "index": 4,
+            "relevance_score": -1.684447169303894
+          },
+          {
+            "index": 17,
+            "relevance_score": -1.7369447946548462
+          },
+          {
+            "index": 7,
+            "relevance_score": -1.7440969944000244
+          },
+          {
+            "index": 1,
+            "relevance_score": -1.75758695602417
+          },
+          {
+            "index": 10,
+            "relevance_score": -1.7742784023284912
+          },
+          {
+            "index": 19,
+            "relevance_score": -1.7779502868652344
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 622.3298497498035
+      },
+      "elapsed_ms": 622.3854552954435
+    },
+    "aligned-v2-kyc-fill-in-point_fact-03": {
+      "query_id": "aligned-v2-kyc-fill-in-point_fact-03",
+      "collected_at": "2026-12-05T21:05:32.729364+00:00",
+      "candidate_ids": [
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "705c6407-4392-5590-8227-10499393572b",
+        "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "201985ca-7e28-51bf-8802-2d36f74aef0c",
+        "7e90f983-1723-59a1-8475-70adcde6b3a5",
+        "4253426a-3d7b-5f13-8679-5678d0e46b77",
+        "485974bb-924d-5da8-a38b-5bd8400c54ca",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "9b5fa659-b8aa-5a48-9d65-1f0687c2cf7f",
+        "9867a86f-085a-5900-b0e0-e3f630bc959c",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "8f1c5552-12ee-597a-b87e-10d79b3775d6",
+        "f09fa11a-3135-5008-81b5-04f9c750dba9",
+        "6b7265c1-ba91-5fdc-b21d-bb9f0dbfe811",
+        "080227f4-b07a-521f-8381-423917e67f36",
+        "1710d5a7-3b95-5aa1-b39a-bb02e78ec44f",
+        "7c43b498-75e8-5788-9102-760e177e71e1",
+        "f28bba28-66a2-5724-a5cc-557218296efa",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "ca3b8679-77cb-5362-938a-17b46ed0b7b9"
+      ],
+      "ranking": [
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "8f1c5552-12ee-597a-b87e-10d79b3775d6",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "9867a86f-085a-5900-b0e0-e3f630bc959c",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228"
+      ],
+      "scores": [
+        4.341188907623291,
+        2.6737983226776123,
+        2.533705472946167,
+        2.4882805347442627,
+        1.8744304180145264,
+        1.6477015018463135,
+        1.388770580291748,
+        1.309990644454956,
+        1.1036837100982666,
+        0.9856773018836975
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 4.341188907623291
+          },
+          {
+            "index": 2,
+            "relevance_score": 2.6737983226776123
+          },
+          {
+            "index": 1,
+            "relevance_score": 2.533705472946167
+          },
+          {
+            "index": 17,
+            "relevance_score": 2.4882805347442627
+          },
+          {
+            "index": 11,
+            "relevance_score": 1.8744304180145264
+          },
+          {
+            "index": 10,
+            "relevance_score": 1.6477015018463135
+          },
+          {
+            "index": 21,
+            "relevance_score": 1.388770580291748
+          },
+          {
+            "index": 4,
+            "relevance_score": 1.309990644454956
+          },
+          {
+            "index": 19,
+            "relevance_score": 1.1036837100982666
+          },
+          {
+            "index": 3,
+            "relevance_score": 0.9856773018836975
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1579.2798437178135
+      },
+      "elapsed_ms": 1579.33927513659
+    },
+    "aligned-v2-kyc-fill-in-schema_structure-03": {
+      "query_id": "aligned-v2-kyc-fill-in-schema_structure-03",
+      "collected_at": "2026-12-05T21:05:33.753313+00:00",
+      "candidate_ids": [
+        "705c6407-4392-5590-8227-10499393572b",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "201985ca-7e28-51bf-8802-2d36f74aef0c",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "7e90f983-1723-59a1-8475-70adcde6b3a5",
+        "4253426a-3d7b-5f13-8679-5678d0e46b77",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "ca3b8679-77cb-5362-938a-17b46ed0b7b9",
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "cd8cb98b-3ca8-5094-87dc-e75a6c39a664",
+        "d4905f50-fc99-5959-a83f-7dba801d7e79",
+        "4692e7dc-0a82-5d1e-98d8-716c7dc52010",
+        "0868f8e3-4779-5d2c-b834-59b86a0120bd",
+        "0372d6cd-e569-5840-903f-ffcd42a2527e",
+        "05a624ef-cecc-5741-9b88-c12d2b11a0b0",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+        "d68f18f8-baf0-5ac9-8ede-7d726a87c5e7",
+        "ddf726b5-400a-519c-abe6-8cedaab88b10",
+        "51291313-4301-5da4-98d7-cc8addf102a3",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "1710d5a7-3b95-5aa1-b39a-bb02e78ec44f",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "f28bba28-66a2-5724-a5cc-557218296efa",
+        "9b5fa659-b8aa-5a48-9d65-1f0687c2cf7f",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "485974bb-924d-5da8-a38b-5bd8400c54ca",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "569ad452-dcfe-5547-a250-5d2365536cec"
+      ],
+      "ranking": [
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "1710d5a7-3b95-5aa1-b39a-bb02e78ec44f",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "f28bba28-66a2-5724-a5cc-557218296efa"
+      ],
+      "scores": [
+        4.591130256652832,
+        2.4460511207580566,
+        2.357147455215454,
+        2.023284673690796,
+        1.0222587585449219,
+        0.7729024291038513,
+        0.7327532172203064,
+        0.6683379411697388,
+        0.5991062521934509,
+        0.5852225422859192
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 1,
+            "relevance_score": 4.591130256652832
+          },
+          {
+            "index": 22,
+            "relevance_score": 2.4460511207580566
+          },
+          {
+            "index": 20,
+            "relevance_score": 2.357147455215454
+          },
+          {
+            "index": 9,
+            "relevance_score": 2.023284673690796
+          },
+          {
+            "index": 16,
+            "relevance_score": 1.0222587585449219
+          },
+          {
+            "index": 4,
+            "relevance_score": 0.7729024291038513
+          },
+          {
+            "index": 7,
+            "relevance_score": 0.7327532172203064
+          },
+          {
+            "index": 21,
+            "relevance_score": 0.6683379411697388
+          },
+          {
+            "index": 3,
+            "relevance_score": 0.5991062521934509
+          },
+          {
+            "index": 23,
+            "relevance_score": 0.5852225422859192
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1022.9114145040512
+      },
+      "elapsed_ms": 1022.965575568378
+    },
+    "aligned-v2-kyc-fill-in-version_comparison-01": {
+      "query_id": "aligned-v2-kyc-fill-in-version_comparison-01",
+      "collected_at": "2026-12-05T21:05:35.222585+00:00",
+      "candidate_ids": [
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "9b5fa659-b8aa-5a48-9d65-1f0687c2cf7f",
+        "485974bb-924d-5da8-a38b-5bd8400c54ca",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "705c6407-4392-5590-8227-10499393572b",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+        "201985ca-7e28-51bf-8802-2d36f74aef0c",
+        "7e90f983-1723-59a1-8475-70adcde6b3a5",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "4253426a-3d7b-5f13-8679-5678d0e46b77",
+        "1710d5a7-3b95-5aa1-b39a-bb02e78ec44f",
+        "f28bba28-66a2-5724-a5cc-557218296efa",
+        "9264cc6a-7a5b-5f4d-80d0-24f025c97d44",
+        "f09fa11a-3135-5008-81b5-04f9c750dba9",
+        "ccc1bed0-88a5-5f19-a54b-454516f1866d",
+        "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "ca3b8679-77cb-5362-938a-17b46ed0b7b9",
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "dacabb8e-b64d-5a63-9894-661b059dd1d9",
+        "9867a86f-085a-5900-b0e0-e3f630bc959c"
+      ],
+      "ranking": [
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "9867a86f-085a-5900-b0e0-e3f630bc959c",
+        "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00"
+      ],
+      "scores": [
+        1.3667337894439697,
+        1.3534612655639648,
+        1.1776162385940552,
+        0.7997196316719055,
+        0.775626003742218,
+        0.532323956489563,
+        0.3304661214351654,
+        0.30531173944473267,
+        0.29194971919059753,
+        0.16656047105789185
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 7,
+            "relevance_score": 1.3667337894439697
+          },
+          {
+            "index": 8,
+            "relevance_score": 1.3534612655639648
+          },
+          {
+            "index": 20,
+            "relevance_score": 1.1776162385940552
+          },
+          {
+            "index": 1,
+            "relevance_score": 0.7997196316719055
+          },
+          {
+            "index": 2,
+            "relevance_score": 0.775626003742218
+          },
+          {
+            "index": 22,
+            "relevance_score": 0.532323956489563
+          },
+          {
+            "index": 0,
+            "relevance_score": 0.3304661214351654
+          },
+          {
+            "index": 29,
+            "relevance_score": 0.30531173944473267
+          },
+          {
+            "index": 19,
+            "relevance_score": 0.29194971919059753
+          },
+          {
+            "index": 23,
+            "relevance_score": 0.16656047105789185
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1468.3014759793878
+      },
+      "elapsed_ms": 1468.340809457004
+    },
+    "aligned-v2-kyc-fill-in-multi_step-01": {
+      "query_id": "aligned-v2-kyc-fill-in-multi_step-01",
+      "collected_at": "2026-12-05T21:05:36.272270+00:00",
+      "candidate_ids": [
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "705c6407-4392-5590-8227-10499393572b",
+        "1710d5a7-3b95-5aa1-b39a-bb02e78ec44f",
+        "f28bba28-66a2-5724-a5cc-557218296efa",
+        "ca3b8679-77cb-5362-938a-17b46ed0b7b9",
+        "201985ca-7e28-51bf-8802-2d36f74aef0c",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "7e90f983-1723-59a1-8475-70adcde6b3a5",
+        "4253426a-3d7b-5f13-8679-5678d0e46b77",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "78c5b3a6-9de1-55e0-86dd-4173ab85e501",
+        "551af00c-88df-5861-9343-5038e87fa6fe",
+        "f511c37d-8232-59d1-9f5c-7d688597d5fd",
+        "ddf726b5-400a-519c-abe6-8cedaab88b10",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "f09fa11a-3135-5008-81b5-04f9c750dba9",
+        "6b7265c1-ba91-5fdc-b21d-bb9f0dbfe811",
+        "080227f4-b07a-521f-8381-423917e67f36",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "bded3638-c345-5479-8185-0ad36c1d4dad",
+        "7e3cc266-f6f2-56ee-9e3b-88cda97e2536",
+        "8f1c5552-12ee-597a-b87e-10d79b3775d6",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "dcdef541-df88-5352-9aa6-87fb6deb1b24",
+        "65685c39-2063-5d0c-b42d-0049edd49751",
+        "2d843b55-a104-532c-99f8-7cb44ccd6566",
+        "a87d08b1-ba20-59cc-a136-7c8d7c912e26"
+      ],
+      "ranking": [
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "8f1c5552-12ee-597a-b87e-10d79b3775d6",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "551af00c-88df-5861-9343-5038e87fa6fe",
+        "f511c37d-8232-59d1-9f5c-7d688597d5fd",
+        "705c6407-4392-5590-8227-10499393572b"
+      ],
+      "scores": [
+        2.1455273628234863,
+        1.5879981517791748,
+        1.070258617401123,
+        0.9335284233093262,
+        0.5047135353088379,
+        0.28355300426483154,
+        0.2621915936470032,
+        -0.41482293605804443,
+        -0.42514318227767944,
+        -0.4361632168292999
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 15,
+            "relevance_score": 2.1455273628234863
+          },
+          {
+            "index": 25,
+            "relevance_score": 1.5879981517791748
+          },
+          {
+            "index": 0,
+            "relevance_score": 1.070258617401123
+          },
+          {
+            "index": 22,
+            "relevance_score": 0.9335284233093262
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.5047135353088379
+          },
+          {
+            "index": 6,
+            "relevance_score": 0.28355300426483154
+          },
+          {
+            "index": 10,
+            "relevance_score": 0.2621915936470032
+          },
+          {
+            "index": 12,
+            "relevance_score": -0.41482293605804443
+          },
+          {
+            "index": 13,
+            "relevance_score": -0.42514318227767944
+          },
+          {
+            "index": 1,
+            "relevance_score": -0.4361632168292999
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1048.7604448571801
+      },
+      "elapsed_ms": 1048.8041881471872
+    },
+    "aligned-v2-kyc-fill-in-multi_step-03": {
+      "query_id": "aligned-v2-kyc-fill-in-multi_step-03",
+      "collected_at": "2026-12-05T21:05:37.642984+00:00",
+      "candidate_ids": [
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "551af00c-88df-5861-9343-5038e87fa6fe",
+        "f511c37d-8232-59d1-9f5c-7d688597d5fd",
+        "78c5b3a6-9de1-55e0-86dd-4173ab85e501",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "201985ca-7e28-51bf-8802-2d36f74aef0c",
+        "7e90f983-1723-59a1-8475-70adcde6b3a5",
+        "4253426a-3d7b-5f13-8679-5678d0e46b77",
+        "ca3b8679-77cb-5362-938a-17b46ed0b7b9",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "1710d5a7-3b95-5aa1-b39a-bb02e78ec44f",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "f28bba28-66a2-5724-a5cc-557218296efa",
+        "080227f4-b07a-521f-8381-423917e67f36",
+        "6b7265c1-ba91-5fdc-b21d-bb9f0dbfe811",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "f09fa11a-3135-5008-81b5-04f9c750dba9",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "9b5fa659-b8aa-5a48-9d65-1f0687c2cf7f",
+        "485974bb-924d-5da8-a38b-5bd8400c54ca",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "ca046117-decf-53ff-af36-70c45fb6b60e"
+      ],
+      "ranking": [
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228"
+      ],
+      "scores": [
+        1.6237720251083374,
+        1.5827221870422363,
+        0.7214048504829407,
+        0.3285568356513977,
+        0.1734260618686676,
+        0.08546216785907745,
+        0.0736365020275116,
+        -0.11047899723052979,
+        -0.1299513280391693,
+        -0.15928803384304047
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 5,
+            "relevance_score": 1.6237720251083374
+          },
+          {
+            "index": 12,
+            "relevance_score": 1.5827221870422363
+          },
+          {
+            "index": 27,
+            "relevance_score": 0.7214048504829407
+          },
+          {
+            "index": 6,
+            "relevance_score": 0.3285568356513977
+          },
+          {
+            "index": 25,
+            "relevance_score": 0.1734260618686676
+          },
+          {
+            "index": 0,
+            "relevance_score": 0.08546216785907745
+          },
+          {
+            "index": 7,
+            "relevance_score": 0.0736365020275116
+          },
+          {
+            "index": 18,
+            "relevance_score": -0.11047899723052979
+          },
+          {
+            "index": 4,
+            "relevance_score": -0.1299513280391693
+          },
+          {
+            "index": 26,
+            "relevance_score": -0.15928803384304047
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1369.7269726544619
+      },
+      "elapsed_ms": 1369.7655349969864
+    },
+    "v5-negative-030": {
+      "query_id": "v5-negative-030",
+      "collected_at": "2026-12-05T21:05:39.323577+00:00",
+      "candidate_ids": [
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "201985ca-7e28-51bf-8802-2d36f74aef0c",
+        "7e90f983-1723-59a1-8475-70adcde6b3a5",
+        "4253426a-3d7b-5f13-8679-5678d0e46b77",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "705c6407-4392-5590-8227-10499393572b",
+        "51be3705-cae2-51ae-b90c-eabf3463dee2",
+        "dacabb8e-b64d-5a63-9894-661b059dd1d9",
+        "b8dc789c-1def-5e57-974f-16a2cbd9cf75",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "bc8e8be4-8135-558c-a2c3-974943ab3bf1",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "4692e7dc-0a82-5d1e-98d8-716c7dc52010",
+        "cd8cb98b-3ca8-5094-87dc-e75a6c39a664",
+        "d4905f50-fc99-5959-a83f-7dba801d7e79",
+        "463efd5d-df96-5688-9df5-011f09362ab5",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "f09fa11a-3135-5008-81b5-04f9c750dba9",
+        "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "080227f4-b07a-521f-8381-423917e67f36",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+        "485974bb-924d-5da8-a38b-5bd8400c54ca"
+      ],
+      "ranking": [
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "463efd5d-df96-5688-9df5-011f09362ab5",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "00ad3a56-8cde-515a-83e7-98e71893ebd4",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "70c36151-bc15-565a-9ad5-a110308526e3"
+      ],
+      "scores": [
+        0.1388559490442276,
+        0.1224474385380745,
+        0.03685975819826126,
+        0.011131413280963898,
+        -0.14114776253700256,
+        -0.31644874811172485,
+        -0.3493458032608032,
+        -0.6843029856681824,
+        -0.9135011434555054,
+        -0.9189023375511169
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 14,
+            "relevance_score": 0.1388559490442276
+          },
+          {
+            "index": 16,
+            "relevance_score": 0.1224474385380745
+          },
+          {
+            "index": 20,
+            "relevance_score": 0.03685975819826126
+          },
+          {
+            "index": 8,
+            "relevance_score": 0.011131413280963898
+          },
+          {
+            "index": 9,
+            "relevance_score": -0.14114776253700256
+          },
+          {
+            "index": 7,
+            "relevance_score": -0.31644874811172485
+          },
+          {
+            "index": 25,
+            "relevance_score": -0.3493458032608032
+          },
+          {
+            "index": 6,
+            "relevance_score": -0.6843029856681824
+          },
+          {
+            "index": 0,
+            "relevance_score": -0.9135011434555054
+          },
+          {
+            "index": 1,
+            "relevance_score": -0.9189023375511169
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1679.662429727614
+      },
+      "elapsed_ms": 1679.6954022720456
+    },
+    "aligned-v2-kyc-match-version_comparison-03": {
+      "query_id": "aligned-v2-kyc-match-version_comparison-03",
+      "collected_at": "2026-12-05T21:05:40.622397+00:00",
+      "candidate_ids": [
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "f3b63e58-d478-523f-8fce-e5cba9458332",
+        "9df98237-c223-5ae8-a3c3-82e8c401d35f",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "841922db-3b88-5547-b656-a03aaf531ea7",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "1d102726-4c6b-5023-bd5e-f22504a1fb3d",
+        "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+        "ab8b4a1b-84a1-5458-b506-464d7ab90da5",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+        "80f433fb-c7d0-5533-bb71-084ae06090e2",
+        "fbf2f7c8-409f-564f-8355-61ce68fc4926",
+        "068ae85e-7aae-5ac4-8f42-5ab49c7c8234",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "3b4c1636-a704-5d0c-aeb6-eed775aa0294",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "f6f93a51-e431-52be-882b-6a826779c292",
+        "31cd3363-2ad4-5114-b717-a3da82efd9cb",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "964ea48f-5709-5856-9d2d-ed9deb554a4c",
+        "dcdef541-df88-5352-9aa6-87fb6deb1b24",
+        "6b1c0f44-017a-54c6-92a7-b4199f22629f",
+        "e73b3f40-55fa-512f-89e8-c69ef12b32cb",
+        "49d18e62-86a8-50db-9b2d-aed3dc6ce1f3",
+        "6ec063ad-7194-53ea-869c-a87719a49cd8",
+        "b4e4726a-b754-50ec-8cb3-edcd5d695b20",
+        "d81e63d8-c179-5303-8b11-a7799ea629ed",
+        "337ebc75-29af-5980-bd45-b490ba9a7de6",
+        "d2bfbe38-4b85-5a74-9ba6-fd16edea6b55",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea"
+      ],
+      "ranking": [
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "ab8b4a1b-84a1-5458-b506-464d7ab90da5",
+        "d81e63d8-c179-5303-8b11-a7799ea629ed",
+        "9df98237-c223-5ae8-a3c3-82e8c401d35f",
+        "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+        "337ebc75-29af-5980-bd45-b490ba9a7de6",
+        "964ea48f-5709-5856-9d2d-ed9deb554a4c",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "80f433fb-c7d0-5533-bb71-084ae06090e2",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "scores": [
+        1.8813241720199585,
+        1.298912525177002,
+        1.239478349685669,
+        1.2043613195419312,
+        1.0938855409622192,
+        1.0459381341934204,
+        1.0281425714492798,
+        1.0269804000854492,
+        0.7465033531188965,
+        0.5140029191970825
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 3,
+            "relevance_score": 1.8813241720199585
+          },
+          {
+            "index": 8,
+            "relevance_score": 1.298912525177002
+          },
+          {
+            "index": 26,
+            "relevance_score": 1.239478349685669
+          },
+          {
+            "index": 2,
+            "relevance_score": 1.2043613195419312
+          },
+          {
+            "index": 7,
+            "relevance_score": 1.0938855409622192
+          },
+          {
+            "index": 27,
+            "relevance_score": 1.0459381341934204
+          },
+          {
+            "index": 19,
+            "relevance_score": 1.0281425714492798
+          },
+          {
+            "index": 0,
+            "relevance_score": 1.0269804000854492
+          },
+          {
+            "index": 10,
+            "relevance_score": 0.7465033531188965
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.5140029191970825
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1297.8867031633854
+      },
+      "elapsed_ms": 1297.9236226528883
+    },
+    "aligned-v2-kyc-match-multi_step-02": {
+      "query_id": "aligned-v2-kyc-match-multi_step-02",
+      "collected_at": "2026-12-05T21:05:41.510177+00:00",
+      "candidate_ids": [
+        "964ea48f-5709-5856-9d2d-ed9deb554a4c",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "f3b63e58-d478-523f-8fce-e5cba9458332",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "2d843b55-a104-532c-99f8-7cb44ccd6566",
+        "65685c39-2063-5d0c-b42d-0049edd49751",
+        "a87d08b1-ba20-59cc-a136-7c8d7c912e26",
+        "9df98237-c223-5ae8-a3c3-82e8c401d35f",
+        "c6cd061a-5328-51d0-845e-614502347997",
+        "b4e4726a-b754-50ec-8cb3-edcd5d695b20",
+        "80f433fb-c7d0-5533-bb71-084ae06090e2",
+        "49d18e62-86a8-50db-9b2d-aed3dc6ce1f3",
+        "068ae85e-7aae-5ac4-8f42-5ab49c7c8234",
+        "1e182027-39b4-5922-a1a0-d7fb2ad69a49",
+        "fbf2f7c8-409f-564f-8355-61ce68fc4926",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "25209429-7010-5c8d-a0d1-dd33a13f4d53",
+        "b344c8d8-0d0a-56ca-9afe-2e64d4b34e23",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "3b4c1636-a704-5d0c-aeb6-eed775aa0294",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "31cd3363-2ad4-5114-b717-a3da82efd9cb",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "f6f93a51-e431-52be-882b-6a826779c292",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "e73b3f40-55fa-512f-89e8-c69ef12b32cb",
+        "ffe995b5-1a75-5085-ad1e-1d31033f96fc",
+        "5976ace1-9e2f-5351-974a-5036b6100097"
+      ],
+      "ranking": [
+        "c6cd061a-5328-51d0-845e-614502347997",
+        "80f433fb-c7d0-5533-bb71-084ae06090e2",
+        "964ea48f-5709-5856-9d2d-ed9deb554a4c",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "9df98237-c223-5ae8-a3c3-82e8c401d35f",
+        "f3b63e58-d478-523f-8fce-e5cba9458332",
+        "65685c39-2063-5d0c-b42d-0049edd49751"
+      ],
+      "scores": [
+        2.53037428855896,
+        2.1930248737335205,
+        1.9847381114959717,
+        1.8773775100708008,
+        1.5857826471328735,
+        1.1008291244506836,
+        1.0968687534332275,
+        0.5680983066558838,
+        0.4747657775878906,
+        0.33469852805137634
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 9,
+            "relevance_score": 2.53037428855896
+          },
+          {
+            "index": 11,
+            "relevance_score": 2.1930248737335205
+          },
+          {
+            "index": 0,
+            "relevance_score": 1.9847381114959717
+          },
+          {
+            "index": 19,
+            "relevance_score": 1.8773775100708008
+          },
+          {
+            "index": 1,
+            "relevance_score": 1.5857826471328735
+          },
+          {
+            "index": 2,
+            "relevance_score": 1.1008291244506836
+          },
+          {
+            "index": 4,
+            "relevance_score": 1.0968687534332275
+          },
+          {
+            "index": 8,
+            "relevance_score": 0.5680983066558838
+          },
+          {
+            "index": 3,
+            "relevance_score": 0.4747657775878906
+          },
+          {
+            "index": 6,
+            "relevance_score": 0.33469852805137634
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 886.7263058200479
+      },
+      "elapsed_ms": 886.7649985477328
+    },
+    "v5-negative-045": {
+      "query_id": "v5-negative-045",
+      "collected_at": "2026-12-05T21:05:43.610476+00:00",
+      "candidate_ids": [
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "ba641197-4513-59fd-9c89-c5392240f048",
+        "e2f7d1c4-de5b-595d-a14d-d7801fe7d6d8",
+        "841922db-3b88-5547-b656-a03aaf531ea7",
+        "d81e63d8-c179-5303-8b11-a7799ea629ed",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "1d102726-4c6b-5023-bd5e-f22504a1fb3d",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "4939e45e-b89a-5e1c-a916-c542c37aab8f",
+        "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "d9ea3df1-26ae-5db0-957d-f28e81617e60",
+        "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+        "b4e4726a-b754-50ec-8cb3-edcd5d695b20",
+        "49d18e62-86a8-50db-9b2d-aed3dc6ce1f3",
+        "89439295-216b-5581-a87d-d62548c71d36",
+        "337ebc75-29af-5980-bd45-b490ba9a7de6",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+        "f6f93a51-e431-52be-882b-6a826779c292",
+        "3b4c1636-a704-5d0c-aeb6-eed775aa0294",
+        "e73b3f40-55fa-512f-89e8-c69ef12b32cb",
+        "f778fdc0-e5e7-5f2f-83a9-fa8109006c00",
+        "31cd3363-2ad4-5114-b717-a3da82efd9cb",
+        "8aa8c86d-e70e-5f4c-813d-af52b2dc5b10",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "0bf24dce-eaa1-5cd5-8ba3-7a72265ac69b",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a"
+      ],
+      "ranking": [
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "ba641197-4513-59fd-9c89-c5392240f048",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "e2f7d1c4-de5b-595d-a14d-d7801fe7d6d8",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+        "d81e63d8-c179-5303-8b11-a7799ea629ed",
+        "89439295-216b-5581-a87d-d62548c71d36",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "4939e45e-b89a-5e1c-a916-c542c37aab8f"
+      ],
+      "scores": [
+        0.0726088210940361,
+        -0.09043148905038834,
+        -0.09743409603834152,
+        -0.09836632758378983,
+        -0.12209543585777283,
+        -0.20433764159679413,
+        -0.28642210364341736,
+        -0.4195425808429718,
+        -0.45305773615837097,
+        -0.5105650424957275
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 0.0726088210940361
+          },
+          {
+            "index": 2,
+            "relevance_score": -0.09043148905038834
+          },
+          {
+            "index": 1,
+            "relevance_score": -0.09743409603834152
+          },
+          {
+            "index": 3,
+            "relevance_score": -0.09836632758378983
+          },
+          {
+            "index": 6,
+            "relevance_score": -0.12209543585777283
+          },
+          {
+            "index": 10,
+            "relevance_score": -0.20433764159679413
+          },
+          {
+            "index": 5,
+            "relevance_score": -0.28642210364341736
+          },
+          {
+            "index": 16,
+            "relevance_score": -0.4195425808429718
+          },
+          {
+            "index": 11,
+            "relevance_score": -0.45305773615837097
+          },
+          {
+            "index": 9,
+            "relevance_score": -0.5105650424957275
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 2099.0846706554294
+      },
+      "elapsed_ms": 2099.1182243451476
+    },
+    "aligned-v2-kyc-tenure-point_fact-01": {
+      "query_id": "aligned-v2-kyc-tenure-point_fact-01",
+      "collected_at": "2026-12-05T21:05:44.572774+00:00",
+      "candidate_ids": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228"
+      ],
+      "ranking": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "24edd978-3680-504f-aadb-faa4c24ff124"
+      ],
+      "scores": [
+        5.953182697296143,
+        5.058219909667969,
+        5.002408027648926,
+        4.663539886474609,
+        4.538522720336914,
+        4.452180862426758,
+        4.368931770324707,
+        4.283900260925293,
+        4.178714275360107,
+        2.930819511413574
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 5.953182697296143
+          },
+          {
+            "index": 3,
+            "relevance_score": 5.058219909667969
+          },
+          {
+            "index": 10,
+            "relevance_score": 5.002408027648926
+          },
+          {
+            "index": 6,
+            "relevance_score": 4.663539886474609
+          },
+          {
+            "index": 16,
+            "relevance_score": 4.538522720336914
+          },
+          {
+            "index": 23,
+            "relevance_score": 4.452180862426758
+          },
+          {
+            "index": 9,
+            "relevance_score": 4.368931770324707
+          },
+          {
+            "index": 11,
+            "relevance_score": 4.283900260925293
+          },
+          {
+            "index": 12,
+            "relevance_score": 4.178714275360107
+          },
+          {
+            "index": 2,
+            "relevance_score": 2.930819511413574
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 961.2140478566289
+      },
+      "elapsed_ms": 961.2522311508656
+    },
+    "aligned-v2-kyc-tenure-point_fact-03": {
+      "query_id": "aligned-v2-kyc-tenure-point_fact-03",
+      "collected_at": "2026-12-05T21:05:45.535378+00:00",
+      "candidate_ids": [
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "d9ea3df1-26ae-5db0-957d-f28e81617e60"
+      ],
+      "ranking": [
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "569ad452-dcfe-5547-a250-5d2365536cec"
+      ],
+      "scores": [
+        3.3841323852539062,
+        3.123763084411621,
+        3.116394519805908,
+        2.806581497192383,
+        2.379183530807495,
+        1.438607931137085,
+        1.3615756034851074,
+        1.271684169769287,
+        1.2443534135818481,
+        1.2428218126296997
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 3.3841323852539062
+          },
+          {
+            "index": 1,
+            "relevance_score": 3.123763084411621
+          },
+          {
+            "index": 6,
+            "relevance_score": 3.116394519805908
+          },
+          {
+            "index": 4,
+            "relevance_score": 2.806581497192383
+          },
+          {
+            "index": 5,
+            "relevance_score": 2.379183530807495
+          },
+          {
+            "index": 7,
+            "relevance_score": 1.438607931137085
+          },
+          {
+            "index": 23,
+            "relevance_score": 1.3615756034851074
+          },
+          {
+            "index": 21,
+            "relevance_score": 1.271684169769287
+          },
+          {
+            "index": 11,
+            "relevance_score": 1.2443534135818481
+          },
+          {
+            "index": 8,
+            "relevance_score": 1.2428218126296997
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 961.4712502807379
+      },
+      "elapsed_ms": 961.5195924416184
+    },
+    "aligned-v2-kyc-tenure-schema_structure-02": {
+      "query_id": "aligned-v2-kyc-tenure-schema_structure-02",
+      "collected_at": "2026-12-05T21:05:46.427645+00:00",
+      "candidate_ids": [
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "705c6407-4392-5590-8227-10499393572b",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "201985ca-7e28-51bf-8802-2d36f74aef0c"
+      ],
+      "ranking": [
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af"
+      ],
+      "scores": [
+        0.38593313097953796,
+        0.09894376993179321,
+        -0.19238844513893127,
+        -0.24277570843696594,
+        -0.2463364601135254,
+        -0.26293981075286865,
+        -0.27377134561538696,
+        -0.30699044466018677,
+        -0.457578182220459,
+        -1.765067458152771
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 3,
+            "relevance_score": 0.38593313097953796
+          },
+          {
+            "index": 17,
+            "relevance_score": 0.09894376993179321
+          },
+          {
+            "index": 9,
+            "relevance_score": -0.19238844513893127
+          },
+          {
+            "index": 19,
+            "relevance_score": -0.24277570843696594
+          },
+          {
+            "index": 18,
+            "relevance_score": -0.2463364601135254
+          },
+          {
+            "index": 4,
+            "relevance_score": -0.26293981075286865
+          },
+          {
+            "index": 0,
+            "relevance_score": -0.27377134561538696
+          },
+          {
+            "index": 12,
+            "relevance_score": -0.30699044466018677
+          },
+          {
+            "index": 10,
+            "relevance_score": -0.457578182220459
+          },
+          {
+            "index": 6,
+            "relevance_score": -1.765067458152771
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 890.6861376017332
+      },
+      "elapsed_ms": 890.7302217558026
+    },
+    "aligned-v2-kyc-tenure-schema_structure-03": {
+      "query_id": "aligned-v2-kyc-tenure-schema_structure-03",
+      "collected_at": "2026-12-05T21:05:47.293007+00:00",
+      "candidate_ids": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "31894562-73bd-50bc-b5e2-8764f7cedda7",
+        "ca046117-decf-53ff-af36-70c45fb6b60e"
+      ],
+      "ranking": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683"
+      ],
+      "scores": [
+        2.5540997982025146,
+        2.375718832015991,
+        2.1210482120513916,
+        1.9925752878189087,
+        1.85867440700531,
+        1.7682089805603027,
+        1.6711690425872803,
+        1.4800407886505127,
+        1.459290623664856,
+        1.1102714538574219
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 2.5540997982025146
+          },
+          {
+            "index": 3,
+            "relevance_score": 2.375718832015991
+          },
+          {
+            "index": 6,
+            "relevance_score": 2.1210482120513916
+          },
+          {
+            "index": 14,
+            "relevance_score": 1.9925752878189087
+          },
+          {
+            "index": 22,
+            "relevance_score": 1.85867440700531
+          },
+          {
+            "index": 9,
+            "relevance_score": 1.7682089805603027
+          },
+          {
+            "index": 20,
+            "relevance_score": 1.6711690425872803
+          },
+          {
+            "index": 21,
+            "relevance_score": 1.4800407886505127
+          },
+          {
+            "index": 7,
+            "relevance_score": 1.459290623664856
+          },
+          {
+            "index": 23,
+            "relevance_score": 1.1102714538574219
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 864.0131037682295
+      },
+      "elapsed_ms": 864.0456767752767
+    },
+    "aligned-v2-kyc-tenure-version_comparison-01": {
+      "query_id": "aligned-v2-kyc-tenure-version_comparison-01",
+      "collected_at": "2026-12-05T21:05:48.280990+00:00",
+      "candidate_ids": [
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "ca046117-decf-53ff-af36-70c45fb6b60e"
+      ],
+      "ranking": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "1385315e-8d7c-5005-8565-c21500cc2815"
+      ],
+      "scores": [
+        2.072007656097412,
+        1.790245771408081,
+        1.4447746276855469,
+        1.439644455909729,
+        1.2637709379196167,
+        1.1720458269119263,
+        0.9041595458984375,
+        0.7806883454322815,
+        0.7325711250305176,
+        0.7008973360061646
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 1,
+            "relevance_score": 2.072007656097412
+          },
+          {
+            "index": 3,
+            "relevance_score": 1.790245771408081
+          },
+          {
+            "index": 18,
+            "relevance_score": 1.4447746276855469
+          },
+          {
+            "index": 23,
+            "relevance_score": 1.439644455909729
+          },
+          {
+            "index": 6,
+            "relevance_score": 1.2637709379196167
+          },
+          {
+            "index": 22,
+            "relevance_score": 1.1720458269119263
+          },
+          {
+            "index": 21,
+            "relevance_score": 0.9041595458984375
+          },
+          {
+            "index": 16,
+            "relevance_score": 0.7806883454322815
+          },
+          {
+            "index": 2,
+            "relevance_score": 0.7325711250305176
+          },
+          {
+            "index": 0,
+            "relevance_score": 0.7008973360061646
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 986.7211682721972
+      },
+      "elapsed_ms": 986.7786578834057
+    },
+    "aligned-v2-kyc-tenure-version_comparison-02": {
+      "query_id": "aligned-v2-kyc-tenure-version_comparison-02",
+      "collected_at": "2026-12-05T21:05:48.997235+00:00",
+      "candidate_ids": [
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "dab72ba6-3e6e-5b5a-a9ca-996b0d631ad7",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "4db063fc-460b-54de-903a-6c71e21bb046",
+        "333a99a0-fec4-5c1f-9f2a-bb88332d01c3",
+        "1c108bf8-02c3-5d7d-8235-32e6464464d1"
+      ],
+      "ranking": [
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "e2de441f-0d23-5a45-9494-d86765c1a899",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "dab72ba6-3e6e-5b5a-a9ca-996b0d631ad7",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4"
+      ],
+      "scores": [
+        0.4266495704650879,
+        -0.05497951805591583,
+        -0.10281960666179657,
+        -0.25751054286956787,
+        -0.3042529225349426,
+        -0.35657209157943726,
+        -0.5368423461914062,
+        -0.6914020776748657,
+        -0.749894917011261,
+        -0.7796156406402588
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 0.4266495704650879
+          },
+          {
+            "index": 5,
+            "relevance_score": -0.05497951805591583
+          },
+          {
+            "index": 25,
+            "relevance_score": -0.10281960666179657
+          },
+          {
+            "index": 1,
+            "relevance_score": -0.25751054286956787
+          },
+          {
+            "index": 23,
+            "relevance_score": -0.3042529225349426
+          },
+          {
+            "index": 12,
+            "relevance_score": -0.35657209157943726
+          },
+          {
+            "index": 18,
+            "relevance_score": -0.5368423461914062
+          },
+          {
+            "index": 2,
+            "relevance_score": -0.6914020776748657
+          },
+          {
+            "index": 11,
+            "relevance_score": -0.749894917011261
+          },
+          {
+            "index": 16,
+            "relevance_score": -0.7796156406402588
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 714.5386589691043
+      },
+      "elapsed_ms": 714.586678892374
+    },
+    "aligned-v2-kyc-tenure-multi_step-01": {
+      "query_id": "aligned-v2-kyc-tenure-multi_step-01",
+      "collected_at": "2026-12-05T21:05:49.895275+00:00",
+      "candidate_ids": [
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "00ad3a56-8cde-515a-83e7-98e71893ebd4"
+      ],
+      "ranking": [
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d"
+      ],
+      "scores": [
+        2.8186533451080322,
+        2.41849946975708,
+        2.0715839862823486,
+        2.067521333694458,
+        2.0612378120422363,
+        2.0468921661376953,
+        2.005784511566162,
+        1.9675040245056152,
+        1.7726781368255615,
+        0.5890576243400574
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 2.8186533451080322
+          },
+          {
+            "index": 6,
+            "relevance_score": 2.41849946975708
+          },
+          {
+            "index": 13,
+            "relevance_score": 2.0715839862823486
+          },
+          {
+            "index": 3,
+            "relevance_score": 2.067521333694458
+          },
+          {
+            "index": 10,
+            "relevance_score": 2.0612378120422363
+          },
+          {
+            "index": 1,
+            "relevance_score": 2.0468921661376953
+          },
+          {
+            "index": 16,
+            "relevance_score": 2.005784511566162
+          },
+          {
+            "index": 20,
+            "relevance_score": 1.9675040245056152
+          },
+          {
+            "index": 14,
+            "relevance_score": 1.7726781368255615
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.5890576243400574
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 896.2975218892097
+      },
+      "elapsed_ms": 896.3727941736579
+    },
+    "aligned-v2-kyc-tenure-multi_step-02": {
+      "query_id": "aligned-v2-kyc-tenure-multi_step-02",
+      "collected_at": "2026-12-05T21:05:50.824452+00:00",
+      "candidate_ids": [
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "b9b7ccbb-bc2d-52a5-b0b6-63fbfacce683",
+        "ca046117-decf-53ff-af36-70c45fb6b60e",
+        "151e3444-73c6-5552-b4c3-327bec6de27d",
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115"
+      ],
+      "ranking": [
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "05647c60-049b-51fe-b907-711d69275b05"
+      ],
+      "scores": [
+        3.308915615081787,
+        2.2695114612579346,
+        2.243147850036621,
+        1.2036747932434082,
+        0.9653069376945496,
+        0.9220744967460632,
+        0.9008369445800781,
+        0.7639779448509216,
+        0.7050228118896484,
+        0.4004858732223511
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 1,
+            "relevance_score": 3.308915615081787
+          },
+          {
+            "index": 4,
+            "relevance_score": 2.2695114612579346
+          },
+          {
+            "index": 0,
+            "relevance_score": 2.243147850036621
+          },
+          {
+            "index": 10,
+            "relevance_score": 1.2036747932434082
+          },
+          {
+            "index": 3,
+            "relevance_score": 0.9653069376945496
+          },
+          {
+            "index": 14,
+            "relevance_score": 0.9220744967460632
+          },
+          {
+            "index": 6,
+            "relevance_score": 0.9008369445800781
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.7639779448509216
+          },
+          {
+            "index": 22,
+            "relevance_score": 0.7050228118896484
+          },
+          {
+            "index": 11,
+            "relevance_score": 0.4004858732223511
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 927.3516004905105
+      },
+      "elapsed_ms": 927.4216517806053
+    },
+    "v5-negative-060": {
+      "query_id": "v5-negative-060",
+      "collected_at": "2026-12-05T21:05:51.782281+00:00",
+      "candidate_ids": [
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "b699d8bf-f334-5dfe-bdd9-819cd06299a5",
+        "9d0020e5-10a8-5131-8734-b80e177f6c91",
+        "3f1361a9-8e79-50d6-8618-fe64d0b2da5d",
+        "669dcfe9-17e4-5aa1-a372-25799039c4e4",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "81170169-9fa2-52d1-ae0e-8ef18f6ebffc",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "a0f49be1-2857-5aaf-853a-2a512c41c0d1",
+        "5a6bb975-4a8b-578e-bfed-fbc874c6f871",
+        "05647c60-049b-51fe-b907-711d69275b05",
+        "21e3c1b6-db9f-5532-9bb2-02e7dff3d72a",
+        "0808c6db-b1ab-5a13-83f2-591e17507996",
+        "1e540a33-fad4-547d-80bc-f0e36de50723",
+        "c7d6e55b-af0a-5ad8-95a0-036dda251914",
+        "95b04201-d2f0-5c43-88e4-1293e9c35d50",
+        "ec0a398a-3146-5964-9977-4c472a40bde1",
+        "96e0312c-4509-5c72-a360-2e3ec6b9232a",
+        "e26e94c9-3012-5ccc-9c03-c3532acfb2d2",
+        "70c36151-bc15-565a-9ad5-a110308526e3",
+        "ed1e29b1-d8fd-5cc2-acef-750cbe8e86c4",
+        "49d18e62-86a8-50db-9b2d-aed3dc6ce1f3"
+      ],
+      "ranking": [
+        "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+        "457e8ae5-0fb8-5315-91d2-66c276b310af",
+        "1385315e-8d7c-5005-8565-c21500cc2815",
+        "90eee479-f7c9-53c4-b730-04f2d638a856",
+        "ee00e851-e635-5fb6-8272-740fd2d9957a",
+        "569ad452-dcfe-5547-a250-5d2365536cec",
+        "24edd978-3680-504f-aadb-faa4c24ff124",
+        "ba15e328-2bce-5776-be94-0a274871ec7c",
+        "6dc1429b-19b1-5c81-9e1e-d744c89a18eb",
+        "0808c6db-b1ab-5a13-83f2-591e17507996"
+      ],
+      "scores": [
+        0.9913793206214905,
+        0.6129099130630493,
+        0.597870945930481,
+        0.3440403938293457,
+        0.22252780199050903,
+        0.17597022652626038,
+        0.15737757086753845,
+        0.1345410943031311,
+        0.03237570822238922,
+        -0.21807861328125
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 2,
+            "relevance_score": 0.9913793206214905
+          },
+          {
+            "index": 1,
+            "relevance_score": 0.6129099130630493
+          },
+          {
+            "index": 0,
+            "relevance_score": 0.597870945930481
+          },
+          {
+            "index": 7,
+            "relevance_score": 0.3440403938293457
+          },
+          {
+            "index": 5,
+            "relevance_score": 0.22252780199050903
+          },
+          {
+            "index": 3,
+            "relevance_score": 0.17597022652626038
+          },
+          {
+            "index": 4,
+            "relevance_score": 0.15737757086753845
+          },
+          {
+            "index": 8,
+            "relevance_score": 0.1345410943031311
+          },
+          {
+            "index": 6,
+            "relevance_score": 0.03237570822238922
+          },
+          {
+            "index": 20,
+            "relevance_score": -0.21807861328125
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 956.0973579064012
+      },
+      "elapsed_ms": 956.1309721320868
+    },
+    "aligned-v2-location-retrieval-point_fact-02": {
+      "query_id": "aligned-v2-location-retrieval-point_fact-02",
+      "collected_at": "2026-12-05T21:05:53.091014+00:00",
+      "candidate_ids": [
+        "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+        "1a865a82-c02b-546f-be75-baf19c8caef1",
+        "41e2cf6a-f673-55a5-8572-38a605597b35",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+        "1428f38c-1470-5aba-87f8-e81a4712bb94",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "2bac0634-a687-5f0e-8e05-165430fe62fe",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+        "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "471a974f-7c6b-5e8a-8cce-f698e3e1daef",
+        "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+        "53b261c5-e77e-5a34-9b53-f998687ba098",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "fded48a5-5116-5f76-9224-84768bc52b83",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "cbbc7e03-778c-5dc5-97c7-9a8ec79813fd",
+        "d6207ac8-82a0-5aac-bf85-0fe73b6eb1c6",
+        "e3d1c25f-4340-5eef-950e-152f61ceffec",
+        "d4b4d6f3-7eb6-5d5a-897c-e3dc430a5cad",
+        "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+        "7c43b498-75e8-5788-9102-760e177e71e1",
+        "e5dd4c29-7321-5b59-bcdd-b3f86dae1b7b",
+        "fc43d576-4d08-5764-8382-6056650e8741",
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+        "c040b0f9-e68e-5f3b-b6b1-d05a81acd4ed",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "85d342f8-051f-5d89-b356-f83611bdce24"
+      ],
+      "ranking": [
+        "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+        "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "41e2cf6a-f673-55a5-8572-38a605597b35",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "1a865a82-c02b-546f-be75-baf19c8caef1",
+        "1428f38c-1470-5aba-87f8-e81a4712bb94",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "7c43b498-75e8-5788-9102-760e177e71e1"
+      ],
+      "scores": [
+        4.252587795257568,
+        4.104346752166748,
+        3.7834012508392334,
+        3.5689995288848877,
+        3.2566261291503906,
+        3.164980411529541,
+        2.9049434661865234,
+        2.615920066833496,
+        2.3965024948120117,
+        2.314077377319336
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 22,
+            "relevance_score": 4.252587795257568
+          },
+          {
+            "index": 4,
+            "relevance_score": 4.104346752166748
+          },
+          {
+            "index": 0,
+            "relevance_score": 3.7834012508392334
+          },
+          {
+            "index": 16,
+            "relevance_score": 3.5689995288848877
+          },
+          {
+            "index": 2,
+            "relevance_score": 3.2566261291503906
+          },
+          {
+            "index": 6,
+            "relevance_score": 3.164980411529541
+          },
+          {
+            "index": 1,
+            "relevance_score": 2.9049434661865234
+          },
+          {
+            "index": 5,
+            "relevance_score": 2.615920066833496
+          },
+          {
+            "index": 14,
+            "relevance_score": 2.3965024948120117
+          },
+          {
+            "index": 23,
+            "relevance_score": 2.314077377319336
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1307.2905000299215
+      },
+      "elapsed_ms": 1307.3201458901167
+    },
+    "aligned-v2-location-retrieval-version_comparison-03": {
+      "query_id": "aligned-v2-location-retrieval-version_comparison-03",
+      "collected_at": "2026-12-05T21:05:54.252416+00:00",
+      "candidate_ids": [
+        "1a865a82-c02b-546f-be75-baf19c8caef1",
+        "1428f38c-1470-5aba-87f8-e81a4712bb94",
+        "41e2cf6a-f673-55a5-8572-38a605597b35",
+        "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+        "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+        "471a974f-7c6b-5e8a-8cce-f698e3e1daef",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "2bac0634-a687-5f0e-8e05-165430fe62fe",
+        "53b261c5-e77e-5a34-9b53-f998687ba098",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+        "5ffca77b-07d1-5282-9c19-13af6cdcc092",
+        "85d342f8-051f-5d89-b356-f83611bdce24",
+        "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+        "fded48a5-5116-5f76-9224-84768bc52b83",
+        "e75914f0-1c6f-579d-88be-6b0cb4411f7b",
+        "e5dd4c29-7321-5b59-bcdd-b3f86dae1b7b",
+        "7c43b498-75e8-5788-9102-760e177e71e1",
+        "fc43d576-4d08-5764-8382-6056650e8741",
+        "010fecbd-acc4-5584-8a11-8f7c6e53eb84",
+        "5459ab01-b6c3-5472-91bb-6342ced20343",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "4205d80f-4e51-5f40-81fc-dc11d2961fb5",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "b56fb24f-254c-5c58-8602-dc51e3fe21e7"
+      ],
+      "ranking": [
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "7c43b498-75e8-5788-9102-760e177e71e1",
+        "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "1a865a82-c02b-546f-be75-baf19c8caef1",
+        "41e2cf6a-f673-55a5-8572-38a605597b35",
+        "1428f38c-1470-5aba-87f8-e81a4712bb94",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "49d965ac-c80f-53c9-a591-d0ab705e7a58"
+      ],
+      "scores": [
+        2.522611379623413,
+        2.0600996017456055,
+        1.8383715152740479,
+        1.7522835731506348,
+        1.6065131425857544,
+        1.5509192943572998,
+        1.30244779586792,
+        1.2625954151153564,
+        1.1587975025177002,
+        0.7766348123550415
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 27,
+            "relevance_score": 2.522611379623413
+          },
+          {
+            "index": 25,
+            "relevance_score": 2.0600996017456055
+          },
+          {
+            "index": 19,
+            "relevance_score": 1.8383715152740479
+          },
+          {
+            "index": 3,
+            "relevance_score": 1.7522835731506348
+          },
+          {
+            "index": 8,
+            "relevance_score": 1.6065131425857544
+          },
+          {
+            "index": 0,
+            "relevance_score": 1.5509192943572998
+          },
+          {
+            "index": 2,
+            "relevance_score": 1.30244779586792
+          },
+          {
+            "index": 1,
+            "relevance_score": 1.2625954151153564
+          },
+          {
+            "index": 28,
+            "relevance_score": 1.1587975025177002
+          },
+          {
+            "index": 4,
+            "relevance_score": 0.7766348123550415
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1159.9599793553352
+      },
+      "elapsed_ms": 1159.9901774898171
+    },
+    "aligned-v2-location-retrieval-multi_step-02": {
+      "query_id": "aligned-v2-location-retrieval-multi_step-02",
+      "collected_at": "2026-12-05T21:05:55.318330+00:00",
+      "candidate_ids": [
+        "e8ff055b-584b-5ada-a6a3-474b7dc0add3",
+        "1428f38c-1470-5aba-87f8-e81a4712bb94",
+        "53b261c5-e77e-5a34-9b53-f998687ba098",
+        "1a865a82-c02b-546f-be75-baf19c8caef1",
+        "fded48a5-5116-5f76-9224-84768bc52b83",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+        "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+        "41e2cf6a-f673-55a5-8572-38a605597b35",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "5ffca77b-07d1-5282-9c19-13af6cdcc092",
+        "eeb6e992-a9f9-548d-a671-d8b0df34c535",
+        "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "23f35780-9ea0-5035-b084-6c10baf8770a",
+        "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+        "5459ab01-b6c3-5472-91bb-6342ced20343",
+        "e75914f0-1c6f-579d-88be-6b0cb4411f7b",
+        "6ec063ad-7194-53ea-869c-a87719a49cd8",
+        "7dc066a8-d2bf-5810-b46c-128312aae160",
+        "01467530-4b99-5fc6-b7de-6cdd2a5527a2",
+        "e3d1c25f-4340-5eef-950e-152f61ceffec",
+        "4240b21a-29d2-5c58-aebc-8ea79aa083ab",
+        "393aaff1-a844-57c8-8376-8a93b3ff59ca",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "19155dff-68bd-523a-9208-0a6b9f085b6b",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "4add67fe-1cfd-50b6-919c-708c68962a5e",
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "e5dd4c29-7321-5b59-bcdd-b3f86dae1b7b"
+      ],
+      "ranking": [
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "53b261c5-e77e-5a34-9b53-f998687ba098",
+        "5459ab01-b6c3-5472-91bb-6342ced20343",
+        "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "e3d1c25f-4340-5eef-950e-152f61ceffec",
+        "fded48a5-5116-5f76-9224-84768bc52b83",
+        "464d2431-8e6e-5c26-a9f9-41300d53cc9e",
+        "e75914f0-1c6f-579d-88be-6b0cb4411f7b"
+      ],
+      "scores": [
+        4.068307876586914,
+        3.316746950149536,
+        3.1166536808013916,
+        2.859442949295044,
+        2.834676742553711,
+        2.825676441192627,
+        2.2226240634918213,
+        1.6380341053009033,
+        1.6064233779907227,
+        1.574077844619751
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 12,
+            "relevance_score": 4.068307876586914
+          },
+          {
+            "index": 2,
+            "relevance_score": 3.316746950149536
+          },
+          {
+            "index": 16,
+            "relevance_score": 3.1166536808013916
+          },
+          {
+            "index": 6,
+            "relevance_score": 2.859442949295044
+          },
+          {
+            "index": 5,
+            "relevance_score": 2.834676742553711
+          },
+          {
+            "index": 8,
+            "relevance_score": 2.825676441192627
+          },
+          {
+            "index": 21,
+            "relevance_score": 2.2226240634918213
+          },
+          {
+            "index": 4,
+            "relevance_score": 1.6380341053009033
+          },
+          {
+            "index": 11,
+            "relevance_score": 1.6064233779907227
+          },
+          {
+            "index": 17,
+            "relevance_score": 1.574077844619751
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1064.4259918481112
+      },
+      "elapsed_ms": 1064.4578114151955
+    },
+    "aligned-v2-location-retrieval-out_of_scope-03": {
+      "query_id": "aligned-v2-location-retrieval-out_of_scope-03",
+      "collected_at": "2026-12-05T21:05:55.811260+00:00",
+      "candidate_ids": [
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "a550f556-5702-529b-af38-9d0719ac8ad7",
+        "79763061-a6e1-5e8a-b1b9-a224228fb8f5",
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+        "efb8613c-dfc2-56b0-9e05-25a75e3e37fe",
+        "283d2446-de04-5a34-a9c4-b870a4862661",
+        "d3e07124-ff9f-5670-a98d-d6546fd9c534",
+        "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+        "6a40bae8-287b-5f56-bab6-e5af1af0ecd1",
+        "65b551aa-b6dc-5701-8be0-6d2e0e66e23a",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+        "e8771e24-7957-5dc6-b746-0b8330d5868f",
+        "39358ef0-956b-5611-aeb0-0593d8034aaf",
+        "51e3cc89-4889-5f8c-a39e-be2bce8f741e",
+        "bfc1490d-fc5b-5f3e-b478-b3c313072509",
+        "c074c92b-eb1f-5630-a800-92052b1c3a3b",
+        "c58e0edd-cfe9-53f2-b88c-491ef16af5ab",
+        "f19bdf2f-b11c-5156-b4a0-1fd5cf35a2ed",
+        "010fecbd-acc4-5584-8a11-8f7c6e53eb84",
+        "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f",
+        "9c63c060-cf15-5145-a97d-89139c8600c8",
+        "ee9c8243-c0ac-5f72-84fb-9e71ffc9de60",
+        "289b2a44-6934-5b96-a196-428c4d182364",
+        "9d6ef76e-b3ad-5cc3-89c1-1a36f53784e0",
+        "4a1e9d01-2ab8-58bb-a2c7-243707b77f90",
+        "58072364-762c-5c42-86dd-6db8f6068846",
+        "73b9af22-84f2-5abf-b8ed-1112a9ed8c9d",
+        "a0d4faad-5ff0-5a3a-be90-8c5599c9ca59"
+      ],
+      "ranking": [
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "283d2446-de04-5a34-a9c4-b870a4862661",
+        "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+        "289b2a44-6934-5b96-a196-428c4d182364",
+        "49d965ac-c80f-53c9-a591-d0ab705e7a58",
+        "ca4b1d6e-1e9c-587a-985d-45852beb9d08",
+        "24cdfd02-7856-5b38-8c3b-7643c884b99a",
+        "c7e2bfa1-f0ac-5bd9-9bc0-35a4fc7cf44f",
+        "73b9af22-84f2-5abf-b8ed-1112a9ed8c9d"
+      ],
+      "scores": [
+        3.193718194961548,
+        3.185455322265625,
+        3.118502616882324,
+        3.1063859462738037,
+        2.655048370361328,
+        2.4267640113830566,
+        2.3511033058166504,
+        -3.3149540424346924,
+        -3.33933687210083,
+        -3.438258171081543
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 3,
+            "relevance_score": 3.193718194961548
+          },
+          {
+            "index": 0,
+            "relevance_score": 3.185455322265625
+          },
+          {
+            "index": 6,
+            "relevance_score": 3.118502616882324
+          },
+          {
+            "index": 4,
+            "relevance_score": 3.1063859462738037
+          },
+          {
+            "index": 24,
+            "relevance_score": 2.655048370361328
+          },
+          {
+            "index": 8,
+            "relevance_score": 2.4267640113830566
+          },
+          {
+            "index": 11,
+            "relevance_score": 2.3511033058166504
+          },
+          {
+            "index": 12,
+            "relevance_score": -3.3149540424346924
+          },
+          {
+            "index": 21,
+            "relevance_score": -3.33933687210083
+          },
+          {
+            "index": 28,
+            "relevance_score": -3.438258171081543
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 491.28872249275446
+      },
+      "elapsed_ms": 491.3195697590709
+    },
+    "aligned-v2-location-verification-point_fact-01": {
+      "query_id": "aligned-v2-location-verification-point_fact-01",
+      "collected_at": "2026-12-05T21:05:57.639666+00:00",
+      "candidate_ids": [
+        "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+        "7b5115f3-3764-50f9-ae0f-1e4eaba217f2",
+        "2ae5c50e-3a24-59d6-8efd-fbcfdc51a4c5",
+        "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+        "4cdc8e18-5ea9-5ca7-a9c0-f99ae77975f6",
+        "289b2a44-6934-5b96-a196-428c4d182364",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "0f14a278-5a71-5f59-928a-0175c2d0bd90",
+        "8a64f3bd-607c-520a-95a6-ac43415b2e8f",
+        "65e4705c-3186-59c4-bf42-4f1ad17aa3f4",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5",
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "73b2d9c2-9eb7-5c2d-87f3-4517615e13c2",
+        "062d308e-f4a7-58e6-8ed1-2778aebfcd72",
+        "08e1ceee-275b-5d89-851a-d50510489cc7",
+        "15cd98a2-7e19-5a31-9aa0-d058e8e6314d",
+        "5145514b-e32f-5c24-b3a3-91f67a0e3cd2",
+        "d81e63d8-c179-5303-8b11-a7799ea629ed",
+        "ee19b5f9-0327-5439-8177-f974cda84a82",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "8e54d1ac-7977-51f9-af28-dca8fef27ebb",
+        "8bfcaab4-f629-55ca-a454-64287fc62603",
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+        "337ebc75-29af-5980-bd45-b490ba9a7de6",
+        "283d2446-de04-5a34-a9c4-b870a4862661",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "89439295-216b-5581-a87d-d62548c71d36",
+        "25209429-7010-5c8d-a0d1-dd33a13f4d53"
+      ],
+      "ranking": [
+        "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "65e4705c-3186-59c4-bf42-4f1ad17aa3f4",
+        "7b5115f3-3764-50f9-ae0f-1e4eaba217f2",
+        "4cdc8e18-5ea9-5ca7-a9c0-f99ae77975f6",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "8a64f3bd-607c-520a-95a6-ac43415b2e8f",
+        "2ae5c50e-3a24-59d6-8efd-fbcfdc51a4c5",
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "289b2a44-6934-5b96-a196-428c4d182364"
+      ],
+      "scores": [
+        4.461232662200928,
+        3.0542521476745605,
+        2.799119472503662,
+        2.7898483276367188,
+        2.565497875213623,
+        2.502027988433838,
+        1.7676365375518799,
+        1.7431879043579102,
+        1.5277429819107056,
+        1.458116054534912
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 4.461232662200928
+          },
+          {
+            "index": 19,
+            "relevance_score": 3.0542521476745605
+          },
+          {
+            "index": 9,
+            "relevance_score": 2.799119472503662
+          },
+          {
+            "index": 1,
+            "relevance_score": 2.7898483276367188
+          },
+          {
+            "index": 4,
+            "relevance_score": 2.565497875213623
+          },
+          {
+            "index": 27,
+            "relevance_score": 2.502027988433838
+          },
+          {
+            "index": 8,
+            "relevance_score": 1.7676365375518799
+          },
+          {
+            "index": 2,
+            "relevance_score": 1.7431879043579102
+          },
+          {
+            "index": 22,
+            "relevance_score": 1.5277429819107056
+          },
+          {
+            "index": 5,
+            "relevance_score": 1.458116054534912
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1826.7690679058433
+      },
+      "elapsed_ms": 1826.7988041043282
+    },
+    "aligned-v2-location-verification-multi_step-01": {
+      "query_id": "aligned-v2-location-verification-multi_step-01",
+      "collected_at": "2026-12-05T21:05:58.456757+00:00",
+      "candidate_ids": [
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "08e330fd-843a-5b80-a1a9-258d0a17163a",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "00aff7af-8d96-5464-b869-759d8bbe13dd",
+        "61eee8a3-381e-59a6-baba-a7937f7fc580",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "a345d518-c6d4-5916-905b-cc4621a7eee2",
+        "25209429-7010-5c8d-a0d1-dd33a13f4d53",
+        "f400e7bf-9fda-52e8-8379-bc1e943d14a2",
+        "9e846424-b0c1-52a3-bab2-478ca923d025",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "1a01f79a-24e2-5fee-b96b-9a808b5945cd",
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "0f14a278-5a71-5f59-928a-0175c2d0bd90",
+        "283d2446-de04-5a34-a9c4-b870a4862661",
+        "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+        "dab72ba6-3e6e-5b5a-a9ca-996b0d631ad7",
+        "4d72698c-4ab8-5fc8-b17a-a240e93e7548",
+        "65e4705c-3186-59c4-bf42-4f1ad17aa3f4",
+        "73b2d9c2-9eb7-5c2d-87f3-4517615e13c2",
+        "c627bffc-b5a6-5da7-a7b2-cc138cbf3af3",
+        "8d3de8a5-bd11-5678-9c2e-cfc60eb17369",
+        "964ea48f-5709-5856-9d2d-ed9deb554a4c",
+        "151e3444-73c6-5552-b4c3-327bec6de27d",
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+        "08e1ceee-275b-5d89-851a-d50510489cc7"
+      ],
+      "ranking": [
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+        "151e3444-73c6-5552-b4c3-327bec6de27d",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "9e846424-b0c1-52a3-bab2-478ca923d025",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "25209429-7010-5c8d-a0d1-dd33a13f4d53",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459"
+      ],
+      "scores": [
+        1.8476593494415283,
+        1.2942100763320923,
+        0.7528669834136963,
+        0.3569173216819763,
+        0.3447481393814087,
+        0.06655120849609375,
+        0.03846149519085884,
+        -0.009657105430960655,
+        -0.012918908149003983,
+        -0.028017237782478333
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 28,
+            "relevance_score": 1.8476593494415283
+          },
+          {
+            "index": 27,
+            "relevance_score": 1.2942100763320923
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.7528669834136963
+          },
+          {
+            "index": 13,
+            "relevance_score": 0.3569173216819763
+          },
+          {
+            "index": 0,
+            "relevance_score": 0.3447481393814087
+          },
+          {
+            "index": 8,
+            "relevance_score": 0.06655120849609375
+          },
+          {
+            "index": 4,
+            "relevance_score": 0.03846149519085884
+          },
+          {
+            "index": 14,
+            "relevance_score": -0.009657105430960655
+          },
+          {
+            "index": 11,
+            "relevance_score": -0.012918908149003983
+          },
+          {
+            "index": 3,
+            "relevance_score": -0.028017237782478333
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 815.4528317973018
+      },
+      "elapsed_ms": 815.4819877818227
+    },
+    "aligned-v2-location-verification-multi_step-02": {
+      "query_id": "aligned-v2-location-verification-multi_step-02",
+      "collected_at": "2026-12-05T21:05:59.442795+00:00",
+      "candidate_ids": [
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "25209429-7010-5c8d-a0d1-dd33a13f4d53",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "08e330fd-843a-5b80-a1a9-258d0a17163a",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459",
+        "61eee8a3-381e-59a6-baba-a7937f7fc580",
+        "00aff7af-8d96-5464-b869-759d8bbe13dd",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "1a01f79a-24e2-5fee-b96b-9a808b5945cd",
+        "283d2446-de04-5a34-a9c4-b870a4862661",
+        "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+        "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+        "c627bffc-b5a6-5da7-a7b2-cc138cbf3af3",
+        "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+        "65e4705c-3186-59c4-bf42-4f1ad17aa3f4",
+        "1e18ca05-47fe-5e1b-a907-9c5453cd6b04",
+        "3875fc08-8e42-5483-aab1-303225ae3d1b",
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "1b5e91db-4317-540e-be5e-e530c312caef",
+        "5fcdd4c8-eac5-5125-88b7-da9c141ac2d9",
+        "66ff29a7-7aff-5c3d-9605-597de2939878",
+        "dab72ba6-3e6e-5b5a-a9ca-996b0d631ad7",
+        "2dc8595e-f314-5267-b2ac-2ce6c5f5fbd6",
+        "a345d518-c6d4-5916-905b-cc4621a7eee2",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f"
+      ],
+      "ranking": [
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+        "25209429-7010-5c8d-a0d1-dd33a13f4d53",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459",
+        "66ff29a7-7aff-5c3d-9605-597de2939878"
+      ],
+      "scores": [
+        4.116423606872559,
+        3.415764570236206,
+        3.3839833736419678,
+        3.295172929763794,
+        3.0795772075653076,
+        2.459618091583252,
+        1.9464620351791382,
+        1.5795681476593018,
+        1.5151565074920654,
+        1.4336402416229248
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 4.116423606872559
+          },
+          {
+            "index": 3,
+            "relevance_score": 3.415764570236206
+          },
+          {
+            "index": 4,
+            "relevance_score": 3.3839833736419678
+          },
+          {
+            "index": 2,
+            "relevance_score": 3.295172929763794
+          },
+          {
+            "index": 1,
+            "relevance_score": 3.0795772075653076
+          },
+          {
+            "index": 6,
+            "relevance_score": 2.459618091583252
+          },
+          {
+            "index": 16,
+            "relevance_score": 1.9464620351791382
+          },
+          {
+            "index": 5,
+            "relevance_score": 1.5795681476593018
+          },
+          {
+            "index": 8,
+            "relevance_score": 1.5151565074920654
+          },
+          {
+            "index": 25,
+            "relevance_score": 1.4336402416229248
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 984.4481851905584
+      },
+      "elapsed_ms": 984.474403783679
+    },
+    "v5-negative-090": {
+      "query_id": "v5-negative-090",
+      "collected_at": "2026-12-05T21:06:00.817350+00:00",
+      "candidate_ids": [
+        "00aff7af-8d96-5464-b869-759d8bbe13dd",
+        "08e330fd-843a-5b80-a1a9-258d0a17163a",
+        "61eee8a3-381e-59a6-baba-a7937f7fc580",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459",
+        "a345d518-c6d4-5916-905b-cc4621a7eee2",
+        "f400e7bf-9fda-52e8-8379-bc1e943d14a2",
+        "d54cfbac-0460-5279-98aa-0db9b912dd3e",
+        "47c7e53b-86c2-5653-b2c7-db408886b855",
+        "2c7228d9-b16f-5696-a0b0-0da6a28c2db5",
+        "3875fc08-8e42-5483-aab1-303225ae3d1b",
+        "1a01f79a-24e2-5fee-b96b-9a808b5945cd",
+        "1a865a82-c02b-546f-be75-baf19c8caef1",
+        "41e2cf6a-f673-55a5-8572-38a605597b35",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "e5741d86-e049-529d-b453-959dbba51f52",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "d9ea3df1-26ae-5db0-957d-f28e81617e60",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "1d102726-4c6b-5023-bd5e-f22504a1fb3d",
+        "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+        "25209429-7010-5c8d-a0d1-dd33a13f4d53",
+        "841922db-3b88-5547-b656-a03aaf531ea7",
+        "463efd5d-df96-5688-9df5-011f09362ab5",
+        "b3946f74-360c-52c3-9aff-b798b3033786",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f"
+      ],
+      "ranking": [
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "08e330fd-843a-5b80-a1a9-258d0a17163a",
+        "be4cf301-9da3-563b-a8fb-cef91f20a459",
+        "d54cfbac-0460-5279-98aa-0db9b912dd3e",
+        "00aff7af-8d96-5464-b869-759d8bbe13dd",
+        "b3946f74-360c-52c3-9aff-b798b3033786",
+        "61eee8a3-381e-59a6-baba-a7937f7fc580",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f"
+      ],
+      "scores": [
+        -2.4748353958129883,
+        -2.938584089279175,
+        -3.560908794403076,
+        -4.225634574890137,
+        -4.265361309051514,
+        -4.386693000793457,
+        -4.438204765319824,
+        -4.586397171020508,
+        -4.597327709197998,
+        -4.80369234085083
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 15,
+            "relevance_score": -2.4748353958129883
+          },
+          {
+            "index": 17,
+            "relevance_score": -2.938584089279175
+          },
+          {
+            "index": 21,
+            "relevance_score": -3.560908794403076
+          },
+          {
+            "index": 1,
+            "relevance_score": -4.225634574890137
+          },
+          {
+            "index": 3,
+            "relevance_score": -4.265361309051514
+          },
+          {
+            "index": 6,
+            "relevance_score": -4.386693000793457
+          },
+          {
+            "index": 0,
+            "relevance_score": -4.438204765319824
+          },
+          {
+            "index": 28,
+            "relevance_score": -4.586397171020508
+          },
+          {
+            "index": 2,
+            "relevance_score": -4.597327709197998
+          },
+          {
+            "index": 29,
+            "relevance_score": -4.80369234085083
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1369.8767619207501
+      },
+      "elapsed_ms": 1369.9074797332287
+    },
+    "aligned-v2-number-verification-point_fact-01": {
+      "query_id": "aligned-v2-number-verification-point_fact-01",
+      "collected_at": "2026-12-05T21:06:02.436678+00:00",
+      "candidate_ids": [
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+        "151e3444-73c6-5552-b4c3-327bec6de27d",
+        "289b2a44-6934-5b96-a196-428c4d182364",
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "ab45bdf9-61f8-52c8-bfc8-aef12836b115",
+        "2dc8595e-f314-5267-b2ac-2ce6c5f5fbd6",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+        "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+        "2ae5c50e-3a24-59d6-8efd-fbcfdc51a4c5",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "e46facaf-f091-50e9-b7d4-2a65bc2b5459",
+        "4cdc8e18-5ea9-5ca7-a9c0-f99ae77975f6",
+        "7b5115f3-3764-50f9-ae0f-1e4eaba217f2",
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "cfd2a380-864b-5e8b-99ce-9ba246f09576",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "c397bda7-5801-5a38-8792-190daae0e528",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "a822f99f-4928-50e4-b9ee-9a9eab8c1772",
+        "7c43b498-75e8-5788-9102-760e177e71e1",
+        "d74fc4e0-fc6d-530e-ac68-dc6962a37ddb",
+        "050a5ce7-eba0-5d1c-9131-e172afc1423f",
+        "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+        "7998b22e-76d1-5a65-bd92-46be2bec1ed5"
+      ],
+      "ranking": [
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "2ae5c50e-3a24-59d6-8efd-fbcfdc51a4c5",
+        "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "151e3444-73c6-5552-b4c3-327bec6de27d",
+        "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+        "4cdc8e18-5ea9-5ca7-a9c0-f99ae77975f6"
+      ],
+      "scores": [
+        2.7079105377197266,
+        2.462862014770508,
+        2.0599045753479004,
+        1.8251773118972778,
+        1.157872200012207,
+        1.047074317932129,
+        1.043489694595337,
+        0.9968843460083008,
+        0.9960654973983765,
+        0.9330569505691528
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 9,
+            "relevance_score": 2.7079105377197266
+          },
+          {
+            "index": 18,
+            "relevance_score": 2.462862014770508
+          },
+          {
+            "index": 0,
+            "relevance_score": 2.0599045753479004
+          },
+          {
+            "index": 6,
+            "relevance_score": 1.8251773118972778
+          },
+          {
+            "index": 12,
+            "relevance_score": 1.157872200012207
+          },
+          {
+            "index": 10,
+            "relevance_score": 1.047074317932129
+          },
+          {
+            "index": 1,
+            "relevance_score": 1.043489694595337
+          },
+          {
+            "index": 3,
+            "relevance_score": 0.9968843460083008
+          },
+          {
+            "index": 11,
+            "relevance_score": 0.9960654973983765
+          },
+          {
+            "index": 15,
+            "relevance_score": 0.9330569505691528
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1617.4148581922054
+      },
+      "elapsed_ms": 1617.44602676481
+    },
+    "aligned-v2-number-verification-schema_structure-03": {
+      "query_id": "aligned-v2-number-verification-schema_structure-03",
+      "collected_at": "2026-12-05T21:06:03.090618+00:00",
+      "candidate_ids": [
+        "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+        "c28b36ec-df41-51b6-8711-749f25d8a80e",
+        "a1dac619-1769-5d1d-aa14-48441dc37693",
+        "71bd3e2b-4399-5bd8-8f99-008af17c6e65",
+        "f07c1cf1-1391-5d38-9d01-e0eda9719438",
+        "6b7f1925-52e2-5b45-b735-cf679827912c",
+        "bbf98e6d-99e8-5795-8682-acd296af6fa1",
+        "17724f3e-da94-5a23-9dbc-4d94e25df94e",
+        "29ce1225-8377-58d0-ab2b-f41e6f8ff9ba",
+        "21398b6a-b589-587f-a09c-949e9266fa7f",
+        "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+        "5fcdd4c8-eac5-5125-88b7-da9c141ac2d9",
+        "a3ecb2ed-d642-5fe2-b276-aa6076cd547c",
+        "7bf597f8-e935-5e7d-a8b1-57fad49fb500",
+        "05ca8617-cc70-5c82-bee7-44fa5d1c9c4b",
+        "11823eaf-4f06-56ed-b2ad-7a62234cfb92",
+        "67601cc7-9872-59ea-a182-20c843919ef1",
+        "479c70d3-b311-5999-872a-89667ada2db4",
+        "2b0779e6-136e-527a-b8ef-96bc6c226c70",
+        "84956da8-7a6c-582f-937e-5447dfe51914",
+        "737027ff-9d51-5ace-92ef-c105b2408a5f",
+        "6f288535-158b-5fb0-b1a0-56a6686de1d8",
+        "bc8c1048-dd97-5a25-aa61-6ba8b8aceec8",
+        "4f8df9be-9e73-5ea0-850c-f8022fd6c4bf",
+        "722aba30-2cb8-5124-a262-15f8d4591471",
+        "1a4827f7-5dc8-57a8-97de-8f4a62c5e524",
+        "7ae47662-b045-51e2-8e83-f66767422c8c",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "4d72698c-4ab8-5fc8-b17a-a240e93e7548"
+      ],
+      "ranking": [
+        "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+        "7ae47662-b045-51e2-8e83-f66767422c8c",
+        "c28b36ec-df41-51b6-8711-749f25d8a80e",
+        "bc8c1048-dd97-5a25-aa61-6ba8b8aceec8",
+        "11823eaf-4f06-56ed-b2ad-7a62234cfb92",
+        "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+        "a1dac619-1769-5d1d-aa14-48441dc37693",
+        "67601cc7-9872-59ea-a182-20c843919ef1",
+        "84956da8-7a6c-582f-937e-5447dfe51914",
+        "71bd3e2b-4399-5bd8-8f99-008af17c6e65"
+      ],
+      "scores": [
+        3.0431394577026367,
+        3.0043766498565674,
+        2.7403740882873535,
+        2.2998108863830566,
+        2.231214761734009,
+        1.9910906553268433,
+        1.9460647106170654,
+        1.9131858348846436,
+        1.8543606996536255,
+        1.6877943277359009
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 0,
+            "relevance_score": 3.0431394577026367
+          },
+          {
+            "index": 26,
+            "relevance_score": 3.0043766498565674
+          },
+          {
+            "index": 1,
+            "relevance_score": 2.7403740882873535
+          },
+          {
+            "index": 22,
+            "relevance_score": 2.2998108863830566
+          },
+          {
+            "index": 15,
+            "relevance_score": 2.231214761734009
+          },
+          {
+            "index": 10,
+            "relevance_score": 1.9910906553268433
+          },
+          {
+            "index": 2,
+            "relevance_score": 1.9460647106170654
+          },
+          {
+            "index": 16,
+            "relevance_score": 1.9131858348846436
+          },
+          {
+            "index": 19,
+            "relevance_score": 1.8543606996536255
+          },
+          {
+            "index": 3,
+            "relevance_score": 1.6877943277359009
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 651.9743567332625
+      },
+      "elapsed_ms": 652.0055066794157
+    },
+    "aligned-v2-number-verification-version_comparison-01": {
+      "query_id": "aligned-v2-number-verification-version_comparison-01",
+      "collected_at": "2026-12-05T21:06:03.735072+00:00",
+      "candidate_ids": [
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "e9b7a2e4-5c94-5ab5-a1e3-be40ffe53bab",
+        "050a5ce7-eba0-5d1c-9131-e172afc1423f",
+        "66904e04-bcb3-56af-9849-4511bd5d795c",
+        "87151390-918e-5613-9f87-fc86591058b9",
+        "69179a5e-1c18-551c-a5e8-cd9de54ddd16",
+        "34faa031-fac9-5982-9ae2-93aae513c46f",
+        "29ce1225-8377-58d0-ab2b-f41e6f8ff9ba",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "bc8c1048-dd97-5a25-aa61-6ba8b8aceec8",
+        "67601cc7-9872-59ea-a182-20c843919ef1",
+        "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+        "6f288535-158b-5fb0-b1a0-56a6686de1d8",
+        "c28b36ec-df41-51b6-8711-749f25d8a80e",
+        "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+        "a1dac619-1769-5d1d-aa14-48441dc37693",
+        "551af00c-88df-5861-9343-5038e87fa6fe",
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "f511c37d-8232-59d1-9f5c-7d688597d5fd",
+        "7bf7516a-cb5e-59f1-bb4a-99e352faba6a",
+        "3871bcf8-372d-5caf-8fb9-117562fca924",
+        "2dc8595e-f314-5267-b2ac-2ce6c5f5fbd6",
+        "379149fa-5a21-5e24-8f02-e610dd0fac64",
+        "d9572eb4-3223-58b1-99e6-069c77417c3f",
+        "6d620df5-9376-5b16-aba6-d5010d4345dc",
+        "15575d6d-c1df-58c3-87e3-4cc7c12096c6",
+        "78c5b3a6-9de1-55e0-86dd-4173ab85e501"
+      ],
+      "ranking": [
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+        "87151390-918e-5613-9f87-fc86591058b9",
+        "66904e04-bcb3-56af-9849-4511bd5d795c",
+        "050a5ce7-eba0-5d1c-9131-e172afc1423f",
+        "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+        "c28b36ec-df41-51b6-8711-749f25d8a80e"
+      ],
+      "scores": [
+        1.2581305503845215,
+        1.0302813053131104,
+        0.9805315136909485,
+        0.770824134349823,
+        0.44319674372673035,
+        0.3801879286766052,
+        0.3287738561630249,
+        0.0999295562505722,
+        0.04630449414253235,
+        -0.38235315680503845
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 2,
+            "relevance_score": 1.2581305503845215
+          },
+          {
+            "index": 0,
+            "relevance_score": 1.0302813053131104
+          },
+          {
+            "index": 10,
+            "relevance_score": 0.9805315136909485
+          },
+          {
+            "index": 11,
+            "relevance_score": 0.770824134349823
+          },
+          {
+            "index": 1,
+            "relevance_score": 0.44319674372673035
+          },
+          {
+            "index": 6,
+            "relevance_score": 0.3801879286766052
+          },
+          {
+            "index": 5,
+            "relevance_score": 0.3287738561630249
+          },
+          {
+            "index": 4,
+            "relevance_score": 0.0999295562505722
+          },
+          {
+            "index": 14,
+            "relevance_score": 0.04630449414253235
+          },
+          {
+            "index": 16,
+            "relevance_score": -0.38235315680503845
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 642.5497932359576
+      },
+      "elapsed_ms": 642.5774348899722
+    },
+    "aligned-v2-number-verification-multi_step-01": {
+      "query_id": "aligned-v2-number-verification-multi_step-01",
+      "collected_at": "2026-12-05T21:06:04.453761+00:00",
+      "candidate_ids": [
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "5adb07f2-847c-54b8-97db-d1e274f1d7e0",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "93db2701-125d-551c-8117-4da3eed75a5b",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "824e41d4-83ba-5606-9092-447924560420",
+        "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+        "1b1def2d-3d67-54f1-b841-6dbd57d130f6",
+        "6a7836e7-b7d3-59c7-b771-bb7178ccb4f4",
+        "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+        "2dc8595e-f314-5267-b2ac-2ce6c5f5fbd6",
+        "00aff7af-8d96-5464-b869-759d8bbe13dd",
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "f7ab008c-afe9-5114-a00c-2cf02ed7134b",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+        "ca7d6d20-9722-5124-97c0-ad1b059db262",
+        "f5cc8129-9dc9-50de-8cb7-2aca64f8406f",
+        "66904e04-bcb3-56af-9849-4511bd5d795c",
+        "ab938924-e676-575d-99af-72e16b4124cd",
+        "87eaa593-9599-543a-9aa4-e84a5c603761",
+        "1d68fe42-afc8-5fbd-8164-6f1a794dca80",
+        "283d2446-de04-5a34-a9c4-b870a4862661",
+        "5fcdd4c8-eac5-5125-88b7-da9c141ac2d9",
+        "1a01f79a-24e2-5fee-b96b-9a808b5945cd",
+        "a3ecb2ed-d642-5fe2-b276-aa6076cd547c",
+        "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+        "b940333a-fdc6-5da3-b146-d55e4d858380",
+        "e9b7a2e4-5c94-5ab5-a1e3-be40ffe53bab"
+      ],
+      "ranking": [
+        "93db2701-125d-551c-8117-4da3eed75a5b",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "5adb07f2-847c-54b8-97db-d1e274f1d7e0",
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+        "66904e04-bcb3-56af-9849-4511bd5d795c",
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "824e41d4-83ba-5606-9092-447924560420"
+      ],
+      "scores": [
+        4.096104621887207,
+        4.0598297119140625,
+        3.885845899581909,
+        3.1324210166931152,
+        3.059678792953491,
+        2.854646682739258,
+        2.638026475906372,
+        2.478361129760742,
+        2.3250460624694824,
+        2.3029441833496094
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 3,
+            "relevance_score": 4.096104621887207
+          },
+          {
+            "index": 4,
+            "relevance_score": 4.0598297119140625
+          },
+          {
+            "index": 13,
+            "relevance_score": 3.885845899581909
+          },
+          {
+            "index": 2,
+            "relevance_score": 3.1324210166931152
+          },
+          {
+            "index": 1,
+            "relevance_score": 3.059678792953491
+          },
+          {
+            "index": 12,
+            "relevance_score": 2.854646682739258
+          },
+          {
+            "index": 6,
+            "relevance_score": 2.638026475906372
+          },
+          {
+            "index": 19,
+            "relevance_score": 2.478361129760742
+          },
+          {
+            "index": 0,
+            "relevance_score": 2.3250460624694824
+          },
+          {
+            "index": 5,
+            "relevance_score": 2.3029441833496094
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 716.8622799217701
+      },
+      "elapsed_ms": 716.8907336890697
+    },
+    "v5-negative-105": {
+      "query_id": "v5-negative-105",
+      "collected_at": "2026-12-05T21:06:05.355605+00:00",
+      "candidate_ids": [
+        "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+        "c397bda7-5801-5a38-8792-190daae0e528",
+        "15575d6d-c1df-58c3-87e3-4cc7c12096c6",
+        "c1afddc5-0511-5969-92df-8d36649f95d5",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "cfd2a380-864b-5e8b-99ce-9ba246f09576",
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "e46facaf-f091-50e9-b7d4-2a65bc2b5459",
+        "1a4827f7-5dc8-57a8-97de-8f4a62c5e524",
+        "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+        "2dc8595e-f314-5267-b2ac-2ce6c5f5fbd6",
+        "2aa8d869-1dc6-5410-adc3-79f404a5eb3f",
+        "737027ff-9d51-5ace-92ef-c105b2408a5f",
+        "7ae47662-b045-51e2-8e83-f66767422c8c",
+        "4f8df9be-9e73-5ea0-850c-f8022fd6c4bf",
+        "722aba30-2cb8-5124-a262-15f8d4591471",
+        "5fcdd4c8-eac5-5125-88b7-da9c141ac2d9",
+        "7bf597f8-e935-5e7d-a8b1-57fad49fb500",
+        "05ca8617-cc70-5c82-bee7-44fa5d1c9c4b",
+        "a3ecb2ed-d642-5fe2-b276-aa6076cd547c",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "84956da8-7a6c-582f-937e-5447dfe51914",
+        "2b0779e6-136e-527a-b8ef-96bc6c226c70",
+        "4939e45e-b89a-5e1c-a916-c542c37aab8f",
+        "9eee781c-3911-59ee-a7f4-8cc9a6aba3d1",
+        "050a5ce7-eba0-5d1c-9131-e172afc1423f",
+        "89439295-216b-5581-a87d-d62548c71d36",
+        "e9b7a2e4-5c94-5ab5-a1e3-be40ffe53bab",
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+      ],
+      "ranking": [
+        "e46facaf-f091-50e9-b7d4-2a65bc2b5459",
+        "2e91369b-987a-5cd2-b659-7d6dbe320b91",
+        "73508c84-212d-5f07-a559-56897468873e",
+        "948511a8-5ec5-5c03-828c-09d36ccca386",
+        "cfd2a380-864b-5e8b-99ce-9ba246f09576",
+        "84956da8-7a6c-582f-937e-5447dfe51914",
+        "41866ee4-bc50-56e2-a28c-a3fe4667a8a5",
+        "737027ff-9d51-5ace-92ef-c105b2408a5f",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+        "7ae47662-b045-51e2-8e83-f66767422c8c"
+      ],
+      "scores": [
+        0.8072305917739868,
+        0.7862955331802368,
+        0.6626819372177124,
+        0.661533772945404,
+        0.481812447309494,
+        0.4387297034263611,
+        0.4139319062232971,
+        0.4060809314250946,
+        0.39723896980285645,
+        0.3662009835243225
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 7,
+            "relevance_score": 0.8072305917739868
+          },
+          {
+            "index": 0,
+            "relevance_score": 0.7862955331802368
+          },
+          {
+            "index": 4,
+            "relevance_score": 0.6626819372177124
+          },
+          {
+            "index": 6,
+            "relevance_score": 0.661533772945404
+          },
+          {
+            "index": 5,
+            "relevance_score": 0.481812447309494
+          },
+          {
+            "index": 21,
+            "relevance_score": 0.4387297034263611
+          },
+          {
+            "index": 9,
+            "relevance_score": 0.4139319062232971
+          },
+          {
+            "index": 12,
+            "relevance_score": 0.4060809314250946
+          },
+          {
+            "index": 20,
+            "relevance_score": 0.39723896980285645
+          },
+          {
+            "index": 13,
+            "relevance_score": 0.3662009835243225
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 899.9635288491845
+      },
+      "elapsed_ms": 899.9922527000308
+    },
+    "aligned-v2-sim-swap-point_fact-03": {
+      "query_id": "aligned-v2-sim-swap-point_fact-03",
+      "collected_at": "2026-12-05T21:06:05.989599+00:00",
+      "candidate_ids": [
+        "32180415-589b-5a1f-872a-40f657562f88",
+        "84743f5c-093d-5347-9ccc-c4186255f389",
+        "4060ed3d-0e4e-5911-8ad6-a2fefe961868",
+        "5fa82cd0-4b62-57ac-bf12-be2306a49f7c",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "64ee4d4d-c145-5dc4-a9ed-dfec2381384e",
+        "c8a01758-8049-5da6-bbac-f325e532ea19",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+        "8f024ffe-114b-56e4-9531-00d4d0841e54",
+        "223c5972-f9cc-5711-a600-e35fdee34c8e",
+        "b5f44ce3-a7ef-5497-a518-9d2316d1504f",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+        "482e01e6-2257-562a-997f-208a4781b5a6",
+        "a56f1f43-d2f2-56f5-b694-31fcb7359cc6",
+        "e38f330f-503b-5985-a8df-088cf96472a6",
+        "032bd081-8921-5d02-a219-9adb18368c0d",
+        "ab55ba13-7a5f-5bf7-bae1-dcd8f6ef0e54",
+        "2ec00f65-d577-5d60-87a7-bdd941a1635b",
+        "7db66412-0e96-5a28-8ce4-ba80c7ce25b2",
+        "8128d3b7-4f80-5b9c-8cf5-175db3387ef7",
+        "949368c2-5ddd-5035-8c14-52f9628be739",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "01abb91f-7f80-540b-a9ca-f168fe12068b",
+        "3fb134b4-9668-5828-aa71-88e67cdd1883",
+        "e884be72-01dd-5b10-ac87-c7a22d48258e",
+        "e6ff2d24-b4f7-5826-8b05-748bd674a0d6"
+      ],
+      "ranking": [
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "32180415-589b-5a1f-872a-40f657562f88",
+        "b5f44ce3-a7ef-5497-a518-9d2316d1504f",
+        "84743f5c-093d-5347-9ccc-c4186255f389",
+        "5fa82cd0-4b62-57ac-bf12-be2306a49f7c",
+        "223c5972-f9cc-5711-a600-e35fdee34c8e",
+        "2ec00f65-d577-5d60-87a7-bdd941a1635b",
+        "ec40e6f7-aaae-5c6f-9f40-769019f71f9a",
+        "4060ed3d-0e4e-5911-8ad6-a2fefe961868",
+        "ab55ba13-7a5f-5bf7-bae1-dcd8f6ef0e54"
+      ],
+      "scores": [
+        4.584412097930908,
+        4.475737571716309,
+        3.991039991378784,
+        3.737001657485962,
+        3.6887121200561523,
+        3.499807834625244,
+        3.483078956604004,
+        3.333211660385132,
+        3.2967116832733154,
+        3.0247955322265625
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 4,
+            "relevance_score": 4.584412097930908
+          },
+          {
+            "index": 0,
+            "relevance_score": 4.475737571716309
+          },
+          {
+            "index": 11,
+            "relevance_score": 3.991039991378784
+          },
+          {
+            "index": 1,
+            "relevance_score": 3.737001657485962
+          },
+          {
+            "index": 3,
+            "relevance_score": 3.6887121200561523
+          },
+          {
+            "index": 10,
+            "relevance_score": 3.499807834625244
+          },
+          {
+            "index": 19,
+            "relevance_score": 3.483078956604004
+          },
+          {
+            "index": 13,
+            "relevance_score": 3.333211660385132
+          },
+          {
+            "index": 2,
+            "relevance_score": 3.2967116832733154
+          },
+          {
+            "index": 18,
+            "relevance_score": 3.0247955322265625
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 632.0698941126466
+      },
+      "elapsed_ms": 632.1440553292632
+    },
+    "aligned-v2-sim-swap-schema_structure-01": {
+      "query_id": "aligned-v2-sim-swap-schema_structure-01",
+      "collected_at": "2026-12-05T21:06:06.632382+00:00",
+      "candidate_ids": [
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "650d05a8-bb76-5df7-949a-b08cbdb018a6",
+        "cdb1949d-6af1-53ed-a485-d374c6b73945",
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "a469a729-98cb-58a6-9764-c7e52d369b50",
+        "fd8a3038-1991-59d6-bd19-1a281a8be7d5",
+        "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "af264f5e-97f6-58f1-93b0-e1b69938d1d3",
+        "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c",
+        "911b2b71-5614-554c-8caa-d4f53e954a6c",
+        "cd858d0a-16cc-55ae-884d-77fd0f61c128",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "c67c8072-bd35-5f0f-b648-10ca1234003d",
+        "e436f823-db46-5c27-828c-09410ed7ade9",
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "9436547e-83da-5964-afa4-fb2488ccc05b",
+        "75077687-a9fb-5508-926a-710971d78b6c",
+        "b43fc17a-f179-5b60-a147-1c4304820902",
+        "f12804b1-7420-524a-8905-7276529297b4",
+        "db605f53-b9c2-5431-8df6-0afbd60e64ac",
+        "188c9363-a0b7-55b7-9f7a-5ede812f84ef",
+        "1084e4a4-391f-51e7-ad82-2661110febca",
+        "0212d261-9bf9-56ac-8946-814f34d03551",
+        "0b561ec6-8303-517a-b5dd-2979e303c78b",
+        "a54e8b1e-d74a-5414-b638-92672bbab33b"
+      ],
+      "ranking": [
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "f12804b1-7420-524a-8905-7276529297b4",
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "bbca8bf7-49b6-5f68-b22c-ac7672c456a8",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "911b2b71-5614-554c-8caa-d4f53e954a6c"
+      ],
+      "scores": [
+        3.8484959602355957,
+        3.551290512084961,
+        3.217499256134033,
+        3.0540077686309814,
+        2.646646738052368,
+        2.627875804901123,
+        2.593994617462158,
+        2.581193447113037,
+        2.2859926223754883,
+        2.2232420444488525
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 2,
+            "relevance_score": 3.8484959602355957
+          },
+          {
+            "index": 0,
+            "relevance_score": 3.551290512084961
+          },
+          {
+            "index": 3,
+            "relevance_score": 3.217499256134033
+          },
+          {
+            "index": 11,
+            "relevance_score": 3.0540077686309814
+          },
+          {
+            "index": 23,
+            "relevance_score": 2.646646738052368
+          },
+          {
+            "index": 6,
+            "relevance_score": 2.627875804901123
+          },
+          {
+            "index": 19,
+            "relevance_score": 2.593994617462158
+          },
+          {
+            "index": 10,
+            "relevance_score": 2.581193447113037
+          },
+          {
+            "index": 1,
+            "relevance_score": 2.2859926223754883
+          },
+          {
+            "index": 14,
+            "relevance_score": 2.2232420444488525
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 640.3788523748517
+      },
+      "elapsed_ms": 640.4114244505763
+    },
+    "aligned-v2-sim-swap-multi_step-02": {
+      "query_id": "aligned-v2-sim-swap-multi_step-02",
+      "collected_at": "2026-12-05T21:06:07.485542+00:00",
+      "candidate_ids": [
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+        "cdb1949d-6af1-53ed-a485-d374c6b73945",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "c67c8072-bd35-5f0f-b648-10ca1234003d",
+        "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "db605f53-b9c2-5431-8df6-0afbd60e64ac",
+        "1084e4a4-391f-51e7-ad82-2661110febca",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "911b2b71-5614-554c-8caa-d4f53e954a6c",
+        "af264f5e-97f6-58f1-93b0-e1b69938d1d3",
+        "fd8a3038-1991-59d6-bd19-1a281a8be7d5",
+        "f12804b1-7420-524a-8905-7276529297b4",
+        "a469a729-98cb-58a6-9764-c7e52d369b50",
+        "e436f823-db46-5c27-828c-09410ed7ade9",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "b43fc17a-f179-5b60-a147-1c4304820902",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c",
+        "076695fb-9290-5493-8b54-5944bf024da7",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "650d05a8-bb76-5df7-949a-b08cbdb018a6",
+        "0fb40f21-49a6-5264-bab5-b5a7483bfbc3",
+        "db9a192e-bb6b-5900-afe6-9003aa3b64a2",
+        "9867a86f-085a-5900-b0e0-e3f630bc959c",
+        "0b561ec6-8303-517a-b5dd-2979e303c78b",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "ranking": [
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "cdb1949d-6af1-53ed-a485-d374c6b73945",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "f12804b1-7420-524a-8905-7276529297b4",
+        "a469a729-98cb-58a6-9764-c7e52d369b50"
+      ],
+      "scores": [
+        4.4658203125,
+        4.363919258117676,
+        3.770033597946167,
+        3.761143445968628,
+        3.509650707244873,
+        3.371520519256592,
+        3.3041110038757324,
+        3.2556958198547363,
+        3.2188594341278076,
+        3.157538652420044
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 4,
+            "relevance_score": 4.4658203125
+          },
+          {
+            "index": 0,
+            "relevance_score": 4.363919258117676
+          },
+          {
+            "index": 3,
+            "relevance_score": 3.770033597946167
+          },
+          {
+            "index": 5,
+            "relevance_score": 3.761143445968628
+          },
+          {
+            "index": 9,
+            "relevance_score": 3.509650707244873
+          },
+          {
+            "index": 8,
+            "relevance_score": 3.371520519256592
+          },
+          {
+            "index": 2,
+            "relevance_score": 3.3041110038757324
+          },
+          {
+            "index": 12,
+            "relevance_score": 3.2556958198547363
+          },
+          {
+            "index": 16,
+            "relevance_score": 3.2188594341278076
+          },
+          {
+            "index": 17,
+            "relevance_score": 3.157538652420044
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 851.0781256482005
+      },
+      "elapsed_ms": 851.1089337989688
+    },
+    "aligned-v2-sim-swap-out_of_scope-03": {
+      "query_id": "aligned-v2-sim-swap-out_of_scope-03",
+      "collected_at": "2026-12-05T21:06:08.775471+00:00",
+      "candidate_ids": [
+        "51ff1438-0d5d-5d7e-8875-77f8cfcf5923",
+        "a89c87c6-bfff-50b5-a8a0-3a31c70ec81a",
+        "cdb1949d-6af1-53ed-a485-d374c6b73945",
+        "1e5b0cc1-c79e-5f17-a1a3-10a52f8dea1c",
+        "d008db05-2409-57b7-96e9-eb8827d53e6e",
+        "c67c8072-bd35-5f0f-b648-10ca1234003d",
+        "db605f53-b9c2-5431-8df6-0afbd60e64ac",
+        "0fb40f21-49a6-5264-bab5-b5a7483bfbc3",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "150c8182-6287-5572-81c2-211d7f126f2f",
+        "fd8a3038-1991-59d6-bd19-1a281a8be7d5",
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "1ebb02a2-1820-5e8f-95b0-02294d47428b",
+        "ce2beb99-3209-5804-96fd-e4eff92964ac",
+        "9e4078ff-3f60-5702-ba87-29d14d82479f",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "e436f823-db46-5c27-828c-09410ed7ade9",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "1084e4a4-391f-51e7-ad82-2661110febca",
+        "463efd5d-df96-5688-9df5-011f09362ab5",
+        "621419ee-06e5-5327-9aca-994ef8ac7c00",
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "0b561ec6-8303-517a-b5dd-2979e303c78b",
+        "d9ea3df1-26ae-5db0-957d-f28e81617e60",
+        "47b68fb8-1251-5d32-a3b2-bbe315d5118c"
+      ],
+      "ranking": [
+        "a7579ad9-13bc-5715-9ed6-b13ad17f9228",
+        "463efd5d-df96-5688-9df5-011f09362ab5",
+        "59bb4c72-846c-5782-9be3-489df681bcc2",
+        "da5b014b-c2d0-511f-97ba-494604fec66e",
+        "b446b093-16df-5b7f-b881-bbd1b24dc142",
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "3806d256-8b5c-58e0-a84d-e8d93e49f1c4",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "00f89b9e-4ebd-545b-ad40-4049921d82ff",
+        "cdb1949d-6af1-53ed-a485-d374c6b73945"
+      ],
+      "scores": [
+        0.06608705967664719,
+        0.025229433551430702,
+        -0.20287242531776428,
+        -0.21826177835464478,
+        -0.3553660809993744,
+        -0.3910747766494751,
+        -0.5520539283752441,
+        -0.6308749914169312,
+        -1.0250706672668457,
+        -1.0731861591339111
+      ],
+      "applied": true,
+      "error": null,
+      "usage": {
+        "results": [
+          {
+            "index": 22,
+            "relevance_score": 0.06608705967664719
+          },
+          {
+            "index": 24,
+            "relevance_score": 0.025229433551430702
+          },
+          {
+            "index": 20,
+            "relevance_score": -0.20287242531776428
+          },
+          {
+            "index": 21,
+            "relevance_score": -0.21826177835464478
+          },
+          {
+            "index": 11,
+            "relevance_score": -0.3553660809993744
+          },
+          {
+            "index": 18,
+            "relevance_score": -0.3910747766494751
+          },
+          {
+            "index": 8,
+            "relevance_score": -0.5520539283752441
+          },
+          {
+            "index": 9,
+            "relevance_score": -0.6308749914169312
+          },
+          {
+            "index": 10,
+            "relevance_score": -1.0250706672668457
+          },
+          {
+            "index": 2,
+            "relevance_score": -1.0731861591339111
+          }
+        ],
+        "model": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "device": "cuda",
+        "max_length": 8192,
+        "truncated_pairs": [],
+        "candidate_count": 30,
+        "inference_ms": 1287.8768974915147
+      },
+      "elapsed_ms": 1287.9071552306414
+    }
+  }
+}
