@@ -14,11 +14,13 @@ enlazan los documentos originales y los artefactos que respaldan cada tabla.
 | Seguimiento A–H      | Experimentos complementarios      | [Informe](../docs/entrega/followup-2026-12-04/README.md)                                                                  |
 | Estudios anteriores  | Evidencia histórica o auxiliar    | [Índice histórico](#estudios-anteriores)                                                                                  |
 
-La tabla principal usa las mismas **31 consultas respondibles de desarrollo**
-para los cuatro métodos; una exclusión por fallo del reranker reduce el total
-de 32. nDCG@10: BM25 0,5483, semántica 0,4493, híbrida 0,6034 y reranking
-0,9145. La condición es exploratoria. Los 72 rankings del test no constituyen
-un resultado final sin sus juicios.
+La comparación con fallback usa las mismas **32 consultas respondibles de desarrollo**
+para los cuatro métodos, conservando el ranking híbrido ante un fallo del reranker.
+nDCG@10: BM25 0,5386, semántica 0,4384, híbrida 0,6104 y reranking con fallback
+0,9117; diferencia +0,3013. El análisis original de 31 consultas queda condicionado
+al éxito del reranker; sus intervalos no se trasladan al cálculo con fallback.
+La condición es exploratoria. Los 72 rankings del test no constituyen un
+resultado final sin sus juicios.
 
 ## Estudios anteriores
 

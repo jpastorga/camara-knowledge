@@ -27,7 +27,7 @@ irrelevante, 1 parcial y 2 evidencia directa para al menos un componente pedido.
 Un desconocido no se convierte en cero. La consulta de recuperación es el inglés
 congelado; no se ejecuta la reescritura dinámica del chat.
 
-## Resultados de desarrollo
+## Resultados de desarrollo condicionados al éxito del reranker
 
 La comparación común usa **31 necesidades respondibles**, agrupadas en diez
 familias, con BM25 1,5/0,75 y RRF60. Un fallo del reranker excluye una de las 32
@@ -56,6 +56,28 @@ Reranking–híbrida: +0,3110, IC95% individual [0,2055; 0,3701], p Holm-seis=0,
 y Holm-36=0,14063. Híbrida–BM25: +0,0551, IC95% [−0,0502; 0,2327],
 p Holm-seis=0,60547. Son deltas calculados antes de redondear y comparaciones
 exploratorias; no prueban superioridad en un test independiente ni equivalencia.
+
+## Análisis de sensibilidad con fallback híbrido
+
+La comparación inicial excluyó de todos los métodos una consulta en la que falló el reranker. Esta selección condiciona el resultado al éxito del componente y sobreestima la ventaja operativa observada. Al incorporar el fallback híbrido previsto por la aplicación, nDCG@10 resulta 0,9117 para híbrida con reranking frente a 0,6104 para híbrida, sobre 32 consultas respondibles. La diferencia es +0,3013. El análisis de 31 consultas se conserva como resultado condicionado al reranking exitoso.
+
+| Método                         |    P@5 |    R@5 |  Hit@5 | MRR@10 | MAP@10 | nDCG@10 |
+| ------------------------------ | -----: | -----: | -----: | -----: | -----: | ------: |
+| BM25                           | 0,2188 | 0,6234 | 0,8125 | 0,5672 | 0,4339 |  0,5386 |
+| Semántica                      | 0,1562 | 0,4948 | 0,6250 | 0,3974 | 0,3431 |  0,4384 |
+| Híbrida                        | 0,2313 | 0,6547 | 0,8750 | 0,6495 | 0,5018 |  0,6104 |
+| Híbrida + reranking (fallback) | 0,3750 | 0,9172 | 1,0000 | 0,9844 | 0,8953 |  0,9117 |
+
+El cálculo reutiliza las métricas de las 32 consultas de
+[dev/per-query.csv](../../../evaluation/prospective-study-2026-12-04/dev/per-query.csv).
+Para `aligned-v2-location-verification-point_fact-01`, registrada en
+[excluded-runs.csv](../../../evaluation/prospective-study-2026-12-04/dev/excluded-runs.csv),
+se asigna al sistema con reranking el ranking híbrido conservado, conforme al
+[fallback de la aplicación](../../../src/lib/retrieval.ts). No se repitieron
+llamadas ni se modificaron rankings o juicios originales. El fallo corresponde
+a 1/32 consultas respondibles (3,125%). Los intervalos y contrastes anteriores
+corresponden exclusivamente a las 31 consultas; no se han recalculado para
+este análisis de sensibilidad.
 
 ## Procedencia de la anotación
 
@@ -135,6 +157,8 @@ Su modo de etiquetas propuestas por asistente es exclusivamente exploratorio.
 El test requiere su propia declaración de trabajo ciego e independiente.
 
 ## Alcance y limitaciones
+
+**Dependencia de la construcción del banco respecto de IA.** Las 120 necesidades de información y sus referencias iniciales fueron propuestas con asistencia de IA. Aunque el reranker recibe únicamente la pregunta y los documentos candidatos, esta procedencia puede favorecer formulaciones y patrones de evidencia afines a los modelos de lenguaje. La revisión humana del banco y la anotación independiente declarada reducen la dependencia de las referencias propuestas, pero no garantizan representatividad respecto de consultas reales. Por ello, la ventaja observada se interpreta dentro de este banco. Evaluar su generalización requiere un conjunto adicional de necesidades formuladas de manera independiente.
 
 El test aún no es un benchmark humano completado. Diez familias dev limitan la
 potencia y generalización; los positivos conocidos no agotan la relevancia del

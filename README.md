@@ -1,8 +1,8 @@
 # CAMARA Knowledge
 
 CAMARA Knowledge compara cuatro métodos de recuperación sobre ocho APIs de
-telecomunicaciones. En 31 consultas de desarrollo, el reranking obtuvo nDCG@10
-de **0,9145**, frente a **0,6034** de la búsqueda híbrida. El test congelado de
+telecomunicaciones. En 32 consultas de desarrollo, el sistema con reranking y fallback híbrido
+obtuvo nDCG@10 de **0,9117**, frente a **0,6104** de la búsqueda híbrida. El test congelado de
 **72 consultas está pendiente de anotación**.
 
 El proyecto incluye un asistente sobre especificaciones oficiales de
@@ -11,21 +11,21 @@ acceso por invitación y un laboratorio de recuperación.
 
 ## Resultado principal
 
-La comparación usa las mismas 31 necesidades respondibles de desarrollo,
-agrupadas en diez familias. Se excluyó de los cuatro métodos una consulta por
-fallo del reranker; los ocho casos negativos no integran las medias de ranking.
+La comparación usa las mismas 32 necesidades respondibles de desarrollo,
+agrupadas en diez familias. Un fallo del reranker conserva el ranking híbrido;
+los ocho casos negativos no integran las medias de ranking.
 
 | Método              | nDCG@10 |
 | ------------------- | ------: |
-| BM25                |  0,5483 |
-| Semántica           |  0,4493 |
-| Híbrida             |  0,6034 |
-| Híbrida + reranking |  0,9145 |
+| BM25                |  0,5386 |
+| Semántica           |  0,4384 |
+| Híbrida             |  0,6104 |
+| Híbrida + reranking |  0,9117 |
 
-Es un resultado exploratorio de desarrollo. La diferencia reranking–híbrida
-es +0,3110 antes del redondeo, con IC95% individual [0,2055; 0,3701];
-p ajustado por Holm = 0,02344 para seis pares y 0,14063 para 36 comparaciones.
-La calidad del asistente desplegado aún requiere validación independiente.
+Es un resultado exploratorio de desarrollo. La diferencia con fallback es
++0,3013 antes del redondeo; sus intervalos y contrastes aún no se recalcularon.
+El análisis original de 31 consultas se conserva condicionado al éxito del
+reranker. La calidad del asistente desplegado requiere validación independiente.
 
 Ver las seis métricas y sus condiciones en el
 [resumen ejecutivo](evaluation/EXECUTIVE_SUMMARY.md).
@@ -87,7 +87,8 @@ python3 -m venv .venv
 
 ## Alcance y limitaciones
 
-El resultado principal evalúa recuperación en este corpus. Los experimentos de
+El resultado principal evalúa recuperación en este corpus. El banco asistido
+por IA requiere validación con necesidades formuladas independientemente. Los experimentos de
 generación y conversaciones son complementarios; la revisión humana de citas y
 la calibración de jueces siguen pendientes. El detalle está en cada informe.
 Las versiones editoriales en español enlazan los originales preservados;
