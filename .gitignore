@@ -19,7 +19,17 @@ test-results/
 /corpus/embeddings/
 
 # Personal tooling and unselected research remain local; reviewed exceptions are listed below.
-/docs/
+/docs/*
+# Reviewed editorial delivery only; other local documents remain excluded.
+!/docs/entrega/
+/docs/entrega/**
+!/docs/entrega/**/
+!/docs/entrega/**/*.md
+!/docs/guias/
+/docs/guias/*
+!/docs/guias/configuracion.md
+!/docs/guias/laboratorio.md
+!/docs/guias/operacion.md
 /evaluation/*
 /presentation.html
 /presentacion.html
