@@ -88,7 +88,7 @@ test("empty corpus disables paid queries and never fabricates APIs", async ({
     page.getByText("La biblioteca está lista para recibir documentación."),
   ).toBeVisible();
 });
-test("chat, citations, catalog and four-method comparison work with explicit fixture responses", async ({
+test("chat, citations, catalog and five-method comparison work with explicit fixture responses", async ({
   page,
 }) => {
   await mock(page);
@@ -109,10 +109,18 @@ test("chat, citations, catalog and four-method comparison work with explicit fix
       json: { query: route.request().postDataJSON().query, usage: {} },
     }),
   );
-  await page.route("**/api/search", async (route) => {
-    const input = route.request().postDataJSON();
-    await route.fulfill({ json: { ...result, method: input.method } });
-  });
+  await page.route("**/api/compare", (route) =>
+    route.fulfill({
+      json: {
+        results: Object.fromEntries(
+          ["bm25", "semantic", "hybrid", "rerank", "cross_encoder"].map(
+            (method) => [method, { ...result, method }],
+          ),
+        ),
+        errors: {},
+      },
+    }),
+  );
   await page.goto("/tests/browser/index.html");
   await expect(page.getByLabel("Corpus", { exact: true })).toHaveValue(
     snapshot,
@@ -138,7 +146,7 @@ test("chat, citations, catalog and four-method comparison work with explicit fix
   await page
     .getByRole("button", { name: "Comparar métodos", exact: true })
     .click();
-  await expect(page.locator(".method-column .source-card")).toHaveCount(4);
+  await expect(page.locator(".method-column .source-card")).toHaveCount(5);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

@@ -36,7 +36,7 @@ export function LabView({
           <FlaskConical size={22} aria-hidden="true" />
         </span>
         <div>
-          <h2>Una consulta. Cuatro perspectivas.</h2>
+          <h2>Una consulta. Cinco perspectivas.</h2>
           <p>
             Los puntajes pertenecen a escalas distintas. Compará los fragmentos
             y su orden, no los valores entre métodos.
@@ -45,7 +45,7 @@ export function LabView({
       </div>
       <form
         className="lab-form"
-        action="/api/search"
+        action="/api/compare"
         method="post"
         onSubmit={compare}
       >
@@ -63,8 +63,9 @@ export function LabView({
         />
         <div className="lab-form-bottom">
           <p id="lab-hint">
-            Cada comparación prepara una búsqueda en inglés y realiza cuatro
-            búsquedas: consume cinco consultas de tu cuota diaria.
+            Cada comparación prepara una búsqueda en inglés y comparte los
+            candidatos entre los cinco métodos: consume dos consultas de tu
+            cuota diaria.
           </p>
           <button
             className="primary-button"

@@ -21,12 +21,29 @@ const python =
   );
 const pythonPort = Number(process.env.RAGAS_PORT ?? 8000);
 const webPort = Number(process.env.PORT ?? 3000);
+const crossEncoderEnabled = process.env.CROSS_ENCODER_ENABLED === "true";
+const crossEncoderPort = Number(process.env.CROSS_ENCODER_PORT ?? 8001);
+const crossEncoderPython =
+  process.env.CROSS_ENCODER_PYTHON ??
+  join(
+    root,
+    ".venv-cross-encoder",
+    process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
+  );
 const env = {
   ...process.env,
   RAGAS_SERVICE_URL: `http://127.0.0.1:${pythonPort}`,
   RAGAS_SERVICE_TOKEN:
     process.env.RAGAS_SERVICE_TOKEN || randomBytes(32).toString("hex"),
   RAGAS_DO_NOT_TRACK: "true",
+  ...(crossEncoderEnabled
+    ? {
+        CROSS_ENCODER_SERVICE_URL: `http://127.0.0.1:${crossEncoderPort}`,
+        CROSS_ENCODER_SERVICE_TOKEN:
+          process.env.CROSS_ENCODER_SERVICE_TOKEN ||
+          randomBytes(32).toString("hex"),
+      }
+    : {}),
 };
 
 function fail(message) {
@@ -49,7 +66,25 @@ if (dependencies.status !== 0)
   fail(
     "Faltan dependencias de RAGAS / DeepEval o no son compatibles. Ejecutá .venv/bin/python -m pip install --require-hashes -r requirements-lock.txt.",
   );
-for (const port of [pythonPort, webPort]) {
+if (crossEncoderEnabled) {
+  const hint =
+    "Falta el entorno de Cross-Encoder. Creá .venv-cross-encoder e instalá requirements-cross-encoder.txt, o configurá CROSS_ENCODER_PYTHON.";
+  if (!existsSync(crossEncoderPython)) fail(hint);
+  const probe = spawnSync(
+    crossEncoderPython,
+    ["-c", "import fastapi, uvicorn, sentence_transformers"],
+    { cwd: root, env, encoding: "utf8" },
+  );
+  if (probe.status !== 0) fail(hint);
+}
+const ports = [
+  pythonPort,
+  webPort,
+  ...(crossEncoderEnabled ? [crossEncoderPort] : []),
+];
+if (new Set(ports).size !== ports.length)
+  fail("Los puertos web, RAGAS y Cross-Encoder deben ser distintos.");
+for (const port of ports) {
   if (!Number.isInteger(port) || port < 1 || port > 65535)
     fail("Los puertos deben estar entre 1 y 65535.");
   try {
@@ -120,6 +155,17 @@ start(python, [
   String(pythonPort),
   "--no-access-log",
 ]);
+if (crossEncoderEnabled)
+  start(crossEncoderPython, [
+    "-m",
+    "uvicorn",
+    "scripts.cross_encoder_service:app",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    String(crossEncoderPort),
+    "--no-access-log",
+  ]);
 try {
   let ready = false;
   for (let attempt = 0; attempt < 40 && !stopping; attempt++) {
@@ -138,6 +184,30 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   if (!ready) throw new Error("RAGAS startup failed");
+  if (crossEncoderEnabled) {
+    let crossReady = false;
+    for (let attempt = 0; attempt < 40 && !stopping; attempt++) {
+      try {
+        const response = await fetch(
+          `${env.CROSS_ENCODER_SERVICE_URL}/health`,
+          {
+            headers: {
+              Authorization: `Bearer ${env.CROSS_ENCODER_SERVICE_TOKEN}`,
+            },
+            signal: AbortSignal.timeout(1000),
+          },
+        );
+        if (response.ok && (await response.json()).configured) {
+          crossReady = true;
+          break;
+        }
+      } catch {
+        /* Wait for the optional listener. */
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    if (!crossReady) throw new Error("Cross-Encoder startup failed");
+  }
   if (!stopping) {
     start(process.execPath, [
       join(root, "node_modules/next/dist/bin/next"),
@@ -152,6 +222,8 @@ try {
     );
   }
 } catch {
-  console.error("El servicio RAGAS no pudo iniciarse.");
+  console.error(
+    "No se pudieron iniciar los servicios locales. Revisá RAGAS y, si está habilitado, Cross-Encoder.",
+  );
   stop(1);
 }

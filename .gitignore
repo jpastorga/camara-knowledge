@@ -422,3 +422,6 @@ test-results/
 !/evaluation/prospective-study-2026-12-04/test/template-B.csv.gz
 !/evaluation/prospective-study-2026-12-04/test/test-queries.json
 !/evaluation/prospective-study-2026-12-04/test_review.py
+
+# Optional isolated inference environment and model cache.
+.venv-cross-encoder/

@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { methods, type Method, type SearchResult } from "@/lib/types";
+import {
+  isRerankingMethod,
+  methods,
+  type Method,
+  type SearchResult,
+} from "@/lib/types";
 import {
   evaluationEngines,
   type EvaluationEngine,
@@ -16,7 +21,8 @@ const labels: Record<Method, string> = {
   bm25: "BM25",
   semantic: "Embeddings",
   hybrid: "Híbrido",
-  rerank: "Híbrido + reranking",
+  rerank: "Híbrida + LLM",
+  cross_encoder: "Híbrida + Cross-Encoder",
 };
 const statuses = {
   evaluated: "Evaluado",
@@ -62,7 +68,7 @@ export default function RagasEvaluationPanel({
     return (
       result?.snapshot === comparison?.snapshot &&
       result?.sources.length &&
-      (method !== "rerank" || result.rerank_applied)
+      (!isRerankingMethod(method) || result.rerank_applied)
     );
   });
 
@@ -162,7 +168,7 @@ export default function RagasEvaluationPanel({
     const result = results[method];
     if (!result) return "Sin resultado";
     if (result.snapshot !== comparison?.snapshot) return "Snapshot diferente";
-    if (method === "rerank" && !result.rerank_applied)
+    if (isRerankingMethod(method) && !result.rerank_applied)
       return "Excluido: reranking no aplicado";
     if (!result.sources.length) return "Excluido: sin pasajes";
     return "Sin evaluar";

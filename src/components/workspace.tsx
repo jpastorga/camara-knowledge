@@ -127,7 +127,7 @@ export default function Workspace({ email }: { email: string }) {
                   ? "Preguntá en lenguaje natural. Encontrá respuestas con fuentes oficiales."
                   : view === "catalog"
                     ? "Explorá las APIs y versiones disponibles en el corpus seleccionado."
-                    : "Compará cuatro estrategias sobre una misma pregunta y un mismo corpus."}
+                    : "Compará cinco estrategias sobre una misma pregunta y un mismo corpus."}
               </p>
             </div>
             <span className="heading-icon">

@@ -14,7 +14,8 @@ export const labels: Record<Method, string> = {
   bm25: "BM25",
   semantic: "Semántica",
   hybrid: "Híbrida",
-  rerank: "Híbrida + reranking",
+  rerank: "Híbrida + LLM",
+  cross_encoder: "Híbrida + Cross-Encoder",
 };
 export const examples = [
   {

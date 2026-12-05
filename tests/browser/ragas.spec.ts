@@ -27,25 +27,35 @@ async function openLab(page: Page) {
       json: { query: route.request().postDataJSON().query, usage: {} },
     }),
   );
-  await page.route("**/api/search", (route) =>
+  await page.route("**/api/compare", (route) =>
     route.fulfill({
       json: {
-        method: route.request().postDataJSON().method,
-        snapshot,
-        rerank_applied: false,
-        timings: {},
-        usage: {},
-        sources: [
-          {
-            id: "22222222-2222-4222-8222-222222222222",
-            api: "sim-swap",
-            version: "1",
-            title: "Pasaje",
-            content: "Evidencia",
-            source_url: "https://example.com",
-            score: 1,
-          },
-        ],
+        results: Object.fromEntries(
+          ["bm25", "semantic", "hybrid", "rerank", "cross_encoder"].map(
+            (method) => [
+              method,
+              {
+                method,
+                snapshot,
+                rerank_applied: false,
+                timings: {},
+                usage: {},
+                sources: [
+                  {
+                    id: "22222222-2222-4222-8222-222222222222",
+                    api: "sim-swap",
+                    version: "1",
+                    title: "Pasaje",
+                    content: "Evidencia",
+                    source_url: "https://example.com",
+                    score: 1,
+                  },
+                ],
+              },
+            ],
+          ),
+        ),
+        errors: {},
       },
     }),
   );
@@ -120,7 +130,7 @@ test("RAGAS runs sequentially without judgments, exports partial failures and ex
   await expect(semantic.getByRole("cell").first()).toHaveText("—");
   await expect(
     table.getByText("Excluido: reranking no aplicado", { exact: true }),
-  ).toBeVisible();
+  ).toHaveCount(2);
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Exportar evaluación JSON" }).click();
   const data = JSON.parse(

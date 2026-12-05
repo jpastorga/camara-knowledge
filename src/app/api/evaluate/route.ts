@@ -11,7 +11,7 @@ import { resolveSnapshot } from "@/lib/retrieval";
 import { generateAnswer } from "@/lib/providers";
 import { CitationFilter } from "@/lib/stream";
 import { rerankDocument } from "@/lib/ranking";
-import { methods, type Source } from "@/lib/types";
+import { isRerankingMethod, methods, type Source } from "@/lib/types";
 import { logRag, ragFetch, withRagTrace } from "@/lib/rag-logging";
 import {
   evaluationEngines,
@@ -114,7 +114,7 @@ async function handleEvaluation(request: Request) {
     };
     if (
       !input.sources.length ||
-      (input.method === "rerank" && !input.rerank_applied)
+      (isRerankingMethod(input.method) && !input.rerank_applied)
     ) {
       report.errors.excluded = input.sources.length
         ? "Reranking no aplicado."

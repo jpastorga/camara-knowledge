@@ -1,12 +1,15 @@
 import { z } from "zod";
 import {
   methods,
+  isRerankingMethod,
+  type ComparisonResult,
   type Filters,
   type Method,
   type SearchResult,
   type Source,
 } from "@/lib/types";
 import { rrf } from "@/lib/ranking";
+import { rerankCrossEncoder } from "@/lib/cross-encoder";
 import { embedQuery, rerank } from "@/lib/providers";
 import { HttpError } from "@/lib/http";
 import type { serverClient } from "@/lib/supabase/server";
@@ -48,14 +51,28 @@ export async function resolveSnapshot(db: Db, id?: string) {
     );
   return data.id as string;
 }
+type Stage = {
+  sources: Source[];
+  timings: Record<string, number>;
+  usage: Record<string, unknown>;
+};
+type RetrievalCache = {
+  snapshot?: Promise<string>;
+  lexical?: Promise<Stage>;
+  dense?: Promise<Stage>;
+};
+
 export async function retrieve(
   db: Db,
   query: string,
   method: Method,
   filters: Filters,
+  cache?: RetrievalCache,
 ): Promise<SearchResult> {
   const started = performance.now();
-  const snapshot = await resolveSnapshot(db, filters.snapshot);
+  const snapshot = await (cache
+    ? (cache.snapshot ??= resolveSnapshot(db, filters.snapshot))
+    : resolveSnapshot(db, filters.snapshot));
   logRag(
     "retrieval.start",
     { method, snapshot, api: filters.api, version: filters.version },
@@ -69,7 +86,7 @@ export async function retrieve(
   };
   const timings: Record<string, number> = {};
   const usage: Record<string, unknown> = {};
-  async function lexical() {
+  async function loadLexical() {
     const start = performance.now();
     const prepared = prepareBm25Query(query);
     usage.bm25_preprocessing = {
@@ -102,7 +119,7 @@ export async function retrieve(
     );
     return data as Source[];
   }
-  async function dense() {
+  async function loadDense() {
     const start = performance.now();
     const embedding = await embedQuery(query);
     timings.embedding_ms = performance.now() - start;
@@ -129,6 +146,29 @@ export async function retrieve(
     );
     return data as Source[];
   }
+  async function stage(
+    key: "lexical" | "dense",
+    load: () => Promise<Source[]>,
+  ) {
+    const collect = async (): Promise<Stage> => {
+      const sources = await load();
+      const timingKeys =
+        key === "lexical" ? ["bm25_ms"] : ["embedding_ms", "vector_ms"];
+      const usageKey = key === "lexical" ? "bm25_preprocessing" : "embeddings";
+      return {
+        sources,
+        timings: Object.fromEntries(timingKeys.map((k) => [k, timings[k]])),
+        usage: { [usageKey]: usage[usageKey] },
+      };
+    };
+    const pending = cache ? (cache[key] ??= collect()) : collect();
+    const result = await pending;
+    Object.assign(timings, result.timings);
+    Object.assign(usage, result.usage);
+    return result.sources;
+  }
+  const lexical = () => stage("lexical", loadLexical);
+  const dense = () => stage("dense", loadDense);
   let sources: Source[];
   if (method === "bm25") sources = await lexical();
   else if (method === "semantic") sources = await dense();
@@ -148,16 +188,28 @@ export async function retrieve(
   }
   let rerankApplied = false;
   let warning: string | undefined;
-  if (method === "rerank" && sources.length) {
+  if (isRerankingMethod(method) && sources.length) {
     const start = performance.now();
     try {
-      const result = await rerank(query, sources.slice(0, 30));
+      const result = await (
+        method === "cross_encoder" ? rerankCrossEncoder : rerank
+      )(query, sources.slice(0, 30));
       sources = result.sources;
       usage.rerank = result.usage;
       rerankApplied = true;
+      if (
+        method === "cross_encoder" &&
+        "truncated_pairs" in result.usage &&
+        Array.isArray(result.usage.truncated_pairs) &&
+        result.usage.truncated_pairs.length
+      ) {
+        warning = `Cross-Encoder: ${result.usage.truncated_pairs.length} pares truncados al límite de tokens del modelo.`;
+      }
     } catch (error) {
       warning =
-        "Reranking no disponible: se muestran los resultados de búsqueda híbrida.";
+        method === "cross_encoder"
+          ? "Cross-Encoder no disponible: se muestran los resultados de búsqueda híbrida."
+          : "Reranking no disponible: se muestran los resultados de búsqueda híbrida.";
       logRag("retrieval.rerank_fallback", { error, warning });
     }
     timings.rerank_ms = performance.now() - start;
@@ -170,8 +222,8 @@ export async function retrieve(
       snapshot,
       rerank_applied: rerankApplied,
       warning,
-      timings,
-      usage,
+      timings: { ...timings },
+      usage: { ...usage },
       count: Math.min(sources.length, 10),
       ranking: sources
         .slice(0, 10)
@@ -210,6 +262,27 @@ export async function retrieve(
     timings,
     usage,
   };
+}
+
+export async function compareRetrieval(
+  db: Db,
+  query: string,
+  filters: Filters,
+): Promise<ComparisonResult> {
+  const cache: RetrievalCache = {};
+  const results: ComparisonResult["results"] = {};
+  const errors: ComparisonResult["errors"] = {};
+  await Promise.all(
+    methods.map(async (method) => {
+      try {
+        results[method] = await retrieve(db, query, method, filters, cache);
+      } catch (error) {
+        logRag("comparison.method_error", { method, error });
+        errors[method] = "No se pudo completar la recuperación de este método.";
+      }
+    }),
+  );
+  return { results, errors };
 }
 
 export function conversationQuery(

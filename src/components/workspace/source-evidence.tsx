@@ -85,7 +85,10 @@ export function Sources({
             )}
             {source.rerank_score !== undefined && (
               <span>
-                Reranking <strong>{source.rerank_score.toFixed(4)}</strong>
+                {source.rerank_score_type === "logit"
+                  ? "Cross-Encoder (logit)"
+                  : "Reranking"}{" "}
+                <strong>{source.rerank_score.toFixed(4)}</strong>
               </span>
             )}
           </div>

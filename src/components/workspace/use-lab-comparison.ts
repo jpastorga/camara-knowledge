@@ -1,5 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { methods, type Method, type SearchResult } from "@/lib/types";
+import {
+  type ComparisonResult,
+  type Method,
+  type SearchResult,
+} from "@/lib/types";
 import type { LabComparison } from "../lab-evaluation";
 import type { QueryContext } from "./types";
 import { api } from "./api";
@@ -31,7 +35,7 @@ export function useLabComparison({
     setLabResults({});
     setLabErrors({});
     setAnnouncement("");
-    // The four strategies share one English query, as the chat does.
+    // All strategies share one prepared query and one candidate collection.
     let prepared: { query: string; warning?: string };
     try {
       prepared = await api("/api/prepare", {
@@ -57,32 +61,24 @@ export function useLabComparison({
       api: apiFilter || undefined,
       version: version || undefined,
     });
-    await Promise.all(
-      methods.map(async (current) => {
-        try {
-          const result = await api<SearchResult>("/api/search", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              query: prepared.query,
-              method: current,
-              snapshot: selectedSnapshot,
-              api: apiFilter || undefined,
-              version: version || undefined,
-            }),
-          });
-          setLabResults((previous) => ({ ...previous, [current]: result }));
-        } catch (failure) {
-          setLabErrors((previous) => ({
-            ...previous,
-            [current]:
-              failure instanceof Error
-                ? failure.message
-                : "No se pudo recuperar.",
-          }));
-        }
-      }),
-    );
+    try {
+      const result = await api<ComparisonResult>("/api/compare", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query: prepared.query,
+          snapshot: selectedSnapshot,
+          api: apiFilter || undefined,
+          version: version || undefined,
+        }),
+      });
+      setLabResults(result.results);
+      setLabErrors(result.errors);
+    } catch (failure) {
+      setError(
+        failure instanceof Error ? failure.message : "No se pudo comparar.",
+      );
+    }
     setBusy(false);
     setAnnouncement(
       "Comparación completada. Revisá los resultados de cada método.",

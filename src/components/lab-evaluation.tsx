@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { methods, type Method, type SearchResult } from "@/lib/types";
+import {
+  isRerankingMethod,
+  methods,
+  type Method,
+  type SearchResult,
+} from "@/lib/types";
 import { retrievalMetrics } from "@/lib/evaluation-metrics";
 import { metricReferences } from "@/lib/evaluation-references";
 import RagasEvaluationPanel, { type RagasReports } from "./ragas-evaluation";
@@ -20,7 +25,8 @@ const labels: Record<Method, string> = {
   bm25: "BM25",
   semantic: "Embeddings",
   hybrid: "Híbrido",
-  rerank: "Híbrido + reranking",
+  rerank: "Híbrida + LLM",
+  cross_encoder: "Híbrida + Cross-Encoder",
 };
 
 export default function LabEvaluation({
@@ -57,9 +63,10 @@ export default function LabEvaluation({
   const evaluated = reviewed && relevantCount > 0;
   const rows = methods.map((method) => {
     const result = results[method];
-    const excluded = method === "rerank" && result && !result.rerank_applied;
+    const excluded =
+      isRerankingMethod(method) && result && !result.rerank_applied;
     const metrics =
-      evaluated && result && !excluded
+      evaluated && result
         ? retrievalMetrics(
             result.sources.map((source) => source.id),
             judgments,
@@ -73,7 +80,7 @@ export default function LabEvaluation({
           ? "Sin resultado"
           : "Sin consulta";
     } else if (excluded) {
-      status = "Excluido: reranking no aplicado";
+      status = "Fallback híbrido (reranking no aplicado)";
     } else if (!sameSnapshot) {
       status = "Snapshot diferente";
     } else if (busy || remaining > 0) {
@@ -81,7 +88,13 @@ export default function LabEvaluation({
     } else if (!relevantCount) {
       status = "Sin relevantes identificados";
     }
-    return { method, status, metrics };
+    return {
+      method,
+      status,
+      metrics,
+      rerank_applied: result?.rerank_applied ?? false,
+      fallback: Boolean(excluded),
+    };
   });
 
   function download() {
@@ -100,6 +113,7 @@ export default function LabEvaluation({
       relevance: { 0: "irrelevant", 1: "partial", 2: "direct" },
       metric_policy: {
         positive_grade: ">0",
+        failed_reranker: "hybrid_fallback_included",
         precision_at_5_denominator: 5,
         hit_rate_at_5:
           "1 if at least one relevant chunk occurs in top 5; 0 otherwise",
@@ -120,6 +134,9 @@ export default function LabEvaluation({
       sources,
       results,
       metrics: rows,
+      conditional_reranker_metrics: rows
+        .filter((row) => isRerankingMethod(row.method))
+        .map((row) => ({ ...row, metrics: row.fallback ? null : row.metrics })),
       ragas,
       metric_references: metricReferences,
       evaluation_note:
@@ -153,9 +170,11 @@ export default function LabEvaluation({
           las seis, un valor mayor es mejor.
         </p>
         <p className="evaluation-note">
-          Evaluación exploratoria de una consulta. MRR@10 equivale aquí al rango
-          recíproco de esta pregunta y MAP@10 muestra su AP@10. MRR y MAP son
-          los promedios del conjunto de prueba.
+          Las métricas del sistema incluyen el fallback híbrido cuando falla un
+          reranker. La exportación separa además el análisis condicionado al
+          reranking aplicado. Evaluación exploratoria de una consulta. MRR@10
+          equivale aquí al rango recíproco de esta pregunta y MAP@10 muestra su
+          AP@10. MRR y MAP son los promedios del conjunto de prueba.
         </p>
         {comparison && (
           <p className="evaluation-query">
@@ -172,7 +191,7 @@ export default function LabEvaluation({
         >
           <table className="evaluation-table">
             <caption>
-              Los mismos juicios humanos se aplican a los cuatro métodos.
+              Los mismos juicios humanos se aplican a los cinco métodos.
             </caption>
             <thead>
               <tr>

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
 const snapshot = "11111111-1111-4111-8111-111111111111";
-test("shared human judgments produce per-query metrics, exclude fallback and reset for a new search", async ({
+test("shared human judgments produce per-query metrics, include explicit fallback and reset for a new search", async ({
   page,
 }) => {
   await page.route("**/api/catalog*", (route) =>
@@ -29,29 +29,40 @@ test("shared human judgments produce per-query metrics, exclude fallback and res
       json: { query: route.request().postDataJSON().query, usage: {} },
     }),
   );
-  await page.route("**/api/search", (route) => {
-    const { method } = route.request().postDataJSON();
-    const ids = method === "bm25" ? ["c", "a", "b"] : ["b", "a", "c"];
-    return route.fulfill({
+  await page.route("**/api/compare", (route) =>
+    route.fulfill({
       json: {
-        method,
-        snapshot,
-        rerank_applied: false,
-        timings: { total_ms: 10 },
-        usage: {},
-        sources: ids.map((id) => ({
-          id,
-          api: "sim-swap",
-          version: "2.2.0",
-          title: `Pasaje ${id}`,
-          content: `Evidencia ${id}`,
-          score: 0.5,
-          source_url:
-            "https://github.com/camaraproject/SimSwap/blob/abc/README.md",
-        })),
+        results: Object.fromEntries(
+          ["bm25", "semantic", "hybrid", "rerank", "cross_encoder"].map(
+            (method) => [
+              method,
+              {
+                method,
+                snapshot,
+                rerank_applied: false,
+                timings: { total_ms: 10 },
+                usage: {},
+                sources: (method === "bm25"
+                  ? ["c", "a", "b"]
+                  : ["b", "a", "c"]
+                ).map((id) => ({
+                  id,
+                  api: "sim-swap",
+                  version: "2.2.0",
+                  title: `Pasaje ${id}`,
+                  content: `Evidencia ${id}`,
+                  score: 0.5,
+                  source_url:
+                    "https://github.com/camaraproject/SimSwap/blob/abc/README.md",
+                })),
+              },
+            ],
+          ),
+        ),
+        errors: {},
       },
-    });
-  });
+    }),
+  );
   await page.goto("/tests/browser/index.html");
   await expect(page.getByLabel("Corpus", { exact: true })).toHaveValue(
     snapshot,
@@ -64,7 +75,7 @@ test("shared human judgments produce per-query metrics, exclude fallback and res
   await expect(
     panel.getByRole("columnheader", { name: "MRR@10", exact: true }),
   ).toBeVisible();
-  await expect(panel.getByText("Sin consulta", { exact: true })).toHaveCount(4);
+  await expect(panel.getByText("Sin consulta", { exact: true })).toHaveCount(5);
   await page.getByLabel("Pregunta de comparación").fill("¿Cambió la SIM?");
   await page
     .getByRole("button", { name: "Comparar métodos", exact: true })
@@ -95,8 +106,10 @@ test("shared human judgments produce per-query metrics, exclude fallback and res
   await expect(bm25.getByRole("cell").nth(3)).toHaveText("0.500");
   await expect(bm25.getByRole("cell").nth(4)).toHaveText("0.583");
   await expect(
-    panel.getByText("Excluido: reranking no aplicado", { exact: true }),
-  ).toBeVisible();
+    panel.getByText("Fallback híbrido (reranking no aplicado)", {
+      exact: true,
+    }),
+  ).toHaveCount(2);
   await expect(
     panel.getByRole("button", { name: "Exportar evaluación JSON" }),
   ).toBeEnabled();
@@ -129,8 +142,9 @@ test("shared human judgments produce per-query metrics, exclude fallback and res
   ]);
   expect(report.judgments[0].annotator).toBe("reviewer@example.test");
   expect(
-    report.metrics.find((item: { method: string }) => item.method === "rerank")
-      .metrics,
+    report.conditional_reranker_metrics.find(
+      (item: { method: string }) => item.method === "rerank",
+    ).metrics,
   ).toBeNull();
   await page
     .getByRole("button", { name: "Comparar métodos", exact: true })

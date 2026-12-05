@@ -7,7 +7,9 @@ obtuvo nDCG@10 de **0,9117**, frente a **0,6104** de la búsqueda híbrida. El t
 
 El proyecto incluye un asistente sobre especificaciones oficiales de
 [CAMARA](https://github.com/camaraproject), con citas a commits inmutables,
-acceso por invitación y un laboratorio de recuperación.
+acceso por invitación y un laboratorio de recuperación. La aplicación también
+permite [reranking Cross-Encoder](docs/guias/laboratorio.md#cross-encoder-en-chat-y-laboratorio);
+las cifras de este informe corresponden a los cuatro métodos ya evaluados.
 
 ## Resultado principal
 
