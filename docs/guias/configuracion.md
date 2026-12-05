@@ -17,8 +17,8 @@ El contrato compartido todavía no configura k1 ni b.
 
 El reranker devuelve índices de documentos y su score es `1 / posición`.
 Si falla, la aplicación muestra la lista híbrida y una advertencia. Las métricas
-de reranking aplicado excluyen esos fallos y las comparaciones pareadas usan
-consultas comunes. BM25, coseno, RRF y reranking tienen escalas diferentes.
+del sistema incluyen ese fallback; los análisis condicionados a reranking exitoso
+se identifican por separado. BM25, coseno, RRF y reranking tienen escalas diferentes.
 
 El chunking `structural-openai-v4-semantic-sections` separa `overview`, `request`
 y `response` por código HTTP. Cada chunk conserva API, versión, método, path y
@@ -83,8 +83,9 @@ uso y latencia incluyen `query_preparation`. Si falla, usa la pregunta original
 con advertencia. Añade una llamada al modelo por consulta del chat.
 
 El laboratorio llama una vez a `/api/prepare` y usa esa misma preparación para
-los cuatro métodos de `/api/search`. La preparación consume una consulta de
-cuota. `/api/search` no traduce por sí solo; el laboratorio no usa historial.
+los cinco métodos de `/api/compare`, con recuperación léxica y densa compartidas.
+Preparación y comparación consumen dos consultas de cuota en total.
+`/api/search` no traduce por sí solo; el laboratorio no usa historial.
 
 El tokenizador de producción usa `[a-z0-9_]+`, sin normalizar acentos, expandir
 identificadores ni aplicar stemming: `versión` se divide en `versi` y `n`.

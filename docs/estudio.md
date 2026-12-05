@@ -7,6 +7,41 @@ de la búsqueda híbrida y **0,8304** del Cross-Encoder, con el pool de juicios 
 
 [Inicio](../README.md) · [Evidencia y antecedentes](../evaluation/README.md) · [Verificación offline](../REVIEWING.md)
 
+## Problema y arquitectura
+
+Las APIs CAMARA comparten vocabulario y estructuras, pero cambian entre versiones.
+Una coincidencia temática puede recuperar un contrato incorrecto o dejar fuera una
+restricción necesaria. El proyecto busca reunir evidencia de la API, versión y
+operación pedidas y responder con citas verificables.
+
+La ingesta Python descarga especificaciones desde commits fijados, expande
+referencias OpenAPI y construye chunks con sus restricciones y metadatos.
+PostgreSQL conserva documentos, texto, postings BM25 y vectores pgvector.
+Next.js gestiona el chat y el laboratorio; Supabase aporta autenticación,
+membresía y persistencia. RAGAS/DeepEval y Cross-Encoder son servicios Python
+separados del proceso web.
+
+```mermaid
+flowchart LR
+    A[OpenAPI en commits fijados] --> B[Ingesta y chunking Python]
+    B --> C[PostgreSQL y pgvector]
+    Q[Pregunta e historial] --> P[Preparación de consulta]
+    P --> R[BM25, coseno o híbrida RRF]
+    C --> R
+    R --> K[Reranking opcional: LLM o Cross-Encoder]
+    K --> G[Generación con fuentes y citas]
+    G --> U[Respuesta en el chat]
+```
+
+El chat prepara una consulta inglesa preservando identificadores y versiones,
+recupera evidencia y genera la respuesta en el idioma original. Los índices de
+cita se validan antes de mostrar y guardar el texto. Ante un fallo de preparación
+se usa la pregunta original; ante un fallo de reranking se conserva la lista
+híbrida y se muestra una advertencia. Los juicios de relevancia no entran en este
+flujo: se usan únicamente para la evaluación. La
+[configuración](guias/configuracion.md) detalla variables, permisos y prompts;
+la reproducción offline reutiliza rankings congelados en lugar de repetir llamadas.
+
 ## Objetivo y método
 
 Comparé cinco métodos de recuperación para localizar evidencia en especificaciones
@@ -236,6 +271,84 @@ rankings y tiempos sin ejecutar de nuevo el modelo.
 El [paquete original en blanco](../evaluation/cross-encoder-dev/annotation-packet/README.md)
 y los juicios completados se conservan por separado. El pool ampliado completa
 los top10 de los cinco métodos; otros documentos del corpus siguen sin juzgar.
+
+## Cinco errores y casos límite
+
+Estos cinco casos proceden del diagnóstico histórico de 20 necesidades —16
+respondibles y cuatro negativas— y sus variantes. Sus métricas no se mezclan
+con el resultado vigente de 32 consultas. El
+[registro de 12 casos](../evaluation/research-delivery-2026-12-03/error-cases.json)
+conserva preguntas, diagnósticos y rutas de evidencia; los IDs permiten localizar
+cada caso. Las decisiones siguientes son criterios de evaluación y operación,
+no mejoras de calidad atribuidas a cambios que no se midieron.
+
+| Caso y necesidad                                                                         | Qué ocurrió                                                                                                         | Interpretación y decisión                                                                                                                             |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **E01 · Number Verification 2.1.1, s06:** contrastar verificación y obtención del número | El reranker omitió positivos presentes en sus 30 candidatos. Recall@5 fue 0,20.                                     | Una primera fuente correcta no cubre todos los componentes. Reviso el contenido que falta y Recall/MAP, además de MRR.                                |
+| **E03 · Device Swap, s03:** comparar `monitoredPeriod` entre 1.0.0 y 1.1.0               | Ambos positivos aparecieron en top5, pero otras versiones quedaron antes: Recall@5=1 y nDCG@10=0,5013.              | Recuperar los relevantes no garantiza ordenarlos bien. Conservo API/versión en fuentes y juicios y evalúo su posición con nDCG.                       |
+| **E07 · Location Retrieval 1.0.0, s14:** reformulación de s13                            | La paráfrasis desplazó el mismo positivo conocido, también con embeddings.                                          | No supongo invariancia ante reformulaciones. Mantengo ambas necesidades en su familia para el remuestreo estadístico.                                 |
+| **E10 · Eventos reales de un abonado, s18:** límite de lo documentable                   | El gate aceptó evidencia parcial de un contrato aunque su propia razón reconocía no disponer de los eventos reales. | Una especificación de API no prueba una transacción de un abonado. Distingo capacidad documentada de datos operativos y explico la evidencia ausente. |
+| **E11 · Candidatos invertidos, s07:** fallo de componente                                | El proveedor agotó 1500 tokens de salida y no completó el ranking.                                                  | Registro el fallo; el sistema usa fallback híbrido. La comparación operativa incluye ese resultado y separa el análisis condicionado al éxito.        |
+
+El [diagnóstico de candidatos](../evaluation/selected-2026-11-29/candidate-diagnostic.json)
+respalda E01; los [rankings históricos](../evaluation/selected-2026-11-29/rankings.json)
+y la [variante inglesa](../evaluation/selected-2026-11-29-en/rankings.json)
+permiten revisar E03/E07. E10 y E11 se conservan en
+[evidence-gate.json](../evaluation/rag-pipeline-2026-12-03/evidence-gate.json)
+y [position-sensitivity.json](../evaluation/rag-pipeline-2026-12-03/position-sensitivity.json).
+
+## Consumo y costos registrados
+
+La tabla reúne el estudio prospectivo, el seguimiento y Cross-Encoder. Uso los
+costos devueltos por el proveedor en esas corridas, sin aplicar precios actuales
+ni extrapolar costos ausentes. Los tokens totales son entrada más salida;
+razonamiento y caché son desgloses y no se suman de nuevo.
+
+| Corrida y fecha                               | Modelo y configuración                                                     | Consumo registrado                                                                         | Costo conocido (USD) y cobertura                                                        |
+| --------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Desarrollo inicial · 04/12/2026               | OpenCode, `gpt-6-luna`; candidatos baseline; hasta 1500 tokens de salida   | 40 necesidades; 39 rerankings exitosos; 709.060 tokens en esas 39 respuestas               | **0,09880308**, suma de 39 registros. El fallo no conserva uso ni costo completos.      |
+| Rankings de test · 04/12/2026                 | OpenCode, `gpt-6-luna`; configuración seleccionada en dev y congelada      | 72 rerankings; 1.483.932 tokens                                                            | **0,20453177**, 72/72 registros. No implica que el test tenga juicios de relevancia.    |
+| Seguimiento A–H · 04/12/2026                  | OpenCode, `gpt-6-luna`; tres repeticiones y generación en tres condiciones | 24 rerankings repetidos + 10 previos a generación + 30 generaciones; 1.131.945 tokens      | **0,11610035**, 64/64 registros de estos componentes. Excluye jueces y otros pasos.     |
+| Embeddings de consultas dev/test · 04/12/2026 | OpenAI, `text-embedding-3-small`, 768 dimensiones                          | Dev: 952 tokens; test: 1614 tokens                                                         | **No disponible** en los registros. No incluye el costo de indexar el corpus.           |
+| Jueces del seguimiento · 04/12/2026           | RAGAS y juez de citas; `gpt-4o-mini` por configuración                     | 30 respuestas con evaluación automática; no se conservó el uso completo de todos los pasos | **No disponible** como costo completo de evaluación.                                    |
+| Cross-Encoder · 05/12/2026                    | BGE fijado a revisión, RTX 5080, CUDA, float32, 8192 tokens, batch 2       | 40 inferencias sobre 1200 parejas; 42,66 s de inferencia y 4,20 s de carga                 | **No medido**: cómputo, energía y almacenamiento del servidor. No se imputa costo cero. |
+
+El subtotal reportado de las tres filas OpenCode es **0,41943520 USD**. Es un
+subtotal de componentes de estas corridas, no el costo total del proyecto.
+Faltan, entre otros, el fallo de dev, embeddings del corpus, preparación dinámica,
+evaluadores e infraestructura; los experimentos históricos tienen su propio
+alcance. La caché de prompts afecta los importes reportados.
+
+Las fuentes son los [registros dev](../evaluation/prospective-study-2026-12-04/dev/runs.json.gz),
+[registros de test](../evaluation/prospective-study-2026-12-04/test/runs.json.gz),
+[resumen de consumo dev](../evaluation/prospective-study-2026-12-04/dev/collection-summary.json),
+[resumen de consumo test](../evaluation/prospective-study-2026-12-04/test/collection-summary.json),
+[registros A–H](../evaluation/followup-2026-12-04/records.json) y
+[registros GPU](../evaluation/cross-encoder-dev/records.json).
+Los prompts de reranking están en el [contrato](../config/retrieval-contract.json);
+preparación y generación, en [providers.ts](../src/lib/providers.ts). El
+[protocolo A–H](../evaluation/followup-2026-12-04/protocol.json) registra defaults
+del proveedor y ausencia de semilla; el [protocolo GPU](../evaluation/cross-encoder-dev/protocol.json)
+fija revisión, librerías y hardware. Estas mediciones de componentes no son
+latencias ni costos desplegados de Supabase/Vercel.
+
+## Uso de IA y revisión de sus salidas
+
+Utilicé Codex como apoyo para programación, pruebas, análisis y redacción,
+incluida la generación y revisión de fragmentos de código y documentación.
+También utilicé Scientific Agent Skills para orientar la revisión metodológica
+y editorial; la referencia está en la [guía de revisión](../REVIEWING.md#herramientas-de-revisión).
+La revisión incluyó contrastar ejemplos con especificaciones fijadas, ejecutar
+pruebas automatizadas, reconstruir métricas desde rankings y juicios y comprobar
+hashes, enlaces y coherencia entre informe, presentación y PDF.
+
+El banco de 120 necesidades y sus referencias iniciales se propuso con asistencia
+de IA. Sus revisiones y la procedencia de las etiquetas se describen en
+[Anotación](#anotación). Los siete juicios suplementarios son las respuestas
+registradas durante la revisión paso a paso, con comentarios y consultas a GitHub
+declaradas. Los modelos usados dentro del sistema —embeddings, reranking,
+generación y jueces— se identifican por separado en métodos y protocolos.
+Las evaluaciones de un modelo no se presentan como juicios humanos independientes.
 
 ## Estado de la evaluación
 

@@ -58,14 +58,48 @@ el acceso y la preparación de consultas. El
 [laboratorio local](docs/guias/laboratorio.md) añade Python 3.12 y RAGAS/DeepEval.
 Las búsquedas reales utilizan servicios externos.
 
-Para verificar la evidencia sin credenciales ni llamadas a modelos:
+## Datos y reproducción de métricas
+
+El [corpus público de 589 chunks](artifacts/evaluation/selected-2026-11-29/corpus.json)
+ya está incluido; procede de especificaciones CAMARA, no de registros de abonados.
+Para obtener las especificaciones desde los commits fijados, con Python 3.12:
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install --require-hashes -r requirements-lock.txt
-.venv/bin/python -m scripts.verify_research
-.venv/bin/python evaluation/prospective-study-2026-12-04/review.py verify
+.venv/bin/python -m scripts.scope_corpus prepare --manifest artifacts/camara-data/selected-manifest.json
 ```
+
+Para reproducir las seis métricas vigentes desde rankings y juicios guardados,
+sin claves ni llamadas a modelos:
+
+```sh
+.venv/bin/python -m scripts.analyze_cross_encoder_judgments --verify --output evaluation/cross-encoder-judged
+```
+
+El último bloque debe indicar `status: passed`, `answerable_queries: 32`,
+`methods: 5` y `judged_pairs: 1740`. Los resultados están en
+[JSON](evaluation/cross-encoder-judged/summary.json) y
+[CSV por consulta](evaluation/cross-encoder-judged/per-query.csv).
+La [guía de revisión](REVIEWING.md) añade las verificaciones históricas.
+
+## Ejemplo de extremo a extremo
+
+Para ejecutar el chat con servicios reales, primero
+[preparar un proyecto Supabase propio, publicar el corpus y crear una cuenta](docs/guias/operacion.md#preparar-un-proyecto-propio).
+Estas operaciones y el chat usan credenciales propias y pueden generar cargos.
+
+1. Ejecutar `npm run dev`, abrir `http://localhost:3000` e iniciar sesión.
+2. Seleccionar el corpus CAMARA y el método **Híbrida + LLM**.
+3. Preguntar: «En Device Swap 1.1.0, ¿qué propiedad devuelve el instante del último cambio de dispositivo y qué formato utiliza?».
+4. Comprobar que la respuesta identifica `latestDeviceChange`, tipo `string`, formato `date-time`, RFC 3339 y zona horaria; abrir su cita y verificar API y versión.
+5. En el laboratorio, comparar métodos y exportar el JSON con fuentes y resultados.
+
+Una [salida archivada](evaluation/followup-2026-12-04/records.json) contiene esta
+pregunta (`aligned-v2-device-swap-point_fact-01`), sus fuentes y la respuesta:
+«la propiedad es `latestDeviceChange`», con formato `date-time` y cita `[4]` en
+la condición `api_hybrid`. Ese ejemplo usó un filtro de API del banco; el texto
+y la numeración de citas de una ejecución nueva pueden variar.
 
 ## Documentación
 
