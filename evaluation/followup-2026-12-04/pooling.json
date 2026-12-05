@@ -1,0 +1,57 @@
+{
+  "queries": 40,
+  "judged_pairs": 1733,
+  "known_relevant_pairs": 69,
+  "successful_rerank_queries": 39,
+  "pool_reconstructed_exactly": true,
+  "methods": [
+    {
+      "method": "bm25",
+      "retrieved_pairs": 400,
+      "unjudged_top10_pairs": 0,
+      "known_relevant_in_top10": 43,
+      "relevant_exclusive_among_four_top10": 0,
+      "full_pool_exclusive_pairs": 100,
+      "full_pool_exclusive_relevant_pairs": 0
+    },
+    {
+      "method": "semantic",
+      "retrieved_pairs": 400,
+      "unjudged_top10_pairs": 0,
+      "known_relevant_in_top10": 44,
+      "relevant_exclusive_among_four_top10": 2,
+      "full_pool_exclusive_pairs": 213,
+      "full_pool_exclusive_relevant_pairs": 1
+    },
+    {
+      "method": "hybrid",
+      "retrieved_pairs": 400,
+      "unjudged_top10_pairs": 0,
+      "known_relevant_in_top10": 48,
+      "relevant_exclusive_among_four_top10": 0,
+      "full_pool_exclusive_pairs": 45,
+      "full_pool_exclusive_relevant_pairs": 0
+    },
+    {
+      "method": "rerank",
+      "retrieved_pairs": 390,
+      "unjudged_top10_pairs": 0,
+      "known_relevant_in_top10": 60,
+      "relevant_exclusive_among_four_top10": 9,
+      "full_pool_exclusive_pairs": 5,
+      "full_pool_exclusive_relevant_pairs": 0
+    }
+  ],
+  "limitations": [
+    "Counts describe known relevance; documents outside the pool remain unjudged.",
+    "Top-10 exclusivity differs from exclusive contribution to the expanded annotation pool.",
+    "No independent verification of annotator identities or label correctness.",
+    "No test metrics or proof of absence of pooling bias."
+  ],
+  "input_sha256": {
+    "evaluation/prospective-study-2026-12-04/dev/runs.json.gz": "984239edbee02e1b8aec9815947d7d9b35ffa293fe62a6a8ee1b2d91cd34aa84",
+    "evaluation/prospective-study-2026-12-04/dev/labels-A.csv.gz": "389465ad02ca79ac90d08429d320ff4203039139a992b97a3a3b44bd2f92a92a",
+    "evaluation/prospective-study-2026-12-04/source-candidates.json": "6a28528f01c9e1f5052fc17e792c47fc126fdca7eed6b776bbed025109c7c98a"
+  },
+  "scope": "Development only; includes negative needs; successful rerank outputs only"
+}

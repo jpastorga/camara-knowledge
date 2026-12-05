@@ -1,0 +1,9 @@
+{
+  "model": "text-embedding-3-small",
+  "fresh_embedding_dimensions": 1536,
+  "comparison": "Same fresh document and query embeddings, first 768 coordinates versus full 1536, each L2-normalized.",
+  "retrieval": "Exact cosine; no database schema/index mutation, no ANN confound.",
+  "qrels": "Frozen original 6000-character corpus judgments, identical across dimensions.",
+  "limitation": "Exploratory on the development-used query set. Historical 768 embeddings were collected earlier; this is a separate matched-input study.",
+  "source_sha256": "12cde1a665dd39c352722d39e3085b51b1e91c09954d7d0489173f8d39e340f1"
+}

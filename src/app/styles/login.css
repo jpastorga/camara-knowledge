@@ -1,0 +1,231 @@
+.login-page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.03fr 1fr;
+}
+.login-story {
+  padding: 45px 60px 30px;
+  background: var(--sidebar);
+  color: #f8faef;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.login-brand {
+  align-self: flex-start;
+}
+.login-story-copy {
+  margin-block: 85px 0;
+  position: relative;
+}
+.light-eyebrow {
+  color: var(--lime);
+  font-size: 0.59rem;
+  letter-spacing: 2px;
+}
+.login-story h1 {
+  font-size: clamp(2.8rem, 4.2vw, 4.2rem);
+  letter-spacing: -2.5px;
+  line-height: 1.06;
+  margin: 24px 0;
+}
+.login-story-copy > p {
+  color: #b2c0b3;
+  font-size: 0.9rem;
+  max-width: 390px;
+  line-height: 1.8;
+}
+.orbit-art {
+  position: relative;
+  height: 270px;
+  max-width: 400px;
+  margin: 20px auto 0;
+  display: grid;
+  place-items: center;
+}
+.orbit {
+  position: absolute;
+  border: 1px solid #58754b66;
+  left: 50%;
+  top: 48%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.orbit-one {
+  width: 180px;
+  height: 180px;
+}
+.orbit-two {
+  width: 275px;
+  height: 275px;
+}
+.orbit-three {
+  width: 370px;
+  height: 370px;
+  border-style: dashed;
+  border-color: #58754b40;
+}
+.orbit-core {
+  width: 80px;
+  height: 80px;
+  border: 1px solid #8eaa6f;
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+  border-radius: 23px;
+  background: #294234;
+  z-index: 1;
+  transform: rotate(-9deg);
+}
+.orbit-core svg {
+  transform: rotate(9deg);
+}
+.orbit-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #c6df93;
+  border: 4px solid #294234;
+  box-sizing: content-box;
+  border-radius: 50%;
+  z-index: 1;
+}
+.dot-one {
+  left: 12%;
+  top: 32%;
+}
+.dot-two {
+  left: 70%;
+  top: 22%;
+  width: 5px;
+  height: 5px;
+}
+.dot-three {
+  right: 18%;
+  bottom: 8%;
+  background: #688c56;
+}
+.orbit-caption {
+  position: absolute;
+  bottom: 1px;
+  z-index: 2;
+  font-size: 0.48rem;
+  letter-spacing: 2px;
+  color: #b3c997;
+  background: var(--sidebar);
+  padding: 8px 16px;
+}
+.login-story-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid #3a5040;
+  margin-top: 40px;
+  padding-top: 23px;
+  color: #a9baa7;
+  font-size: 0.56rem;
+  z-index: 2;
+}
+.login-story-footer a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 32px;
+}
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 45px;
+  background: var(--paper);
+}
+.login-form-wrap {
+  width: 100%;
+  max-width: 360px;
+}
+.login-form-wrap > .small-icon {
+  margin-bottom: 27px;
+}
+.login-form-wrap > .eyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 1.3px;
+  margin-bottom: 13px;
+}
+.login-form-wrap h2 {
+  font-size: 2rem;
+  letter-spacing: -1.2px;
+  margin-bottom: 12px;
+}
+.login-form-wrap > .muted {
+  font-size: 0.82rem;
+  max-width: 310px;
+  margin-bottom: 30px;
+}
+.login-form-wrap form {
+  display: grid;
+  gap: 20px;
+}
+.login-form-wrap .field {
+  gap: 9px;
+}
+.login-form-wrap label {
+  font-size: 0.73rem;
+}
+.login-form-wrap input {
+  min-height: 50px;
+  padding-inline: 13px;
+  font-size: 0.9rem;
+}
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 50px;
+}
+.password-toggle {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 45px;
+  height: 46px;
+  min-height: 46px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: #73816b;
+}
+.login-submit {
+  width: 100%;
+  margin-top: 5px;
+  min-height: 49px;
+  justify-content: space-between;
+}
+.help-button {
+  margin-top: 14px;
+  font-size: 0.67rem;
+  color: #62765a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.login-footnote {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 27px;
+  padding-top: 25px;
+  font-size: 0.63rem;
+  line-height: 1.6;
+  color: #73816a;
+}
+.login-form-wrap .notice {
+  font-size: 0.75rem;
+  margin: 0;
+}
+.login-form-wrap > .notice {
+  margin-bottom: 20px;
+}

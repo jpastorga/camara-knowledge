@@ -1,0 +1,17 @@
+query_id,method,retrieved_count,relevant_passages,recall_at_5,mrr_at_10,ndcg_at_10,abstention_evaluated
+s17,bm25,10,0,,,,False
+s17,semantic,10,0,,,,False
+s17,hybrid,10,0,,,,False
+s17,rerank,10,0,,,,False
+s18,bm25,10,0,,,,False
+s18,semantic,10,0,,,,False
+s18,hybrid,10,0,,,,False
+s18,rerank,10,0,,,,False
+s19,bm25,0,0,,,,False
+s19,semantic,10,0,,,,False
+s19,hybrid,10,0,,,,False
+s19,rerank,10,0,,,,False
+s20,bm25,10,0,,,,False
+s20,semantic,10,0,,,,False
+s20,hybrid,10,0,,,,False
+s20,rerank,10,0,,,,False

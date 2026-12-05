@@ -1,0 +1,567 @@
+{
+  "origin": "gpt-4o-mini assisted judgments, not human-reviewed",
+  "policy": "Unchanged chunks retain frozen grades. Children of grade-0 parents remain zero; children of positive parents are assessed separately. Effective child grade is capped at the frozen parent grade; raw_grade retains the unmodified judge output. Omitted ids are assessed in an archived repair call.",
+  "judgments": {
+    "s01": {
+      "d12d1931-6c75-5057-8702-f880ec86808b": {
+        "id": "d12d1931-6c75-5057-8702-f880ec86808b",
+        "grade": 0,
+        "reason": "No evidence regarding maxAge is provided.",
+        "raw_grade": 0
+      },
+      "a26bcc0d-f1be-5ae5-bc8f-c119d0bfa180": {
+        "id": "a26bcc0d-f1be-5ae5-bc8f-c119d0bfa180",
+        "grade": 2,
+        "reason": "Explicitly provides the definition of maxAge, including its type, minimum, maximum, and default values.",
+        "raw_grade": 2
+      },
+      "c25235d2-76dc-514a-be2c-255f04c99925": {
+        "id": "c25235d2-76dc-514a-be2c-255f04c99925",
+        "grade": 0,
+        "reason": "No evidence regarding maxAge is provided.",
+        "raw_grade": 0
+      }
+    },
+    "s02": {
+      "d12d1931-6c75-5057-8702-f880ec86808b": {
+        "id": "d12d1931-6c75-5057-8702-f880ec86808b",
+        "grade": 1,
+        "reason": "Provides the endpoint and method but lacks details on the maxAge configuration and the response field.",
+        "raw_grade": 1
+      },
+      "a26bcc0d-f1be-5ae5-bc8f-c119d0bfa180": {
+        "id": "a26bcc0d-f1be-5ae5-bc8f-c119d0bfa180",
+        "grade": 2,
+        "reason": "Explicitly mentions the endpoint, maxAge configuration, and describes the response field (swapped boolean).",
+        "raw_grade": 2
+      },
+      "c25235d2-76dc-514a-be2c-255f04c99925": {
+        "id": "c25235d2-76dc-514a-be2c-255f04c99925",
+        "grade": 0,
+        "reason": "Does not provide any relevant evidence regarding the endpoint, maxAge configuration, or response field.",
+        "raw_grade": 0
+      }
+    },
+    "s03": {
+      "00881b2e-d6d7-5001-bb3b-7e93b8a9fa3b": {
+        "id": "00881b2e-d6d7-5001-bb3b-7e93b8a9fa3b",
+        "grade": 0,
+        "reason": "No evidence regarding monitoredPeriod definition or limits.",
+        "raw_grade": 0
+      },
+      "bfd1f32d-526b-5e0b-b1ac-84aee4058b75": {
+        "id": "bfd1f32d-526b-5e0b-b1ac-84aee4058b75",
+        "grade": 2,
+        "reason": "Explicitly describes monitoredPeriod as optional, indicates its presence means no changes detected, and specifies int32 with limits 1 to 999.",
+        "raw_grade": 2
+      },
+      "02a5bd5c-93b6-52f6-9874-f6189e969fea": {
+        "id": "02a5bd5c-93b6-52f6-9874-f6189e969fea",
+        "grade": 1,
+        "reason": "Provides examples including monitoredPeriod but lacks explicit definition or limits.",
+        "raw_grade": 1
+      },
+      "74515f06-43e4-5929-a91d-e07c4d2c2e9d": {
+        "id": "74515f06-43e4-5929-a91d-e07c4d2c2e9d",
+        "grade": 0,
+        "reason": "No evidence regarding monitoredPeriod definition or limits.",
+        "raw_grade": 0
+      },
+      "c8942912-53d8-5633-b44d-f30586112a05": {
+        "id": "c8942912-53d8-5633-b44d-f30586112a05",
+        "grade": 1,
+        "reason": "Mentions monitoredPeriod but does not clarify its optional status or limits.",
+        "raw_grade": 1
+      }
+    },
+    "s04": {
+      "00881b2e-d6d7-5001-bb3b-7e93b8a9fa3b": {
+        "id": "00881b2e-d6d7-5001-bb3b-7e93b8a9fa3b",
+        "grade": 0,
+        "reason": "The content does not provide any information about the fields related to the last device change date or what it returns if no date is available.",
+        "raw_grade": 0
+      },
+      "bfd1f32d-526b-5e0b-b1ac-84aee4058b75": {
+        "id": "bfd1f32d-526b-5e0b-b1ac-84aee4058b75",
+        "grade": 2,
+        "reason": "The content explicitly states that 'latestDeviceChange' is a timestamp that follows RFC 3339 and can be null, which directly answers the question. It also mentions 'monitoredPeriod' as an optional field indicating the timeframe without detected events.",
+        "raw_grade": 2
+      },
+      "02a5bd5c-93b6-52f6-9874-f6189e969fea": {
+        "id": "02a5bd5c-93b6-52f6-9874-f6189e969fea",
+        "grade": 2,
+        "reason": "The content provides explicit examples showing the values for 'latestDeviceChange' and 'monitoredPeriod', including cases where 'latestDeviceChange' is null, which directly addresses the question.",
+        "raw_grade": 2
+      }
+    },
+    "s05": {
+      "30a641c2-109a-5336-9b5d-9ba2f73297b1": {
+        "id": "30a641c2-109a-5336-9b5d-9ba2f73297b1",
+        "grade": 0,
+        "reason": "The content does not provide any information about the required algorithm or format for hashedPhoneNumber.",
+        "raw_grade": 0
+      },
+      "970f93b1-0b9b-5ec2-bf79-6eb89d354670": {
+        "id": "970f93b1-0b9b-5ec2-bf79-6eb89d354670",
+        "grade": 1,
+        "reason": "The content mentions that the phone number can be in plain text or hashed format, but does not specify the algorithm (SHA-256) or the format (hexadecimal of 64 characters) required for hashedPhoneNumber.",
+        "raw_grade": 1
+      }
+    },
+    "s06": {
+      "30a641c2-109a-5336-9b5d-9ba2f73297b1": {
+        "id": "30a641c2-109a-5336-9b5d-9ba2f73297b1",
+        "grade": 1,
+        "reason": "Provides information about the POST /verify endpoint but does not explicitly mention the boolean response field.",
+        "raw_grade": 1
+      },
+      "970f93b1-0b9b-5ec2-bf79-6eb89d354670": {
+        "id": "970f93b1-0b9b-5ec2-bf79-6eb89d354670",
+        "grade": 2,
+        "reason": "Explicitly describes the POST /verify endpoint and confirms it returns a boolean indicating if the phone number matches.",
+        "raw_grade": 2
+      },
+      "4f00eea6-b403-502a-b5ab-81dd30efa835": {
+        "id": "4f00eea6-b403-502a-b5ab-81dd30efa835",
+        "grade": 1,
+        "reason": "Describes the GET /device-phone-number endpoint but does not explicitly mention the field in the response.",
+        "raw_grade": 1
+      },
+      "82ad2f3f-890b-52e2-a34a-40b6653218d8": {
+        "id": "82ad2f3f-890b-52e2-a34a-40b6653218d8",
+        "grade": 2,
+        "reason": "Explicitly describes the GET /device-phone-number endpoint and confirms it returns the device phone number associated with the access token.",
+        "raw_grade": 2
+      }
+    },
+    "s07": {
+      "e551cf68-2c90-574a-9955-ae8636fa0a7b": {
+        "id": "e551cf68-2c90-574a-9955-ae8636fa0a7b",
+        "grade": 0,
+        "reason": "No evidence related to emailMatchScore or its conditions.",
+        "raw_grade": 0
+      },
+      "296272cd-1db7-563e-a988-e8925f58ceba": {
+        "id": "296272cd-1db7-563e-a988-e8925f58ceba",
+        "grade": 0,
+        "reason": "No evidence related to emailMatchScore or its conditions.",
+        "raw_grade": 0
+      },
+      "9bcf03db-39b1-5b3f-a30a-ccdad5551880": {
+        "id": "9bcf03db-39b1-5b3f-a30a-ccdad5551880",
+        "grade": 0,
+        "reason": "No evidence related to emailMatchScore or its conditions.",
+        "raw_grade": 0
+      },
+      "4aec9a07-cc23-5998-827b-0a8f53ec2a48": {
+        "id": "4aec9a07-cc23-5998-827b-0a8f53ec2a48",
+        "grade": 2,
+        "reason": "Explicitly states that emailMatchScore is returned only when emailMatch is false and provides the range of 0 to 99.",
+        "raw_grade": 2
+      },
+      "c5b838c0-935a-5bd7-8cd3-b2b7782f7fee": {
+        "id": "c5b838c0-935a-5bd7-8cd3-b2b7782f7fee",
+        "grade": 0,
+        "reason": "No evidence related to emailMatchScore or its conditions.",
+        "raw_grade": 0
+      },
+      "b4b25b89-3bb4-5b4c-8f34-36ab43a97509": {
+        "id": "b4b25b89-3bb4-5b4c-8f34-36ab43a97509",
+        "grade": 0,
+        "reason": "No evidence related to emailMatchScore or its conditions.",
+        "raw_grade": 0
+      },
+      "2400a742-ec1d-596d-8789-434e927c435c": {
+        "id": "2400a742-ec1d-596d-8789-434e927c435c",
+        "grade": 2,
+        "reason": "Explicitly states that emailMatchScore is returned only when emailMatch is false and provides the range of 0 to 99.",
+        "raw_grade": 2
+      },
+      "50ef3999-4fc1-54dd-b667-869b9fd89e61": {
+        "id": "50ef3999-4fc1-54dd-b667-869b9fd89e61",
+        "grade": 0,
+        "reason": "No evidence related to emailMatchScore or its conditions.",
+        "raw_grade": 0
+      },
+      "d1448d20-be48-558e-8155-3c57264f3ffe": {
+        "id": "d1448d20-be48-558e-8155-3c57264f3ffe",
+        "grade": 1,
+        "reason": "Provides partial evidence about the emailMatch attribute but does not mention when emailMatchScore is returned or its range.",
+        "raw_grade": 1
+      },
+      "ea3619fe-a73f-57a0-ac6c-7415429c711a": {
+        "id": "ea3619fe-a73f-57a0-ac6c-7415429c711a",
+        "grade": 0,
+        "reason": "Contains no relevant information regarding emailMatchScore or its conditions.",
+        "raw_grade": 0
+      }
+    },
+    "s08": {
+      "2b27bccb-1d11-5b3a-97d7-2f7f9b7c9eec": {
+        "id": "2b27bccb-1d11-5b3a-97d7-2f7f9b7c9eec",
+        "grade": 0,
+        "reason": "The content does not provide any evidence regarding the requirement of additional attributes for validating identity.",
+        "raw_grade": 0
+      },
+      "b52eef74-c252-5fd3-8c7d-7500546703e3": {
+        "id": "b52eef74-c252-5fd3-8c7d-7500546703e3",
+        "grade": 2,
+        "reason": "The content explicitly states that at least one additional field must be provided along with the phone number, otherwise a HTTP 400 error will be returned.",
+        "raw_grade": 2
+      },
+      "02478fcd-a081-54b5-a648-1725fe15b334": {
+        "id": "02478fcd-a081-54b5-a648-1725fe15b334",
+        "grade": 0,
+        "reason": "The content does not address the requirement for additional attributes or the corresponding error.",
+        "raw_grade": 0
+      },
+      "f587e484-9d77-54b8-b4f2-3c2bf330a678": {
+        "id": "f587e484-9d77-54b8-b4f2-3c2bf330a678",
+        "grade": 1,
+        "reason": "The content mentions a 400 error but does not explicitly connect it to the requirement for additional attributes.",
+        "raw_grade": 1
+      },
+      "d3053aea-0b67-5785-ab94-406500ee770d": {
+        "id": "d3053aea-0b67-5785-ab94-406500ee770d",
+        "grade": 1,
+        "reason": "The content describes the structure of a 400 error response but does not provide explicit evidence regarding the requirement for additional attributes.",
+        "raw_grade": 1
+      },
+      "06b08bba-f4eb-564f-a7ef-0bca78e66130": {
+        "id": "06b08bba-f4eb-564f-a7ef-0bca78e66130",
+        "grade": 1,
+        "reason": "The content explicitly mentions the error code 'KNOW_YOUR_CUSTOMER.INVALID_PARAM_COMBINATION' and describes the invalid parameter combination, which aligns with the requirement for additional attributes.",
+        "raw_grade": 2
+      }
+    },
+    "s09": {},
+    "s10": {},
+    "s11": {},
+    "s12": {
+      "43ec5fa7-732a-5867-b068-fe5fb4bcddfa": {
+        "id": "43ec5fa7-732a-5867-b068-fe5fb4bcddfa",
+        "grade": 0,
+        "reason": "The content does not provide any information about the operation to check if a subscription is maintained since a specific date or how to interpret the result.",
+        "raw_grade": 0
+      },
+      "485d3c3d-f037-5176-a701-8553195be214": {
+        "id": "485d3c3d-f037-5176-a701-8553195be214",
+        "grade": 2,
+        "reason": "The content explicitly describes the response structure of the operation, including the 'tenureDateCheck' field which confirms continuity since the specified date.",
+        "raw_grade": 2
+      },
+      "6bc35cc5-8c58-5802-8ba2-440b08ff18da": {
+        "id": "6bc35cc5-8c58-5802-8ba2-440b08ff18da",
+        "grade": 0,
+        "reason": "The content provides an overview of the API but does not include specific details about the operation to check subscription tenure or how to interpret the results.",
+        "raw_grade": 0
+      },
+      "d7ec292a-73e9-5be4-bba0-d17372b6f3d7": {
+        "id": "d7ec292a-73e9-5be4-bba0-d17372b6f3d7",
+        "grade": 1,
+        "reason": "The content mentions verifying a specified length of tenure based on a provided date, but does not explicitly detail how to send that date or interpret the result.",
+        "raw_grade": 1
+      }
+    },
+    "s13": {
+      "2b1ed68c-cb32-5336-9ae0-31cc38978424": {
+        "id": "2b1ed68c-cb32-5336-9ae0-31cc38978424",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "14233d6f-846a-5676-bb53-e6c9b6508ebc": {
+        "id": "14233d6f-846a-5676-bb53-e6c9b6508ebc",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "84451a86-1744-5933-bc28-2c52b533af13": {
+        "id": "84451a86-1744-5933-bc28-2c52b533af13",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "ef979fdc-587d-5487-803d-53dc450cdd63": {
+        "id": "ef979fdc-587d-5487-803d-53dc450cdd63",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "37c4722a-248a-5aec-9161-00fe1b8af3fe": {
+        "id": "37c4722a-248a-5aec-9161-00fe1b8af3fe",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "27ee549b-e118-5c8c-8efb-150834943b56": {
+        "id": "27ee549b-e118-5c8c-8efb-150834943b56",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "a2ba8417-bd63-547b-804d-e9db2edf0517": {
+        "id": "a2ba8417-bd63-547b-804d-e9db2edf0517",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "7c1dbba2-5675-53c8-b9e4-8d70de162490": {
+        "id": "7c1dbba2-5675-53c8-b9e4-8d70de162490",
+        "grade": 2,
+        "reason": "Explicit evidence of maxAge and maxSurface definitions and their meanings.",
+        "raw_grade": 2
+      },
+      "7bffca0f-4b4c-5d52-8ab1-f857283ddeef": {
+        "id": "7bffca0f-4b4c-5d52-8ab1-f857283ddeef",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "f9ffd189-0fbe-50e9-935d-b23af396a4ef": {
+        "id": "f9ffd189-0fbe-50e9-935d-b23af396a4ef",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "fb3be415-d159-596a-99c7-10f10d7ce0fe": {
+        "id": "fb3be415-d159-596a-99c7-10f10d7ce0fe",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "96fd6eff-4ff9-5963-a30e-bc7d4249827d": {
+        "id": "96fd6eff-4ff9-5963-a30e-bc7d4249827d",
+        "grade": 0,
+        "reason": "No evidence related to maxAge or maxSurface.",
+        "raw_grade": 0
+      },
+      "4ef9b31a-dd02-55e5-8c2c-ee62dc93000f": {
+        "id": "4ef9b31a-dd02-55e5-8c2c-ee62dc93000f",
+        "grade": 2,
+        "reason": "Explicit evidence of maxAge and maxSurface definitions and their meanings.",
+        "raw_grade": 2
+      },
+      "819c3af9-e22d-5dee-b151-ff7f27953474": {
+        "id": "819c3af9-e22d-5dee-b151-ff7f27953474",
+        "grade": 0,
+        "reason": "The child does not provide any information regarding the units for maxAge and maxSurface, nor does it explain the implications of maxAge=0 or omitting maxAge.",
+        "raw_grade": 0
+      }
+    },
+    "s14": {
+      "2b1ed68c-cb32-5336-9ae0-31cc38978424": {
+        "id": "2b1ed68c-cb32-5336-9ae0-31cc38978424",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "14233d6f-846a-5676-bb53-e6c9b6508ebc": {
+        "id": "14233d6f-846a-5676-bb53-e6c9b6508ebc",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "84451a86-1744-5933-bc28-2c52b533af13": {
+        "id": "84451a86-1744-5933-bc28-2c52b533af13",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "ef979fdc-587d-5487-803d-53dc450cdd63": {
+        "id": "ef979fdc-587d-5487-803d-53dc450cdd63",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "37c4722a-248a-5aec-9161-00fe1b8af3fe": {
+        "id": "37c4722a-248a-5aec-9161-00fe1b8af3fe",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "27ee549b-e118-5c8c-8efb-150834943b56": {
+        "id": "27ee549b-e118-5c8c-8efb-150834943b56",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "a2ba8417-bd63-547b-804d-e9db2edf0517": {
+        "id": "a2ba8417-bd63-547b-804d-e9db2edf0517",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "7c1dbba2-5675-53c8-b9e4-8d70de162490": {
+        "id": "7c1dbba2-5675-53c8-b9e4-8d70de162490",
+        "grade": 2,
+        "reason": "Provides explicit evidence of maxAge and maxSurface parameters.",
+        "raw_grade": 2
+      },
+      "819c3af9-e22d-5dee-b151-ff7f27953474": {
+        "id": "819c3af9-e22d-5dee-b151-ff7f27953474",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "7bffca0f-4b4c-5d52-8ab1-f857283ddeef": {
+        "id": "7bffca0f-4b4c-5d52-8ab1-f857283ddeef",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "f9ffd189-0fbe-50e9-935d-b23af396a4ef": {
+        "id": "f9ffd189-0fbe-50e9-935d-b23af396a4ef",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "fb3be415-d159-596a-99c7-10f10d7ce0fe": {
+        "id": "fb3be415-d159-596a-99c7-10f10d7ce0fe",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "96fd6eff-4ff9-5963-a30e-bc7d4249827d": {
+        "id": "96fd6eff-4ff9-5963-a30e-bc7d4249827d",
+        "grade": 0,
+        "reason": "No evidence related to maximum age or surface area.",
+        "raw_grade": 0
+      },
+      "4ef9b31a-dd02-55e5-8c2c-ee62dc93000f": {
+        "id": "4ef9b31a-dd02-55e5-8c2c-ee62dc93000f",
+        "grade": 2,
+        "reason": "Provides explicit evidence of maxAge and maxSurface parameters.",
+        "raw_grade": 2
+      }
+    },
+    "s15": {
+      "7189d14f-5a39-5b97-ba02-4b58900b7540": {
+        "id": "7189d14f-5a39-5b97-ba02-4b58900b7540",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "5062e138-40b9-5bf7-98e9-843fc6fa5394": {
+        "id": "5062e138-40b9-5bf7-98e9-843fc6fa5394",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "027279bd-75d0-549d-b8a4-ceca1d8d27b8": {
+        "id": "027279bd-75d0-549d-b8a4-ceca1d8d27b8",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "577de983-e419-5685-97ff-60a775009d21": {
+        "id": "577de983-e419-5685-97ff-60a775009d21",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "56d97b94-4a89-54ec-af10-f906c26f2491": {
+        "id": "56d97b94-4a89-54ec-af10-f906c26f2491",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "a3c62259-821f-56e1-8129-ac4faecdf150": {
+        "id": "a3c62259-821f-56e1-8129-ac4faecdf150",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "9e1917a0-2349-50f6-a965-5565b1ab9e1d": {
+        "id": "9e1917a0-2349-50f6-a965-5565b1ab9e1d",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "2f940e45-ec92-5867-b88e-345edc45ac2d": {
+        "id": "2f940e45-ec92-5867-b88e-345edc45ac2d",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "47ba7941-40f3-5166-b6a6-e38785cd3677": {
+        "id": "47ba7941-40f3-5166-b6a6-e38785cd3677",
+        "grade": 2,
+        "reason": "Explicitly states that maxAge means the maximum age in seconds, and that maxAge=0 means a fresh calculation. Also mentions that absence of maxAge means any age.",
+        "raw_grade": 2
+      },
+      "44da828f-8fd3-58ba-ae72-428a6b1a73e2": {
+        "id": "44da828f-8fd3-58ba-ae72-428a6b1a73e2",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "7c5f8caf-d4a9-55e3-8a4a-e9436d700c70": {
+        "id": "7c5f8caf-d4a9-55e3-8a4a-e9436d700c70",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "416eeb95-b899-5c4a-94ab-43da9b508ad8": {
+        "id": "416eeb95-b899-5c4a-94ab-43da9b508ad8",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "ab85fe7e-fb76-5022-8453-2b77045effd5": {
+        "id": "ab85fe7e-fb76-5022-8453-2b77045effd5",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "3d6b0f70-e22f-57c6-bf85-dcb101fa7d97": {
+        "id": "3d6b0f70-e22f-57c6-bf85-dcb101fa7d97",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      },
+      "e4c0c5a6-507f-5b6a-82ca-0853c27eead2": {
+        "id": "e4c0c5a6-507f-5b6a-82ca-0853c27eead2",
+        "grade": 2,
+        "reason": "Explicitly states that maxAge is the maximum age in seconds for location verification, explains that maxAge=0 means a fresh calculation, and absence of maxAge means any age.",
+        "raw_grade": 2
+      },
+      "effa3a0f-7c0b-5325-9bcd-6ab52c5ae6ba": {
+        "id": "effa3a0f-7c0b-5325-9bcd-6ab52c5ae6ba",
+        "grade": 0,
+        "reason": "No evidence related to maxAge, its meaning, or consequences of omission.",
+        "raw_grade": 0
+      }
+    },
+    "s16": {
+      "3ac0dcd4-05ef-543c-84ea-1d39e04b2776": {
+        "id": "3ac0dcd4-05ef-543c-84ea-1d39e04b2776",
+        "grade": 2,
+        "reason": "Provides explicit evidence that 'verificationResult=PARTIAL' means partial overlap and includes a description of the match rate calculation.",
+        "raw_grade": 2
+      },
+      "f3491566-e714-51ee-9233-2d542a6520a2": {
+        "id": "f3491566-e714-51ee-9233-2d542a6520a2",
+        "grade": 2,
+        "reason": "Contains explicit evidence of how the match rate is calculated, which is directly relevant to the question.",
+        "raw_grade": 2
+      },
+      "e7f9b4ce-9195-56d0-88eb-c1f0303018b8": {
+        "id": "e7f9b4ce-9195-56d0-88eb-c1f0303018b8",
+        "grade": 1,
+        "reason": "Provides partial evidence by mentioning the verification result but lacks specific details on the calculation of the match rate.",
+        "raw_grade": 1
+      },
+      "7dd51e38-501c-5b91-a1e1-cdf593494102": {
+        "id": "7dd51e38-501c-5b91-a1e1-cdf593494102",
+        "grade": 1,
+        "reason": "Offers a general overview of the operation but does not provide specific details on the partial match or match rate calculation.",
+        "raw_grade": 1
+      }
+    },
+    "s17": {},
+    "s18": {},
+    "s19": {},
+    "s20": {}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "linear_weighted_kappa": 1.0,
+  "exact_agreement": 1.0,
+  "weighted_agreement": 1.0,
+  "expected_weighted_agreement": 0.9287126483687353,
+  "confusion_matrix_A_rows_B_columns": [
+    [
+      359,
+      0,
+      0
+    ],
+    [
+      0,
+      8,
+      0
+    ],
+    [
+      0,
+      0,
+      10
+    ]
+  ],
+  "paired_chunks": 377,
+  "double_annotated_questions": 8,
+  "annotation_origin": "human_as_declared_by_user",
+  "independent_blind_annotation": "pending_user_confirmation",
+  "all_shared_fields_except_annotator_equal": true,
+  "disagreements": 0
+}

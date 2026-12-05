@@ -1,0 +1,56 @@
+{
+  "basis": "Publication-time comparison against local preserved backups; raw duplicate backups are excluded.",
+  "checks": [
+    {
+      "slot": "A",
+      "rows": 1733,
+      "checked_before_publication": "Only annotator changed; grading content, dates and other fields are unchanged.",
+      "sha256_fields_except_annotator": "de9933f76ba73350ceeb486b9697e1db59130b46305b4ac8c34f56a960d667ab",
+      "old_file_sha256": "655eb282565f59599ceabe8ec5294b7f60d4ebbce11f3a4413bd0fd63c794e2f",
+      "corrected_file_sha256": "008c61be5375bc66a16cbb5e9736a6677578919de726f17ab1848b6b9d328fb1"
+    },
+    {
+      "slot": "B",
+      "rows": 377,
+      "checked_before_publication": "Only annotator changed; grading content, dates and other fields are unchanged.",
+      "sha256_fields_except_annotator": "7956d129e2aa160f1c8a81b7df0af271856ce48ffec690105478e3d61b6064e5",
+      "old_file_sha256": "d7b8b95aabf60f1965008c7c9ac0c2d9fe8d1f90c1f65c2fe6c9b02713648451",
+      "corrected_file_sha256": "211d3fc0ad7aa855829e706a1c7adbe981a14d4c9bced058f4be93cd9f0553d0"
+    }
+  ],
+  "publication_privacy_redaction": {
+    "reason": "Private conversation quotations removed. Previous assistant identifiers are published under the generic label asistente; original hashes refer to source records before normalization.",
+    "original_publication_commit": "6c87cc97fefbd26ac4541909bbbbbd8b1d8e556a",
+    "annotation_files_changed": false,
+    "numeric_results_changed": false,
+    "original_private_quotation_bytes_verifiable_from_redacted_copies": false,
+    "records": [
+      {
+        "path": "annotation-authorship-correction.json",
+        "redacted_fields": [
+          "user_confirmation"
+        ],
+        "original_sha256": "cc4f11d0922d102b99032aa19ae2aa1669f12728eea7ac1526529c96ebbafa67",
+        "published_sha256": "6f0572538ff3c9fcf3e110bbd3257de47256fd7de472c796afd5d57706dd45aa",
+        "retained_fields_sha256": "dac4c1229f946759ebd2249f87b268bff10bc4021906a0d4322518644b0d746b"
+      },
+      {
+        "path": "annotation-independence-confirmation.json",
+        "redacted_fields": [
+          "user_confirmation",
+          "question_confirmed"
+        ],
+        "original_sha256": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c",
+        "published_sha256": "398f718d5235ce9a408a540190116e2b5201582e3fe21722f32d275d04e078d8",
+        "retained_fields_sha256": "5c29628490808bdedecb451b91563dce257f985a07ca9c064627bc7f4dae40a3"
+      }
+    ],
+    "identifier_normalization": {
+      "fields": [
+        "annotation-authorship-correction.json: files[*].previous_annotators"
+      ],
+      "published_label": "asistente",
+      "scope": "Assistant identifier generalized; annotation origin declarations, grades, dates and annotation files unchanged."
+    }
+  }
+}

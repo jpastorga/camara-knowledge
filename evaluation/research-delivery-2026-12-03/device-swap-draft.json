@@ -1,0 +1,211 @@
+{
+  "questions": [
+    {
+      "question_es": "En Device Swap 1.1.0, ¿qué campo contiene la fecha del último cambio de dispositivo?",
+      "question_en": "In Device Swap 1.1.0, which field contains the last device swap date?",
+      "category": "point_fact",
+      "family": "field_info",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The field is 'latestDeviceChange'.",
+      "source_ids": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "source_reason": "This chunk provides the definition of the response schema for the retrieve-date operation."
+    },
+    {
+      "question_es": "¿Qué código de respuesta se devuelve si no se encuentra el recurso en Device Swap 1.1.0?",
+      "question_en": "What response code is returned if the resource is not found in Device Swap 1.1.0?",
+      "category": "point_fact",
+      "family": "response_code",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The response code is '404'.",
+      "source_ids": [
+        "f28faeff-8f10-5b29-bfcd-af304b5b8666"
+      ],
+      "source_reason": "This chunk describes the response for a 404 error in the retrieve-date operation."
+    },
+    {
+      "question_es": "¿Qué tipo de contenido se espera en la respuesta de POST /check en Device Swap 1.1.0?",
+      "question_en": "What type of content is expected in the response of POST /check in Device Swap 1.1.0?",
+      "category": "point_fact",
+      "family": "response_content",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The expected content type is 'application/json'.",
+      "source_ids": [
+        "9d626967-d82e-541a-b294-76f5d606a0a3"
+      ],
+      "source_reason": "This chunk specifies the content type for the check operation response."
+    },
+    {
+      "question_es": "¿Cuáles son los parámetros requeridos en la solicitud de POST /retrieve-date en Device Swap 1.1.0?",
+      "question_en": "What are the required parameters in the POST /retrieve-date request in Device Swap 1.1.0?",
+      "category": "schema_structure",
+      "family": "request_parameters",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The required parameter is 'phoneNumber'.",
+      "source_ids": [
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b"
+      ],
+      "source_reason": "This chunk outlines the request body schema for the retrieve-date operation."
+    },
+    {
+      "question_es": "¿Qué propiedades tiene el objeto de respuesta para POST /check en Device Swap 1.1.0?",
+      "question_en": "What properties does the response object for POST /check have in Device Swap 1.1.0?",
+      "category": "schema_structure",
+      "family": "response_properties",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The response object includes the property 'swapped'.",
+      "source_ids": [
+        "95886148-509f-52e1-839c-84be93f359b3"
+      ],
+      "source_reason": "This chunk describes the properties of the response object for the check operation."
+    },
+    {
+      "question_es": "¿Qué parámetros se pueden incluir en la solicitud de POST /check en Device Swap 1.1.0?",
+      "question_en": "What parameters can be included in the POST /check request in Device Swap 1.1.0?",
+      "category": "schema_structure",
+      "family": "request_parameters_optional",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The optional parameter is 'maxAge'.",
+      "source_ids": [
+        "9d626967-d82e-541a-b294-76f5d606a0a3"
+      ],
+      "source_reason": "This chunk specifies the optional parameters for the check operation request."
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en la definición de monitoredPeriod entre las versiones 1.0.0 y 1.1.0?",
+      "question_en": "What changes were made to the definition of monitoredPeriod between versions 1.0.0 and 1.1.0?",
+      "category": "version_comparison",
+      "family": "definition_change",
+      "target_versions": [
+        "1.0.0",
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The definition of monitoredPeriod remained unchanged.",
+      "source_ids": [
+        "0f768cc5-52c5-5b19-8d22-3141dae3a21a",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "source_reason": "These chunks provide the definitions of monitoredPeriod in both versions."
+    },
+    {
+      "question_es": "¿Qué códigos de respuesta se introdujeron en POST /check entre las versiones 1.0.0 y 1.1.0?",
+      "question_en": "What response codes were introduced in POST /check between versions 1.0.0 and 1.1.0?",
+      "category": "version_comparison",
+      "family": "response_code_change",
+      "target_versions": [
+        "1.0.0",
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The response code '400' was introduced in version 1.1.0.",
+      "source_ids": [
+        "1fcc6f49-5d97-5c6e-9a21-9c4a69fc5e3d",
+        "21abe73d-ca94-5922-9458-041902277760"
+      ],
+      "source_reason": "These chunks describe the response codes for the check operation in both versions."
+    },
+    {
+      "question_es": "¿Se mantuvo la definición de 'latestDeviceChange' entre las versiones 1.0.0 y 1.1.0?",
+      "question_en": "Did the definition of 'latestDeviceChange' remain unchanged between versions 1.0.0 and 1.1.0?",
+      "category": "version_comparison",
+      "family": "definition_change",
+      "target_versions": [
+        "1.0.0",
+        "1.1.0"
+      ],
+      "expected_answer_draft": "The definition of 'latestDeviceChange' remained unchanged.",
+      "source_ids": [
+        "e472998c-192a-51c0-b72d-8de766143b6a",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "source_reason": "These chunks provide the definitions of 'latestDeviceChange' in both versions."
+    },
+    {
+      "question_es": "¿Qué se requiere para autenticar una solicitud en Device Swap?",
+      "question_en": "What is required to authenticate a request in Device Swap?",
+      "category": "multi_step",
+      "family": "authentication",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "An OpenID Connect token is required for authentication.",
+      "source_ids": [
+        "255c0cde-fa5a-5088-8776-68d495e09238",
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b"
+      ],
+      "source_reason": "These chunks describe the security requirements for the retrieve-date operation."
+    },
+    {
+      "question_es": "¿Cómo se realiza una solicitud para verificar el cambio de dispositivo y qué respuesta se espera?",
+      "question_en": "How do you make a request to check the device swap and what response is expected?",
+      "category": "multi_step",
+      "family": "check_device_swap",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "You send a POST request to /check with the phoneNumber and maxAge parameters, expecting a response indicating whether a swap occurred.",
+      "source_ids": [
+        "9d626967-d82e-541a-b294-76f5d606a0a3",
+        "95886148-509f-52e1-839c-84be93f359b3"
+      ],
+      "source_reason": "These chunks provide the request structure and expected response for the check operation."
+    },
+    {
+      "question_es": "¿Qué pasos se deben seguir para recuperar la fecha del último cambio de dispositivo?",
+      "question_en": "What steps must be followed to retrieve the last device swap date?",
+      "category": "multi_step",
+      "family": "retrieve_device_swap_date",
+      "target_versions": [
+        "1.1.0"
+      ],
+      "expected_answer_draft": "You need to send a POST request to /retrieve-date with the phoneNumber parameter and handle the response accordingly.",
+      "source_ids": [
+        "2f451ef1-7f56-59e3-b666-6ecad5dd817b",
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf"
+      ],
+      "source_reason": "These chunks describe the request process and response for the retrieve-date operation."
+    },
+    {
+      "question_es": "¿Qué información no se proporciona en la documentación de Device Swap sobre la autenticación?",
+      "question_en": "What information is not provided in the Device Swap documentation regarding authentication?",
+      "category": "out_of_scope",
+      "family": "authentication_details",
+      "target_versions": [],
+      "expected_answer_draft": "The documentation does not specify the exact authentication flow or examples.",
+      "source_ids": [],
+      "source_reason": "The specific details about the authentication flow are not included in the provided chunks."
+    },
+    {
+      "question_es": "¿Qué límites de tasa se aplican a las solicitudes en Device Swap?",
+      "question_en": "What rate limits apply to requests in Device Swap?",
+      "category": "out_of_scope",
+      "family": "rate_limits",
+      "target_versions": [],
+      "expected_answer_draft": "Rate limits are not specified in the documentation.",
+      "source_ids": [],
+      "source_reason": "There is no information regarding rate limits in the provided chunks."
+    },
+    {
+      "question_es": "¿Qué métodos de autenticación alternativos se aceptan en Device Swap?",
+      "question_en": "What alternative authentication methods are accepted in Device Swap?",
+      "category": "out_of_scope",
+      "family": "alternative_authentication",
+      "target_versions": [],
+      "expected_answer_draft": "Alternative authentication methods are not mentioned in the documentation.",
+      "source_ids": [],
+      "source_reason": "The documentation does not provide information on alternative authentication methods."
+    }
+  ]
+}

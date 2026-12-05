@@ -1,0 +1,39 @@
+{
+  "scope": "Local exact retrieval; excludes query embedding network batch latency and translation; two concurrent reranker calls. Not deployed Supabase latency.",
+  "methods": [
+    {
+      "method": "bm25",
+      "queries": 72,
+      "local_pipeline_ms_p50": 4.809347970876843,
+      "local_pipeline_ms_p95": 23.687664489261806,
+      "total_cost_usd": null
+    },
+    {
+      "method": "semantic",
+      "queries": 72,
+      "local_pipeline_ms_p50": 0.7860320038162172,
+      "local_pipeline_ms_p95": 1.2559688242617995,
+      "total_cost_usd": null
+    },
+    {
+      "method": "hybrid",
+      "queries": 72,
+      "local_pipeline_ms_p50": 9.559142461512238,
+      "local_pipeline_ms_p95": 22.771228686906397,
+      "total_cost_usd": null
+    },
+    {
+      "method": "rerank",
+      "queries": 72,
+      "local_pipeline_ms_p50": 5101.118941965979,
+      "local_pipeline_ms_p95": 7886.896239611088,
+      "total_cost_usd": null
+    }
+  ],
+  "embedding_batch_usage": {
+    "prompt_tokens": 1614,
+    "total_tokens": 1614
+  },
+  "known_reranker_component_cost_sum_usd": 0.20453177,
+  "total_cost_usd": null
+}

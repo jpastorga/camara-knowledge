@@ -1,0 +1,35 @@
+{
+  "study": "2026-12-03",
+  "files_sha256": {
+    "README.md": "101cffbb4fe264ca8c668c065d271809366d198b64d5dbb449a5369051facb24",
+    "ann-environment.json": "95e2a1e45ecd5d41b50df72e859d0060851462118cc15f30c99ce5cdeb693439",
+    "ann-per-query.csv": "07b8cb35057a2cc62f21c8fcafa9a04233ddfd3ccb3626acdec51a5e0e4e2b91",
+    "ann-raw.json": "a7349e86cccf76e0cf42659f37ab8cfd0e2a4af7d17096116569286ead7c09ab",
+    "ann-summary.csv": "1c798c2db3dffe7ca604b6dfe909d6550f082991e065f1d8b0c673db01ba7f4e",
+    "ann.py": "8cf9f7b8efc48e52f7f0541ea417367093e6548a166f438d958d3a7b56330c2b",
+    "live-function-plans.json": "bc979406d72279daed28f1f832a1835f00a61cf0c9db9d92617a4662c8cd8559",
+    "live_function.py": "7e449c8ac8eec389a1b3c259d6f38c90d65020d29ba44e9cc5c00dde5debcdb7",
+    "map-aggregation.csv": "23d233ca6e8dea1e3d5b9b9de82e813bf810800e73c8810c500e4285bb4e23e7",
+    "pool-audit.json": "5db0144640134d8f15cf76a64ac7a9a2ccfc84811bd46aacd2a1cb6c14e5ca2a",
+    "pool-blind-review.json": "19aa44fe7479de6b3b3d27ba02f642d3ae9a21b0c481c05e233bb15486320cc6",
+    "pool-coverage.csv": "9a71facade48a1a0d133a99afe27a46a0ed1b43c9265b64afcd58b00180c4481",
+    "pool-summary.json": "77a2b348ac6c7452e139220d260cee41a9f56ea35cbcd09f6490fe5d23075da4",
+    "pooling.py": "73429a7a4b0de2d1bd66df99a24aa3d02e54646f1e282341cba50749023a7683",
+    "protocol.md": "1f17ba6c2e20b3a4b42da9f49e91e3c5dee0e6205aa74bcef7a34abda27ecda3",
+    "requirements.txt": "1316fead62a60ef9f6ecc687bac2f83c7fb87903eadefcc159308f7b806036ce",
+    "tokenization-config.json": "f3af9b2692dd791a33c3e0d39a1007f686168754564eb19452c308ff67a0f621",
+    "tokenization-per-query.csv": "4e3e17f8870b9e884c0c3ccb55818c66f9534f4b12238645bbccecbc0e6c1603",
+    "tokenization-rankings.json": "400e50358911f782e86ff058b28060308d668daddfdd114c494f0e3801ca2d29",
+    "tokenization-summary.csv": "7296d1f98e09cc61e31d81a7f6ca5c4ad5bcfb6ab06f2c9b4b41c02e56574005",
+    "tokenization.py": "662e78a806a008e4b82ffe15bed1fee61d1c5f710fc6dba237f17a542fd60784"
+  },
+  "verification": {
+    "offline_replay_identical": true,
+    "summary_rows": 64,
+    "per_query_rows": 1280,
+    "ann_cases": 59,
+    "ann_configs_per_case": 6,
+    "live_rpc_matches_exact": 59,
+    "forced_hnsw_plan_verified": true
+  }
+}

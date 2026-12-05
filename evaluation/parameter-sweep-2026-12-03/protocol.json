@@ -1,0 +1,72 @@
+{
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "primary_condition": "en",
+  "sensitivity_condition": "es",
+  "grid": {
+    "k1": [
+      0.9,
+      1.2,
+      1.5,
+      2.0
+    ],
+    "b": [
+      0.3,
+      0.5,
+      0.75
+    ],
+    "k_rrf": [
+      10,
+      30,
+      60
+    ]
+  },
+  "selection_metric": "macro nDCG@10 on the 16 answerable queries",
+  "selection_rule": "Select k1/b by BM25 nDCG, then RRF k with that fixed pair. Also report best of all 36 joint configurations.",
+  "ties": "Within 1e-12, retain literature baseline where available; otherwise use first grid order.",
+  "linear_comparator": {
+    "normalization": "per-query min-max within each top-50 list; missing scores=0; zero span=0",
+    "alpha": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "alpha_meaning": "BM25 weight",
+    "extension": "After the initial sequential comparison, the alpha grid was also crossed with all 12 BM25 pairs to check joint optima. This is additional exploratory analysis."
+  },
+  "positive_grade": ">0",
+  "ndcg_gain": "2^grade-1",
+  "discount": "log2(rank+1)",
+  "candidates_per_index": 50,
+  "filters": null,
+  "stopword_filter": false,
+  "reranking": "Not run: this study isolates retrieval and fusion parameters.",
+  "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+  "dense_cache_sha256": "6cdd5d515c1566a637d7d3e3a734b4b6cb3e0b264eb4eec0a673bd2d1df931cd",
+  "source_sha256": {
+    "evaluation/parameter-sweep-2026-12-03/run.py": "ed734e5ec01fb267dbea5a54871181d9bee38f5c73abc527e8df76b7271d35d9",
+    "scripts/camara/evaluation.py": "04b7b6dd7f6b6f8517e6f4402eec8132c260aa55325f44c33100d4da9f282b54"
+  },
+  "input_sha256": {
+    "es": {
+      "queries.json": "f1ba02f0a9018675db4d69dd939b05cbdd7247ca3655b138d32bf5d5b9d890de",
+      "qrels.json.gz": "f7d2d7886016b8ae6842e6b40f733a1be9fce96a0b2a25ac7eea53a6cbcb058e",
+      "rankings.json": "db99b1366aecbe12b5fdd02b0961fb36e07ba07161e0dd84d75dbcc6b0acbfba",
+      "results.json": "dc594075c3c3e676f050c9113e0820fd2883b514dfd7bc5049562db8cc345938"
+    },
+    "en": {
+      "queries.json": "f1ba02f0a9018675db4d69dd939b05cbdd7247ca3655b138d32bf5d5b9d890de",
+      "qrels.json.gz": "f7d2d7886016b8ae6842e6b40f733a1be9fce96a0b2a25ac7eea53a6cbcb058e",
+      "rankings.json": "d318483fd072748357308bf39bb77b8e115468f733ba09553e2422b256cd8a64",
+      "results.json": "a42ca9e5ee3c432d09c0b79bd4fca6c75ef4ca13a0b0638522522ce3dda152d1",
+      "translations.json": "28994b5da242480e4c37ebb55e6a6e37b9b86ebbf251162d2a48f97109d78a11"
+    }
+  },
+  "new_generation_calls": 0,
+  "new_rerank_calls": 0,
+  "new_judge_calls": 0,
+  "dense_cache_entries": 40,
+  "api_calls_in_replay": 0,
+  "limitation": "Exploratory calibration on previously used queries and judgments, without held-out validation. Relevance labels are known judgments, not an exhaustive independent assessment of all negatives."
+}

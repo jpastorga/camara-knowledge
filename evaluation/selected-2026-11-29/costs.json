@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "retrieval_reranking_20_queries": "0.04503642",
+  "generation_16_responses": "0.01356718",
+  "known_partial_total": "0.05860360",
+  "openai_embeddings": null,
+  "ragas_and_deepeval_judges": null,
+  "database_and_hosting": null,
+  "cost_basis": "usage.cost informado por OpenCode, no estimación por tarifa. Los faltantes no equivalen a cero. Excluye diagnósticos históricos y consultas del usuario en el laboratorio."
+}

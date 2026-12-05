@@ -1,0 +1,1213 @@
+{
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "annotation_policy": {
+    "annotation_origin": "assistant_content_review",
+    "annotator": "Codex (AI assistant)",
+    "human_validated": false,
+    "frozen_at": "2026-11-29T15:48:39.709228+00:00",
+    "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+    "scope": "20 consultas exploratorias en español seleccionadas a partir de documentación; no test reservado ni muestra aleatoria. Sin ajustes de configuración tras ver resultados.",
+    "grade_definition": {
+      "0": "No aporta evidencia solicitada, API/versión incompatible, o solo metadatos repetidos.",
+      "1": "Evidencia parcial útil, ejemplo o confirmación incompleta de una condición.",
+      "2": "Evidencia explícita de al menos un componente solicitado."
+    },
+    "version_policy": "Solo versiones nombradas explícitamente en la consulta; las demás son irrelevantes aunque tengan texto equivalente.",
+    "negative_policy": "Excluir por metadatos fuera de API/versión; dentro del alcance, excluir contenido que no responde a ningún componente (incluye envoltorios estructurales).",
+    "no_answer_policy": "Sin pasajes relevantes: Recall/MRR/nDCG son no aplicables; informar aparte sin convertir a cero ni medir abstención de generación.",
+    "pair_policy": "Dos pares de paráfrasis comparten qrels; sus consultas están correlacionadas.",
+    "review_scope": "Pasajes candidatos examinados por contenido en API/versiones objetivo; otras API/versiones excluidas por metadatos, no revisión semántica completa de cada texto."
+  },
+  "metric_policy": {
+    "binary_relevance": "grade > 0",
+    "precision_at_5_denominator": 5,
+    "hit_rate_at_5": "at least one relevant chunk in top 5",
+    "map_at_10": "per-query AP@10: sum P@i at relevant ranks through 10 / all known relevant chunks; aggregate is macro MAP@10",
+    "no_answer": "all six metrics N/A; excluded from macro means"
+  },
+  "user_review": {
+    "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+    "review_type": "user_confirmation_of_presented_positive_judgments",
+    "original_annotation_origin": "assistant_content_review",
+    "original_experiment_unchanged": true,
+    "scope_note": "Confirma los 32 juicios positivos presentados y los cuatro casos sin respuesta. No certifica búsqueda exhaustiva ni revisión individual de todos los juicios de grado cero.",
+    "batches": [
+      {
+        "query_ids": [
+          "s01",
+          "s02",
+          "s03",
+          "s04"
+        ],
+        "recorded_at": "2026-11-29T17:23:06.377367+00:00",
+        "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+        "confirmation_text": "si",
+        "decision": "confirmed_without_changes",
+        "judgments": [
+          {
+            "query_id": "s01",
+            "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+            "grade": 2
+          },
+          {
+            "query_id": "s02",
+            "chunk_id": "39e73f54-e40d-54fe-8eec-12de3107f2fb",
+            "grade": 2
+          },
+          {
+            "query_id": "s02",
+            "chunk_id": "99607aae-df50-58f4-b975-5265b3a8e6a0",
+            "grade": 2
+          },
+          {
+            "query_id": "s02",
+            "chunk_id": "e38f330f-503b-5985-a8df-088cf96472a6",
+            "grade": 2
+          },
+          {
+            "query_id": "s03",
+            "chunk_id": "e472998c-192a-51c0-b72d-8de766143b6a",
+            "grade": 2
+          },
+          {
+            "query_id": "s03",
+            "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+            "grade": 2
+          },
+          {
+            "query_id": "s04",
+            "chunk_id": "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+            "grade": 2
+          }
+        ]
+      },
+      {
+        "query_ids": [
+          "s05",
+          "s06",
+          "s07",
+          "s08"
+        ],
+        "recorded_at": "2026-11-29T17:24:37.599245+00:00",
+        "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+        "confirmation_text": "si",
+        "decision": "confirmed_without_changes",
+        "judgments": [
+          {
+            "query_id": "s05",
+            "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+            "grade": 2
+          },
+          {
+            "query_id": "s05",
+            "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+            "grade": 1
+          },
+          {
+            "query_id": "s06",
+            "chunk_id": "0c24e7d3-b02b-55ff-81e2-6ab25e71024b",
+            "grade": 2
+          },
+          {
+            "query_id": "s06",
+            "chunk_id": "438c21f0-33c4-5cb8-8dff-daa82a019fd8",
+            "grade": 2
+          },
+          {
+            "query_id": "s06",
+            "chunk_id": "93db2701-125d-551c-8117-4da3eed75a5b",
+            "grade": 2
+          },
+          {
+            "query_id": "s06",
+            "chunk_id": "0ff07226-8899-5b6b-afba-97ec5a603c7f",
+            "grade": 2
+          },
+          {
+            "query_id": "s06",
+            "chunk_id": "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+            "grade": 1
+          },
+          {
+            "query_id": "s07",
+            "chunk_id": "a6a3db49-07c1-5365-ac4c-c0e34058d9f1",
+            "grade": 2
+          },
+          {
+            "query_id": "s07",
+            "chunk_id": "28ad6de6-8263-507c-ae38-1ead4e7fb321",
+            "grade": 1
+          },
+          {
+            "query_id": "s08",
+            "chunk_id": "31894562-73bd-50bc-b5e2-8764f7cedda7",
+            "grade": 2
+          },
+          {
+            "query_id": "s08",
+            "chunk_id": "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+            "grade": 1
+          }
+        ]
+      },
+      {
+        "query_ids": [
+          "s09",
+          "s10",
+          "s11",
+          "s12"
+        ],
+        "recorded_at": "2026-11-29T17:26:23.904466+00:00",
+        "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+        "confirmation_text": "si",
+        "decision": "confirmed_without_changes",
+        "judgments": [
+          {
+            "query_id": "s09",
+            "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+            "grade": 2
+          },
+          {
+            "query_id": "s09",
+            "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+            "grade": 1
+          },
+          {
+            "query_id": "s10",
+            "chunk_id": "e5741d86-e049-529d-b453-959dbba51f52",
+            "grade": 2
+          },
+          {
+            "query_id": "s10",
+            "chunk_id": "68731a97-4d75-5bf4-b4a1-5998e17b60c5",
+            "grade": 1
+          },
+          {
+            "query_id": "s11",
+            "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+            "grade": 2
+          },
+          {
+            "query_id": "s12",
+            "chunk_id": "c28a232f-3cb0-59b4-a057-f204e60b88e2",
+            "grade": 2
+          },
+          {
+            "query_id": "s12",
+            "chunk_id": "ee00e851-e635-5fb6-8272-740fd2d9957a",
+            "grade": 2
+          },
+          {
+            "query_id": "s12",
+            "chunk_id": "90eee479-f7c9-53c4-b730-04f2d638a856",
+            "grade": 2
+          }
+        ]
+      },
+      {
+        "query_ids": [
+          "s13",
+          "s14",
+          "s15",
+          "s16"
+        ],
+        "recorded_at": "2026-11-29T17:27:10.244371+00:00",
+        "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+        "confirmation_text": "si",
+        "decision": "confirmed_without_changes",
+        "judgments": [
+          {
+            "query_id": "s13",
+            "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+            "grade": 2
+          },
+          {
+            "query_id": "s14",
+            "chunk_id": "8bfcaab4-f629-55ca-a454-64287fc62603",
+            "grade": 2
+          },
+          {
+            "query_id": "s15",
+            "chunk_id": "b87e0322-ab61-5af2-9371-74ee9489b1e7",
+            "grade": 2
+          },
+          {
+            "query_id": "s16",
+            "chunk_id": "2c8a6cc3-047f-582b-b1b2-2f9769cbff8f",
+            "grade": 2
+          },
+          {
+            "query_id": "s16",
+            "chunk_id": "4cb3bf93-468c-5b9c-b0ea-0fe026bc9185",
+            "grade": 1
+          },
+          {
+            "query_id": "s16",
+            "chunk_id": "be4cf301-9da3-563b-a8fb-cef91f20a459",
+            "grade": 1
+          }
+        ]
+      },
+      {
+        "query_ids": [
+          "s17",
+          "s18",
+          "s19",
+          "s20"
+        ],
+        "recorded_at": "2026-11-29T17:29:14.640410+00:00",
+        "reviewer": "Usuario de la conversación (Juan Pablo Astorga)",
+        "confirmation_text": "si",
+        "decision": "confirmed_no_answer_in_selected_corpus",
+        "judgments": [],
+        "no_answer_review": [
+          {
+            "query_id": "s17",
+            "confirmed": true,
+            "reason": "Sin respuesta: especificación técnica sin tarifas comerciales."
+          },
+          {
+            "query_id": "s18",
+            "confirmed": true,
+            "reason": "Sin respuesta: el corpus documenta contratos, no contiene registros reales de abonados."
+          },
+          {
+            "query_id": "s19",
+            "confirmed": true,
+            "reason": "Sin respuesta: no se ejecutan APIs de operadores y no hay datos de ubicación en vivo."
+          },
+          {
+            "query_id": "s20",
+            "confirmed": true,
+            "reason": "Sin respuesta en este snapshot: Quality on Demand no integra las ocho APIs seleccionadas."
+          }
+        ]
+      }
+    ],
+    "review_status": "all_presented_positive_judgments_and_no_answer_cases_confirmed"
+  },
+  "summary": [
+    {
+      "method": "bm25",
+      "evaluated_queries": 16,
+      "precision_at_5": 0.225,
+      "recall_at_5": 0.6666666666666666,
+      "hit_rate_at_5": 0.875,
+      "mrr_at_10": 0.5625,
+      "map_at_10": 0.44947916666666665,
+      "ndcg_at_10": 0.5678997228220035,
+      "latency_ms": 493.37936494339374
+    },
+    {
+      "method": "semantic",
+      "evaluated_queries": 16,
+      "precision_at_5": 0.15,
+      "recall_at_5": 0.4395833333333333,
+      "hit_rate_at_5": 0.5625,
+      "mrr_at_10": 0.3607142857142857,
+      "map_at_10": 0.31225198412698413,
+      "ndcg_at_10": 0.45626790621650765,
+      "latency_ms": 1251.4570107450709
+    },
+    {
+      "method": "hybrid",
+      "evaluated_queries": 16,
+      "precision_at_5": 0.225,
+      "recall_at_5": 0.6479166666666667,
+      "hit_rate_at_5": 0.8125,
+      "mrr_at_10": 0.5367063492063492,
+      "map_at_10": 0.48392857142857143,
+      "ndcg_at_10": 0.620508103758557,
+      "latency_ms": 1744.9822448761552
+    },
+    {
+      "method": "rerank",
+      "evaluated_queries": 16,
+      "precision_at_5": 0.325,
+      "recall_at_5": 0.8979166666666667,
+      "hit_rate_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "map_at_10": 0.9085069444444445,
+      "ndcg_at_10": 0.949407995772499,
+      "latency_ms": 7376.817112563003
+    }
+  ],
+  "per_query": [
+    {
+      "query_id": "s01",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 485.3754360228777
+    },
+    {
+      "query_id": "s01",
+      "method": "semantic",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.2,
+      "ndcg_at_10": 0.38685280723454163,
+      "latency_ms": 2428.15969302319
+    },
+    {
+      "query_id": "s01",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.3333333333333333,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.5,
+      "latency_ms": 2913.6993680149317
+    },
+    {
+      "query_id": "s01",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 7642.208812001627
+    },
+    {
+      "query_id": "s02",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.16666666666666666,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.2960819109658653,
+      "latency_ms": 493.79571300232783
+    },
+    {
+      "query_id": "s02",
+      "method": "semantic",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.05555555555555555,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.16666666666666666,
+      "ndcg_at_10": 0.1671604549662023,
+      "latency_ms": 2452.6408450328745
+    },
+    {
+      "query_id": "s02",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.16666666666666666,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_10": 0.25,
+      "ndcg_at_10": 0.35014830198348024,
+      "latency_ms": 2946.6207250370644
+    },
+    {
+      "query_id": "s02",
+      "method": "rerank",
+      "precision_at_5": 0.6,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 8582.560257054865
+    },
+    {
+      "query_id": "s03",
+      "method": "bm25",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 463.0326710175723
+    },
+    {
+      "query_id": "s03",
+      "method": "semantic",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.325,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.25,
+      "ndcg_at_10": 0.5012658353418872,
+      "latency_ms": 1210.7687809620984
+    },
+    {
+      "query_id": "s03",
+      "method": "hybrid",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.5833333333333333,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6934264036172708,
+      "latency_ms": 1673.9338919869624
+    },
+    {
+      "query_id": "s03",
+      "method": "rerank",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 8249.442504020408
+    },
+    {
+      "query_id": "s04",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.3333333333333333,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.5,
+      "latency_ms": 582.9746989766136
+    },
+    {
+      "query_id": "s04",
+      "method": "semantic",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.3333333333333333,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.5,
+      "latency_ms": 1424.2145469761454
+    },
+    {
+      "query_id": "s04",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 2007.4770879582502
+    },
+    {
+      "query_id": "s04",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 7299.844012944959
+    },
+    {
+      "query_id": "s05",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.26666666666666666,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.49272912111784223,
+      "latency_ms": 461.605766962748
+    },
+    {
+      "query_id": "s05",
+      "method": "semantic",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.35,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6009078211678822,
+      "latency_ms": 1299.021456972696
+    },
+    {
+      "query_id": "s05",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.3333333333333333,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.5112209029332552,
+      "latency_ms": 1760.7258799835108
+    },
+    {
+      "query_id": "s05",
+      "method": "rerank",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 6282.630914996844
+    },
+    {
+      "query_id": "s06",
+      "method": "bm25",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0,
+      "ndcg_at_10": 0.0,
+      "latency_ms": 488.2392040453851
+    },
+    {
+      "query_id": "s06",
+      "method": "semantic",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.2,
+      "recall_at_5": 0.2,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.3716702184910474,
+      "latency_ms": 1219.8696470004506
+    },
+    {
+      "query_id": "s06",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.05,
+      "recall_at_5": 0.2,
+      "mrr_at_10": 0.25,
+      "ndcg_at_10": 0.16006965043811028,
+      "latency_ms": 1708.2954020588659
+    },
+    {
+      "query_id": "s06",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.24444444444444446,
+      "recall_at_5": 0.2,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.4089648465779777,
+      "latency_ms": 7398.6893350374885
+    },
+    {
+      "query_id": "s07",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.125,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.25,
+      "ndcg_at_10": 0.11861329943102608,
+      "latency_ms": 471.8521240283735
+    },
+    {
+      "query_id": "s07",
+      "method": "semantic",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.07142857142857142,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.14285714285714285,
+      "ndcg_at_10": 0.27541155237618664,
+      "latency_ms": 1149.670782033354
+    },
+    {
+      "query_id": "s07",
+      "method": "hybrid",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.15555555555555556,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.1111111111111111,
+      "ndcg_at_10": 0.32174251607830057,
+      "latency_ms": 1621.630038076546
+    },
+    {
+      "query_id": "s07",
+      "method": "rerank",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 8951.218846079428
+    },
+    {
+      "query_id": "s08",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.16666666666666666,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.41311732856427996,
+      "latency_ms": 478.40760002145544
+    },
+    {
+      "query_id": "s08",
+      "method": "semantic",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0,
+      "ndcg_at_10": 0.0,
+      "latency_ms": 1324.6397890034132
+    },
+    {
+      "query_id": "s08",
+      "method": "hybrid",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.08333333333333333,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.16666666666666666,
+      "ndcg_at_10": 0.2943107231069255,
+      "latency_ms": 1803.1775040435605
+    },
+    {
+      "query_id": "s08",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.5,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.8262346571285599,
+      "latency_ms": 9956.70137903653
+    },
+    {
+      "query_id": "s09",
+      "method": "bm25",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.7,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9327783893101107,
+      "latency_ms": 457.6720729819499
+    },
+    {
+      "query_id": "s09",
+      "method": "semantic",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.17142857142857143,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.14285714285714285,
+      "ndcg_at_10": 0.3550233449297489,
+      "latency_ms": 908.6609789519571
+    },
+    {
+      "query_id": "s09",
+      "method": "hybrid",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.75,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.944847956559586,
+      "latency_ms": 1366.447927954141
+    },
+    {
+      "query_id": "s09",
+      "method": "rerank",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 7218.768378952518
+    },
+    {
+      "query_id": "s10",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.25,
+      "recall_at_5": 0.5,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.52129602861432,
+      "latency_ms": 446.5176169760525
+    },
+    {
+      "query_id": "s10",
+      "method": "semantic",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.19642857142857142,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.14285714285714285,
+      "ndcg_at_10": 0.3622942238119067,
+      "latency_ms": 875.918478006497
+    },
+    {
+      "query_id": "s10",
+      "method": "hybrid",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.8333333333333333,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9639404333166532,
+      "latency_ms": 1322.5782929803245
+    },
+    {
+      "query_id": "s10",
+      "method": "rerank",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 7256.797666021157
+    },
+    {
+      "query_id": "s11",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 490.91899598715827
+    },
+    {
+      "query_id": "s11",
+      "method": "semantic",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 883.9781589922495
+    },
+    {
+      "query_id": "s11",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 1375.0234929611906
+    },
+    {
+      "query_id": "s11",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 5721.996648935601
+    },
+    {
+      "query_id": "s12",
+      "method": "bm25",
+      "precision_at_5": 0.6,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.7000000000000001,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.8529278650606569,
+      "latency_ms": 470.5171349924058
+    },
+    {
+      "query_id": "s12",
+      "method": "semantic",
+      "precision_at_5": 0.6,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.4777777777777777,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.3333333333333333,
+      "ndcg_at_10": 0.6182885020492787,
+      "latency_ms": 915.7701240037568
+    },
+    {
+      "query_id": "s12",
+      "method": "hybrid",
+      "precision_at_5": 0.6,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.5333333333333333,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6797310500037657,
+      "latency_ms": 1386.4311399520375
+    },
+    {
+      "query_id": "s12",
+      "method": "rerank",
+      "precision_at_5": 0.6,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 4887.1651299414225
+    },
+    {
+      "query_id": "s13",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.25,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.25,
+      "ndcg_at_10": 0.4306765580733931,
+      "latency_ms": 455.04866604460403
+    },
+    {
+      "query_id": "s13",
+      "method": "semantic",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 860.271968995221
+    },
+    {
+      "query_id": "s13",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.5,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.6309297535714574,
+      "latency_ms": 1315.454097057227
+    },
+    {
+      "query_id": "s13",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 6872.357240063138
+    },
+    {
+      "query_id": "s14",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 476.3121410505846
+    },
+    {
+      "query_id": "s14",
+      "method": "semantic",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.14285714285714285,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.14285714285714285,
+      "ndcg_at_10": 0.3333333333333333,
+      "latency_ms": 1228.750552982092
+    },
+    {
+      "query_id": "s14",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 1705.2036499953829
+    },
+    {
+      "query_id": "s14",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 8425.159520993475
+    },
+    {
+      "query_id": "s15",
+      "method": "bm25",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0,
+      "ndcg_at_10": 0.0,
+      "latency_ms": 451.30462700035423
+    },
+    {
+      "query_id": "s15",
+      "method": "semantic",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.16666666666666666,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.16666666666666666,
+      "ndcg_at_10": 0.3562071871080222,
+      "latency_ms": 984.2379210167564
+    },
+    {
+      "query_id": "s15",
+      "method": "hybrid",
+      "precision_at_5": 0.0,
+      "hit_rate_at_5": 0,
+      "map_at_10": 0.14285714285714285,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.14285714285714285,
+      "ndcg_at_10": 0.3333333333333333,
+      "latency_ms": 1435.6425669975579
+    },
+    {
+      "query_id": "s15",
+      "method": "rerank",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "latency_ms": 7335.858275997452
+    },
+    {
+      "query_id": "s16",
+      "method": "bm25",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.2333333333333333,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.5281750640145612,
+      "latency_ms": 720.495369983837
+    },
+    {
+      "query_id": "s16",
+      "method": "semantic",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.3055555555555555,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_10": 0.25,
+      "ndcg_at_10": 0.471871218654085,
+      "latency_ms": 856.7384479683824
+    },
+    {
+      "query_id": "s16",
+      "method": "hybrid",
+      "precision_at_5": 0.2,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.27777777777777773,
+      "recall_at_5": 0.3333333333333333,
+      "mrr_at_10": 0.5,
+      "ndcg_at_10": 0.5444286351947745,
+      "latency_ms": 1577.3748529609293
+    },
+    {
+      "query_id": "s16",
+      "method": "rerank",
+      "precision_at_5": 0.4,
+      "hit_rate_at_5": 1,
+      "map_at_10": 0.7916666666666666,
+      "recall_at_5": 0.6666666666666666,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9553284286534457,
+      "latency_ms": 5947.674878931139
+    }
+  ],
+  "no_answer": [
+    {
+      "query_id": "s17",
+      "method": "bm25",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s17",
+      "method": "semantic",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s17",
+      "method": "hybrid",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s17",
+      "method": "rerank",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s18",
+      "method": "bm25",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s18",
+      "method": "semantic",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s18",
+      "method": "hybrid",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s18",
+      "method": "rerank",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s19",
+      "method": "bm25",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s19",
+      "method": "semantic",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s19",
+      "method": "hybrid",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s19",
+      "method": "rerank",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s20",
+      "method": "bm25",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s20",
+      "method": "semantic",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s20",
+      "method": "hybrid",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    },
+    {
+      "query_id": "s20",
+      "method": "rerank",
+      "precision_at_5": null,
+      "hit_rate_at_5": null,
+      "map_at_10": null,
+      "recall_at_5": null,
+      "mrr_at_10": null,
+      "ndcg_at_10": null
+    }
+  ],
+  "api_calls": 0,
+  "provenance": {
+    "source_directory": "evaluation/selected-2026-11-29",
+    "sha256": {
+      "rankings.json": "db99b1366aecbe12b5fdd02b0961fb36e07ba07161e0dd84d75dbcc6b0acbfba",
+      "queries.json": "f1ba02f0a9018675db4d69dd939b05cbdd7247ca3655b138d32bf5d5b9d890de",
+      "qrels.json.gz": "f7d2d7886016b8ae6842e6b40f733a1be9fce96a0b2a25ac7eea53a6cbcb058e",
+      "results.json": "dc594075c3c3e676f050c9113e0820fd2883b514dfd7bc5049562db8cc345938"
+    }
+  }
+}

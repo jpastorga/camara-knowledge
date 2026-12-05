@@ -1,0 +1,19 @@
+{
+  "reviewed_at": "2026-12-04T23:03:33.019857+00:00",
+  "timing": "post-collection review; not a retrospective pre-call declaration",
+  "configured_faithfulness_model": "gpt-4o-mini by default",
+  "RAGAS_EVALUATOR_MODEL_override_observed_after_collection": false,
+  "raw_per_claim_ragas_judgments_saved": false,
+  "model_identity_independently_established_per_ragas_response": false,
+  "generation_instructions_preserved_in_provider_responses": true,
+  "generation_instruction_variants_observed": 1,
+  "generation_instructions_sha256": "9a66e61bca166ecc3c38657c3e92a01af253752857607dd4f66e176e86d1d9c4",
+  "original_collector_sha256": "5ed8b303dd428099e8a98adb9db850c8b99e9d16909fd74e04e462a2efaa9615",
+  "original_collector_file": "recorded-evaluate_followup.py",
+  "future_collector_changes": [
+    "Separate faithfulness/citation model fields fixed before calls",
+    "Reject faithfulness model override after freezing",
+    "Store faithfulness evaluator metadata per generated answer",
+    "Embed generation instructions in protocol and hash source prompt input"
+  ]
+}

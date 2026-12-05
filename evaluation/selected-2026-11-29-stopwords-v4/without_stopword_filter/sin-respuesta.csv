@@ -1,0 +1,17 @@
+query_id,method,recall_at_5,mrr_at_10,ndcg_at_10,category,latency_ms
+s17,bm25,,,,no_answer,468.22879498358816
+s17,semantic,,,,no_answer,868.6655210331082
+s17,hybrid,,,,no_answer,1337.10552402772
+s17,rerank,,,,no_answer,5580.2748270798475
+s18,bm25,,,,no_answer,481.61362897371873
+s18,semantic,,,,no_answer,959.5857959939167
+s18,hybrid,,,,no_answer,1441.3477649795823
+s18,rerank,,,,no_answer,6829.380384995602
+s19,bm25,,,,no_answer,469.8842169600539
+s19,semantic,,,,no_answer,857.8363310080022
+s19,hybrid,,,,no_answer,1327.9604699346237
+s19,rerank,,,,no_answer,9142.671606969088
+s20,bm25,,,,no_answer,613.1691939663142
+s20,semantic,,,,no_answer,1373.8412160309963
+s20,hybrid,,,,no_answer,1987.1535089914687
+s20,rerank,,,,no_answer,8176.366877974942

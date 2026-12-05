@@ -1,0 +1,16 @@
+{
+  "dataset_version": "aligned-eight-apis-v2-2026-12-03",
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "status": "source_anchored_candidate_draft_not_a_validated_benchmark",
+  "source_sha256": "df11017334ce5b92fe2fa04b543d42856a333f9ec5118fd7c5ab643a63d5b377",
+  "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+  "queries_sha256": "ee2fa1f419497ba2437fa79b20484f55f3729795535d4325dc73cac966ed98d8",
+  "counts": {
+    "intents": 120,
+    "language_texts": 240,
+    "proposed_answerable_intents": 96,
+    "proposed_out_of_scope_intents": 24
+  },
+  "human_qrels": null,
+  "test_sealed": false
+}

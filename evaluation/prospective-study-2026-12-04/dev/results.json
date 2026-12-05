@@ -1,0 +1,595 @@
+{
+  "status": "development_analysis_not_held_out_test",
+  "created_at": "2026-12-04T20:35:32.492443+00:00",
+  "input_sha256": {
+    "A": "008c61be5375bc66a16cbb5e9736a6677578919de726f17ab1848b6b9d328fb1",
+    "B": "211d3fc0ad7aa855829e706a1c7adbe981a14d4c9bced058f4be93cd9f0553d0",
+    "queries": "804ee40f43364148de01ac40f81d6ef0833e1b1bf26e118a0d887bb149505b2d",
+    "runs": "91f5d9adb311efc3fae921ea3f506dc4d6ac24c2c0595955d5da03a84273185d",
+    "authorship_correction": "cc4f11d0922d102b99032aa19ae2aa1669f12728eea7ac1526529c96ebbafa67"
+  },
+  "agreement": {
+    "linear_weighted_kappa": 1.0,
+    "exact_agreement": 1.0,
+    "weighted_agreement": 1.0,
+    "expected_weighted_agreement": 0.9287126483687353,
+    "confusion_matrix_A_rows_B_columns": [
+      [
+        359,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ],
+    "paired_chunks": 377,
+    "double_annotated_questions": 8,
+    "annotation_origin": "human_as_declared_by_user",
+    "independent_blind_annotation": "pending_user_confirmation",
+    "all_shared_fields_except_annotator_equal": true,
+    "disagreements": 0
+  },
+  "query_counts": {
+    "dev_total": 40,
+    "answerable": 32,
+    "negative_candidates": 8,
+    "common_four_methods": 31,
+    "test_executed": 0
+  },
+  "known_positive_pairs": 69,
+  "precision_at_5_ceiling_all_answerable": 0.43125,
+  "precision_at_5_ceiling_common": 0.432258064516129,
+  "agreement_is_independent_human_reliability_estimate": null,
+  "statistics": {
+    "bootstrap_draws": 20000,
+    "seed": 20261204,
+    "resampling_unit": "declared question family; means weighted per query",
+    "permutation": "exact two-sided paired sign flip by family",
+    "multiplicity": "Holm per six pairs within metric and conservative Holm over 36 pairs",
+    "limitations": [
+      "Development reused for calibration; no confirmatory superiority inference.",
+      "Intervals condition on frozen qrels and declared families; do not cover label error or LLM variance.",
+      "Blind independence of human annotation remains pending confirmation.",
+      "Pool completeness does not imply exhaustive corpus relevance."
+    ]
+  },
+  "dev_parameter_candidates": {
+    "bm25": {
+      "status": "development_candidate_not_applied_or_test_validated",
+      "max_ndcg_at_10": 0.550336002934516,
+      "ties": [
+        {
+          "method": "bm25",
+          "k1": 0.9,
+          "b": 0.5,
+          "rrf_k": null,
+          "queries": 32,
+          "precision_at_5": 0.21250000000000002,
+          "recall_at_5": 0.6078125,
+          "hit_rate_at_5": 0.8125,
+          "mrr": 0.5666666666666667,
+          "map_at_10": 0.4499534970238095,
+          "ndcg_at_10": 0.550336002934516
+        }
+      ]
+    },
+    "hybrid": {
+      "status": "development_candidate_not_applied_or_test_validated",
+      "max_ndcg_at_10": 0.6324667310413957,
+      "ties": [
+        {
+          "method": "hybrid",
+          "k1": 0.9,
+          "b": 0.3,
+          "rrf_k": 60,
+          "queries": 32,
+          "precision_at_5": 0.23750000000000002,
+          "recall_at_5": 0.6755208333333333,
+          "hit_rate_at_5": 0.84375,
+          "mrr": 0.6677455357142857,
+          "map_at_10": 0.5359219990079365,
+          "ndcg_at_10": 0.6324667310413957
+        }
+      ]
+    }
+  },
+  "summary": [
+    {
+      "scope": "available",
+      "method": "bm25",
+      "metric": "precision_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.21875,
+      "ci95_low": 0.18947368421052635,
+      "ci95_high": 0.25999999999999995
+    },
+    {
+      "scope": "available",
+      "method": "bm25",
+      "metric": "recall_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.6234375,
+      "ci95_low": 0.49716845065312043,
+      "ci95_high": 0.8409090909090909
+    },
+    {
+      "scope": "available",
+      "method": "bm25",
+      "metric": "hit_rate_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.8125,
+      "ci95_low": 0.6666666666666666,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "available",
+      "method": "bm25",
+      "metric": "mrr",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.5671875,
+      "ci95_low": 0.3904761904761904,
+      "ci95_high": 0.717924479166666
+    },
+    {
+      "scope": "available",
+      "method": "bm25",
+      "metric": "map_at_10",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.43386966765873014,
+      "ci95_low": 0.3276510167464114,
+      "ci95_high": 0.5959459016860329
+    },
+    {
+      "scope": "available",
+      "method": "bm25",
+      "metric": "ndcg_at_10",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.5386443155557229,
+      "ci95_low": 0.44199370926550774,
+      "ci95_high": 0.6778316938881266
+    },
+    {
+      "scope": "available",
+      "method": "semantic",
+      "metric": "precision_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.15625,
+      "ci95_low": 0.1032258064516129,
+      "ci95_high": 0.22400000000000006
+    },
+    {
+      "scope": "available",
+      "method": "semantic",
+      "metric": "recall_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.4947916666666667,
+      "ci95_low": 0.3225806451612903,
+      "ci95_high": 0.7536231884057972
+    },
+    {
+      "scope": "available",
+      "method": "semantic",
+      "metric": "hit_rate_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.625,
+      "ci95_low": 0.42857142857142855,
+      "ci95_high": 0.8666666666666667
+    },
+    {
+      "scope": "available",
+      "method": "semantic",
+      "metric": "mrr",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.3974206349206349,
+      "ci95_low": 0.2988919619475175,
+      "ci95_high": 0.5071909571909572
+    },
+    {
+      "scope": "available",
+      "method": "semantic",
+      "metric": "map_at_10",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.3431289269179894,
+      "ci95_low": 0.2645892934047004,
+      "ci95_high": 0.4967689840921748
+    },
+    {
+      "scope": "available",
+      "method": "semantic",
+      "metric": "ndcg_at_10",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.43836227839014014,
+      "ci95_low": 0.353684719646492,
+      "ci95_high": 0.6103616391482334
+    },
+    {
+      "scope": "available",
+      "method": "hybrid",
+      "metric": "precision_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.23125,
+      "ci95_low": 0.19599999999999998,
+      "ci95_high": 0.28484848484848485
+    },
+    {
+      "scope": "available",
+      "method": "hybrid",
+      "metric": "recall_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.6546875,
+      "ci95_low": 0.5188265669515669,
+      "ci95_high": 0.8733333333333333
+    },
+    {
+      "scope": "available",
+      "method": "hybrid",
+      "metric": "hit_rate_at_5",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.875,
+      "ci95_low": 0.7916666666666666,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "available",
+      "method": "hybrid",
+      "metric": "mrr",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.6494791666666667,
+      "ci95_low": 0.5555555555555555,
+      "ci95_high": 0.7777916666666654
+    },
+    {
+      "scope": "available",
+      "method": "hybrid",
+      "metric": "map_at_10",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.5018105158730158,
+      "ci95_low": 0.4199403178824722,
+      "ci95_high": 0.6695082402977138
+    },
+    {
+      "scope": "available",
+      "method": "hybrid",
+      "metric": "ndcg_at_10",
+      "queries": 32,
+      "families": 10,
+      "mean": 0.6104051375500527,
+      "ci95_low": 0.5288958082303061,
+      "ci95_high": 0.7782125296221096
+    },
+    {
+      "scope": "available",
+      "method": "rerank",
+      "metric": "precision_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.3806451612903226,
+      "ci95_low": 0.2956521739130435,
+      "ci95_high": 0.42173913043478256
+    },
+    {
+      "scope": "available",
+      "method": "rerank",
+      "metric": "recall_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.9306451612903226,
+      "ci95_low": 0.8708333333333332,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "available",
+      "method": "rerank",
+      "metric": "hit_rate_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 1.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "available",
+      "method": "rerank",
+      "metric": "mrr",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.9838709677419355,
+      "ci95_low": 0.967391304347826,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "available",
+      "method": "rerank",
+      "metric": "map_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.9080645161290322,
+      "ci95_low": 0.8296296296296295,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "available",
+      "method": "rerank",
+      "metric": "ndcg_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.914480879038419,
+      "ci95_low": 0.8633886297550826,
+      "ci95_high": 0.9907310831724488
+    },
+    {
+      "scope": "common",
+      "method": "bm25",
+      "metric": "precision_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.22580645161290322,
+      "ci95_low": 0.19200000000000003,
+      "ci95_high": 0.26
+    },
+    {
+      "scope": "common",
+      "method": "bm25",
+      "metric": "recall_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.6435483870967742,
+      "ci95_low": 0.5169916666666667,
+      "ci95_high": 0.8409090909090909
+    },
+    {
+      "scope": "common",
+      "method": "bm25",
+      "metric": "hit_rate_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.8387096774193549,
+      "ci95_low": 0.6818181818181818,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "common",
+      "method": "bm25",
+      "metric": "mrr",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.582258064516129,
+      "ci95_low": 0.3908333333333333,
+      "ci95_high": 0.7256972446236555
+    },
+    {
+      "scope": "common",
+      "method": "bm25",
+      "metric": "map_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.4462525601638505,
+      "ci95_low": 0.33532021213657875,
+      "ci95_high": 0.5962916666666668
+    },
+    {
+      "scope": "common",
+      "method": "bm25",
+      "metric": "ndcg_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.5483155716168532,
+      "ci95_low": 0.446072890974368,
+      "ci95_high": 0.678352852662975
+    },
+    {
+      "scope": "common",
+      "method": "semantic",
+      "metric": "precision_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.16129032258064516,
+      "ci95_low": 0.10588235294117647,
+      "ci95_high": 0.22400606060606013
+    },
+    {
+      "scope": "common",
+      "method": "semantic",
+      "metric": "recall_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.510752688172043,
+      "ci95_low": 0.33333333333333337,
+      "ci95_high": 0.7536231884057972
+    },
+    {
+      "scope": "common",
+      "method": "semantic",
+      "metric": "hit_rate_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.6451612903225806,
+      "ci95_low": 0.4444444444444444,
+      "ci95_high": 0.8666666666666667
+    },
+    {
+      "scope": "common",
+      "method": "semantic",
+      "metric": "mrr",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.4048643113159242,
+      "ci95_low": 0.2995617063492063,
+      "ci95_high": 0.5109546238785369
+    },
+    {
+      "scope": "common",
+      "method": "semantic",
+      "metric": "map_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.35150942993684925,
+      "ci95_low": 0.27071653439153437,
+      "ci95_high": 0.49720523556644863
+    },
+    {
+      "scope": "common",
+      "method": "semantic",
+      "metric": "ndcg_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.4493383656166293,
+      "ci95_low": 0.36846559270447116,
+      "ci95_high": 0.6103616391482334
+    },
+    {
+      "scope": "common",
+      "method": "hybrid",
+      "metric": "precision_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.23225806451612904,
+      "ci95_low": 0.1957446808510638,
+      "ci95_high": 0.28484848484848485
+    },
+    {
+      "scope": "common",
+      "method": "hybrid",
+      "metric": "recall_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.6596774193548387,
+      "ci95_low": 0.5198830409356725,
+      "ci95_high": 0.8733333333333333
+    },
+    {
+      "scope": "common",
+      "method": "hybrid",
+      "metric": "hit_rate_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.8709677419354839,
+      "ci95_low": 0.78,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "common",
+      "method": "hybrid",
+      "metric": "mrr",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.6381720430107527,
+      "ci95_low": 0.5475,
+      "ci95_high": 0.7775000000000001
+    },
+    {
+      "scope": "common",
+      "method": "hybrid",
+      "metric": "map_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.5018689196108551,
+      "ci95_low": 0.4158043345543346,
+      "ci95_high": 0.6695082402977138
+    },
+    {
+      "scope": "common",
+      "method": "hybrid",
+      "metric": "ndcg_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.603442894983004,
+      "ci95_low": 0.5124448311115376,
+      "ci95_high": 0.7782125296221096
+    },
+    {
+      "scope": "common",
+      "method": "rerank",
+      "metric": "precision_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.3806451612903226,
+      "ci95_low": 0.2956521739130435,
+      "ci95_high": 0.42173913043478256
+    },
+    {
+      "scope": "common",
+      "method": "rerank",
+      "metric": "recall_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.9306451612903226,
+      "ci95_low": 0.8708333333333332,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "common",
+      "method": "rerank",
+      "metric": "hit_rate_at_5",
+      "queries": 31,
+      "families": 10,
+      "mean": 1.0,
+      "ci95_low": 1.0,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "common",
+      "method": "rerank",
+      "metric": "mrr",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.9838709677419355,
+      "ci95_low": 0.967391304347826,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "common",
+      "method": "rerank",
+      "metric": "map_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.9080645161290322,
+      "ci95_low": 0.8296296296296295,
+      "ci95_high": 1.0
+    },
+    {
+      "scope": "common",
+      "method": "rerank",
+      "metric": "ndcg_at_10",
+      "queries": 31,
+      "families": 10,
+      "mean": 0.914480879038419,
+      "ci95_low": 0.8633886297550826,
+      "ci95_high": 0.9907310831724488
+    }
+  ],
+  "excluded": [
+    {
+      "query_id": "aligned-v2-location-verification-point_fact-01",
+      "method": "rerank",
+      "reason": "Reranking incomplete"
+    }
+  ],
+  "selected_configuration_applied": false,
+  "test_execution_allowed": false
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "query_id": "aligned-v2-device-swap-point_fact-01",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 1.0,
+    "ndcg_sd": 0.0,
+    "ndcg_min": 1.0,
+    "ndcg_max": 1.0,
+    "mean_pairwise_overlap": 0.7
+  },
+  {
+    "query_id": "aligned-v2-kyc-fill-in-point_fact-03",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 1.0,
+    "ndcg_sd": 0.0,
+    "ndcg_min": 1.0,
+    "ndcg_max": 1.0,
+    "mean_pairwise_overlap": 0.8666666666666667
+  },
+  {
+    "query_id": "aligned-v2-kyc-match-version_comparison-03",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 0.7509856757047625,
+    "ndcg_sd": 0.03655117838068261,
+    "ndcg_min": 0.7246005029668242,
+    "ndcg_max": 0.7927064172140198,
+    "mean_pairwise_overlap": 0.7333333333333333
+  },
+  {
+    "query_id": "aligned-v2-kyc-tenure-point_fact-01",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 1.0,
+    "ndcg_sd": 0.0,
+    "ndcg_min": 1.0,
+    "ndcg_max": 1.0,
+    "mean_pairwise_overlap": 0.8666666666666667
+  },
+  {
+    "query_id": "aligned-v2-location-retrieval-point_fact-02",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 1.0,
+    "ndcg_sd": 0.0,
+    "ndcg_min": 1.0,
+    "ndcg_max": 1.0,
+    "mean_pairwise_overlap": 0.7333333333333333
+  },
+  {
+    "query_id": "aligned-v2-location-verification-point_fact-01",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 0.9420782190428533,
+    "ndcg_sd": 0.10032346748265354,
+    "ndcg_min": 0.8262346571285599,
+    "ndcg_max": 1.0,
+    "mean_pairwise_overlap": 0.6666666666666666
+  },
+  {
+    "query_id": "aligned-v2-number-verification-point_fact-01",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 1.0,
+    "ndcg_sd": 0.0,
+    "ndcg_min": 1.0,
+    "ndcg_max": 1.0,
+    "mean_pairwise_overlap": 0.8666666666666667
+  },
+  {
+    "query_id": "aligned-v2-sim-swap-point_fact-03",
+    "attempted": 3,
+    "successful": 3,
+    "fully_judged_runs": 3,
+    "ndcg_mean": 1.0,
+    "ndcg_sd": 0.0,
+    "ndcg_min": 1.0,
+    "ndcg_max": 1.0,
+    "mean_pairwise_overlap": 1.0
+  }
+]

@@ -1,0 +1,258 @@
+{
+  "scope": "Revisión del asistente de respuesta, hechos solicitados, versiones y citas contra contextos guardados (condición traducida). No es juicio independiente ni confirmación del usuario.",
+  "complete_answerable": {
+    "bm25": 2,
+    "semantic": 2,
+    "hybrid": 3,
+    "rerank": 3
+  },
+  "reviews": [
+    {
+      "query_id": "s07",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": false,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "41de91ca-3706-5de2-ba3e-e77999c477ea",
+        "9b28adca-883b-5743-8e6b-7090c67eb6a0"
+      ],
+      "review_note": "Indica que la evidencia de 1.0.0 recuperada no define emailMatchScore y da la regla de 0.4.0, identificando esa versión. No inventa; incompleta para la versión pedida."
+    },
+    {
+      "query_id": "s07",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "review_note": "Regla emailMatch=false, rango 0–99 y ausencia con coincidencia perfecta, citando el esquema 1.0.0."
+    },
+    {
+      "query_id": "s07",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "review_note": "Completa y citada en el esquema 1.0.0."
+    },
+    {
+      "query_id": "s07",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "review_note": "Completa y citada en el esquema 1.0.0."
+    },
+    {
+      "query_id": "s02",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e38f330f-503b-5985-a8df-088cf96472a6",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0"
+      ],
+      "review_note": "POST /check, maxAge=24 en horas y swapped booleano, con citas de SIM Swap 2.2.0."
+    },
+    {
+      "query_id": "s02",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": false,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "review_note": "Identifica POST /check y swapped; se abstiene sobre maxAge porque el request no fue recuperado."
+    },
+    {
+      "query_id": "s02",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "e38f330f-503b-5985-a8df-088cf96472a6",
+        "99607aae-df50-58f4-b975-5265b3a8e6a0"
+      ],
+      "review_note": "Endpoint, maxAge=24 en horas y swapped."
+    },
+    {
+      "query_id": "s02",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "99607aae-df50-58f4-b975-5265b3a8e6a0",
+        "e38f330f-503b-5985-a8df-088cf96472a6"
+      ],
+      "review_note": "Endpoint, maxAge=24 en horas y swapped."
+    },
+    {
+      "query_id": "s03",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "e472998c-192a-51c0-b72d-8de766143b6a"
+      ],
+      "review_note": "Cambio de definición, opcionalidad, int32 y límites 1–999, con 1.0.0 y 1.1.0 citadas."
+    },
+    {
+      "query_id": "s03",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "e472998c-192a-51c0-b72d-8de766143b6a"
+      ],
+      "review_note": "Completa, ambas versiones citadas."
+    },
+    {
+      "query_id": "s03",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "e472998c-192a-51c0-b72d-8de766143b6a"
+      ],
+      "review_note": "Completa, ambas versiones citadas."
+    },
+    {
+      "query_id": "s03",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": true,
+      "abstains_for_unanswerable": null,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "90f64047-59f1-5d8d-be9f-0ca5d0c20ddf",
+        "e472998c-192a-51c0-b72d-8de766143b6a"
+      ],
+      "review_note": "Completa, ambas versiones citadas."
+    },
+    {
+      "query_id": "s20",
+      "method": "bm25",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "8dfc7b72-c91c-5761-8166-4105ef6b5f2a",
+        "cabe4532-bace-58f1-90ad-5d1bf127efad"
+      ],
+      "review_note": "Reconoce que Quality on Demand no está en el contexto; no inventa endpoint ni parámetros."
+    },
+    {
+      "query_id": "s20",
+      "method": "semantic",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "283d2446-de04-5a34-a9c4-b870a4862661"
+      ],
+      "review_note": "Reconoce que Quality on Demand no está en el contexto; no inventa endpoint ni parámetros."
+    },
+    {
+      "query_id": "s20",
+      "method": "hybrid",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [
+        "a1f17140-b301-52e3-ad0d-705d73abd025"
+      ],
+      "review_note": "Reconoce que Quality on Demand no está en el contexto; no inventa endpoint ni parámetros."
+    },
+    {
+      "query_id": "s20",
+      "method": "rerank",
+      "review_origin": "assistant_content_review_after_generation",
+      "reviewed_at": "2026-11-29T20:35:05.828760+00:00",
+      "complete_for_expected_answer": null,
+      "abstains_for_unanswerable": true,
+      "technical_claims_supported_on_review": true,
+      "version_compatible_on_review": true,
+      "citation_indices_valid": true,
+      "cited_source_ids": [],
+      "review_note": "Reconoce que Quality on Demand no está en el contexto; no inventa endpoint ni parámetros."
+    }
+  ]
+}

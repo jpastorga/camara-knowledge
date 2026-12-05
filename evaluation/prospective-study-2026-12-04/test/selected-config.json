@@ -1,0 +1,77 @@
+{
+  "frozen_at": "2026-12-04T20:44:14.285055+00:00",
+  "status": "frozen_before_test_collection",
+  "test_execution_allowed": true,
+  "test_tuning_allowed": false,
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+  "expected_answerable": 56,
+  "expected_negatives": 16,
+  "methods": {
+    "bm25": {
+      "k1": 0.9,
+      "b": 0.5
+    },
+    "semantic": {
+      "search": "local exact cosine",
+      "candidate_count": 50
+    },
+    "hybrid": {
+      "k1": 0.9,
+      "b": 0.3,
+      "rrf_k": 60
+    },
+    "rerank": {
+      "candidate_source": "hybrid with selected hybrid parameters",
+      "candidate_count": 30,
+      "output_count": 10
+    }
+  },
+  "embedding": {
+    "model": "text-embedding-3-small",
+    "dimensions": 768,
+    "normalization": "L2"
+  },
+  "rerank": {
+    "model": "gpt-6-luna",
+    "prompt_source": "config/retrieval-contract.json",
+    "temperature": "provider default, unchanged from dev",
+    "seed": "not specified; single run per query"
+  },
+  "tokenizer": "original [a-z0-9_]+ lowercased; no stemming/stopword filter",
+  "query_preparation": "frozen assistant-prepared English; no dynamic rewriting; human bank review preserved, translation-equivalence review not separately recorded",
+  "filtering": "global snapshot rankings; explicit API/version constraints applied in relevance judgments",
+  "primary_metric": "nDCG@10",
+  "secondary_metrics": [
+    "P@5",
+    "R@5",
+    "Hit@5",
+    "MRR@10",
+    "MAP@10"
+  ],
+  "selection_policy": "Separate method-level dev optima; not a controlled fusion-only ablation. Standalone BM25 and hybrid use different b. No test labels or test outcomes used.",
+  "selection_dev_answerable_queries": 32,
+  "families": "Keep all declared families together; report family-aware uncertainty.",
+  "negative_policy": "No-answer candidates excluded from ranking averages; absence and generation abstention require separate evidence.",
+  "rerank_failure_policy": "Save failure once, exclude from successful-rerank metrics, report rate; no replacement disguised as success; paired comparisons on common query IDs.",
+  "cost_policy": "Retain usage and provider-reported cost; missing cost remains null. Local retrieval timing is not deployed Supabase latency.",
+  "runtime": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "rerank_concurrency": 2
+  },
+  "code_sha256": {
+    "scripts/camara/common.py": "39f3100d21b9cf1127ceec8eb29d9548ad5c313852ac950c3dd353eebc20cf46",
+    "scripts/camara/retrieval.py": "697ebf2162a2e8afb3cc4d4f1b0968de2e00deb23d0275cbef7661cb1672eb45",
+    "config/retrieval-contract.json": "a069eee0f7c4270eb495a5e8be6ca4409af36de5d6582e96a08e868a7f97b3d6",
+    "evaluation/parameter-sweep-2026-12-03/run.py": "ed734e5ec01fb267dbea5a54871181d9bee38f5c73abc527e8df76b7271d35d9",
+    "artifacts/prospective-study-2026-12-04/test-frozen-2026-12-04/collect_test.py": "e2982bd4326a79809373ddfbeb3da6ca7716b2abcad91c63891248f0bd1003bd"
+  },
+  "calibration_inputs_sha256": {
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/results.json": "3cdffbc54a7a5dc41ca113c7393c06140e61657b91d700c4381ccb06bc0d8660",
+    "artifacts/prospective-study-2026-12-04/annotation-analysis/parameter-grid.csv": "760a8040b7a76c4ca9c3d971a98ffbe7d58c55fd0952180902fe29c77c84b7f4",
+    "artifacts/prospective-study-2026-12-04/anotador-A/anotaciones-A-completado.csv": "008c61be5375bc66a16cbb5e9736a6677578919de726f17ab1848b6b9d328fb1",
+    "artifacts/prospective-study-2026-12-04/anotador-B/anotaciones-B-completado.csv": "211d3fc0ad7aa855829e706a1c7adbe981a14d4c9bced058f4be93cd9f0553d0",
+    "artifacts/prospective-study-2026-12-04/annotation-independence-confirmation.json": "a44e6a7ac57a7305db0fd69942921236e0124e3cfd469e0359173a19cb583f4c"
+  }
+}

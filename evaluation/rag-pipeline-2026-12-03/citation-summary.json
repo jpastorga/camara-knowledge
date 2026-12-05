@@ -1,0 +1,8 @@
+{
+  "pairs": 8,
+  "automated_strict_precision": 0.75,
+  "manual_precision": null,
+  "human_reviewed_pairs": 0,
+  "manual_status": "Pending actual human review; do not attribute automated judgments to a human.",
+  "selection": "Up to 12 claim-group/citation pairs from fixed answers s02/hybrid, s03/rerank, s07/semantic, in occurrence order; not sampled for favorable results."
+}

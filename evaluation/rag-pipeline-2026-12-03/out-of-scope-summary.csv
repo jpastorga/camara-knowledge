@@ -1,0 +1,5 @@
+method,cases,correct_abstentions,correct_abstention_rate
+bm25,4,4,1.0
+semantic,4,4,1.0
+hybrid,4,4,1.0
+rerank,4,4,1.0

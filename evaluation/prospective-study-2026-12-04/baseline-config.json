@@ -1,0 +1,42 @@
+{
+  "snapshot": "cd6092c2-ccf0-592a-aeeb-12962fade770",
+  "corpus_sha256": "d37032c8dca4f7f424a6799fe6e812fbd09964ca590b3d3a7d8c5df32f8d1075",
+  "bm25_k1": 1.5,
+  "bm25_b": 0.75,
+  "rrf_k": 60,
+  "tokenizer": "[a-z0-9_]+ lowercase; no stemming or stopword removal",
+  "embedding_model": "text-embedding-3-small",
+  "embedding_dimensions": 768,
+  "semantic_search": "local exact cosine against 589 cached document embeddings",
+  "candidates_per_index": 50,
+  "rerank_candidates": 30,
+  "rerank_output": 10,
+  "query_preparation": "frozen assistant-prepared English; no runtime rewriting",
+  "primary_metric": "nDCG@10",
+  "selection": "Only after human dev judgments; no automatic optimum from historical data",
+  "grid": {
+    "k1": [
+      0.9,
+      1.2,
+      1.5,
+      2.0
+    ],
+    "b": [
+      0.3,
+      0.5,
+      0.75
+    ],
+    "rrf_k": [
+      10,
+      30,
+      60
+    ]
+  },
+  "test_execution_allowed": false,
+  "test_unlock_requirements": [
+    "Independent dev qrels complete",
+    "Development parameter selection recorded",
+    "Final selected configuration hash frozen",
+    "Eligible test set resolved"
+  ]
+}

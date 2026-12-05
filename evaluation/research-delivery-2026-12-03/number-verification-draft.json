@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "question_es": "En Number Verification 2.1.1, ¿qué parámetros son obligatorios en el cuerpo de la solicitud para POST /verify?",
+      "question_en": "In Number Verification 2.1.1, what parameters are required in the request body for POST /verify?",
+      "category": "point_fact",
+      "family": "request_parameters",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The required parameters in the request body for POST /verify are 'phoneNumber' or 'hashedPhoneNumber'.",
+      "source_ids": [
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+      ],
+      "source_reason": "This chunk provides the request body schema for the POST /verify endpoint.",
+      "source_handles": [
+        "v2.1.1-C015"
+      ]
+    },
+    {
+      "question_es": "¿Cuál es el código de respuesta para una solicitud exitosa en POST /verify en la versión 2.1.1?",
+      "question_en": "What is the response code for a successful request in POST /verify in version 2.1.1?",
+      "category": "point_fact",
+      "family": "response_code",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The response code for a successful request in POST /verify is 200.",
+      "source_ids": [
+        "93db2701-125d-551c-8117-4da3eed75a5b"
+      ],
+      "source_reason": "This chunk describes the response for a successful verification.",
+      "source_handles": [
+        "v2.1.1-C019"
+      ]
+    },
+    {
+      "question_es": "¿Qué tipo de autenticación se requiere para acceder a POST /verify en la versión 2.1.1?",
+      "question_en": "What type of authentication is required to access POST /verify in version 2.1.1?",
+      "category": "point_fact",
+      "family": "authentication",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "OpenID Connect authentication is required to access POST /verify.",
+      "source_ids": [
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+      ],
+      "source_reason": "This chunk specifies the security requirements for the POST /verify endpoint.",
+      "source_handles": [
+        "v2.1.1-C001"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se estructura la respuesta para un error 400 en GET /device-phone-number en la versión 2.1.1?",
+      "question_en": "What is the structure of the response for a 400 error in GET /device-phone-number in version 2.1.1?",
+      "category": "schema_structure",
+      "family": "error_response",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The response structure includes 'status', 'code', and 'message' properties.",
+      "source_ids": [
+        "11823eaf-4f06-56ed-b2ad-7a62234cfb92"
+      ],
+      "source_reason": "This chunk outlines the error response schema for a 400 error.",
+      "source_handles": [
+        "v2.1.1-C003"
+      ]
+    },
+    {
+      "question_es": "¿Qué propiedades se requieren en la respuesta para un error 403 en POST /verify en la versión 2.1.1?",
+      "question_en": "What properties are required in the response for a 403 error in POST /verify in version 2.1.1?",
+      "category": "schema_structure",
+      "family": "error_response",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The response must include 'status', 'code', and 'message' properties.",
+      "source_ids": [
+        "73508c84-212d-5f07-a559-56897468873e"
+      ],
+      "source_reason": "This chunk describes the required properties for a 403 error response.",
+      "source_handles": [
+        "v2.1.1-C013"
+      ]
+    },
+    {
+      "question_es": "¿Qué parámetros se devuelven en la respuesta exitosa de GET /device-phone-number en la versión 2.1.1?",
+      "question_en": "What parameters are returned in the successful response of GET /device-phone-number in version 2.1.1?",
+      "category": "schema_structure",
+      "family": "success_response",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The successful response includes 'devicePhoneNumber'.",
+      "source_ids": [
+        "0ff07226-8899-5b6b-afba-97ec5a603c7f"
+      ],
+      "source_reason": "This chunk specifies the parameters returned in a successful response.",
+      "source_handles": [
+        "v2.1.1-C002"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se compara la definición de 'hashedPhoneNumber' entre las versiones 2.1.0 y 2.1.1?",
+      "question_en": "How does the definition of 'hashedPhoneNumber' compare between versions 2.1.0 and 2.1.1?",
+      "category": "version_comparison",
+      "family": "definition_change",
+      "target_versions": [
+        "2.1.0",
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The definition of 'hashedPhoneNumber' remains unchanged between versions 2.1.0 and 2.1.1.",
+      "source_ids": [
+        "4ecd18c4-e2dd-58b3-a113-6f9047a29b7e",
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c"
+      ],
+      "source_reason": "Both chunks provide the definition of 'hashedPhoneNumber' in their respective versions.",
+      "source_handles": [
+        "v2.1.0-C009",
+        "v2.1.1-C015"
+      ]
+    },
+    {
+      "question_es": "¿Qué diferencias hay en la respuesta para un error 401 entre las versiones 2.1.0 y 2.1.1?",
+      "question_en": "What differences exist in the response for a 401 error between versions 2.1.0 and 2.1.1?",
+      "category": "version_comparison",
+      "family": "error_response",
+      "target_versions": [
+        "2.1.0",
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The response structure for a 401 error remains consistent, but the description has been updated in version 2.1.1.",
+      "source_ids": [
+        "66904e04-bcb3-56af-9849-4511bd5d795c",
+        "bc8c1048-dd97-5a25-aa61-6ba8b8aceec8"
+      ],
+      "source_reason": "These chunks detail the 401 error response for both versions.",
+      "source_handles": [
+        "v2.1.0-C011",
+        "v2.1.1-C021"
+      ]
+    },
+    {
+      "question_es": "¿Se ha cambiado el código de respuesta para un error 400 entre las versiones 2.1.0 y 2.1.1?",
+      "question_en": "Has the response code for a 400 error changed between versions 2.1.0 and 2.1.1?",
+      "category": "version_comparison",
+      "family": "response_code",
+      "target_versions": [
+        "2.1.0",
+        "2.1.1"
+      ],
+      "expected_answer_draft": "The response code for a 400 error remains 400 in both versions.",
+      "source_ids": [
+        "6b7f1925-52e2-5b45-b735-cf679827912c",
+        "11823eaf-4f06-56ed-b2ad-7a62234cfb92"
+      ],
+      "source_reason": "Both chunks confirm the response code for a 400 error.",
+      "source_handles": [
+        "v2.1.0-C012",
+        "v2.1.1-C003"
+      ]
+    },
+    {
+      "question_es": "¿Qué pasos se deben seguir para verificar un número de teléfono usando POST /verify?",
+      "question_en": "What steps should be followed to verify a phone number using POST /verify?",
+      "category": "multi_step",
+      "family": "verification_process",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "1. Prepare the request body with either 'phoneNumber' or 'hashedPhoneNumber'. 2. Send a POST request to /verify. 3. Check the response for 'devicePhoneNumberVerified'.",
+      "source_ids": [
+        "770cb1fd-24a0-5c9b-b77e-34b075a6df6c",
+        "93db2701-125d-551c-8117-4da3eed75a5b"
+      ],
+      "source_reason": "These chunks provide the request structure and response details for the verification process.",
+      "source_handles": [
+        "v2.1.1-C015",
+        "v2.1.1-C019"
+      ]
+    },
+    {
+      "question_es": "¿Qué se necesita para autenticar un usuario antes de usar GET /device-phone-number?",
+      "question_en": "What is needed to authenticate a user before using GET /device-phone-number?",
+      "category": "multi_step",
+      "family": "authentication_process",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "1. Ensure the user is authenticated via mobile network. 2. Include the access token in the request.",
+      "source_ids": [
+        "7ae47662-b045-51e2-8e83-f66767422c8c",
+        "438c21f0-33c4-5cb8-8dff-daa82a019fd8"
+      ],
+      "source_reason": "These chunks outline the authentication requirements for accessing the endpoint.",
+      "source_handles": [
+        "v2.1.1-C016",
+        "v2.1.1-C008"
+      ]
+    },
+    {
+      "question_es": "¿Qué pasos se deben seguir para manejar un error 403 en POST /verify?",
+      "question_en": "What steps should be taken to handle a 403 error in POST /verify?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "2.1.1"
+      ],
+      "expected_answer_draft": "1. Check the error message for details. 2. Ensure the user is authenticated via mobile network. 3. Verify the access token has the required permissions.",
+      "source_ids": [
+        "73508c84-212d-5f07-a559-56897468873e",
+        "0c24e7d3-b02b-55ff-81e2-6ab25e71024b"
+      ],
+      "source_reason": "These chunks provide information on handling errors and authentication requirements.",
+      "source_handles": [
+        "v2.1.1-C013",
+        "v2.1.1-C001"
+      ]
+    },
+    {
+      "question_es": "¿Qué información se requiere para autenticar un usuario en la API de Number Verification?",
+      "question_en": "What information is required to authenticate a user in the Number Verification API?",
+      "category": "out_of_scope",
+      "family": "authentication_details",
+      "target_versions": [],
+      "expected_answer_draft": "The specific authentication details are not provided in the available documentation.",
+      "source_ids": [],
+      "source_reason": "The required information for user authentication is not included in the provided chunks.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Cuál es el límite de llamadas por minuto para la API de Number Verification?",
+      "question_en": "What is the call limit per minute for the Number Verification API?",
+      "category": "out_of_scope",
+      "family": "rate_limits",
+      "target_versions": [],
+      "expected_answer_draft": "Rate limits are not specified in the available documentation.",
+      "source_ids": [],
+      "source_reason": "Information regarding rate limits is not present in the provided chunks.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué métodos de autenticación alternativos se aceptan en la API de Number Verification?",
+      "question_en": "What alternative authentication methods are accepted in the Number Verification API?",
+      "category": "out_of_scope",
+      "family": "alternative_authentication",
+      "target_versions": [],
+      "expected_answer_draft": "Alternative authentication methods are not detailed in the available documentation.",
+      "source_ids": [],
+      "source_reason": "Details on alternative authentication methods are not included in the provided chunks.",
+      "source_handles": []
+    }
+  ]
+}

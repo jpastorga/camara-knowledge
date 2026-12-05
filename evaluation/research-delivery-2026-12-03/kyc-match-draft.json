@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "question_es": "¿Qué atributos se pueden utilizar para validar la identidad del cliente en KYC Match 1.0.0?",
+      "question_en": "What attributes can be used to validate the customer's identity in KYC Match 1.0.0?",
+      "category": "point_fact",
+      "family": "attributes",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The attributes include phoneNumber, idDocument, idDocumentType, idDocumentExpiryDate, name, givenName, familyName, address, etc.",
+      "source_ids": [
+        "c6cd061a-5328-51d0-845e-614502347997"
+      ],
+      "source_reason": "This chunk provides the request body structure including the attributes used for identity validation.",
+      "source_handles": [
+        "v1.0.0-C028"
+      ]
+    },
+    {
+      "question_es": "¿Cuál es el código de respuesta para una solicitud no autorizada en KYC Match 1.0.0?",
+      "question_en": "What is the response code for an unauthorized request in KYC Match 1.0.0?",
+      "category": "point_fact",
+      "family": "response_codes",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The response code for an unauthorized request is 401.",
+      "source_ids": [
+        "27dd6ef8-e61e-5cba-b402-42f07f634b05"
+      ],
+      "source_reason": "This chunk specifies the response code for unauthorized requests.",
+      "source_handles": [
+        "v1.0.0-C004"
+      ]
+    },
+    {
+      "question_es": "¿Qué significa el código de respuesta 404 en KYC Match 1.0.0?",
+      "question_en": "What does the response code 404 mean in KYC Match 1.0.0?",
+      "category": "point_fact",
+      "family": "response_codes",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The response code 404 means that the identifier is not found.",
+      "source_ids": [
+        "f51ae648-6dd8-57fa-9713-38729d7dd2a0"
+      ],
+      "source_reason": "This chunk describes the meaning of the 404 response code.",
+      "source_handles": [
+        "v1.0.0-C034"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se estructura la respuesta de KYC Match 1.0.0?",
+      "question_en": "How is the response structured in KYC Match 1.0.0?",
+      "category": "schema_structure",
+      "family": "response_structure",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The response is structured as a JSON object containing various match attributes.",
+      "source_ids": [
+        "28ad6de6-8263-507c-ae38-1ead4e7fb321"
+      ],
+      "source_reason": "This chunk outlines the structure of the response for KYC Match.",
+      "source_handles": [
+        "v1.0.0-C005"
+      ]
+    },
+    {
+      "question_es": "¿Qué propiedades se incluyen en la respuesta de KYC Match 1.0.0?",
+      "question_en": "What properties are included in the response of KYC Match 1.0.0?",
+      "category": "schema_structure",
+      "family": "response_properties",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The response includes properties like idDocumentMatch, nameMatch, emailMatch, etc.",
+      "source_ids": [
+        "41de91ca-3706-5de2-ba3e-e77999c477ea"
+      ],
+      "source_reason": "This chunk lists the properties included in the response.",
+      "source_handles": [
+        "v1.0.0-C010"
+      ]
+    },
+    {
+      "question_es": "¿Qué tipo de autenticación se requiere para KYC Match 1.0.0?",
+      "question_en": "What type of authentication is required for KYC Match 1.0.0?",
+      "category": "schema_structure",
+      "family": "authentication",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "KYC Match requires OpenID Connect authentication.",
+      "source_ids": [
+        "31894562-73bd-50bc-b5e2-8764f7cedda7"
+      ],
+      "source_reason": "This chunk describes the authentication method required for KYC Match.",
+      "source_handles": [
+        "v1.0.0-C006"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se compara la respuesta 200 entre KYC Match 0.4.0 y 1.0.0?",
+      "question_en": "How does the response 200 compare between KYC Match 0.4.0 and 1.0.0?",
+      "category": "version_comparison",
+      "family": "response_comparison",
+      "target_versions": [
+        "0.4.0",
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The response structure has been updated in 1.0.0 to include additional properties like bankAccountNumberMatch.",
+      "source_ids": [
+        "31cd3363-2ad4-5114-b717-a3da82efd9cb",
+        "28ad6de6-8263-507c-ae38-1ead4e7fb321"
+      ],
+      "source_reason": "These chunks provide the response structure for both versions, highlighting the differences.",
+      "source_handles": [
+        "v0.4.0-C007",
+        "v1.0.0-C005"
+      ]
+    },
+    {
+      "question_es": "¿Se mantuvo la definición de emailMatch en KYC Match entre las versiones 0.4.0 y 1.0.0?",
+      "question_en": "Did the definition of emailMatch remain unchanged in KYC Match between versions 0.4.0 and 1.0.0?",
+      "category": "version_comparison",
+      "family": "definition_comparison",
+      "target_versions": [
+        "0.4.0",
+        "1.0.0"
+      ],
+      "expected_answer_draft": "Yes, the definition of emailMatch remained unchanged.",
+      "source_ids": [
+        "9b28adca-883b-5743-8e6b-7090c67eb6a0",
+        "a6a3db49-07c1-5365-ac4c-c0e34058d9f1"
+      ],
+      "source_reason": "These chunks provide the definition of emailMatch for both versions.",
+      "source_handles": [
+        "v0.4.0-C021",
+        "v1.0.0-C025"
+      ]
+    },
+    {
+      "question_es": "¿Qué cambios se realizaron en la estructura de la solicitud entre KYC Match 0.4.0 y 1.0.0?",
+      "question_en": "What changes were made to the request structure between KYC Match 0.4.0 and 1.0.0?",
+      "category": "version_comparison",
+      "family": "request_structure",
+      "target_versions": [
+        "0.4.0",
+        "1.0.0"
+      ],
+      "expected_answer_draft": "The request structure in 1.0.0 includes a new field for bankAccountNumber.",
+      "source_ids": [
+        "964ea48f-5709-5856-9d2d-ed9deb554a4c",
+        "db9a192e-bb6b-5900-afe6-9003aa3b64a2"
+      ],
+      "source_reason": "These chunks detail the request structure for both versions, highlighting the changes.",
+      "source_handles": [
+        "v0.4.0-C018",
+        "v1.0.0-C031"
+      ]
+    },
+    {
+      "question_es": "¿Cómo se maneja un error de solicitud no válida en KYC Match 1.0.0?",
+      "question_en": "How is an invalid request error handled in KYC Match 1.0.0?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "An invalid request returns a 400 response with a message indicating the invalid argument.",
+      "source_ids": [
+        "9efae31f-6eb8-5392-937c-0bb1599c2ecb",
+        "ab8b4a1b-84a1-5458-b506-464d7ab90da5"
+      ],
+      "source_reason": "These chunks describe the error handling for invalid requests.",
+      "source_handles": [
+        "v1.0.0-C023",
+        "v1.0.0-C026"
+      ]
+    },
+    {
+      "question_es": "¿Qué sucede si no se proporciona el número de teléfono en KYC Match 1.0.0?",
+      "question_en": "What happens if the phone number is not provided in KYC Match 1.0.0?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "If the phone number is not provided, a 422 response is returned indicating a missing identifier.",
+      "source_ids": [
+        "ab8b4a1b-84a1-5458-b506-464d7ab90da5",
+        "c6cd061a-5328-51d0-845e-614502347997"
+      ],
+      "source_reason": "These chunks explain the consequences of not providing the phone number.",
+      "source_handles": [
+        "v1.0.0-C026",
+        "v1.0.0-C028"
+      ]
+    },
+    {
+      "question_es": "¿Qué errores se devuelven si el idDocument no coincide en KYC Match 1.0.0?",
+      "question_en": "What errors are returned if the idDocument does not match in KYC Match 1.0.0?",
+      "category": "multi_step",
+      "family": "error_handling",
+      "target_versions": [
+        "1.0.0"
+      ],
+      "expected_answer_draft": "A 403 response is returned indicating an ID document mismatch.",
+      "source_ids": [
+        "e988af31-316b-5a26-822d-a381f14fa152",
+        "f51ae648-6dd8-57fa-9713-38729d7dd2a0"
+      ],
+      "source_reason": "These chunks detail the error responses related to ID document mismatches.",
+      "source_handles": [
+        "v1.0.0-C033",
+        "v1.0.0-C034"
+      ]
+    },
+    {
+      "question_es": "¿Qué atributos se requieren para la validación en KYC Match 1.0.0?",
+      "question_en": "What attributes are required for validation in KYC Match 1.0.0?",
+      "category": "out_of_scope",
+      "family": "required_attributes",
+      "target_versions": [],
+      "expected_answer_draft": "The specific required attributes are not detailed in the provided chunks.",
+      "source_ids": [],
+      "source_reason": "The required attributes for validation are not explicitly mentioned in the provided data.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Cuál es el límite de solicitudes por minuto para KYC Match 1.0.0?",
+      "question_en": "What is the request limit per minute for KYC Match 1.0.0?",
+      "category": "out_of_scope",
+      "family": "rate_limits",
+      "target_versions": [],
+      "expected_answer_draft": "Rate limits are not specified in the provided chunks.",
+      "source_ids": [],
+      "source_reason": "The rate limits for requests are not included in the provided data.",
+      "source_handles": []
+    },
+    {
+      "question_es": "¿Qué métodos de autenticación alternativos se aceptan en KYC Match 1.0.0?",
+      "question_en": "What alternative authentication methods are accepted in KYC Match 1.0.0?",
+      "category": "out_of_scope",
+      "family": "authentication_methods",
+      "target_versions": [],
+      "expected_answer_draft": "Alternative authentication methods are not mentioned in the provided chunks.",
+      "source_ids": [],
+      "source_reason": "The provided data does not specify any alternative authentication methods.",
+      "source_handles": []
+    }
+  ]
+}

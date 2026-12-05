@@ -1,0 +1,112 @@
+.sources-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 7px;
+  padding: 12px;
+}
+.source-heading {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.source-number {
+  font:
+    0.56rem Consolas,
+    monospace;
+  background: #edf1e6;
+  border-radius: 3px;
+  color: #70835e;
+  min-width: 24px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+}
+.source-heading > div {
+  min-width: 0;
+}
+.source-api {
+  font-size: 0.56rem;
+  color: #6b7d60;
+  display: block;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.source-api .mono {
+  font-size: 0.52rem;
+}
+.source-card h3 {
+  margin: 5px 0 0;
+  font-size: 0.73rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.source-card h3 a {
+  text-decoration: none;
+  display: inline;
+  line-height: 1.8;
+}
+.source-card h3 a svg {
+  display: inline;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.source-card h3 a:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+.source-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.53rem;
+  color: #6c7b64;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.source-scores strong {
+  font-family: Consolas, monospace;
+  font-weight: 400;
+  color: #3c5841;
+}
+.source-card details summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 0.59rem;
+  cursor: pointer;
+  color: #637952;
+}
+.source-card details summary::before {
+  content: "+";
+  margin-right: 8px;
+  font-size: 0.8rem;
+}
+.source-card details[open] summary::before {
+  content: "−";
+}
+.source-content {
+  font:
+    0.67rem/1.65 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #52634c;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  max-height: 300px;
+  overflow: auto;
+}
+.compact-sources .source-card {
+  padding: 11px;
+}
+.message .notice {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
