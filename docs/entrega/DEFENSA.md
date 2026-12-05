@@ -1,6 +1,6 @@
 # Tres explicaciones para la defensa
 
-[Índice de entrega](README.md) · [Resumen ejecutivo](../../evaluation/EXECUTIVE_SUMMARY.md)
+[Informe vigente](../estudio.md) · [Evidencia y antecedentes](../../evaluation/README.md)
 
 ## Qué controlan k1 y b
 
@@ -18,7 +18,7 @@ chunk. Sin calcular todas las frecuencias e IDF, ese ejemplo no predice cuál ga
 En el dev prospectivo se compararon 12 parejas BM25 y 36 configuraciones híbridas.
 BM25 eligió **k1=0,9/b=0,5**, e híbrida **k1=0,9/b=0,3/RRF60**, sobre 32
 necesidades respondibles. La mejor pareja de BM25 aislado no tiene por qué ser
-la mejor al fusionar listas. El reranking principal de 31 casos usó candidatos
+la mejor al fusionar listas. El reranking de la comparación principal de 32 casos con fallback usó candidatos
 baseline 1,5/0,75, no candidatos ajustados. El barrido histórico de 16 casos
 prefirió RRF30; son muestras distintas.
 [Grilla prospectiva](../../evaluation/prospective-study-2026-12-04/dev/parameter-grid.csv).
@@ -32,17 +32,18 @@ sus consultas. Después calculo la media ponderada por consulta».
 
 Ejemplo real: las consultas históricas **s13 y s14** comparten qrels y son una
 pareja de reformulaciones. Se conservan juntas en los remuestreos. En ese
-experimento había 16 consultas respondibles y 14 familias; en la comparación
-prospectiva actual hay 31 y diez, respectivamente. Los dos análisis usan 20.000
-remuestreos, pero no deben combinarse como una sola muestra.
+experimento había 16 consultas respondibles y 14 familias; el análisis secundario
+prospectivo de 31 rerankings exitosos agrupa diez familias. Los dos análisis usan
+20.000 remuestreos. La comparación principal de 32 consultas con fallback todavía
+no tiene intervalos recalculados.
 
 Para comparar dos métodos, usar las mismas familias seleccionadas en cada
 réplica y calcular la diferencia de medias. Los tests pareados exactos por
-familia y Holm son pasos distintos del bootstrap. En el dev actual, el IC95%
+familia y Holm son pasos distintos del bootstrap. En el subconjunto de 31 consultas, el IC95%
 individual del delta reranking–híbrida es [0,2055; 0,3701], mientras que
 p Holm-36=0,14063: el intervalo individual no incorpora esa corrección múltiple.
-[Método histórico](methodology-2026-12-03/README.md),
-[intervalos actuales](../../evaluation/prospective-study-2026-12-04/dev/means-confidence-intervals.csv).
+[Método histórico](../../evaluation/methodology-2026-12-03/README.md),
+[intervalos del análisis secundario](../../evaluation/prospective-study-2026-12-04/dev/means-confidence-intervals.csv).
 
 ## Cómo el chunking conserva restricciones OpenAPI
 

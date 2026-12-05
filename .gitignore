@@ -20,7 +20,8 @@ test-results/
 
 # Personal tooling and unselected research remain local; reviewed exceptions are listed below.
 /docs/*
-# Reviewed editorial delivery only; other local documents remain excluded.
+# Current study and supporting documentation; other local documents remain excluded.
+!/docs/estudio.md
 !/docs/entrega/
 /docs/entrega/**
 !/docs/entrega/**/
